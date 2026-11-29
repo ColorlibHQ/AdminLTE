@@ -96,3 +96,96 @@ describe('accessibility skip targets', () => {
     expect(document.querySelector('main')?.getAttribute('tabindex')).toBe('-1')
   })
 })
+
+/**
+ * Form errors: the `invalid` handler used to append its own message even when
+ * the page already had a Bootstrap `.invalid-feedback` for the field (two
+ * messages), and never removed `.is-invalid` once the value became valid.
+ */
+const setValid = (input: HTMLInputElement, valid: boolean) => {
+  Object.defineProperties(input, {
+    validity: { configurable: true, value: { valid } },
+    validationMessage: { configurable: true, value: valid ? '' : 'Please fill out this field.' }
+  })
+}
+
+describe('accessibility form errors', () => {
+  beforeEach(() => {
+    vi.resetModules()
+    document.body.replaceChildren()
+  })
+
+  it('does not add a second message when the page has its own .invalid-feedback', async () => {
+    document.body.innerHTML = `
+      <main><form><div>
+        <input id="email" required>
+        <div class="invalid-feedback">Enter your work email.</div>
+      </div></form></main>
+    `
+    await buildManager()
+    const input = document.querySelector('#email') as HTMLInputElement
+    setValid(input, false)
+    input.dispatchEvent(new Event('invalid'))
+
+    expect(document.querySelectorAll('.invalid-feedback')).toHaveLength(1)
+    expect(document.querySelector('#email-error')).toBeNull()
+    expect(input.classList.contains('is-invalid')).toBe(true)
+  })
+
+  it('finds the page message beside an .input-group', async () => {
+    document.body.innerHTML = `
+      <main><div>
+        <div class="input-group"><span class="input-group-text">@</span><input id="user" required></div>
+        <div class="invalid-feedback">Choose a username.</div>
+      </div></main>
+    `
+    await buildManager()
+    const input = document.querySelector('#user') as HTMLInputElement
+    setValid(input, false)
+    input.dispatchEvent(new Event('invalid'))
+
+    expect(document.querySelectorAll('.invalid-feedback')).toHaveLength(1)
+  })
+
+  it('still generates a message when the page has none, and clears it once valid', async () => {
+    document.body.innerHTML = '<main><div><input id="name" aria-describedby="name-help" required><div id="name-help">Help</div></div></main>'
+    await buildManager()
+    const input = document.querySelector('#name') as HTMLInputElement
+    setValid(input, false)
+    input.dispatchEvent(new Event('invalid'))
+
+    expect(document.querySelector('#name-error')?.textContent).toBe('Please fill out this field.')
+    expect(input.getAttribute('aria-describedby')).toBe('name-help name-error')
+    expect(input.classList.contains('is-invalid')).toBe(true)
+
+    setValid(input, true)
+    input.dispatchEvent(new Event('input'))
+
+    expect(input.classList.contains('is-invalid')).toBe(false)
+    expect(document.querySelector('#name-error')?.textContent).toBe('')
+    expect(input.getAttribute('aria-describedby')).toBe('name-help')
+  })
+
+  it('leaves an .is-invalid the page set itself', async () => {
+    document.body.innerHTML = '<main><div><input id="code" class="is-invalid" required></div></main>'
+    await buildManager()
+    const input = document.querySelector('#code') as HTMLInputElement
+    setValid(input, false)
+    input.dispatchEvent(new Event('invalid'))
+    setValid(input, true)
+    input.dispatchEvent(new Event('input'))
+
+    expect(input.classList.contains('is-invalid')).toBe(true)
+  })
+
+  it('skips fields with the disable-adminlte-validations class', async () => {
+    document.body.innerHTML = '<main><div><input id="skip" class="disable-adminlte-validations" required></div></main>'
+    await buildManager()
+    const input = document.querySelector('#skip') as HTMLInputElement
+    setValid(input, false)
+    input.dispatchEvent(new Event('invalid'))
+
+    expect(document.querySelector('#skip-error')).toBeNull()
+    expect(input.classList.contains('is-invalid')).toBe(false)
+  })
+})

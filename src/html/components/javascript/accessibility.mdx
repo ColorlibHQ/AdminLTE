@@ -65,6 +65,21 @@ accessibilityUtils.isFocusable(element)
 accessibilityUtils.generateId('modal') // "modal-x7k2m9p4q"
 ```
 
+##### Form validation messages
+
+When a field with HTML5 validation attributes (`required`, `type="email"`, `pattern`…) fails, the browser fires an `invalid` event. The module responds to it:
+
+- It adds `.is-invalid` to the field and announces the error to screen readers.
+- If the page already has its own message for the field, the module uses that message. It looks for a `.invalid-feedback` or `.invalid-tooltip` next to the field, next to its `.input-group` or `.form-check`, or referenced by the field's `aria-describedby`. The module adds nothing in that case.
+- Otherwise it appends a `.invalid-feedback` with the browser's `validationMessage`, and links it to the field with `aria-describedby`.
+- When the value becomes valid again (on `input` or `change`), the module removes the `.is-invalid` it added and clears its generated message. An `.is-invalid` your own code set, such as a server-side error, stays until your code removes it.
+
+To handle a field's validation yourself, add the `disable-adminlte-validations` class to it:
+
+```html
+<input type="email" class="form-control disable-adminlte-validations" required>
+```
+
 ##### CSS Classes
 
 | Class | Description |
@@ -74,6 +89,7 @@ accessibilityUtils.generateId('modal') // "modal-x7k2m9p4q"
 | `reduce-motion` | Added to `<body>` when user prefers reduced motion. |
 | `sr-only` | Screen reader only content (visually hidden). |
 | `live-region` | ARIA live region for dynamic announcements. |
+| `disable-adminlte-validations` | Put on an input to opt it out of the form validation handling above. |
 
 ##### Notes
 

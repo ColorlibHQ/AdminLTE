@@ -378,8 +378,73 @@ export class AccessibilityManager {
         htmlInput.addEventListener('invalid', () => {
           this.handleFormError(htmlInput)
         }, { signal: this.signal })
+
+        // Clear the error state this module set once the value is valid
+        // again, so a corrected field doesn't stay red until a reload.
+        const clear = () => {
+          if (htmlInput.validity?.valid) {
+            this.clearFormError(htmlInput)
+          }
+        }
+
+        htmlInput.addEventListener('input', clear, { signal: this.signal })
+        htmlInput.addEventListener('change', clear, { signal: this.signal })
       }
     })
+  }
+
+  // A message the page already provides for this field: a Bootstrap
+  // `.invalid-feedback` / `.invalid-tooltip` beside it (or beside its
+  // `.input-group` / `.form-check`), or one it points to via aria-describedby.
+  private findOwnFeedback(input: HTMLInputElement, generatedId: string): HTMLElement | null {
+    const isFeedback = (element: Element | null): element is HTMLElement =>
+      element instanceof HTMLElement &&
+      element.id !== generatedId &&
+      element.matches('.invalid-feedback, .invalid-tooltip')
+
+    const describedIds = (input.getAttribute('aria-describedby') || '').split(/\s+/)
+    for (const id of describedIds) {
+      const described = id ? document.getElementById(id) : null
+      if (isFeedback(described)) {
+        return described
+      }
+    }
+
+    const containers = [input.parentElement, input.closest('.input-group, .form-check')?.parentElement]
+    for (const container of containers) {
+      const children = container ? Array.from(container.children) : []
+      const feedback = children.find(child => isFeedback(child))
+      if (feedback) {
+        return feedback as HTMLElement
+      }
+    }
+
+    return null
+  }
+
+  private clearFormError(input: HTMLInputElement): void {
+    // Remove only what this module added: `.is-invalid` the page set itself
+    // (e.g. a server-side error) stays until the page clears it.
+    if (input.dataset.lteInvalid !== undefined) {
+      delete input.dataset.lteInvalid
+      input.classList.remove('is-invalid')
+    }
+
+    const errorId = `${input.id || input.name}-error`
+    const errorElement = document.getElementById(errorId)
+    if (!errorElement) {
+      return
+    }
+
+    errorElement.textContent = ''
+
+    const describedBy = (input.getAttribute('aria-describedby') || '')
+      .split(/\s+/)
+      .filter(id => id && id !== errorId)
+    input.setAttribute('aria-describedby', describedBy.join(' '))
+    if (describedBy.length === 0) {
+      input.removeAttribute('aria-describedby')
+    }
   }
 
   private handleFormError(input: HTMLInputElement): void {
@@ -392,8 +457,25 @@ export class AccessibilityManager {
     }
 
     const errorId = `${input.id || input.name}-error`
+
+    // Only mark the field and announce when the page already has its own
+    // message for it; appending a second, generated one would show both.
+    const ownFeedback = this.findOwnFeedback(input, errorId)
+    if (ownFeedback) {
+      // Only take ownership of a class the page hadn't set itself (e.g. a
+      // server-side error), so clearing it later can't remove the page's state.
+      if (!input.classList.contains('is-invalid')) {
+        input.dataset.lteInvalid = ''
+        input.classList.add('is-invalid')
+      }
+
+      const message = ownFeedback.textContent?.trim() || input.validationMessage
+      this.announce(`Error in ${input.labels?.[0]?.textContent || input.name}: ${message}`, 'assertive')
+      return
+    }
+
     let errorElement = document.getElementById(errorId)
-    
+
     if (!errorElement) {
       errorElement = document.createElement('div')
       errorElement.id = errorId
@@ -416,8 +498,11 @@ export class AccessibilityManager {
     }
 
     input.setAttribute('aria-describedby', describedBy.join(' '))
-    input.classList.add('is-invalid')
-    
+    if (!input.classList.contains('is-invalid')) {
+      input.dataset.lteInvalid = ''
+      input.classList.add('is-invalid')
+    }
+
     this.announce(`Error in ${input.labels?.[0]?.textContent || input.name}: ${input.validationMessage}`, 'assertive')
   }
 
