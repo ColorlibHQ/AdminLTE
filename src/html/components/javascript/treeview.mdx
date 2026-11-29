@@ -7,7 +7,7 @@ The Treeview plugin converts a nested list into a collapsible tree where submenu
 Add `data-lte-toggle="treeview"` to the parent `<ul>` or `<ol>`. Inside, mark items that have children with `.nav-item` and put the submenu in a nested `<ul class="nav-treeview">`:
 
 ```html
-<ul class="nav sidebar-menu flex-column" data-lte-toggle="treeview" role="menu">
+<ul class="nav sidebar-menu flex-column" data-lte-toggle="treeview">
   <li class="nav-item">
     <a class="nav-link" href="#">
       <i class="nav-icon bi bi-speedometer"></i>
@@ -106,7 +106,7 @@ tv.toggle()  // toggle
 
 ##### Example
 
-<ul class="nav sidebar-menu flex-column" data-lte-toggle="treeview" role="menu" style="background: var(--bs-tertiary-bg); padding: .5rem; border-radius: var(--bs-border-radius);">
+<ul class="nav sidebar-menu flex-column" data-lte-toggle="treeview" style="background: var(--bs-tertiary-bg); padding: .5rem; border-radius: var(--bs-border-radius);">
   <li class="nav-item">
     <a class="nav-link" href="#">
       <i class="nav-icon bi bi-circle"></i><p>One level</p>

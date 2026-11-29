@@ -23,12 +23,11 @@ The sidebar used in this page to the left provides an example of what your sideb
   <!--end::Sidebar Brand-->
   <!--begin::Sidebar Wrapper-->
   <div class="sidebar-wrapper">
-    <nav class="mt-2">
+    <nav class="mt-2" aria-label="Main navigation">
       <!--begin::Sidebar Menu-->
       <ul
         class="nav sidebar-menu flex-column"
         data-lte-toggle="treeview"
-        role="menu"
         data-accordion="false"
       >
         <li class="nav-header">Nav Header</li>
@@ -106,6 +105,51 @@ The sidebar used in this page to the left provides an example of what your sideb
 </aside>
 <!--end::Sidebar-->
 ```
+
+## Marking the current page
+
+AdminLTE's JavaScript never looks at the URL, so it never marks the current page. In the demo every `.active` and `.menu-open` class is written into the HTML when the pages are built, and your app has to do the same. Give the current link `.active` and `aria-current="page"`, and give each parent `.nav-item` `.menu-open` plus `.active` on its own link, so the open trail stays visible:
+
+```html
+<li class="nav-item menu-open">
+  <a href="#" class="nav-link active">
+    <i class="nav-icon bi bi-bar-chart"></i>
+    <p>Reports <i class="nav-arrow bi bi-chevron-right"></i></p>
+  </a>
+  <ul class="nav nav-treeview">
+    <li class="nav-item">
+      <a href="/reports/revenue" class="nav-link active" aria-current="page">
+        <i class="nav-icon bi bi-circle"></i>
+        <p>Revenue</p>
+      </a>
+    </li>
+  </ul>
+</li>
+```
+
+Rendering these classes on the server is best, because the menu is right on the first paint. On a static site you can mark the link in the browser instead. Run this before AdminLTE's `DOMContentLoaded` handlers, for example in a script placed right after the sidebar, so Treeview opens the marked submenus without animating them:
+
+```js
+const path = window.location.pathname
+const links = [...document.querySelectorAll(".sidebar-menu a.nav-link[href]:not([href='#'])")]
+// The longest matching path wins, so /orders/pending beats /orders.
+const current = links
+  .filter((link) => path === link.pathname || path.startsWith(link.pathname.replace(/\/$/, "") + "/"))
+  .sort((a, b) => b.pathname.length - a.pathname.length)[0]
+
+if (current) {
+  current.classList.add("active")
+  current.setAttribute("aria-current", "page")
+  let item = current.closest(".nav-treeview")?.closest(".nav-item")
+  while (item) {
+    item.classList.add("menu-open")
+    item.querySelector(":scope > .nav-link")?.classList.add("active")
+    item = item.parentElement.closest(".nav-treeview")?.closest(".nav-item")
+  }
+}
+```
+
+Use a plain `<nav>` and list for the sidebar, as above, not `role="menu"`. The `menu` role is for application menus, such as a dropdown of commands. On a list of navigation links it is invalid without `menuitem` children, and it tells screen readers to expect arrow-key menu behaviour that a sidebar does not have.
 
 ## Alternate Logo
 

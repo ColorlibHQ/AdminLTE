@@ -12,8 +12,8 @@ The demo dashboards use this exact pattern. Group sections with `.nav-header`, i
     </a>
   </div>
   <div class="sidebar-wrapper">
-    <nav class="mt-2">
-      <ul class="nav sidebar-menu flex-column" data-lte-toggle="treeview" role="menu">
+    <nav class="mt-2" aria-label="Main navigation">
+      <ul class="nav sidebar-menu flex-column" data-lte-toggle="treeview">
 
         <li class="nav-header">MAIN</li>
         <li class="nav-item">
@@ -61,13 +61,28 @@ To mark the current page as active, server-render the `.active` class onto the m
 
 ##### Highlighting the active sidebar item from JavaScript
 
-If you're rendering the sidebar once and want client-side route highlighting:
+AdminLTE never marks the current page itself. [Main Sidebar → Marking the current page](components/main-sidebar.html#marking-the-current-page) covers the classes to set (`.active` and `aria-current="page"` on the link, `.menu-open` on every parent item) and a script that does it on page load. In a single-page app, clear the previous state on every route change before marking the new link:
 
 ```js
-function setActiveSidebarItem(href) {
-  document.querySelectorAll(".sidebar-menu .nav-link").forEach((el) => {
-    el.classList.toggle("active", el.getAttribute("href") === href)
-  })
+function setActiveSidebarItem(path) {
+  const menu = document.querySelector(".sidebar-menu")
+  menu.querySelectorAll(".nav-link.active").forEach((el) => el.classList.remove("active"))
+  menu.querySelectorAll("[aria-current]").forEach((el) => el.removeAttribute("aria-current"))
+
+  const link = [...menu.querySelectorAll("a.nav-link[href]")].find((el) => el.pathname === path)
+  if (!link) return
+
+  link.classList.add("active")
+  link.setAttribute("aria-current", "page")
+  // Open each parent submenu and mark its link, so the trail stays visible
+  let item = link.closest(".nav-treeview")?.closest(".nav-item")
+  while (item) {
+    item.querySelector(":scope > .nav-link")?.classList.add("active")
+    if (!item.classList.contains("menu-open")) {
+      adminlte.Treeview.getOrCreateInstance(item).open()
+    }
+    item = item.parentElement.closest(".nav-treeview")?.closest(".nav-item")
+  }
 }
 
 // Call on route change
