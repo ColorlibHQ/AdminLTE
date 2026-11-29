@@ -189,3 +189,58 @@ describe('accessibility form errors', () => {
     expect(input.classList.contains('is-invalid')).toBe(false)
   })
 })
+
+/**
+ * Dropdown focus: Bootstrap fires `shown.bs.dropdown` on the toggle, and the
+ * old handler looked for the menu inside the toggle, so it never ran.
+ */
+const buildDropdown = async () => {
+  document.body.innerHTML = `
+    <main><div class="dropdown">
+      <button id="toggle" data-bs-toggle="dropdown" aria-expanded="false">Menu</button>
+      <ul class="dropdown-menu show">
+        <li><a class="dropdown-item disabled" href="#">Disabled</a></li>
+        <li><a id="first" class="dropdown-item" href="#">Profile</a></li>
+      </ul>
+    </div></main>
+  `
+  const accessibility = await import('../../src/ts/accessibility')
+  accessibility.initAccessibility({
+    announcements: false,
+    skipLinks: false,
+    focusManagement: true,
+    keyboardNavigation: false,
+    reducedMotion: false
+  })
+  // happy-dom has no layout; treat every element as rendered.
+  for (const element of document.querySelectorAll('a')) {
+    element.getClientRects = () => [{}] as unknown as DOMRectList
+  }
+
+  return document.querySelector('#toggle') as HTMLButtonElement
+}
+
+describe('accessibility dropdown focus', () => {
+  beforeEach(() => {
+    vi.resetModules()
+    document.body.replaceChildren()
+  })
+
+  it('moves focus to the first enabled item when opened with Enter', async () => {
+    const toggle = await buildDropdown()
+    toggle.focus()
+    toggle.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }))
+    toggle.dispatchEvent(new Event('shown.bs.dropdown', { bubbles: true }))
+
+    expect(document.activeElement?.id).toBe('first')
+  })
+
+  it('leaves focus on the toggle when opened with the pointer', async () => {
+    const toggle = await buildDropdown()
+    toggle.focus()
+    toggle.dispatchEvent(new Event('pointerdown', { bubbles: true }))
+    toggle.dispatchEvent(new Event('shown.bs.dropdown', { bubbles: true }))
+
+    expect(document.activeElement?.id).toBe('toggle')
+  })
+})

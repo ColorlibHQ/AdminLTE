@@ -538,15 +538,46 @@ export class AccessibilityManager {
   }
 
   // Dropdown focus management
+  // When a dropdown is opened from the keyboard (Enter or Space on its
+  // toggle), move focus to its first item, as the WAI-ARIA menu button pattern
+  // expects. Pointer opens leave focus on the toggle, like Bootstrap does.
   private initDropdownFocusManagement(): void {
+    let openedByKeyboard = false
+
+    document.addEventListener('keydown', (event) => {
+      openedByKeyboard = (event.key === 'Enter' || event.key === ' ') &&
+        event.target instanceof Element &&
+        event.target.closest('[data-bs-toggle="dropdown"]') !== null
+    }, { capture: true, signal: this.signal })
+
+    document.addEventListener('pointerdown', () => {
+      openedByKeyboard = false
+    }, { capture: true, signal: this.signal })
+
     document.addEventListener('shown.bs.dropdown', (event) => {
-      const dropdown = event.target as HTMLElement
-      const menu = dropdown.querySelector('.dropdown-menu')
-      const firstItem = menu?.querySelector('a, button') as HTMLElement
-      
-      if (firstItem) {
-        firstItem.focus()
+      if (!openedByKeyboard) {
+        return
       }
+
+      openedByKeyboard = false
+
+      // Bootstrap fires `shown.bs.dropdown` on the toggle, and the menu is its
+      // sibling (or sits elsewhere in the same `.dropdown` parent), never its
+      // child.
+      const toggle = event.target as HTMLElement
+      const menu = (toggle.nextElementSibling?.matches('.dropdown-menu') ? toggle.nextElementSibling : null) ??
+        toggle.parentElement?.querySelector(':scope > .dropdown-menu')
+
+      if (!menu || menu.contains(document.activeElement)) {
+        return
+      }
+
+      const items = Array.from(menu.querySelectorAll<HTMLElement>('.dropdown-item, a[href], button, input, select, textarea'))
+      const firstItem = items.find(item =>
+        !item.matches(':disabled, .disabled, [aria-disabled="true"]') && item.getClientRects().length > 0
+      )
+
+      firstItem?.focus()
     }, { signal: this.signal })
   }
 
