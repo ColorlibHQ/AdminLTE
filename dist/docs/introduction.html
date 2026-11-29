@@ -451,7 +451,13 @@
                 <!--begin::Menu Footer-->
                 <li class="user-footer">
                   <a href="#" class="btn btn-outline-secondary">Profile</a>
-                  <a href="#" class="btn btn-outline-danger float-end">Sign out</a>
+                  <!--
+              Sign out with a POST, never a GET link: in your app, wrap this
+              button in <form method="post" action="/logout"> with your CSRF
+              token. It is a plain button here because the static demo host
+              rejects POST requests.
+            -->
+                  <button type="button" class="btn btn-outline-danger float-end">Sign out</button>
                 </li>
                 <!--end::Menu Footer-->
               </ul>
@@ -862,7 +868,7 @@
                     </p>
                     <h3 id="npm--bundler">npm + bundler</h3>
                     <p>
-                      Requires Node.js 18+ and a bundler (Vite, Webpack, Rollup, esbuild, etc.).
+                      Requires Node.js 20+ and a bundler (Vite, Webpack, Rollup, esbuild, etc.).
                     </p>
                     <pre
                       class="astro-code dark-plus"
@@ -888,6 +894,17 @@
                     <p>
                       Yarn and pnpm work the same way — substitute <code>yarn add</code> or
                       <code>pnpm add</code> for the install.
+                    </p>
+                    <p>
+                      The npm package contains the compiled CSS and JS (<code>dist/css</code>,
+                      <code>dist/js</code>), the images in <code>dist/assets</code>, and the Sass
+                      and TypeScript sources. It does not include the demo HTML pages. To copy a
+                      page such as the dashboard, login or invoice, take it from the
+                      <a href="https://github.com/ColorlibHQ/AdminLTE/tree/master/dist"
+                        >repository’s <code>dist/</code> folder</a
+                      >
+                      or from the zip attached to each
+                      <a href="https://github.com/ColorlibHQ/AdminLTE/releases">GitHub release</a>.
                     </p>
                     <h3 id="build-from-source">Build from source</h3>
                     <p>

@@ -7,7 +7,7 @@ The Treeview plugin converts a nested list into a collapsible tree where submenu
 Add `data-lte-toggle="treeview"` to the parent `<ul>` or `<ol>`. Inside, mark items that have children with `.nav-item` and put the submenu in a nested `<ul class="nav-treeview">`:
 
 ```html
-<ul class="nav sidebar-menu flex-column" data-lte-toggle="treeview" role="menu">
+<ul class="nav sidebar-menu flex-column" data-lte-toggle="treeview">
   <li class="nav-item">
     <a class="nav-link" href="#">
       <i class="nav-icon bi bi-speedometer"></i>
@@ -71,7 +71,11 @@ Configure via `data-*` attributes on the parent `<ul>`:
 |---|---|
 | `expanded.lte.treeview` | Fired on the `.nav-item` when its submenu opens. |
 | `collapsed.lte.treeview` | Fired on the `.nav-item` when its submenu closes. |
-| `load.lte.treeview` | Fired once per page load for any submenu that's already expanded via the `menu-open` class. |
+| `expand.lte.treeview` | Fired on the `.nav-item` before its submenu opens. Cancelable: call `event.preventDefault()` to keep it closed. |
+| `collapse.lte.treeview` | Fired on the `.nav-item` before its submenu closes. Cancelable. |
+| `load.lte.treeview` | Fired on the `.nav-item` once per page load for any submenu that's already expanded via the `menu-open` class. |
+
+All treeview events bubble, so one listener on `document` covers every menu.
 
 ```js
 document.addEventListener("expanded.lte.treeview", (e) => {
@@ -102,7 +106,7 @@ tv.toggle()  // toggle
 
 ##### Example
 
-<ul class="nav sidebar-menu flex-column" data-lte-toggle="treeview" role="menu" style="background: var(--bs-tertiary-bg); padding: .5rem; border-radius: var(--bs-border-radius);">
+<ul class="nav sidebar-menu flex-column" data-lte-toggle="treeview" style="background: var(--bs-tertiary-bg); padding: .5rem; border-radius: var(--bs-border-radius);">
   <li class="nav-item">
     <a class="nav-link" href="#">
       <i class="nav-icon bi bi-circle"></i><p>One level</p>

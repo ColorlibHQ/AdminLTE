@@ -12870,6 +12870,16 @@ textarea.form-control-lg {
   .app-header {
     --bs-navbar-nav-link-padding-x: 0.5rem;
   }
+  .app-header .navbar-nav > .dropdown {
+    position: static;
+  }
+  .app-header .navbar-nav > .dropdown > .dropdown-menu[data-bs-popper] {
+    right: 0.5rem;
+    left: 0.5rem;
+    width: auto;
+    min-width: 0;
+    max-width: none;
+  }
 }
 
 .navbar-search {
@@ -14509,6 +14519,12 @@ body:not(.app-loaded) .app-footer {
 .card.card-tabs:not(.card-outline) > .card-header {
   border-bottom: 0;
 }
+.card.card-tabs:not(.card-outline) > .card-header .nav-link:not(.active) {
+  color: rgba(var(--lte-card-variant-color-rgb, var(--bs-link-color-rgb)), 0.85);
+}
+.card.card-tabs:not(.card-outline) > .card-header .nav-link:not(.active):hover, .card.card-tabs:not(.card-outline) > .card-header .nav-link:not(.active):focus-visible {
+  color: var(--lte-card-variant-color, var(--bs-link-hover-color));
+}
 .card.card-tabs:not(.card-outline) > .card-header .nav-item:first-child .nav-link {
   border-left-color: transparent;
 }
@@ -14537,18 +14553,33 @@ body:not(.app-loaded) .app-footer {
 .card.card-outline-tabs {
   border-top: 0;
 }
+.card.card-outline-tabs:not(.card-outline) > .card-header {
+  color: inherit;
+  background-color: transparent;
+}
+.card.card-outline-tabs:not(.card-outline) > .card-header .btn-tool {
+  --bs-btn-color: var(--bs-tertiary-color);
+  --bs-btn-hover-color: var(--bs-secondary-color);
+}
 .card.card-outline-tabs .card-header .nav-item:first-child .nav-link {
   margin-left: 0;
   border-left: 0;
 }
-.card.card-outline-tabs .card-header a {
+.card.card-outline-tabs .card-header a,
+.card.card-outline-tabs .card-header .nav-link {
   text-decoration: none;
   border-top: 3px solid transparent;
 }
-.card.card-outline-tabs .card-header a:hover {
+.card.card-outline-tabs .card-header a:hover,
+.card.card-outline-tabs .card-header .nav-link:hover {
   border-top: 3px solid var(--bs-border-color);
 }
-.card.card-outline-tabs .card-header a.active:hover {
+.card.card-outline-tabs .card-header a.active,
+.card.card-outline-tabs .card-header .nav-link.active {
+  border-top-color: var(--lte-card-variant-bg, var(--bs-primary));
+}
+.card.card-outline-tabs .card-header a.active:hover,
+.card.card-outline-tabs .card-header .nav-link.active:hover {
   margin-top: 0;
 }
 .card.card-outline-tabs .card-tools {

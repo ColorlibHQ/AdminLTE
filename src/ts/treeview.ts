@@ -205,8 +205,9 @@ onDOMContentLoaded(() => {
     if (childElement) {
       slideDown(childElement, 0)
 
-      const event = new Event(EVENT_LOAD_DATA_API)
-      menuItem.dispatchEvent(event)
+      // Bubbles like every other AdminLTE event, so a listener on
+      // `document` (as the docs show for the other treeview events) gets it.
+      dispatchCustomEvent(menuItem, EVENT_LOAD_DATA_API)
     }
   })
 

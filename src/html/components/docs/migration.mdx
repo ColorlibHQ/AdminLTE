@@ -34,6 +34,8 @@ The most common find-and-replace work:
 | `data-widget="card-widget"` | `data-lte-toggle="card-collapse"`, `card-remove`, `card-maximize` |
 | `data-widget="fullscreen"` | `data-lte-toggle="fullscreen"` |
 | `data-widget="control-sidebar"` | (removed — Bootstrap offcanvas replaces this) |
+| `data-widget="navbar-search"` | (removed — use a normal search form with the `.navbar-search` class; see [Main Header](components/main-header.html)) |
+| `data-widget="sidebar-search"` | `data-lte-toggle="sidebar-search"` (on an input; see [SidebarSearch](javascript/sidebar-search.html)) |
 | `.dark-mode` (on `<body>`) | `data-bs-theme="dark"` (on any element) |
 
 ##### Bootstrap 4 → 5 utility renames
@@ -84,7 +86,7 @@ import { PushMenu } from "admin-lte"
 new PushMenu(document.querySelector(".sidebar-toggle")).toggle()
 ```
 
-All seven JS plugins (`Layout`, `CardWidget`, `Treeview`, `DirectChat`, `FullScreen`, `PushMenu`, plus `initAccessibility`) are exported from `admin-lte`.
+All eight JS plugins (`Layout`, `CardWidget`, `Treeview`, `DirectChat`, `FullScreen`, `PushMenu`, `ColorMode`, `SidebarSearch`), plus `initAccessibility`, are exported from `admin-lte`.
 
 ##### Third-party plugin replacements
 

@@ -22,6 +22,23 @@
   // the padding below `sm`; from `sm` up nothing changes.
   @include media-breakpoint-down(sm) {
     --#{$prefix}navbar-nav-link-padding-x: #{$navbar-nav-link-padding-x * .5};
+
+    // Inside a `.navbar`, Bootstrap places a dropdown menu without Popper
+    // (`data-bs-popper="static"`), aligned to its own toggle. A 280px menu
+    // under an icon in the middle of the header then starts off the left edge
+    // of a phone screen. Position the menus against the header instead, so
+    // each one spans it with a small margin on both sides.
+    .navbar-nav > .dropdown {
+      position: static;
+
+      > .dropdown-menu[data-bs-popper] {
+        right: .5rem;
+        left: .5rem;
+        width: auto;
+        min-width: 0;
+        max-width: none;
+      }
+    }
   }
 }
 

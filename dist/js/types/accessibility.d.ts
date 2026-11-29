@@ -27,6 +27,8 @@ export declare class AccessibilityManager {
     private initErrorAnnouncements;
     private initTableAccessibility;
     private initFormAccessibility;
+    private findOwnFeedback;
+    private clearFormError;
     private handleFormError;
     private initModalFocusManagement;
     private initDropdownFocusManagement;

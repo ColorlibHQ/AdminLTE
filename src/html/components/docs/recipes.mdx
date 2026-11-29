@@ -12,8 +12,8 @@ The demo dashboards use this exact pattern. Group sections with `.nav-header`, i
     </a>
   </div>
   <div class="sidebar-wrapper">
-    <nav class="mt-2">
-      <ul class="nav sidebar-menu flex-column" data-lte-toggle="treeview" role="menu">
+    <nav class="mt-2" aria-label="Main navigation">
+      <ul class="nav sidebar-menu flex-column" data-lte-toggle="treeview">
 
         <li class="nav-header">MAIN</li>
         <li class="nav-item">
@@ -61,13 +61,28 @@ To mark the current page as active, server-render the `.active` class onto the m
 
 ##### Highlighting the active sidebar item from JavaScript
 
-If you're rendering the sidebar once and want client-side route highlighting:
+AdminLTE never marks the current page itself. [Main Sidebar → Marking the current page](components/main-sidebar.html#marking-the-current-page) covers the classes to set (`.active` and `aria-current="page"` on the link, `.menu-open` on every parent item) and a script that does it on page load. In a single-page app, clear the previous state on every route change before marking the new link:
 
 ```js
-function setActiveSidebarItem(href) {
-  document.querySelectorAll(".sidebar-menu .nav-link").forEach((el) => {
-    el.classList.toggle("active", el.getAttribute("href") === href)
-  })
+function setActiveSidebarItem(path) {
+  const menu = document.querySelector(".sidebar-menu")
+  menu.querySelectorAll(".nav-link.active").forEach((el) => el.classList.remove("active"))
+  menu.querySelectorAll("[aria-current]").forEach((el) => el.removeAttribute("aria-current"))
+
+  const link = [...menu.querySelectorAll("a.nav-link[href]")].find((el) => el.pathname === path)
+  if (!link) return
+
+  link.classList.add("active")
+  link.setAttribute("aria-current", "page")
+  // Open each parent submenu and mark its link, so the trail stays visible
+  let item = link.closest(".nav-treeview")?.closest(".nav-item")
+  while (item) {
+    item.querySelector(":scope > .nav-link")?.classList.add("active")
+    if (!item.classList.contains("menu-open")) {
+      adminlte.Treeview.getOrCreateInstance(item).open()
+    }
+    item = item.parentElement.closest(".nav-treeview")?.closest(".nav-item")
+  }
 }
 
 // Call on route change
@@ -382,43 +397,70 @@ Bootstrap modal + a tiny confirmation pattern:
 
 The [Color Mode](color-mode.html), [Accessibility](javascript/accessibility.html), and the bundled JS handle Escape-to-close, focus trap, and keyboard navigation inside the modal automatically.
 
+##### Tooltips and popovers
+
+AdminLTE never initialises Bootstrap's tooltips or popovers. Bootstrap makes them opt-in for performance, so `data-bs-toggle="tooltip"` does nothing until your own script creates them. The demo pages that show tooltips do this in their own page script. Add this once, after `bootstrap.bundle.min.js` (or Bootstrap plus Popper):
+
+```html
+<script>
+  // Tooltips: one delegated instance on <body> also covers elements added
+  // later, such as table rows loaded with fetch().
+  new bootstrap.Tooltip(document.body, { selector: '[data-bs-toggle="tooltip"]' })
+
+  // Popovers
+  document.querySelectorAll('[data-bs-toggle="popover"]').forEach((el) => {
+    bootstrap.Popover.getOrCreateInstance(el)
+  })
+</script>
+```
+
+With a bundler, import the classes instead: `import { Tooltip, Popover } from "bootstrap"`.
+
+- If you remove an element while its tooltip is showing, the tooltip stays on screen. Call `bootstrap.Tooltip.getInstance(el)?.dispose()` before removing it.
+- A popover with form fields inside a modal needs `container` set to an element inside the modal (`data-bs-container="#my-modal"`). Otherwise it is appended to `<body>`, outside the modal's focus trap, and its fields can't be focused.
+- Bootstrap's sanitizer strips `<button>`, `<input>` and `<form>` from HTML content. For interactive popover content, pass a DOM element as `content` instead of an HTML string.
+
 ##### Charts that follow dark mode
 
 Charting libraries draw on a canvas, so they know nothing about `data-bs-theme` or any other CSS: Chart.js paints its axis labels, gridlines and tooltip in its own fixed default colours, which suit a light page and all but vanish on a dark card. You have to hand it the colours, and hand them over again when the mode changes.
 
-The demo pages that draw charts ship a small preset for this (`src/html/components/_chartjs.astro`, inlined after Chart.js on each of those pages). It reads AdminLTE's CSS variables into `Chart.defaults` — font family, text colour, gridlines, a tooltip and legend styled like the rest of the UI, `rtl` when `<html dir="rtl">` — and watches `<html>` so every chart on the page is restyled when the mode changes, whether that comes from the toggle, the OS preference in auto mode, or your own code. The core of it:
+The demo pages that draw charts ship a small preset for this (`src/html/components/_chartjs.astro`, inlined after Chart.js on each of those pages). It reads AdminLTE's CSS variables into `Chart.defaults` — font family, text colour, gridlines, a tooltip and legend styled like the rest of the UI, `rtl` when `<html dir="rtl">` — and watches `<html>` so every chart on the page is restyled when the mode changes, whether that comes from the toggle, the OS preference in auto mode, or your own code. A shorter version of the same idea, to copy into your own pages:
 
 ```html
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.6.2/dist/chart.umd.min.js"></script>
 <script>
   const root = document.documentElement
   const cssVar = (name) => getComputedStyle(root).getPropertyValue(name).trim()
+  const grid = () => `rgba(${cssVar("--bs-emphasis-color-rgb")}, 0.08)`
 
-  const applyTheme = () => {
-    const grid = `rgba(${cssVar("--bs-emphasis-color-rgb")}, 0.08)`
-    Chart.defaults.font.family = cssVar("--bs-body-font-family")
-    Chart.defaults.color = cssVar("--bs-secondary-color")        // ticks and titles
-    Chart.defaults.borderColor = grid                            // gridlines and axis lines
-    Chart.defaults.plugins.legend.labels.color = cssVar("--bs-body-color")
-    Object.assign(Chart.defaults.plugins.tooltip, {
-      backgroundColor: cssVar("--bs-body-bg"),
-      borderColor: cssVar("--bs-border-color"),
-      borderWidth: 1,
-      titleColor: cssVar("--bs-emphasis-color"),
-      bodyColor: cssVar("--bs-body-color")
-    })
-    Chart.defaults.elements.arc.borderColor = cssVar("--bs-body-bg") // doughnut slice gaps
-  }
+  // Functions, not strings. Chart.js copies the scale defaults (tick, grid and
+  // border colours) into each chart when the chart is created, so a string you
+  // assign to Chart.defaults later never reaches an existing chart's axes.
+  // A function is called again on every update, so it always reads the
+  // current mode.
+  Chart.defaults.font.family = cssVar("--bs-body-font-family")
+  Chart.defaults.color = () => cssVar("--bs-secondary-color")        // ticks and titles
+  Chart.defaults.borderColor = grid
+  Chart.defaults.scale.grid.color = grid                              // gridlines
+  Chart.defaults.scale.border.color = grid                            // axis lines
+  Chart.defaults.plugins.legend.labels.color = () => cssVar("--bs-body-color")
+  Object.assign(Chart.defaults.plugins.tooltip, {
+    backgroundColor: () => cssVar("--bs-body-bg"),
+    borderColor: () => cssVar("--bs-border-color"),
+    borderWidth: 1,
+    titleColor: () => cssVar("--bs-emphasis-color"),
+    bodyColor: () => cssVar("--bs-body-color")
+  })
+  Chart.defaults.elements.arc.borderColor = () => cssVar("--bs-body-bg") // doughnut slice gaps
 
-  applyTheme()
+  // Redraw every chart when the mode changes.
   new MutationObserver(() => {
-    applyTheme()
     for (const chart of Object.values(Chart.instances)) chart.update("none")
   }).observe(root, { attributes: true, attributeFilter: ["data-bs-theme"] })
 </script>
 ```
 
-Charts created after this script pick the colours up by default, and `chart.update()` makes existing ones re-read them. Colours you set on a dataset (`borderColor: "#0d6efd"`) are yours and stay as they are; a colour that should follow the mode can be a function, which Chart.js calls again on every update — `backgroundColor: () => cssVar("--bs-secondary-bg")`.
+Charts created after this script pick the colours up, and the observer redraws every chart when the mode changes. Setting plain strings in `Chart.defaults` and calling `chart.update()` is not enough: the legend and tooltip follow, but the axis labels and gridlines of charts that already exist keep the old colours. The demo preset handles the same problem by deleting the copied colours before each update. Colours you set on a dataset (`borderColor: "#0d6efd"`) are yours and stay as they are; a colour that should follow the mode can be a function too, such as `backgroundColor: () => cssVar("--bs-secondary-bg")`.
 
 If you prefer the ColorMode event to the attribute observer, `document.addEventListener("changed.lte.color-mode", e => …)` receives `e.detail.resolved` (`"light"` or `"dark"`); the observer above additionally covers OS-preference changes in auto mode and any code that sets the attribute directly. The same idea applies to other chart libraries: find where they take their text, grid and tooltip colours, feed them the CSS variables, and re-apply on change.
 

@@ -89,3 +89,28 @@ describe('Treeview', () => {
     expect(instance?._config.animationSpeed).toBe(SPEED)
   })
 })
+
+describe('Treeview load event', () => {
+  it('load.lte.treeview bubbles to document for a submenu open on page load', async () => {
+    vi.resetModules()
+    document.body.innerHTML = `
+      <ul class="nav sidebar-menu" data-lte-toggle="treeview">
+        <li class="nav-item menu-open" id="open-item">
+          <a href="#" class="nav-link"><p>Open</p></a>
+          <ul class="nav nav-treeview"><li class="nav-item"><a href="x.html" class="nav-link">X</a></li></ul>
+        </li>
+      </ul>
+    `
+    const loaded = vi.fn()
+    document.addEventListener('load.lte.treeview', loaded)
+
+    const { initialize } = await import('../../src/ts/util/index')
+    await import('../../src/ts/treeview')
+    initialize()
+
+    document.removeEventListener('load.lte.treeview', loaded)
+    expect(loaded).toHaveBeenCalled()
+    expect((loaded.mock.calls[0][0] as Event).target).toBe(document.querySelector('#open-item'))
+    document.body.replaceChildren()
+  })
+})

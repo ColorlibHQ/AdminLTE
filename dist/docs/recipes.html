@@ -447,7 +447,13 @@
                 <!--begin::Menu Footer-->
                 <li class="user-footer">
                   <a href="#" class="btn btn-outline-secondary">Profile</a>
-                  <a href="#" class="btn btn-outline-danger float-end">Sign out</a>
+                  <!--
+              Sign out with a POST, never a GET link: in your app, wrap this
+              button in <form method="post" action="/logout"> with your CSRF
+              token. It is a plain button here because the static demo host
+              rejects POST requests.
+            -->
+                  <button type="button" class="btn btn-outline-danger float-end">Sign out</button>
                 </li>
                 <!--end::Menu Footer-->
               </ul>
@@ -790,8 +796,8 @@
 <span class="line"><span style="color:#808080">    &lt;/</span><span style="color:#569CD6">a</span><span style="color:#808080">&gt;</span></span>
 <span class="line"><span style="color:#808080">  &lt;/</span><span style="color:#569CD6">div</span><span style="color:#808080">&gt;</span></span>
 <span class="line"><span style="color:#808080">  &lt;</span><span style="color:#569CD6">div</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;sidebar-wrapper&quot;</span><span style="color:#808080">&gt;</span></span>
-<span class="line"><span style="color:#808080">    &lt;</span><span style="color:#569CD6">nav</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;mt-2&quot;</span><span style="color:#808080">&gt;</span></span>
-<span class="line"><span style="color:#808080">      &lt;</span><span style="color:#569CD6">ul</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;nav sidebar-menu flex-column&quot;</span><span style="color:#9CDCFE"> data-lte-toggle</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;treeview&quot;</span><span style="color:#9CDCFE"> role</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;menu&quot;</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">    &lt;</span><span style="color:#569CD6">nav</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;mt-2&quot;</span><span style="color:#9CDCFE"> aria-label</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;Main navigation&quot;</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">      &lt;</span><span style="color:#569CD6">ul</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;nav sidebar-menu flex-column&quot;</span><span style="color:#9CDCFE"> data-lte-toggle</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;treeview&quot;</span><span style="color:#808080">&gt;</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:#808080">        &lt;</span><span style="color:#569CD6">li</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;nav-header&quot;</span><span style="color:#808080">&gt;</span><span style="color:#D4D4D4">MAIN</span><span style="color:#808080">&lt;/</span><span style="color:#569CD6">li</span><span style="color:#808080">&gt;</span></span>
 <span class="line"><span style="color:#808080">        &lt;</span><span style="color:#569CD6">li</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;nav-item&quot;</span><span style="color:#808080">&gt;</span></span>
@@ -842,17 +848,40 @@
                       Highlighting the active sidebar item from JavaScript
                     </h5>
                     <p>
-                      If you’re rendering the sidebar once and want client-side route highlighting:
+                      AdminLTE never marks the current page itself.
+                      <a href="components/main-sidebar.html#marking-the-current-page"
+                        >Main Sidebar → Marking the current page</a
+                      >
+                      covers the classes to set (<code>.active</code> and
+                      <code>aria-current=&quot;page&quot;</code> on the link,
+                      <code>.menu-open</code> on every parent item) and a script that does it on
+                      page load. In a single-page app, clear the previous state on every route
+                      change before marking the new link:
                     </p>
                     <pre
                       class="astro-code dark-plus"
                       style="background-color: #1e1e1e; color: #d4d4d4; overflow-x: auto"
                       tabindex="0"
                       data-language="js"
-                    ><code><span class="line"><span style="color:#569CD6">function</span><span style="color:#DCDCAA"> setActiveSidebarItem</span><span style="color:#D4D4D4">(</span><span style="color:#9CDCFE">href</span><span style="color:#D4D4D4">) {</span></span>
-<span class="line"><span style="color:#9CDCFE">  document</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">querySelectorAll</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">&quot;.sidebar-menu .nav-link&quot;</span><span style="color:#D4D4D4">).</span><span style="color:#DCDCAA">forEach</span><span style="color:#D4D4D4">((</span><span style="color:#9CDCFE">el</span><span style="color:#D4D4D4">) </span><span style="color:#569CD6">=&gt;</span><span style="color:#D4D4D4"> {</span></span>
-<span class="line"><span style="color:#9CDCFE">    el</span><span style="color:#D4D4D4">.</span><span style="color:#9CDCFE">classList</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">toggle</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">&quot;active&quot;</span><span style="color:#D4D4D4">, </span><span style="color:#9CDCFE">el</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">getAttribute</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">&quot;href&quot;</span><span style="color:#D4D4D4">) === </span><span style="color:#9CDCFE">href</span><span style="color:#D4D4D4">)</span></span>
-<span class="line"><span style="color:#D4D4D4">  })</span></span>
+                    ><code><span class="line"><span style="color:#569CD6">function</span><span style="color:#DCDCAA"> setActiveSidebarItem</span><span style="color:#D4D4D4">(</span><span style="color:#9CDCFE">path</span><span style="color:#D4D4D4">) {</span></span>
+<span class="line"><span style="color:#569CD6">  const</span><span style="color:#4FC1FF"> menu</span><span style="color:#D4D4D4"> = </span><span style="color:#9CDCFE">document</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">querySelector</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">&quot;.sidebar-menu&quot;</span><span style="color:#D4D4D4">)</span></span>
+<span class="line"><span style="color:#9CDCFE">  menu</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">querySelectorAll</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">&quot;.nav-link.active&quot;</span><span style="color:#D4D4D4">).</span><span style="color:#DCDCAA">forEach</span><span style="color:#D4D4D4">((</span><span style="color:#9CDCFE">el</span><span style="color:#D4D4D4">) </span><span style="color:#569CD6">=&gt;</span><span style="color:#9CDCFE"> el</span><span style="color:#D4D4D4">.</span><span style="color:#9CDCFE">classList</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">remove</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">&quot;active&quot;</span><span style="color:#D4D4D4">))</span></span>
+<span class="line"><span style="color:#9CDCFE">  menu</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">querySelectorAll</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">&quot;[aria-current]&quot;</span><span style="color:#D4D4D4">).</span><span style="color:#DCDCAA">forEach</span><span style="color:#D4D4D4">((</span><span style="color:#9CDCFE">el</span><span style="color:#D4D4D4">) </span><span style="color:#569CD6">=&gt;</span><span style="color:#9CDCFE"> el</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">removeAttribute</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">&quot;aria-current&quot;</span><span style="color:#D4D4D4">))</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#569CD6">  const</span><span style="color:#4FC1FF"> link</span><span style="color:#D4D4D4"> = [...</span><span style="color:#9CDCFE">menu</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">querySelectorAll</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">&quot;a.nav-link[href]&quot;</span><span style="color:#D4D4D4">)].</span><span style="color:#DCDCAA">find</span><span style="color:#D4D4D4">((</span><span style="color:#9CDCFE">el</span><span style="color:#D4D4D4">) </span><span style="color:#569CD6">=&gt;</span><span style="color:#9CDCFE"> el</span><span style="color:#D4D4D4">.</span><span style="color:#9CDCFE">pathname</span><span style="color:#D4D4D4"> === </span><span style="color:#9CDCFE">path</span><span style="color:#D4D4D4">)</span></span>
+<span class="line"><span style="color:#C586C0">  if</span><span style="color:#D4D4D4"> (!</span><span style="color:#9CDCFE">link</span><span style="color:#D4D4D4">) </span><span style="color:#C586C0">return</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#9CDCFE">  link</span><span style="color:#D4D4D4">.</span><span style="color:#9CDCFE">classList</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">add</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">&quot;active&quot;</span><span style="color:#D4D4D4">)</span></span>
+<span class="line"><span style="color:#9CDCFE">  link</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">setAttribute</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">&quot;aria-current&quot;</span><span style="color:#D4D4D4">, </span><span style="color:#CE9178">&quot;page&quot;</span><span style="color:#D4D4D4">)</span></span>
+<span class="line"><span style="color:#6A9955">  // Open each parent submenu and mark its link, so the trail stays visible</span></span>
+<span class="line"><span style="color:#569CD6">  let</span><span style="color:#9CDCFE"> item</span><span style="color:#D4D4D4"> = </span><span style="color:#9CDCFE">link</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">closest</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">&quot;.nav-treeview&quot;</span><span style="color:#D4D4D4">)?.</span><span style="color:#DCDCAA">closest</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">&quot;.nav-item&quot;</span><span style="color:#D4D4D4">)</span></span>
+<span class="line"><span style="color:#C586C0">  while</span><span style="color:#D4D4D4"> (</span><span style="color:#9CDCFE">item</span><span style="color:#D4D4D4">) {</span></span>
+<span class="line"><span style="color:#9CDCFE">    item</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">querySelector</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">&quot;:scope &gt; .nav-link&quot;</span><span style="color:#D4D4D4">)?.</span><span style="color:#9CDCFE">classList</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">add</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">&quot;active&quot;</span><span style="color:#D4D4D4">)</span></span>
+<span class="line"><span style="color:#C586C0">    if</span><span style="color:#D4D4D4"> (!</span><span style="color:#9CDCFE">item</span><span style="color:#D4D4D4">.</span><span style="color:#9CDCFE">classList</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">contains</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">&quot;menu-open&quot;</span><span style="color:#D4D4D4">)) {</span></span>
+<span class="line"><span style="color:#9CDCFE">      adminlte</span><span style="color:#D4D4D4">.</span><span style="color:#9CDCFE">Treeview</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">getOrCreateInstance</span><span style="color:#D4D4D4">(</span><span style="color:#9CDCFE">item</span><span style="color:#D4D4D4">).</span><span style="color:#DCDCAA">open</span><span style="color:#D4D4D4">()</span></span>
+<span class="line"><span style="color:#D4D4D4">    }</span></span>
+<span class="line"><span style="color:#9CDCFE">    item</span><span style="color:#D4D4D4"> = </span><span style="color:#9CDCFE">item</span><span style="color:#D4D4D4">.</span><span style="color:#9CDCFE">parentElement</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">closest</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">&quot;.nav-treeview&quot;</span><span style="color:#D4D4D4">)?.</span><span style="color:#DCDCAA">closest</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">&quot;.nav-item&quot;</span><span style="color:#D4D4D4">)</span></span>
+<span class="line"><span style="color:#D4D4D4">  }</span></span>
 <span class="line"><span style="color:#D4D4D4">}</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:#6A9955">// Call on route change</span></span>
@@ -1246,6 +1275,55 @@
                       handle Escape-to-close, focus trap, and keyboard navigation inside the modal
                       automatically.
                     </p>
+                    <h5 id="tooltips-and-popovers">Tooltips and popovers</h5>
+                    <p>
+                      AdminLTE never initialises Bootstrap’s tooltips or popovers. Bootstrap makes
+                      them opt-in for performance, so
+                      <code>data-bs-toggle=&quot;tooltip&quot;</code> does nothing until your own
+                      script creates them. The demo pages that show tooltips do this in their own
+                      page script. Add this once, after <code>bootstrap.bundle.min.js</code> (or
+                      Bootstrap plus Popper):
+                    </p>
+                    <pre
+                      class="astro-code dark-plus"
+                      style="background-color: #1e1e1e; color: #d4d4d4; overflow-x: auto"
+                      tabindex="0"
+                      data-language="html"
+                    ><code><span class="line"><span style="color:#808080">&lt;</span><span style="color:#569CD6">script</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#6A9955">  // Tooltips: one delegated instance on &lt;body&gt; also covers elements added</span></span>
+<span class="line"><span style="color:#6A9955">  // later, such as table rows loaded with fetch().</span></span>
+<span class="line"><span style="color:#569CD6">  new</span><span style="color:#9CDCFE"> bootstrap</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">Tooltip</span><span style="color:#D4D4D4">(</span><span style="color:#9CDCFE">document</span><span style="color:#D4D4D4">.</span><span style="color:#9CDCFE">body</span><span style="color:#D4D4D4">, { </span><span style="color:#9CDCFE">selector:</span><span style="color:#CE9178"> &#39;[data-bs-toggle=&quot;tooltip&quot;]&#39;</span><span style="color:#D4D4D4"> })</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A9955">  // Popovers</span></span>
+<span class="line"><span style="color:#9CDCFE">  document</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">querySelectorAll</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">&#39;[data-bs-toggle=&quot;popover&quot;]&#39;</span><span style="color:#D4D4D4">).</span><span style="color:#DCDCAA">forEach</span><span style="color:#D4D4D4">((</span><span style="color:#9CDCFE">el</span><span style="color:#D4D4D4">) </span><span style="color:#569CD6">=&gt;</span><span style="color:#D4D4D4"> {</span></span>
+<span class="line"><span style="color:#9CDCFE">    bootstrap</span><span style="color:#D4D4D4">.</span><span style="color:#9CDCFE">Popover</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">getOrCreateInstance</span><span style="color:#D4D4D4">(</span><span style="color:#9CDCFE">el</span><span style="color:#D4D4D4">)</span></span>
+<span class="line"><span style="color:#D4D4D4">  })</span></span>
+<span class="line"><span style="color:#808080">&lt;/</span><span style="color:#569CD6">script</span><span style="color:#808080">&gt;</span></span></code></pre>
+                    <p>
+                      With a bundler, import the classes instead:
+                      <code>import { Tooltip, Popover } from &quot;bootstrap&quot;</code>.
+                    </p>
+                    <ul>
+                      <li>
+                        If you remove an element while its tooltip is showing, the tooltip stays on
+                        screen. Call
+                        <code>bootstrap.Tooltip.getInstance(el)?.dispose()</code> before removing
+                        it.
+                      </li>
+                      <li>
+                        A popover with form fields inside a modal needs <code>container</code> set
+                        to an element inside the modal
+                        (<code>data-bs-container=&quot;#my-modal&quot;</code>). Otherwise it is
+                        appended to <code>&lt;body&gt;</code>, outside the modal’s focus trap, and
+                        its fields can’t be focused.
+                      </li>
+                      <li>
+                        Bootstrap’s sanitizer strips <code>&lt;button&gt;</code>,
+                        <code>&lt;input&gt;</code> and <code>&lt;form&gt;</code> from HTML content.
+                        For interactive popover content, pass a DOM element as
+                        <code>content</code> instead of an HTML string.
+                      </li>
+                    </ul>
                     <h5 id="charts-that-follow-dark-mode">Charts that follow dark mode</h5>
                     <p>
                       Charting libraries draw on a canvas, so they know nothing about
@@ -1263,7 +1341,8 @@
                       <code>&lt;html dir=&quot;rtl&quot;&gt;</code> — and watches
                       <code>&lt;html&gt;</code> so every chart on the page is restyled when the mode
                       changes, whether that comes from the toggle, the OS preference in auto mode,
-                      or your own code. The core of it:
+                      or your own code. A shorter version of the same idea, to copy into your own
+                      pages:
                     </p>
                     <pre
                       class="astro-code dark-plus"
@@ -1274,35 +1353,43 @@
 <span class="line"><span style="color:#808080">&lt;</span><span style="color:#569CD6">script</span><span style="color:#808080">&gt;</span></span>
 <span class="line"><span style="color:#569CD6">  const</span><span style="color:#4FC1FF"> root</span><span style="color:#D4D4D4"> = </span><span style="color:#9CDCFE">document</span><span style="color:#D4D4D4">.</span><span style="color:#9CDCFE">documentElement</span></span>
 <span class="line"><span style="color:#569CD6">  const</span><span style="color:#DCDCAA"> cssVar</span><span style="color:#D4D4D4"> = (</span><span style="color:#9CDCFE">name</span><span style="color:#D4D4D4">) </span><span style="color:#569CD6">=&gt;</span><span style="color:#DCDCAA"> getComputedStyle</span><span style="color:#D4D4D4">(</span><span style="color:#9CDCFE">root</span><span style="color:#D4D4D4">).</span><span style="color:#DCDCAA">getPropertyValue</span><span style="color:#D4D4D4">(</span><span style="color:#9CDCFE">name</span><span style="color:#D4D4D4">).</span><span style="color:#DCDCAA">trim</span><span style="color:#D4D4D4">()</span></span>
+<span class="line"><span style="color:#569CD6">  const</span><span style="color:#DCDCAA"> grid</span><span style="color:#D4D4D4"> = () </span><span style="color:#569CD6">=&gt;</span><span style="color:#CE9178"> `rgba(</span><span style="color:#569CD6">${</span><span style="color:#DCDCAA">cssVar</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">&quot;--bs-emphasis-color-rgb&quot;</span><span style="color:#D4D4D4">)</span><span style="color:#569CD6">}</span><span style="color:#CE9178">, 0.08)`</span></span>
 <span class="line"></span>
-<span class="line"><span style="color:#569CD6">  const</span><span style="color:#DCDCAA"> applyTheme</span><span style="color:#D4D4D4"> = () </span><span style="color:#569CD6">=&gt;</span><span style="color:#D4D4D4"> {</span></span>
-<span class="line"><span style="color:#569CD6">    const</span><span style="color:#4FC1FF"> grid</span><span style="color:#D4D4D4"> = </span><span style="color:#CE9178">`rgba(</span><span style="color:#569CD6">${</span><span style="color:#DCDCAA">cssVar</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">&quot;--bs-emphasis-color-rgb&quot;</span><span style="color:#D4D4D4">)</span><span style="color:#569CD6">}</span><span style="color:#CE9178">, 0.08)`</span></span>
-<span class="line"><span style="color:#9CDCFE">    Chart</span><span style="color:#D4D4D4">.</span><span style="color:#9CDCFE">defaults</span><span style="color:#D4D4D4">.</span><span style="color:#9CDCFE">font</span><span style="color:#D4D4D4">.</span><span style="color:#9CDCFE">family</span><span style="color:#D4D4D4"> = </span><span style="color:#DCDCAA">cssVar</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">&quot;--bs-body-font-family&quot;</span><span style="color:#D4D4D4">)</span></span>
-<span class="line"><span style="color:#9CDCFE">    Chart</span><span style="color:#D4D4D4">.</span><span style="color:#9CDCFE">defaults</span><span style="color:#D4D4D4">.</span><span style="color:#9CDCFE">color</span><span style="color:#D4D4D4"> = </span><span style="color:#DCDCAA">cssVar</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">&quot;--bs-secondary-color&quot;</span><span style="color:#D4D4D4">)        </span><span style="color:#6A9955">// ticks and titles</span></span>
-<span class="line"><span style="color:#9CDCFE">    Chart</span><span style="color:#D4D4D4">.</span><span style="color:#9CDCFE">defaults</span><span style="color:#D4D4D4">.</span><span style="color:#9CDCFE">borderColor</span><span style="color:#D4D4D4"> = </span><span style="color:#9CDCFE">grid</span><span style="color:#6A9955">                            // gridlines and axis lines</span></span>
-<span class="line"><span style="color:#9CDCFE">    Chart</span><span style="color:#D4D4D4">.</span><span style="color:#9CDCFE">defaults</span><span style="color:#D4D4D4">.</span><span style="color:#9CDCFE">plugins</span><span style="color:#D4D4D4">.</span><span style="color:#9CDCFE">legend</span><span style="color:#D4D4D4">.</span><span style="color:#9CDCFE">labels</span><span style="color:#D4D4D4">.</span><span style="color:#9CDCFE">color</span><span style="color:#D4D4D4"> = </span><span style="color:#DCDCAA">cssVar</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">&quot;--bs-body-color&quot;</span><span style="color:#D4D4D4">)</span></span>
-<span class="line"><span style="color:#9CDCFE">    Object</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">assign</span><span style="color:#D4D4D4">(</span><span style="color:#9CDCFE">Chart</span><span style="color:#D4D4D4">.</span><span style="color:#9CDCFE">defaults</span><span style="color:#D4D4D4">.</span><span style="color:#9CDCFE">plugins</span><span style="color:#D4D4D4">.</span><span style="color:#9CDCFE">tooltip</span><span style="color:#D4D4D4">, {</span></span>
-<span class="line"><span style="color:#9CDCFE">      backgroundColor:</span><span style="color:#DCDCAA"> cssVar</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">&quot;--bs-body-bg&quot;</span><span style="color:#D4D4D4">),</span></span>
-<span class="line"><span style="color:#9CDCFE">      borderColor:</span><span style="color:#DCDCAA"> cssVar</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">&quot;--bs-border-color&quot;</span><span style="color:#D4D4D4">),</span></span>
-<span class="line"><span style="color:#9CDCFE">      borderWidth:</span><span style="color:#B5CEA8"> 1</span><span style="color:#D4D4D4">,</span></span>
-<span class="line"><span style="color:#9CDCFE">      titleColor:</span><span style="color:#DCDCAA"> cssVar</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">&quot;--bs-emphasis-color&quot;</span><span style="color:#D4D4D4">),</span></span>
-<span class="line"><span style="color:#9CDCFE">      bodyColor:</span><span style="color:#DCDCAA"> cssVar</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">&quot;--bs-body-color&quot;</span><span style="color:#D4D4D4">)</span></span>
-<span class="line"><span style="color:#D4D4D4">    })</span></span>
-<span class="line"><span style="color:#9CDCFE">    Chart</span><span style="color:#D4D4D4">.</span><span style="color:#9CDCFE">defaults</span><span style="color:#D4D4D4">.</span><span style="color:#9CDCFE">elements</span><span style="color:#D4D4D4">.</span><span style="color:#9CDCFE">arc</span><span style="color:#D4D4D4">.</span><span style="color:#9CDCFE">borderColor</span><span style="color:#D4D4D4"> = </span><span style="color:#DCDCAA">cssVar</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">&quot;--bs-body-bg&quot;</span><span style="color:#D4D4D4">) </span><span style="color:#6A9955">// doughnut slice gaps</span></span>
-<span class="line"><span style="color:#D4D4D4">  }</span></span>
+<span class="line"><span style="color:#6A9955">  // Functions, not strings. Chart.js copies the scale defaults (tick, grid and</span></span>
+<span class="line"><span style="color:#6A9955">  // border colours) into each chart when the chart is created, so a string you</span></span>
+<span class="line"><span style="color:#6A9955">  // assign to Chart.defaults later never reaches an existing chart&#39;s axes.</span></span>
+<span class="line"><span style="color:#6A9955">  // A function is called again on every update, so it always reads the</span></span>
+<span class="line"><span style="color:#6A9955">  // current mode.</span></span>
+<span class="line"><span style="color:#9CDCFE">  Chart</span><span style="color:#D4D4D4">.</span><span style="color:#9CDCFE">defaults</span><span style="color:#D4D4D4">.</span><span style="color:#9CDCFE">font</span><span style="color:#D4D4D4">.</span><span style="color:#9CDCFE">family</span><span style="color:#D4D4D4"> = </span><span style="color:#DCDCAA">cssVar</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">&quot;--bs-body-font-family&quot;</span><span style="color:#D4D4D4">)</span></span>
+<span class="line"><span style="color:#9CDCFE">  Chart</span><span style="color:#D4D4D4">.</span><span style="color:#9CDCFE">defaults</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">color</span><span style="color:#D4D4D4"> = () </span><span style="color:#569CD6">=&gt;</span><span style="color:#DCDCAA"> cssVar</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">&quot;--bs-secondary-color&quot;</span><span style="color:#D4D4D4">)        </span><span style="color:#6A9955">// ticks and titles</span></span>
+<span class="line"><span style="color:#9CDCFE">  Chart</span><span style="color:#D4D4D4">.</span><span style="color:#9CDCFE">defaults</span><span style="color:#D4D4D4">.</span><span style="color:#9CDCFE">borderColor</span><span style="color:#D4D4D4"> = </span><span style="color:#9CDCFE">grid</span></span>
+<span class="line"><span style="color:#9CDCFE">  Chart</span><span style="color:#D4D4D4">.</span><span style="color:#9CDCFE">defaults</span><span style="color:#D4D4D4">.</span><span style="color:#9CDCFE">scale</span><span style="color:#D4D4D4">.</span><span style="color:#9CDCFE">grid</span><span style="color:#D4D4D4">.</span><span style="color:#9CDCFE">color</span><span style="color:#D4D4D4"> = </span><span style="color:#9CDCFE">grid</span><span style="color:#6A9955">                              // gridlines</span></span>
+<span class="line"><span style="color:#9CDCFE">  Chart</span><span style="color:#D4D4D4">.</span><span style="color:#9CDCFE">defaults</span><span style="color:#D4D4D4">.</span><span style="color:#9CDCFE">scale</span><span style="color:#D4D4D4">.</span><span style="color:#9CDCFE">border</span><span style="color:#D4D4D4">.</span><span style="color:#9CDCFE">color</span><span style="color:#D4D4D4"> = </span><span style="color:#9CDCFE">grid</span><span style="color:#6A9955">                            // axis lines</span></span>
+<span class="line"><span style="color:#9CDCFE">  Chart</span><span style="color:#D4D4D4">.</span><span style="color:#9CDCFE">defaults</span><span style="color:#D4D4D4">.</span><span style="color:#9CDCFE">plugins</span><span style="color:#D4D4D4">.</span><span style="color:#9CDCFE">legend</span><span style="color:#D4D4D4">.</span><span style="color:#9CDCFE">labels</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">color</span><span style="color:#D4D4D4"> = () </span><span style="color:#569CD6">=&gt;</span><span style="color:#DCDCAA"> cssVar</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">&quot;--bs-body-color&quot;</span><span style="color:#D4D4D4">)</span></span>
+<span class="line"><span style="color:#9CDCFE">  Object</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">assign</span><span style="color:#D4D4D4">(</span><span style="color:#9CDCFE">Chart</span><span style="color:#D4D4D4">.</span><span style="color:#9CDCFE">defaults</span><span style="color:#D4D4D4">.</span><span style="color:#9CDCFE">plugins</span><span style="color:#D4D4D4">.</span><span style="color:#9CDCFE">tooltip</span><span style="color:#D4D4D4">, {</span></span>
+<span class="line"><span style="color:#DCDCAA">    backgroundColor</span><span style="color:#9CDCFE">:</span><span style="color:#D4D4D4"> () </span><span style="color:#569CD6">=&gt;</span><span style="color:#DCDCAA"> cssVar</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">&quot;--bs-body-bg&quot;</span><span style="color:#D4D4D4">),</span></span>
+<span class="line"><span style="color:#DCDCAA">    borderColor</span><span style="color:#9CDCFE">:</span><span style="color:#D4D4D4"> () </span><span style="color:#569CD6">=&gt;</span><span style="color:#DCDCAA"> cssVar</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">&quot;--bs-border-color&quot;</span><span style="color:#D4D4D4">),</span></span>
+<span class="line"><span style="color:#9CDCFE">    borderWidth:</span><span style="color:#B5CEA8"> 1</span><span style="color:#D4D4D4">,</span></span>
+<span class="line"><span style="color:#DCDCAA">    titleColor</span><span style="color:#9CDCFE">:</span><span style="color:#D4D4D4"> () </span><span style="color:#569CD6">=&gt;</span><span style="color:#DCDCAA"> cssVar</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">&quot;--bs-emphasis-color&quot;</span><span style="color:#D4D4D4">),</span></span>
+<span class="line"><span style="color:#DCDCAA">    bodyColor</span><span style="color:#9CDCFE">:</span><span style="color:#D4D4D4"> () </span><span style="color:#569CD6">=&gt;</span><span style="color:#DCDCAA"> cssVar</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">&quot;--bs-body-color&quot;</span><span style="color:#D4D4D4">)</span></span>
+<span class="line"><span style="color:#D4D4D4">  })</span></span>
+<span class="line"><span style="color:#9CDCFE">  Chart</span><span style="color:#D4D4D4">.</span><span style="color:#9CDCFE">defaults</span><span style="color:#D4D4D4">.</span><span style="color:#9CDCFE">elements</span><span style="color:#D4D4D4">.</span><span style="color:#9CDCFE">arc</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">borderColor</span><span style="color:#D4D4D4"> = () </span><span style="color:#569CD6">=&gt;</span><span style="color:#DCDCAA"> cssVar</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">&quot;--bs-body-bg&quot;</span><span style="color:#D4D4D4">) </span><span style="color:#6A9955">// doughnut slice gaps</span></span>
 <span class="line"></span>
-<span class="line"><span style="color:#DCDCAA">  applyTheme</span><span style="color:#D4D4D4">()</span></span>
+<span class="line"><span style="color:#6A9955">  // Redraw every chart when the mode changes.</span></span>
 <span class="line"><span style="color:#569CD6">  new</span><span style="color:#DCDCAA"> MutationObserver</span><span style="color:#D4D4D4">(() </span><span style="color:#569CD6">=&gt;</span><span style="color:#D4D4D4"> {</span></span>
-<span class="line"><span style="color:#DCDCAA">    applyTheme</span><span style="color:#D4D4D4">()</span></span>
 <span class="line"><span style="color:#C586C0">    for</span><span style="color:#D4D4D4"> (</span><span style="color:#569CD6">const</span><span style="color:#4FC1FF"> chart</span><span style="color:#569CD6"> of</span><span style="color:#9CDCFE"> Object</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">values</span><span style="color:#D4D4D4">(</span><span style="color:#9CDCFE">Chart</span><span style="color:#D4D4D4">.</span><span style="color:#9CDCFE">instances</span><span style="color:#D4D4D4">)) </span><span style="color:#9CDCFE">chart</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">update</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">&quot;none&quot;</span><span style="color:#D4D4D4">)</span></span>
 <span class="line"><span style="color:#D4D4D4">  }).</span><span style="color:#DCDCAA">observe</span><span style="color:#D4D4D4">(</span><span style="color:#9CDCFE">root</span><span style="color:#D4D4D4">, { </span><span style="color:#9CDCFE">attributes:</span><span style="color:#569CD6"> true</span><span style="color:#D4D4D4">, </span><span style="color:#9CDCFE">attributeFilter:</span><span style="color:#D4D4D4"> [</span><span style="color:#CE9178">&quot;data-bs-theme&quot;</span><span style="color:#D4D4D4">] })</span></span>
 <span class="line"><span style="color:#808080">&lt;/</span><span style="color:#569CD6">script</span><span style="color:#808080">&gt;</span></span></code></pre>
                     <p>
-                      Charts created after this script pick the colours up by default, and
-                      <code>chart.update()</code> makes existing ones re-read them. Colours you set
-                      on a dataset (<code>borderColor: &quot;#0d6efd&quot;</code>) are yours and
-                      stay as they are; a colour that should follow the mode can be a function,
-                      which Chart.js calls again on every update —
+                      Charts created after this script pick the colours up, and the observer redraws
+                      every chart when the mode changes. Setting plain strings in
+                      <code>Chart.defaults</code> and calling <code>chart.update()</code> is not
+                      enough: the legend and tooltip follow, but the axis labels and gridlines of
+                      charts that already exist keep the old colours. The demo preset handles the
+                      same problem by deleting the copied colours before each update. Colours you
+                      set on a dataset (<code>borderColor: &quot;#0d6efd&quot;</code>) are yours and
+                      stay as they are; a colour that should follow the mode can be a function too,
+                      such as
                       <code>backgroundColor: () =&gt; cssVar(&quot;--bs-secondary-bg&quot;)</code>.
                     </p>
                     <p>

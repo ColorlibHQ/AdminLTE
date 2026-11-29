@@ -52,8 +52,8 @@ This is the smallest AdminLTE page that still feels like AdminLTE — a header, 
         </a>
       </div>
       <div class="sidebar-wrapper">
-        <nav class="mt-2">
-          <ul class="nav sidebar-menu flex-column" data-lte-toggle="treeview" role="menu">
+        <nav class="mt-2" aria-label="Main navigation">
+          <ul class="nav sidebar-menu flex-column" data-lte-toggle="treeview">
             <li class="nav-item">
               <a href="#" class="nav-link active">
                 <i class="nav-icon bi bi-speedometer"></i>
@@ -111,7 +111,7 @@ The [Layout](layout.html) page covers the full wrapper structure and the respons
 
 ##### 4. Add a working JavaScript widget
 
-AdminLTE ships seven JavaScript plugins. All of them are wired via `data-lte-*` attributes — no JavaScript code needed.
+AdminLTE ships eight JavaScript plugins, plus an accessibility module. They are wired via `data-*` attributes, so no JavaScript code is needed. Bootstrap's own tooltips and popovers are the exception: they are opt-in, and AdminLTE does not initialise them for you (see [Tooltips and popovers](recipes.html#tooltips-and-popovers)).
 
 Drop this in the content area to see the card-widget plugin in action (try the buttons in the card header):
 
@@ -140,7 +140,7 @@ Drop this in the content area to see the card-widget plugin in action (try the b
 You now have a working AdminLTE page. From here:
 
 - **Make it pretty** → [Customization & Theming](customization.html) — change colors, fonts, and spacing via SCSS variables or CSS custom properties.
-- **Make it functional** → [JavaScript Plugins](javascript/layout.html) — full reference for all seven plugins.
+- **Make it functional** → [JavaScript Plugins](javascript/layout.html) — full reference for every plugin.
 - **Make it dark** → [Color Mode](color-mode.html) — light/dark/auto toggle.
 - **Make it international** → [RTL Support](rtl.html) — right-to-left layouts for Arabic, Hebrew, Persian, etc.
 - **Add real widgets** → [Recommended Integrations](integrations.html) — date pickers, multi-selects, charts, rich text editors. AdminLTE keeps its dep tree lean; this page tells you which third-party libraries to drop in.

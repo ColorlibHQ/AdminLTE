@@ -447,7 +447,13 @@
                 <!--begin::Menu Footer-->
                 <li class="user-footer">
                   <a href="#" class="btn btn-outline-secondary">Profile</a>
-                  <a href="#" class="btn btn-outline-danger float-end">Sign out</a>
+                  <!--
+              Sign out with a POST, never a GET link: in your app, wrap this
+              button in <form method="post" action="/logout"> with your CSRF
+              token. It is a plain button here because the static demo host
+              rejects POST requests.
+            -->
+                  <button type="button" class="btn btn-outline-danger float-end">Sign out</button>
                 </li>
                 <!--end::Menu Footer-->
               </ul>
@@ -765,10 +771,10 @@
                 <div class="card">
                   <div class="card-body">
                     <p>
-                      AdminLTE ships eight JavaScript plugins as a single bundle
-                      (<code>adminlte.js</code>). Each one is exported from the package root, can be
-                      triggered via <code>data-lte-*</code> attributes for declarative use, and
-                      exposes a programmatic API for code-driven control.
+                      AdminLTE ships eight JavaScript plugins, plus an accessibility module, as a
+                      single bundle (<code>adminlte.js</code>). Each one is exported from the
+                      package root, can be triggered via <code>data-lte-*</code> attributes for
+                      declarative use, and exposes a programmatic API for code-driven control.
                     </p>
                     <h5 id="at-a-glance">At a glance</h5>
                     <div class="table-responsive" tabindex="0">
@@ -843,6 +849,17 @@
                             <td>(auto-applied to <code>&lt;body&gt;</code>)</td>
                             <td><code>.holdTransition(time)</code></td>
                             <td><a href="layout.html">Reference</a></td>
+                          </tr>
+                          <tr>
+                            <td><strong>ColorMode</strong></td>
+                            <td>
+                              <code>data-bs-theme-value=&quot;light&quot;</code>, <code>dark</code>,
+                              <code>auto</code> on toggle buttons
+                            </td>
+                            <td>
+                              <code>.setTheme(mode)</code> / <code>.getPreferredTheme()</code>
+                            </td>
+                            <td><a href="../color-mode.html">Reference</a></td>
                           </tr>
                           <tr>
                             <td><strong>AccessibilityManager</strong></td>
@@ -1207,7 +1224,7 @@
                         ><code>src/ts/</code></a
                       >
                       as TypeScript modules. The published <code>dist/js/adminlte.js</code> is a
-                      Rollup bundle of all eight, exporting them under a single
+                      Rollup bundle of all of them, exporting them under a single
                       <code>adminlte</code> namespace (UMD) or named imports (ESM).
                     </p>
                     <p>
