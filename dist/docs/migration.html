@@ -447,7 +447,13 @@
                 <!--begin::Menu Footer-->
                 <li class="user-footer">
                   <a href="#" class="btn btn-outline-secondary">Profile</a>
-                  <a href="#" class="btn btn-outline-danger float-end">Sign out</a>
+                  <!--
+              Sign out with a POST, never a GET link: in your app, wrap this
+              button in <form method="post" action="/logout"> with your CSRF
+              token. It is a plain button here because the static demo host
+              rejects POST requests.
+            -->
+                  <button type="button" class="btn btn-outline-danger float-end">Sign out</button>
                 </li>
                 <!--end::Menu Footer-->
               </ul>
@@ -906,6 +912,21 @@
                             <td>(removed — Bootstrap offcanvas replaces this)</td>
                           </tr>
                           <tr>
+                            <td><code>data-widget=&quot;navbar-search&quot;</code></td>
+                            <td>
+                              (removed — use a normal search form with the
+                              <code>.navbar-search</code> class; see
+                              <a href="components/main-header.html">Main Header</a>)
+                            </td>
+                          </tr>
+                          <tr>
+                            <td><code>data-widget=&quot;sidebar-search&quot;</code></td>
+                            <td>
+                              <code>data-lte-toggle=&quot;sidebar-search&quot;</code> (on an input;
+                              see <a href="javascript/sidebar-search.html">SidebarSearch</a>)
+                            </td>
+                          </tr>
+                          <tr>
                             <td><code>.dark-mode</code> (on <code>&lt;body&gt;</code>)</td>
                             <td><code>data-bs-theme=&quot;dark&quot;</code> (on any element)</td>
                           </tr>
@@ -1027,10 +1048,10 @@
 <span class="line"></span>
 <span class="line"><span style="color:#569CD6">new</span><span style="color:#DCDCAA"> PushMenu</span><span style="color:#D4D4D4">(</span><span style="color:#9CDCFE">document</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">querySelector</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">&quot;.sidebar-toggle&quot;</span><span style="color:#D4D4D4">)).</span><span style="color:#DCDCAA">toggle</span><span style="color:#D4D4D4">()</span></span></code></pre>
                     <p>
-                      All seven JS plugins (<code>Layout</code>, <code>CardWidget</code>,
+                      All eight JS plugins (<code>Layout</code>, <code>CardWidget</code>,
                       <code>Treeview</code>, <code>DirectChat</code>, <code>FullScreen</code>,
-                      <code>PushMenu</code>, plus <code>initAccessibility</code>) are exported from
-                      <code>admin-lte</code>.
+                      <code>PushMenu</code>, <code>ColorMode</code>, <code>SidebarSearch</code>),
+                      plus <code>initAccessibility</code>, are exported from <code>admin-lte</code>.
                     </p>
                     <h5 id="third-party-plugin-replacements">Third-party plugin replacements</h5>
                     <p>

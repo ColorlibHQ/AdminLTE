@@ -451,7 +451,13 @@
                 <!--begin::Menu Footer-->
                 <li class="user-footer">
                   <a href="#" class="btn btn-outline-secondary">Profile</a>
-                  <a href="#" class="btn btn-outline-danger float-end">Sign out</a>
+                  <!--
+              Sign out with a POST, never a GET link: in your app, wrap this
+              button in <form method="post" action="/logout"> with your CSRF
+              token. It is a plain button here because the static demo host
+              rejects POST requests.
+            -->
+                  <button type="button" class="btn btn-outline-danger float-end">Sign out</button>
                 </li>
                 <!--end::Menu Footer-->
               </ul>
@@ -800,7 +806,8 @@
                             <td>Focus Management</td>
                             <td>2.4.3 &amp; 2.4.7</td>
                             <td>
-                              Modal focus restoration to the triggering element and Escape handling.
+                              Modal focus restoration to the triggering element, Escape handling,
+                              and focus on the first item of a dropdown opened with Enter or Space.
                             </td>
                           </tr>
                           <tr>
@@ -894,6 +901,46 @@
 <span class="line"></span>
 <span class="line"><span style="color:#6A9955">// Generate a unique ID for ARIA attributes</span></span>
 <span class="line"><span style="color:#9CDCFE">accessibilityUtils</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">generateId</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">&#39;modal&#39;</span><span style="color:#D4D4D4">) </span><span style="color:#6A9955">// &quot;modal-x7k2m9p4q&quot;</span></span></code></pre>
+                    <h5 id="form-validation-messages">Form validation messages</h5>
+                    <p>
+                      When a field with HTML5 validation attributes (<code>required</code>,
+                      <code>type=&quot;email&quot;</code>, <code>pattern</code>…) fails, the browser
+                      fires an <code>invalid</code> event. The module responds to it:
+                    </p>
+                    <ul>
+                      <li>
+                        It adds <code>.is-invalid</code> to the field and announces the error to
+                        screen readers.
+                      </li>
+                      <li>
+                        If the page already has its own message for the field, the module uses that
+                        message. It looks for a <code>.invalid-feedback</code> or
+                        <code>.invalid-tooltip</code> next to the field, next to its
+                        <code>.input-group</code> or <code>.form-check</code>, or referenced by the
+                        field’s <code>aria-describedby</code>. The module adds nothing in that case.
+                      </li>
+                      <li>
+                        Otherwise it appends a <code>.invalid-feedback</code> with the browser’s
+                        <code>validationMessage</code>, and links it to the field with
+                        <code>aria-describedby</code>.
+                      </li>
+                      <li>
+                        When the value becomes valid again (on <code>input</code> or
+                        <code>change</code>), the module removes the <code>.is-invalid</code> it
+                        added and clears its generated message. An <code>.is-invalid</code> your own
+                        code set, such as a server-side error, stays until your code removes it.
+                      </li>
+                    </ul>
+                    <p>
+                      To handle a field’s validation yourself, add the
+                      <code>disable-adminlte-validations</code> class to it:
+                    </p>
+                    <pre
+                      class="astro-code dark-plus"
+                      style="background-color: #1e1e1e; color: #d4d4d4; overflow-x: auto"
+                      tabindex="0"
+                      data-language="html"
+                    ><code><span class="line"><span style="color:#808080">&lt;</span><span style="color:#569CD6">input</span><span style="color:#9CDCFE"> type</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;email&quot;</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;form-control disable-adminlte-validations&quot;</span><span style="color:#9CDCFE"> required</span><span style="color:#808080">&gt;</span></span></code></pre>
                     <h5 id="css-classes">CSS Classes</h5>
                     <div class="table-responsive" tabindex="0">
                       <table>
@@ -925,6 +972,12 @@
                           <tr>
                             <td><code>live-region</code></td>
                             <td>ARIA live region for dynamic announcements.</td>
+                          </tr>
+                          <tr>
+                            <td><code>disable-adminlte-validations</code></td>
+                            <td>
+                              Put on an input to opt it out of the form validation handling above.
+                            </td>
                           </tr>
                         </tbody>
                       </table>

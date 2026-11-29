@@ -451,7 +451,13 @@
                 <!--begin::Menu Footer-->
                 <li class="user-footer">
                   <a href="#" class="btn btn-outline-secondary">Profile</a>
-                  <a href="#" class="btn btn-outline-danger float-end">Sign out</a>
+                  <!--
+              Sign out with a POST, never a GET link: in your app, wrap this
+              button in <form method="post" action="/logout"> with your CSRF
+              token. It is a plain button here because the static demo host
+              rejects POST requests.
+            -->
+                  <button type="button" class="btn btn-outline-danger float-end">Sign out</button>
                 </li>
                 <!--end::Menu Footer-->
               </ul>
@@ -817,39 +823,88 @@
 <span class="line"><span style="color:#808080">  &lt;</span><span style="color:#569CD6">div</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;card-footer&quot;</span><span style="color:#808080">&gt;</span><span style="color:#D4D4D4">Card footer</span><span style="color:#808080">&lt;/</span><span style="color:#569CD6">div</span><span style="color:#808080">&gt;</span></span>
 <span class="line"><span style="color:#808080">&lt;/</span><span style="color:#569CD6">div</span><span style="color:#808080">&gt;</span></span></code></pre>
                     <h5 id="events">Events</h5>
-                    <p>The plugin dispatches the following events on the trigger element:</p>
+                    <p>
+                      The plugin dispatches these events on the <strong>card</strong> (the
+                      <code>.card</code> element, not the button that was clicked). They bubble, so
+                      you can listen on the card or on any ancestor, such as <code>document</code>.
+                      The three “before” events are cancelable: call
+                      <code>event.preventDefault()</code> to stop the action.
+                    </p>
                     <div class="table-responsive" tabindex="0">
                       <table>
                         <thead>
                           <tr>
                             <th>Event</th>
+                            <th>Cancelable</th>
                             <th>Description</th>
                           </tr>
                         </thead>
                         <tbody>
                           <tr>
+                            <td><code>collapse.lte.card-widget</code></td>
+                            <td>Yes</td>
+                            <td>Fired before the card body collapses.</td>
+                          </tr>
+                          <tr>
                             <td><code>collapsed.lte.card-widget</code></td>
+                            <td>No</td>
                             <td>Fired when the card body is collapsed.</td>
                           </tr>
                           <tr>
+                            <td><code>expand.lte.card-widget</code></td>
+                            <td>Yes</td>
+                            <td>Fired before the card body expands.</td>
+                          </tr>
+                          <tr>
                             <td><code>expanded.lte.card-widget</code></td>
+                            <td>No</td>
                             <td>Fired when the card body is expanded.</td>
                           </tr>
                           <tr>
                             <td><code>remove.lte.card-widget</code></td>
-                            <td>Fired when the card is removed.</td>
+                            <td>Yes</td>
+                            <td>
+                              Fired before the card is removed, so a listener can ask for
+                              confirmation.
+                            </td>
+                          </tr>
+                          <tr>
+                            <td><code>removed.lte.card-widget</code></td>
+                            <td>No</td>
+                            <td>
+                              Fired when the remove animation ends, just before the card is detached
+                              from the DOM.
+                            </td>
                           </tr>
                           <tr>
                             <td><code>maximized.lte.card-widget</code></td>
+                            <td>No</td>
                             <td>Fired when the card is maximized.</td>
                           </tr>
                           <tr>
                             <td><code>minimized.lte.card-widget</code></td>
+                            <td>No</td>
                             <td>Fired when the card is minimized (restored from maximized).</td>
                           </tr>
                         </tbody>
                       </table>
                     </div>
+                    <pre
+                      class="astro-code dark-plus"
+                      style="background-color: #1e1e1e; color: #d4d4d4; overflow-x: auto"
+                      tabindex="0"
+                      data-language="js"
+                    ><code><span class="line"><span style="color:#6A9955">// Ask before removing any card on the page</span></span>
+<span class="line"><span style="color:#9CDCFE">document</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">addEventListener</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">&quot;remove.lte.card-widget&quot;</span><span style="color:#D4D4D4">, (</span><span style="color:#9CDCFE">event</span><span style="color:#D4D4D4">) </span><span style="color:#569CD6">=&gt;</span><span style="color:#D4D4D4"> {</span></span>
+<span class="line"><span style="color:#C586C0">  if</span><span style="color:#D4D4D4"> (!</span><span style="color:#DCDCAA">confirm</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">&quot;Remove this card?&quot;</span><span style="color:#D4D4D4">)) {</span></span>
+<span class="line"><span style="color:#9CDCFE">    event</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">preventDefault</span><span style="color:#D4D4D4">()</span></span>
+<span class="line"><span style="color:#D4D4D4">  }</span></span>
+<span class="line"><span style="color:#D4D4D4">})</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A9955">// Clean up after a card is gone, e.g. destroy a chart it contained</span></span>
+<span class="line"><span style="color:#9CDCFE">document</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">addEventListener</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">&quot;removed.lte.card-widget&quot;</span><span style="color:#D4D4D4">, (</span><span style="color:#9CDCFE">event</span><span style="color:#D4D4D4">) </span><span style="color:#569CD6">=&gt;</span><span style="color:#D4D4D4"> {</span></span>
+<span class="line"><span style="color:#9CDCFE">  event</span><span style="color:#D4D4D4">.</span><span style="color:#9CDCFE">target</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">querySelectorAll</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">&quot;canvas&quot;</span><span style="color:#D4D4D4">).</span><span style="color:#DCDCAA">forEach</span><span style="color:#D4D4D4">((</span><span style="color:#9CDCFE">canvas</span><span style="color:#D4D4D4">) </span><span style="color:#569CD6">=&gt;</span><span style="color:#9CDCFE"> Chart</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">getChart</span><span style="color:#D4D4D4">(</span><span style="color:#9CDCFE">canvas</span><span style="color:#D4D4D4">)?.</span><span style="color:#DCDCAA">destroy</span><span style="color:#D4D4D4">())</span></span>
+<span class="line"><span style="color:#D4D4D4">})</span></span></code></pre>
                     <h5 id="css-classes">CSS Classes</h5>
                     <div class="table-responsive" tabindex="0">
                       <table>
