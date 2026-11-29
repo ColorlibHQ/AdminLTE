@@ -38,7 +38,7 @@ Then copy any [demo page](https://github.com/ColorlibHQ/AdminLTE/tree/master/dis
 
 ### npm + bundler
 
-Requires Node.js 18+ and a bundler (Vite, Webpack, Rollup, esbuild, etc.).
+Requires Node.js 20+ and a bundler (Vite, Webpack, Rollup, esbuild, etc.).
 
 ```bash
 npm install admin-lte@4.10.3
@@ -59,6 +59,8 @@ import "admin-lte"
 ```
 
 Yarn and pnpm work the same way — substitute `yarn add` or `pnpm add` for the install.
+
+The npm package contains the compiled CSS and JS (`dist/css`, `dist/js`), the images in `dist/assets`, and the Sass and TypeScript sources. It does not include the demo HTML pages. To copy a page such as the dashboard, login or invoice, take it from the [repository's `dist/` folder](https://github.com/ColorlibHQ/AdminLTE/tree/master/dist) or from the zip attached to each [GitHub release](https://github.com/ColorlibHQ/AdminLTE/releases).
 
 ### Build from source
 
