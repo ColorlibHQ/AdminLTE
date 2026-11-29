@@ -32,15 +32,32 @@ Add `data-lte-toggle="card-collapse"` to toggle card body visibility, `data-lte-
 
 ##### Events
 
-The plugin dispatches the following events on the trigger element:
+The plugin dispatches these events on the **card** (the `.card` element, not the button that was clicked). They bubble, so you can listen on the card or on any ancestor, such as `document`. The three "before" events are cancelable: call `event.preventDefault()` to stop the action.
 
-| Event | Description |
-|-------|-------------|
-| `collapsed.lte.card-widget` | Fired when the card body is collapsed. |
-| `expanded.lte.card-widget` | Fired when the card body is expanded. |
-| `remove.lte.card-widget` | Fired when the card is removed. |
-| `maximized.lte.card-widget` | Fired when the card is maximized. |
-| `minimized.lte.card-widget` | Fired when the card is minimized (restored from maximized). |
+| Event | Cancelable | Description |
+|-------|-----------|-------------|
+| `collapse.lte.card-widget` | Yes | Fired before the card body collapses. |
+| `collapsed.lte.card-widget` | No | Fired when the card body is collapsed. |
+| `expand.lte.card-widget` | Yes | Fired before the card body expands. |
+| `expanded.lte.card-widget` | No | Fired when the card body is expanded. |
+| `remove.lte.card-widget` | Yes | Fired before the card is removed, so a listener can ask for confirmation. |
+| `removed.lte.card-widget` | No | Fired when the remove animation ends, just before the card is detached from the DOM. |
+| `maximized.lte.card-widget` | No | Fired when the card is maximized. |
+| `minimized.lte.card-widget` | No | Fired when the card is minimized (restored from maximized). |
+
+```js
+// Ask before removing any card on the page
+document.addEventListener("remove.lte.card-widget", (event) => {
+  if (!confirm("Remove this card?")) {
+    event.preventDefault()
+  }
+})
+
+// Clean up after a card is gone, e.g. destroy a chart it contained
+document.addEventListener("removed.lte.card-widget", (event) => {
+  event.target.querySelectorAll("canvas").forEach((canvas) => Chart.getChart(canvas)?.destroy())
+})
+```
 
 ##### CSS Classes
 
