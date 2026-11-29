@@ -7,6 +7,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Form validation no longer shows two messages for one field. When a field fails HTML5 validation, the accessibility module used to append its own `.invalid-feedback` even when the page already had one for that field, as AdminLTE's own validation demo does. It now uses the page's message (beside the field, beside its `.input-group` or `.form-check`, or linked through `aria-describedby`) and only adds one when there is none. It also removes the `.is-invalid` it added, and clears its generated message, once the value is valid again; an `.is-invalid` your own code set stays. The `disable-adminlte-validations` opt-out class is now documented.
+- Opening a dropdown with Enter or Space moves focus to its first item again, as the WAI-ARIA menu button pattern expects. The handler looked for the menu inside the toggle, where Bootstrap's `shown.bs.dropdown` event is dispatched, so it never ran. Pointer opens still leave focus on the toggle.
+- `load.lte.treeview` now bubbles like every other AdminLTE event, so a listener on `document` receives it.
+- Card tabs: on a coloured header (`card card-primary card-tabs`, the docs example) the inactive tabs used the link colour, which is the header colour, so they were invisible. They now use the header's text colour. `card-outline-tabs` now does what the docs describe: the header stays plain and the active tab carries the accent as a 3px top border, for `<button>` tabs as well as links.
+- Header dropdowns no longer start off the left edge of the screen on phones. Inside a `.navbar`, Bootstrap places a dropdown without Popper, aligned to its own toggle, so a 280px menu under an icon in the middle of the header was cut off. Below the `sm` breakpoint each header dropdown now spans the header with a small margin on both sides.
+- The demo's user menu signs out with a button instead of a `#` link, with a comment that real apps should POST to their logout route.
+
+### Documentation
+
+- CardWidget: the events fire on the card, not on the button that was clicked, and they bubble. The cancelable `collapse`, `expand` and `remove` "before" events are listed, and the after-event of a removal is `removed.lte.card-widget`.
+- Main Sidebar: how to mark the current page (`.active`, `aria-current="page"` and `.menu-open` on parent items), with a script for static sites, since AdminLTE never does this itself. `role="menu"` is removed from the sidebar examples; the sidebar `<nav>` examples get an `aria-label`. The treeview docs list the `expand` and `collapse` events.
+- Recipes: the "Charts that follow dark mode" snippet now uses function defaults. With plain strings, `chart.update()` left the axis labels and gridlines of existing charts in the old mode's colours. A new "Tooltips and popovers" recipe explains that AdminLTE does not initialise them, with a delegated setup and three common pitfalls. The active-sidebar recipe clears the previous state and opens parent submenus.
+- Main Header: the snippet matches the demo (`<p class="dropdown-item-title">`, `aria-label`s on the icon toggles, search field from `xl` up, a POST form for sign-out), with notes on labels, phone layout and keyboard use.
+- Card: the tabs snippet adds `id`, `aria-controls` and `aria-labelledby`, and the `card-tabs` / `card-outline-tabs` descriptions match the styles.
+- Migration: the table lists the removed `data-widget="navbar-search"` and the renamed sidebar search, and the plugin count includes `ColorMode` and `SidebarSearch`. The plugin counts in Getting Started and the plugins overview are corrected too, and the overview lists ColorMode.
+- Installation: the npm package does not include the demo HTML pages (take them from the repository or the release zip), and the Node.js minimum is 20, matching `engines`.
+
 ## [4.10.3] - 2026-11-26
 
 ### Changed
