@@ -71,7 +71,11 @@ Configure via `data-*` attributes on the parent `<ul>`:
 |---|---|
 | `expanded.lte.treeview` | Fired on the `.nav-item` when its submenu opens. |
 | `collapsed.lte.treeview` | Fired on the `.nav-item` when its submenu closes. |
-| `load.lte.treeview` | Fired once per page load for any submenu that's already expanded via the `menu-open` class. |
+| `expand.lte.treeview` | Fired on the `.nav-item` before its submenu opens. Cancelable: call `event.preventDefault()` to keep it closed. |
+| `collapse.lte.treeview` | Fired on the `.nav-item` before its submenu closes. Cancelable. |
+| `load.lte.treeview` | Fired on the `.nav-item` once per page load for any submenu that's already expanded via the `menu-open` class. |
+
+All treeview events bubble, so one listener on `document` covers every menu.
 
 ```js
 document.addEventListener("expanded.lte.treeview", (e) => {
