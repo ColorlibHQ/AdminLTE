@@ -59,30 +59,32 @@ Icon visibility follows the state automatically: `[data-lte-icon="expand"]` is h
 
 ##### Cards with tabs
 
-`.card-tabs` puts a `.nav-tabs` in the header and squares off the seam between the tabs and the body:
+`.card-tabs` puts a `.nav-tabs` in the header and squares off the seam between the tabs and the body. With a colour class (`card-primary`) the header takes the colour and the inactive tabs use its text colour; add `card-outline` instead to keep the header plain and put the accent along the top of the card:
 
 ```html
 <div class="card card-primary card-tabs">
   <div class="card-header p-0 pt-1">
     <ul class="nav nav-tabs" role="tablist">
       <li class="nav-item" role="presentation">
-        <button class="nav-link active" data-bs-toggle="pill" data-bs-target="#tab-1" type="button" role="tab">Tab 1</button>
+        <button class="nav-link active" id="tab-1-tab" data-bs-toggle="tab" data-bs-target="#tab-1" type="button" role="tab" aria-controls="tab-1" aria-selected="true">Tab 1</button>
       </li>
       <li class="nav-item" role="presentation">
-        <button class="nav-link" data-bs-toggle="pill" data-bs-target="#tab-2" type="button" role="tab">Tab 2</button>
+        <button class="nav-link" id="tab-2-tab" data-bs-toggle="tab" data-bs-target="#tab-2" type="button" role="tab" aria-controls="tab-2" aria-selected="false">Tab 2</button>
       </li>
     </ul>
   </div>
   <div class="card-body">
     <div class="tab-content">
-      <div class="tab-pane fade show active" id="tab-1" role="tabpanel" tabindex="0">…</div>
-      <div class="tab-pane fade" id="tab-2" role="tabpanel" tabindex="0">…</div>
+      <div class="tab-pane fade show active" id="tab-1" role="tabpanel" aria-labelledby="tab-1-tab" tabindex="0">…</div>
+      <div class="tab-pane fade" id="tab-2" role="tabpanel" aria-labelledby="tab-2-tab" tabindex="0">…</div>
     </div>
   </div>
 </div>
 ```
 
-`.card-outline-tabs` is the same idea for outline cards: the active tab carries the accent as a top border instead of the card doing it.
+Give each tab an `id` and `aria-controls`, and each pane `aria-labelledby`. Bootstrap sets `role`, `aria-selected` and `tabindex` when the page loads, but it never adds `aria-controls`, and it links a pane back to its tab only when the tab has an `id`.
+
+`.card-outline-tabs` keeps the header plain and moves the accent onto the active tab as a 3px top border, in the card's colour (`card card-success card-outline-tabs`). Without a colour class the accent is the primary colour.
 
 ##### Utilities
 

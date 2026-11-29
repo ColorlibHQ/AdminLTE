@@ -114,6 +114,19 @@
       > .card-header {
         border-bottom: 0;
 
+        // On a coloured header (`card-primary card-tabs`) the inactive tabs
+        // kept the link colour, which is the header colour itself, so they
+        // were invisible. Use the header's text colour instead; without a
+        // colour class the variable is unset and the link colour stays.
+        .nav-link:not(.active) {
+          color: rgba(var(--#{$lte-prefix}card-variant-color-rgb, var(--#{$prefix}link-color-rgb)), .85);
+
+          &:hover,
+          &:focus-visible {
+            color: var(--#{$lte-prefix}card-variant-color, var(--#{$prefix}link-hover-color));
+          }
+        }
+
         .nav-item {
           &:first-child .nav-link {
             border-left-color: transparent;
@@ -165,6 +178,18 @@
   &.card-outline-tabs {
     border-top: 0;
 
+    // The colour classes paint the whole header; with `card-outline-tabs`
+    // the colour belongs on the active tab only, so keep the header plain.
+    &:not(.card-outline) > .card-header {
+      color: inherit;
+      background-color: transparent;
+
+      .btn-tool {
+        --#{$prefix}btn-color: var(--#{$prefix}tertiary-color);
+        --#{$prefix}btn-hover-color: var(--#{$prefix}secondary-color);
+      }
+    }
+
     .card-header {
       .nav-item {
         &:first-child .nav-link {
@@ -173,7 +198,9 @@
         }
       }
 
-      a {
+      // `.nav-link`, not just `a`: the documented markup uses <button> tabs.
+      a,
+      .nav-link {
         text-decoration: none;
         border-top: 3px solid transparent;
 
@@ -182,6 +209,9 @@
         }
 
         &.active {
+          // The accent moves from the card to the active tab.
+          border-top-color: var(--#{$lte-prefix}card-variant-bg, var(--#{$prefix}primary));
+
           &:hover {
             margin-top: 0;
           }
