@@ -1,5 +1,5 @@
 /*!
- * AdminLTE v4.10.3 (https://adminlte.io)
+ * AdminLTE v4.10.4 (https://adminlte.io)
  * Copyright 2014-2026 Colorlib <https://colorlib.com>
  * Licensed under MIT (https://github.com/ColorlibHQ/AdminLTE/blob/master/LICENSE)
  */
@@ -306,6 +306,9 @@
                 dispatchCustomEvent(parent, EVENT_REMOVED);
                 parent.remove();
                 this.dispose();
+                if (!document.querySelector(`${SELECTOR_CARD}.${CLASS_NAME_MAXIMIZED}`)) {
+                    document.documentElement.classList.remove(CLASS_NAME_MAXIMIZED);
+                }
             }, this._config.animationSpeed);
         }
         toggle() {

@@ -7,8 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [4.10.4] - 2026-11-30
+
+> The npm package published as 4.10.3 was built after the fixes below had been merged, so it already contains them, apart from the maximized-card fix ([#6164](https://github.com/ColorlibHQ/AdminLTE/pull/6164)). The `v4.10.3` tag and its GitHub zip do not. 4.10.4 brings npm, the tag and the zip back in line.
+
 ### Fixed
 
+- Removing a maximized card gives the page its scrolling back. Maximizing adds `.maximized-card` to `<html>`, which sets `overflow: hidden`, and removing the card left that class behind, so the page stayed unscrollable until a reload. The class is now cleared once the card is detached, unless another card is still maximized ([#6164](https://github.com/ColorlibHQ/AdminLTE/pull/6164), @Dev-next-gen).
 - Form validation no longer shows two messages for one field. When a field fails HTML5 validation, the accessibility module used to append its own `.invalid-feedback` even when the page already had one for that field, as AdminLTE's own validation demo does. It now uses the page's message (beside the field, beside its `.input-group` or `.form-check`, or linked through `aria-describedby`) and only adds one when there is none. It also removes the `.is-invalid` it added, and clears its generated message, once the value is valid again; an `.is-invalid` your own code set stays. The `disable-adminlte-validations` opt-out class is now documented.
 - Opening a dropdown with Enter or Space moves focus to its first item again, as the WAI-ARIA menu button pattern expects. The handler looked for the menu inside the toggle, where Bootstrap's `shown.bs.dropdown` event is dispatched, so it never ran. Pointer opens still leave focus on the toggle.
 - `load.lte.treeview` now bubbles like every other AdminLTE event, so a listener on `document` receives it.
