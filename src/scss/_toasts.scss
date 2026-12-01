@@ -23,8 +23,10 @@
     @each $name, $color in $theme-colors {
       .toast-#{$name} {
         @if color-contrast($color) == $color-contrast-dark {
+          // Bootstrap's dark mode turns every close button white through
+          // --bs-btn-close-filter; keep it dark on light toast headers.
           .btn-close {
-            --#{$prefix}btn-close-white-filter: none;
+            --#{$prefix}btn-close-filter: none;
           }
         }
       }

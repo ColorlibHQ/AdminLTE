@@ -72,7 +72,7 @@
   --bs-dark-border-subtle: #adb5bd;
   --bs-white-rgb: 255, 255, 255;
   --bs-black-rgb: 0, 0, 0;
-  --bs-font-sans-serif: "Source Sans 3", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", "Liberation Sans", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --bs-font-sans-serif: "Source Sans 3 Variable", "Source Sans 3", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", "Liberation Sans", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
   --bs-font-monospace: SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
   --bs-gradient: linear-gradient(180deg, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0));
   --bs-body-font-family: var(--bs-font-sans-serif);
@@ -15408,13 +15408,13 @@ html.maximized-card {
 }
 
 [data-bs-theme=dark] .toast-info .btn-close {
-  --bs-btn-close-white-filter: none;
+  --bs-btn-close-filter: none;
 }
 [data-bs-theme=dark] .toast-warning .btn-close {
-  --bs-btn-close-white-filter: none;
+  --bs-btn-close-filter: none;
 }
 [data-bs-theme=dark] .toast-light .btn-close {
-  --bs-btn-close-white-filter: none;
+  --bs-btn-close-filter: none;
 }
 .ribbon-wrapper {
   --lte-ribbon-size: 70px;
