@@ -135,7 +135,7 @@
     "@typescript-eslint/eslint-plugin": "^8.74.0",
     "@typescript-eslint/parser": "^8.74.0",
     "astro": "^7.4.13",
-    "autoprefixer": "^10.7.0",
+    "autoprefixer": "^10.7.1",
     "axe-core": "^4.14.1",
     "bootstrap": "^5.3.9",
     "bundlewatch": "^1.2.0",
