@@ -152,7 +152,7 @@
     "nodemon": "^3.1.14",
     "npm-run-all2": "^9.1.0",
     "playwright": "^1.65.1",
-    "postcss": "^8.5.33",
+    "postcss": "^8.5.34",
     "postcss-cli": "^12.0.0",
     "prettier": "^3.10.1",
     "prettier-plugin-astro": "^1.1.2",
