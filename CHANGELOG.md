@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- **Dashboard demo: both columns are sortable.** `index.html` only made the first `.connectedSortable` column sortable, so the right column's header showed a move cursor but its card could not be dragged, and a card dropped into the right column snapped back. Every column is now sortable, and cards move both ways.
+- **Dashboard demo: the world map follows its card's width.** jsVectorMap does not watch its container, so the map kept its first size after a window resize, a sidebar toggle or a move to the other column. A `ResizeObserver` now calls `updateSize()`.
+
 ## [4.10.4] - 2026-11-30
 
 > The npm package published as 4.10.3 was built after the fixes below had been merged, so it already contains them, apart from the maximized-card fix ([#6164](https://github.com/ColorlibHQ/AdminLTE/pull/6164)). The `v4.10.3` tag and its GitHub zip do not. 4.10.4 brings npm, the tag and the zip back in line.

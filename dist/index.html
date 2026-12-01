@@ -1714,9 +1714,12 @@
 
     <!-- sortablejs -->
     <script>
-      new Sortable(document.querySelector('.connectedSortable'), {
-        group: 'shared',
-        handle: '.card-header',
+      // Make every column sortable, so cards can move both ways between them
+      document.querySelectorAll('.connectedSortable').forEach((column) => {
+        new Sortable(column, {
+          group: 'shared',
+          handle: '.card-header',
+        });
       });
 
       const cardHeaders = document.querySelectorAll('.connectedSortable .card-header');
@@ -1957,10 +1960,19 @@
     <!-- jsvectormap -->
     <script>
       // World map by jsVectorMap
-      new jsVectorMap({
+      const worldMap = new jsVectorMap({
         selector: '#world-map',
         map: 'world',
       });
+
+      // jsVectorMap does not watch its container, so redraw it whenever the
+      // container changes size: window resize, sidebar toggle, or the card
+      // being dragged to the other column. While the page is still loading,
+      // jsVectorMap waits for DOMContentLoaded to build the map, so skip any
+      // call that comes before it has a container.
+      new ResizeObserver(() => {
+        if (worldMap.container) worldMap.updateSize();
+      }).observe(document.querySelector('#world-map'));
 
       // Sparkline charts
       const sparkline = (selector, data) =>
