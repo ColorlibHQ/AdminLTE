@@ -20,6 +20,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **JavaScript is an ES module only.** `dist/js/adminlte.js` is loaded with `<script type="module">` or imported from a bundler. There is no UMD build, no `adminlte` global and no `adminlte.esm.js`. Bootstrap 6's JavaScript is ES-module-only too.
 - **Skip links are offered only for targets that exist.** A page without navigation, such as a sign-in page, no longer gets a "Skip to navigation" link that goes nowhere, and a link points at the id its target already has.
 - **The header's icon-only links work with any icon set.** They were recognised by Bootstrap Icons' `.bi` class; an icon is now any `<i>` or `<svg>`.
+- **The accessibility script follows Bootstrap 6's markup.** A danger or success alert added to the page (`alert theme-danger`, `alert theme-success`) is announced. A field's own error message is found anywhere in its `.form-field`, and a generated one goes after the wrapper of the control (input group, switch, floating label, adorned control), not inside it.
 
 ### Added
 
@@ -27,6 +28,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Callouts** take a title (`.callout-title`).
 - **Demo pages for what Bootstrap 6 adds:** combobox with chips, range with a value bubble, drawer, avatars, chips, rows that stack in a narrow container, theme classes on table rows.
 - **Layout pages that explain themselves.** Each layout page lists the classes on `<body>` that make it and what each one does.
+- **Documentation for AdminLTE 5.** The 23 documentation pages in the alpha are rewritten for Bootstrap 6, and "Migration from v4" lists what changes from 4.x, step by step.
 
 ### Removed
 
