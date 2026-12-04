@@ -1,0 +1,70 @@
+---
+/**
+ * Live example + copyable source for the component docs.
+ *
+ * The preview renders inside a `srcdoc` iframe that loads only adminlte.css,
+ * because the docs prose styles (headings, paragraphs, lists, tables) would
+ * otherwise restyle the component. The iframe inherits the page's base URL,
+ * so the relative stylesheet path resolves the same way it does for the page.
+ * Height and colour mode are kept in sync by the docs script in _scripts.astro.
+ *
+ * In MDX, define the code with `export const name = \`…\`` and pass `code={name}`.
+ * A template literal written inline in the JSX attribute loses one level of
+ * indentation, because MDX strips leading whitespace inside flow expressions.
+ */
+import { Code } from "astro:components"
+
+interface Props {
+  /**
+  The HTML to render and to show as source.
+  */
+  code: string
+  /**
+  Short name used in the iframe's accessible title.
+  */
+  title: string
+  /**
+  Load Bootstrap's JS bundle inside the preview (accordion, collapse…).
+  */
+  js?: boolean
+  /**
+  Classes for the preview wrapper; defaults to padding only.
+  */
+  bodyClass?: string
+}
+
+const { code, title, js = false, bodyClass = "p-3" } = Astro.props
+const source = code.replace(/^\s*\n/, "").replace(/\s+$/, "")
+
+const pathSegments = Astro.url.pathname.split("/").filter(segment => segment !== "")
+const depth = pathSegments.length > 0 ? pathSegments.length - 1 : 0
+const deploymentPath = depth === 0 ? "./" : "../".repeat(depth)
+
+const themeInit =
+  "<script>try{document.documentElement.setAttribute('data-bs-theme',parent.document.documentElement.getAttribute('data-bs-theme')||'light')}catch{}</" +
+  "script>"
+const bootstrapJs = js ?
+  '<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></' +
+    "script>" :
+  ""
+
+const frameDocument = [
+  '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">',
+  '<meta name="viewport" content="width=device-width, initial-scale=1">',
+  `<title>Live example: ${title.replace(/[<&]/g, "")}</title>`,
+  themeInit,
+  '<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/source-sans-3@5.3.1/index.css" crossorigin="anonymous">',
+  '<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css" crossorigin="anonymous">',
+  `<link rel="stylesheet" href="${deploymentPath}css/adminlte.css">`,
+  `</head><body class="bg-body"><div class="docs-example-root ${bodyClass}">`,
+  source,
+  "</div>",
+  bootstrapJs,
+  "</body></html>"
+].join("")
+---
+
+<div class="docs-example">
+  <iframe class="docs-example-frame" title={`Live example: ${title}`} srcdoc={frameDocument}></iframe>
+  <Code code={source} lang="html" theme="dark-plus" />
+</div>

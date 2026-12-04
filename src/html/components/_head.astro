@@ -1,11 +1,18 @@
 ---
-const { title, isRtl } = Astro.props
+const { title, isRtl, description } = Astro.props
+const defaultDescription = "AdminLTE is a free Bootstrap 5 admin dashboard template with almost 50 example pages, built with vanilla JS and designed with accessibility in mind."
+const metaDescription = description ?? defaultDescription
 const cssPath = isRtl ? ".rtl" : "";
 
 // Smart path resolution: calculate relative path based on directory depth
 const pathname = Astro.url.pathname;
 // Docs/FAQ pages load the docs-only stylesheet on top of adminlte.css.
 const isDocsPage = pathname.includes("/docs/");
+// Docs pages are published at adminlte.io/themes/v4/ (and mirrored elsewhere),
+// so they point search engines at that copy.
+const canonicalUrl = isDocsPage ?
+  "https://adminlte.io/themes/v4" + pathname.replace(/\/index\.html$/, "/") :
+  undefined;
 // Only count directories, not the filename itself
 const pathSegments = pathname.split('/').filter(segment => segment !== '');
 const depth = pathSegments.length > 0 ? pathSegments.length - 1 : 0;
@@ -66,10 +73,16 @@ const deploymentPath = depth === 0 ? './' : '../'.repeat(depth);
 <!--begin::Primary Meta Tags-->
 <meta name="title" content={title} />
 <meta name="author" content="ColorlibHQ" />
-<meta
-  name="description"
-  content="AdminLTE is a free Bootstrap 5 admin dashboard template with almost 50 example pages, built with vanilla JS and designed with accessibility in mind."
-/>
+<meta name="description" content={metaDescription} />
+{canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
+{description && (
+  <Fragment>
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {canonicalUrl && <meta property="og:url" content={canonicalUrl} />}
+  </Fragment>
+)}
 <meta
   name="keywords"
   content="bootstrap 5, bootstrap, bootstrap 5 admin dashboard, bootstrap 5 dashboard, bootstrap 5 charts, bootstrap 5 calendar, bootstrap 5 datepicker, bootstrap 5 tables, bootstrap 5 datatable, vanilla js datatable, colorlibhq, colorlibhq dashboard, colorlibhq admin dashboard, accessible admin panel"

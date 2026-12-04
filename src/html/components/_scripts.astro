@@ -57,4 +57,87 @@ document.addEventListener("DOMContentLoaded", function () {
      in <head> stays inline, because it must run before first paint. -->
 <!--end::Color Mode Toggle-->
 
-{isDocsPage && <Fragment set:html={"<!--email_on-->"} />}
+{isDocsPage && (
+  <Fragment>
+    <!--begin::Docs Copy Buttons-->
+    <script is:inline>
+      document.addEventListener("DOMContentLoaded", () => {
+        "use strict"
+        for (const pre of document.querySelectorAll(".docs-page pre.astro-code")) {
+          const wrapper = document.createElement("div")
+          wrapper.className = "docs-code"
+          pre.before(wrapper)
+          wrapper.append(pre)
+
+          const button = document.createElement("button")
+          button.type = "button"
+          button.className = "btn btn-sm docs-copy"
+          button.innerHTML = '<i class="bi bi-clipboard" aria-hidden="true"></i> <span aria-live="polite">Copy</span>'
+          wrapper.prepend(button)
+        }
+
+        // Live examples (_example.astro): size each iframe to its content and
+        // keep its colour mode in step with the page.
+        const frames = [...document.querySelectorAll(".docs-example-frame")]
+        const syncFrame = frame => {
+          const root = frame.contentDocument?.querySelector(".docs-example-root")
+          if (!root) {
+            return
+          }
+
+          frame.contentDocument.documentElement.setAttribute("data-bs-theme", document.documentElement.getAttribute("data-bs-theme") || "light")
+          frame.style.height = Math.ceil(root.getBoundingClientRect().height) + "px"
+        }
+
+        const watchFrame = frame => {
+          syncFrame(frame)
+          const root = frame.contentDocument?.querySelector(".docs-example-root")
+          if (root) {
+            new ResizeObserver(() => syncFrame(frame)).observe(root)
+          }
+        }
+
+        for (const frame of frames) {
+          if (frame.contentDocument?.readyState === "complete" && frame.contentDocument.querySelector(".docs-example-root")) {
+            watchFrame(frame)
+          }
+
+          frame.addEventListener("load", () => watchFrame(frame))
+        }
+
+        new MutationObserver(() => {
+          for (const frame of frames) {
+            syncFrame(frame)
+          }
+        }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-bs-theme"] })
+
+        document.addEventListener("click", async event => {
+          const button = event.target.closest(".docs-copy")
+          if (!button) {
+            return
+          }
+
+          const label = button.querySelector("span")
+          const code = button.parentElement.querySelector("pre").textContent.replace(/\n$/, "")
+          try {
+            await navigator.clipboard.writeText(code)
+            label.textContent = "Copied"
+          } catch {
+            label.textContent = "Press Ctrl+C"
+            const range = document.createRange()
+            range.selectNodeContents(button.parentElement.querySelector("pre"))
+            const selection = globalThis.getSelection()
+            selection.removeAllRanges()
+            selection.addRange(range)
+          }
+
+          setTimeout(() => {
+            label.textContent = "Copy"
+          }, 2000)
+        })
+      })
+    </script>
+    <!--end::Docs Copy Buttons-->
+    <Fragment set:html={"<!--email_on-->"} />
+  </Fragment>
+)}
