@@ -1,0 +1,49 @@
+---
+// One level of the sidebar menu, from the entries in `src/utils/nav.js`. It
+// renders itself again for each submenu.
+import { holdsPage } from "../../../utils/nav.js"
+
+const { items, current, htmlPath } = Astro.props
+
+const link = item => {
+  if (item.url) {
+    return item.url
+  }
+
+  return item.href ? `${htmlPath}/${item.href}.html` : "#"
+}
+---
+
+{items.map(item => (
+  <>
+    {item.header && <li class="nav-header">{item.header}</li>}
+    {!item.header && (
+      <li class:list={["nav-item", item.items && holdsPage(item, current) && "menu-open"]}>
+        <a
+          href={link(item)}
+          class:list={["nav-link", holdsPage(item, current) && "active"]}
+          aria-current={item.href === current ? "page" : undefined}
+          target={item.url ? "_blank" : undefined}
+          rel={item.url ? "noopener" : undefined}
+        >
+          {item.dot && (
+            <span class="nav-icon"><span class:list={["status-dot", `theme-${item.dot}`]}></span></span>
+          )}
+          {item.icon && <i class:list={["nav-icon bi", item.icon]} aria-hidden="true"></i>}
+          <p>
+            {item.label}
+            {item.note && <small>{item.note}</small>}
+            {item.url && <i class="bi bi-box-arrow-up-right ms-1" aria-hidden="true"></i>}
+            {item.count && <span class="nav-badge badge">{item.items.length}</span>}
+            {item.items && <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>}
+          </p>
+        </a>
+        {item.items && (
+          <ul class="nav nav-treeview">
+            <Astro.self items={item.items} current={current} htmlPath={htmlPath} />
+          </ul>
+        )}
+      </li>
+    )}
+  </>
+))}

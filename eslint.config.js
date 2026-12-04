@@ -16,7 +16,8 @@ export default [
       "/.temp/",
       "src/html/docs/",
       "docs_html/",
-      "src/html/public/"
+      "src/html/public/",
+      "src/html/pages/_v4/"
     ]
   },
   ...tseslint.config(

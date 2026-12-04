@@ -6,5 +6,5 @@
     }
   },
   "include": ["**/*.astro", "**/*.ts", "../../.astro/types.d.ts"],
-  "exclude": ["public"]
+  "exclude": ["public", "pages/_v4"]
 }
