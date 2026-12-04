@@ -68,16 +68,17 @@ $lte-search-tokens: defaults(
     }
 
     // A link that holds nothing but icons (and perhaps a count) is square, so
-    // a row of them reads as a toolbar. Wrap a text label in a <span> to keep
-    // a link out of this.
-    .nav-link:has(> .bi):not(:has(> :not(.bi, .navbar-badge))) {
+    // a row of them reads as a toolbar. An icon is an <i> or an <svg>,
+    // whichever icon set it comes from. Wrap a text label in a <span> to
+    // keep a link out of this.
+    .nav-link:has(> :is(i, svg)):not(:has(> :not(i, svg, .navbar-badge))) {
       position: relative;
       min-width: 2.25rem;
       min-height: 2.25rem;
       padding-inline: var(--spacer-3);
     }
 
-    .nav-link > .bi {
+    .nav-link > :is(i, svg) {
       font-size: 1.125rem;
       line-height: 1;
     }
@@ -90,8 +91,8 @@ $lte-search-tokens: defaults(
 
     font-weight: var(--font-weight-medium);
 
-    // Three classes, to outweigh the icon size the header gives its links.
-    > .bi.navbar-user-caret {
+    // Outweighs the icon size the header gives its links.
+    > .navbar-user-caret.navbar-user-caret {
       font-size: .75rem;
       color: var(--fg-3);
     }
