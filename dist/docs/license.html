@@ -49,8 +49,8 @@
     <!--begin::Accessibility Meta Tags-->
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#007bff" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#1a1a1a" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#16181d" media="(prefers-color-scheme: dark)" />
     <!--end::Accessibility Meta Tags-->
 
     <!--begin::Primary Meta Tags-->
@@ -58,11 +58,11 @@
     <meta name="author" content="ColorlibHQ" />
     <meta
       name="description"
-      content="AdminLTE is a free Bootstrap 5 admin dashboard template with almost 50 example pages, built with vanilla JS and designed with accessibility in mind."
+      content="AdminLTE is a free Bootstrap 6 admin dashboard template, built with vanilla JS and designed with accessibility in mind."
     />
     <meta
       name="keywords"
-      content="bootstrap 5, bootstrap, bootstrap 5 admin dashboard, bootstrap 5 dashboard, bootstrap 5 charts, bootstrap 5 calendar, bootstrap 5 datepicker, bootstrap 5 tables, bootstrap 5 datatable, vanilla js datatable, colorlibhq, colorlibhq dashboard, colorlibhq admin dashboard, accessible admin panel"
+      content="bootstrap 6, bootstrap, bootstrap 6 admin dashboard, bootstrap 6 dashboard, bootstrap 6 admin template, vanilla js admin template, colorlibhq, colorlibhq dashboard, colorlibhq admin dashboard, accessible admin panel"
     />
     <!--end::Primary Meta Tags-->
 
@@ -83,14 +83,6 @@
     />
     <!--end::Fonts-->
 
-    <!--begin::Third Party Plugin(OverlayScrollbars)-->
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/overlayscrollbars@2.17.1/styles/overlayscrollbars.min.css"
-      crossorigin="anonymous"
-    />
-    <!--end::Third Party Plugin(OverlayScrollbars)-->
-
     <!--begin::Third Party Plugin(Bootstrap Icons)-->
     <link
       rel="stylesheet"
@@ -102,7 +94,6 @@
     <!--begin::Required Plugin(AdminLTE)-->
     <link rel="stylesheet" href="../css/adminlte.css" />
     <!--end::Required Plugin(AdminLTE)-->
-    <link rel="stylesheet" href="../css/adminlte-docs.css" />
 
     <!--email_off-->
   </head>
@@ -112,357 +103,286 @@
     <!--begin::App Wrapper-->
     <div class="app-wrapper">
       <!--begin::Header-->
-      <nav class="app-header navbar navbar-expand bg-body">
+      <nav class="app-header navbar navbar-expand" aria-label="Top bar">
         <!--begin::Container-->
         <div class="container-fluid">
           <!--begin::Start Navbar Links-->
-          <ul class="navbar-nav">
+          <ul class="nav navbar-nav">
             <li class="nav-item">
-              <a
+              <button
+                type="button"
                 class="nav-link"
                 data-lte-toggle="sidebar"
-                href="#"
-                role="button"
                 aria-label="Toggle sidebar"
               >
-                <i class="bi bi-list"></i>
-              </a>
+                <i class="bi bi-layout-sidebar" aria-hidden="true"></i>
+              </button>
             </li>
 
-            <li class="nav-item d-none d-md-block">
-              <a href="../docs/introduction.html" class="nav-link">
-                <i class="bi bi-book me-1" aria-hidden="true"></i>
-                Documentation
-              </a>
+            <li class="nav-item d-none md:d-flex">
+              <a href="../docs/introduction.html" class="nav-link">Documentation</a>
             </li>
-            <li class="nav-item d-none d-md-block">
-              <a href="../index.html" class="nav-link">
-                <i class="bi bi-arrow-left me-1" aria-hidden="true"></i>
-                Back to live preview
-              </a>
+            <li class="nav-item d-none md:d-flex">
+              <a href="../index.html" class="nav-link">Back to live preview</a>
             </li>
           </ul>
           <!--end::Start Navbar Links-->
 
           <!--begin::Navbar Search-->
           <form
-            class="navbar-search d-none d-xl-block ms-3"
+            class="navbar-search d-none xl:d-block ms-4"
             role="search"
+            aria-label="Site"
             action="../pages/search-results.html"
           >
             <label for="navbar-search-input" class="visually-hidden">Search</label>
-            <div class="navbar-search-field">
-              <input
-                type="search"
-                id="navbar-search-input"
-                name="q"
-                class="form-control"
-                placeholder="Search…"
-                autocomplete="off"
-              />
-              <button class="navbar-search-submit" type="submit" aria-label="Submit search">
-                <i class="bi bi-search" aria-hidden="true"></i>
-              </button>
-            </div>
+            <input
+              type="search"
+              id="navbar-search-input"
+              name="q"
+              class="form-control"
+              placeholder="Search…"
+              autocomplete="off"
+            />
+            <button class="navbar-search-submit" type="submit" aria-label="Submit search">
+              <i class="bi bi-search" aria-hidden="true"></i>
+            </button>
           </form>
           <!--end::Navbar Search-->
 
           <!--begin::End Navbar Links-->
-          <ul class="navbar-nav ms-auto">
+          <ul class="nav navbar-nav ms-auto">
             <!--begin::Search (small screens: the field above is hidden, so link to the search page)-->
-            <li class="nav-item d-xl-none">
+            <li class="nav-item xl:d-none">
               <a class="nav-link" href="../pages/search-results.html" aria-label="Search">
                 <i class="bi bi-search" aria-hidden="true"></i>
               </a>
             </li>
             <!--end::Search-->
-            <!--begin::Messages Dropdown Menu-->
-            <li class="nav-item dropdown">
-              <a
-                class="nav-link"
-                data-bs-toggle="dropdown"
-                href="#"
-                aria-label="Messages: 3 unread"
-              >
-                <i class="bi bi-chat-text"></i>
-                <span class="navbar-badge badge text-bg-danger">3</span>
-              </a>
-              <div class="dropdown-menu dropdown-menu-lg dropdown-menu-end">
-                <a href="#" class="dropdown-item">
-                  <!--begin::Message-->
-                  <div class="d-flex">
-                    <div class="flex-shrink-0">
-                      <img
-                        src="../assets/img/user1-128x128.jpg"
-                        alt=""
-                        class="img-size-50 rounded-circle me-3"
-                      />
-                    </div>
-                    <div class="flex-grow-1">
-                      <p class="dropdown-item-title">
-                        Brad Diesel
-                        <span class="float-end fs-7 text-danger"
-                          ><i class="bi bi-star-fill"></i
-                        ></span>
-                      </p>
-                      <p class="fs-7">Call me whenever you can...</p>
-                      <p class="fs-7 text-secondary">
-                        <i class="bi bi-clock-fill me-1"></i> 4 Hours Ago
-                      </p>
-                    </div>
-                  </div>
-                  <!--end::Message-->
-                </a>
-                <div class="dropdown-divider"></div>
-                <a href="#" class="dropdown-item">
-                  <!--begin::Message-->
-                  <div class="d-flex">
-                    <div class="flex-shrink-0">
-                      <img
-                        src="../assets/img/user8-128x128.jpg"
-                        alt=""
-                        class="img-size-50 rounded-circle me-3"
-                      />
-                    </div>
-                    <div class="flex-grow-1">
-                      <p class="dropdown-item-title">
-                        John Pierce
-                        <span class="float-end fs-7 text-secondary">
-                          <i class="bi bi-star-fill"></i>
-                        </span>
-                      </p>
-                      <p class="fs-7">I got your message bro</p>
-                      <p class="fs-7 text-secondary">
-                        <i class="bi bi-clock-fill me-1"></i> 4 Hours Ago
-                      </p>
-                    </div>
-                  </div>
-                  <!--end::Message-->
-                </a>
-                <div class="dropdown-divider"></div>
-                <a href="#" class="dropdown-item">
-                  <!--begin::Message-->
-                  <div class="d-flex">
-                    <div class="flex-shrink-0">
-                      <img
-                        src="../assets/img/user3-128x128.jpg"
-                        alt=""
-                        class="img-size-50 rounded-circle me-3"
-                      />
-                    </div>
-                    <div class="flex-grow-1">
-                      <p class="dropdown-item-title">
-                        Nora Silvester
-                        <span class="float-end fs-7 text-warning">
-                          <i class="bi bi-star-fill"></i>
-                        </span>
-                      </p>
-                      <p class="fs-7">The subject goes here</p>
-                      <p class="fs-7 text-secondary">
-                        <i class="bi bi-clock-fill me-1"></i> 4 Hours Ago
-                      </p>
-                    </div>
-                  </div>
-                  <!--end::Message-->
-                </a>
-                <div class="dropdown-divider"></div>
-                <a href="#" class="dropdown-item dropdown-footer">See All Messages</a>
-              </div>
-            </li>
-            <!--end::Messages Dropdown Menu-->
 
-            <!--begin::Notifications Dropdown Menu-->
-            <li class="nav-item dropdown">
-              <a
+            <!--begin::Notifications Menu-->
+            <li class="nav-item">
+              <button
+                type="button"
                 class="nav-link"
-                data-bs-toggle="dropdown"
-                href="#"
-                aria-label="Notifications: 15 unread"
+                data-bs-toggle="menu"
+                data-bs-placement="bottom-end"
+                aria-expanded="false"
+                aria-label="Notifications: 3 unread"
               >
-                <i class="bi bi-bell-fill"></i>
-                <span class="navbar-badge badge text-bg-warning">15</span>
-              </a>
-              <div class="dropdown-menu dropdown-menu-lg dropdown-menu-end">
-                <span class="dropdown-item dropdown-header">15 Notifications</span>
-                <div class="dropdown-divider"></div>
-                <a href="#" class="dropdown-item">
-                  <i class="bi bi-envelope me-2"></i> 4 new messages
-                  <span class="float-end text-secondary fs-7">3 mins</span>
+                <i class="bi bi-bell" aria-hidden="true"></i>
+                <span class="navbar-badge badge theme-danger">3</span>
+              </button>
+              <div class="menu menu-xl">
+                <h6 class="menu-header">Notifications</h6>
+                <a href="#" class="menu-item menu-item-unread">
+                  <span class="avatar avatar-sm avatar-subtle theme-success" aria-hidden="true">
+                    <i class="bi bi-bag-check"></i>
+                  </span>
+                  <span class="menu-item-content">
+                    <span>Order #4821 was paid</span>
+                    <span class="menu-item-description">Lena Fischer · $1,240.00</span>
+                  </span>
+                  <span class="menu-item-meta">3 min</span> </a
+                ><a href="#" class="menu-item menu-item-unread">
+                  <span class="avatar avatar-sm avatar-subtle theme-primary" aria-hidden="true">
+                    <i class="bi bi-person-plus"></i>
+                  </span>
+                  <span class="menu-item-content">
+                    <span>8 new customers signed up</span>
+                    <span class="menu-item-description">Most came from the spring campaign</span>
+                  </span>
+                  <span class="menu-item-meta">1 h</span> </a
+                ><a href="#" class="menu-item menu-item-unread">
+                  <span class="avatar avatar-sm avatar-subtle theme-warning" aria-hidden="true">
+                    <i class="bi bi-exclamation-triangle"></i>
+                  </span>
+                  <span class="menu-item-content">
+                    <span>Stock is low on 3 products</span>
+                    <span class="menu-item-description">Reorder before Friday</span>
+                  </span>
+                  <span class="menu-item-meta">5 h</span> </a
+                ><a href="#" class="menu-item">
+                  <span class="avatar avatar-sm avatar-subtle theme-secondary" aria-hidden="true">
+                    <i class="bi bi-file-earmark-bar-graph"></i>
+                  </span>
+                  <span class="menu-item-content">
+                    <span>The weekly report is ready</span>
+                    <span class="menu-item-description">Revenue is up 12.5% on last week</span>
+                  </span>
+                  <span class="menu-item-meta">2 d</span>
                 </a>
-                <div class="dropdown-divider"></div>
-                <a href="#" class="dropdown-item">
-                  <i class="bi bi-people-fill me-2"></i> 8 friend requests
-                  <span class="float-end text-secondary fs-7">12 hours</span>
-                </a>
-                <div class="dropdown-divider"></div>
-                <a href="#" class="dropdown-item">
-                  <i class="bi bi-file-earmark-fill me-2"></i> 3 new reports
-                  <span class="float-end text-secondary fs-7">2 days</span>
-                </a>
-                <div class="dropdown-divider"></div>
-                <a href="#" class="dropdown-item dropdown-footer"> See All Notifications </a>
+                <hr class="menu-divider" />
+                <a href="#" class="menu-item menu-footer">See all notifications</a>
               </div>
             </li>
-            <!--end::Notifications Dropdown Menu-->
+            <!--end::Notifications Menu-->
 
             <!--begin::Language Menu-->
             <!-- Markup only: swapping the locale is the application's job. The docs
            Recipes page shows how to wire this to a real locale switch. -->
-            <li class="nav-item dropdown">
-              <a
+            <li class="nav-item d-none sm:d-flex">
+              <button
+                type="button"
                 class="nav-link"
-                href="#"
-                id="language-menu"
-                data-bs-toggle="dropdown"
+                data-bs-toggle="menu"
+                data-bs-placement="bottom-end"
                 aria-expanded="false"
                 aria-label="Change language, current language English"
               >
                 <i class="bi bi-translate" aria-hidden="true"></i>
-              </a>
-              <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="language-menu">
-                <li>
-                  <a class="dropdown-item active" href="#" hreflang="en" aria-current="true">
-                    English
-                    <i class="bi bi-check-lg ms-2" aria-hidden="true"></i>
-                  </a>
-                </li>
-                <li><a class="dropdown-item" href="#" hreflang="es">Español</a></li>
-                <li><a class="dropdown-item" href="#" hreflang="fr">Français</a></li>
-                <li><a class="dropdown-item" href="#" hreflang="de">Deutsch</a></li>
-                <li><a class="dropdown-item" href="#" hreflang="ar">العربية</a></li>
-              </ul>
+              </button>
+              <div class="menu">
+                <a href="#" hreflang="en" lang="en" class="menu-item selected" aria-current="true">
+                  English
+                  <i class="bi bi-check2 menu-item-check" aria-hidden="true"></i> </a
+                ><a href="#" hreflang="es" lang="es" class="menu-item">
+                  Español
+                  <i class="bi bi-check2 menu-item-check" aria-hidden="true"></i> </a
+                ><a href="#" hreflang="fr" lang="fr" class="menu-item">
+                  Français
+                  <i class="bi bi-check2 menu-item-check" aria-hidden="true"></i> </a
+                ><a href="#" hreflang="de" lang="de" class="menu-item">
+                  Deutsch
+                  <i class="bi bi-check2 menu-item-check" aria-hidden="true"></i> </a
+                ><a href="#" hreflang="ar" lang="ar" class="menu-item">
+                  العربية
+                  <i class="bi bi-check2 menu-item-check" aria-hidden="true"></i>
+                </a>
+              </div>
             </li>
             <!--end::Language Menu-->
 
             <!--begin::Fullscreen Toggle-->
-            <li class="nav-item">
-              <a
+            <li class="nav-item d-none sm:d-flex">
+              <button
+                type="button"
                 class="nav-link"
-                href="#"
                 data-lte-toggle="fullscreen"
                 aria-label="Toggle fullscreen"
               >
-                <i data-lte-icon="maximize" class="bi bi-arrows-fullscreen"></i>
-                <i data-lte-icon="minimize" class="bi bi-fullscreen-exit d-none"></i>
-              </a>
+                <i data-lte-icon="maximize" class="bi bi-arrows-fullscreen" aria-hidden="true"></i>
+                <i
+                  data-lte-icon="minimize"
+                  class="bi bi-fullscreen-exit d-none"
+                  aria-hidden="true"
+                ></i>
+              </button>
             </li>
             <!--end::Fullscreen Toggle-->
 
-            <!--begin::Color Mode Toggle (#6010)-->
-            <li class="nav-item dropdown">
-              <a
+            <!--begin::Color Mode Toggle-->
+            <li class="nav-item">
+              <button
+                type="button"
                 class="nav-link"
-                href="#"
-                id="bd-theme"
-                aria-label="Toggle color scheme"
-                data-bs-toggle="dropdown"
+                data-bs-toggle="menu"
+                data-bs-placement="bottom-end"
                 aria-expanded="false"
+                aria-label="Toggle color scheme"
               >
-                <i class="bi bi-sun-fill" data-lte-theme-icon="light"></i>
-                <i class="bi bi-moon-fill d-none" data-lte-theme-icon="dark"></i>
-                <i class="bi bi-circle-half d-none" data-lte-theme-icon="auto"></i>
-              </a>
-              <ul
-                class="dropdown-menu dropdown-menu-end"
-                aria-labelledby="bd-theme"
-                style="--bs-dropdown-min-width: 8rem"
-              >
-                <li>
-                  <button
-                    type="button"
-                    class="dropdown-item d-flex align-items-center"
-                    data-bs-theme-value="light"
-                    aria-pressed="false"
-                  >
-                    <i class="bi bi-sun-fill me-2"></i>
-                    Light
-                    <i class="bi bi-check-lg ms-auto d-none"></i>
-                  </button>
-                </li>
-                <li>
-                  <button
-                    type="button"
-                    class="dropdown-item d-flex align-items-center"
-                    data-bs-theme-value="dark"
-                    aria-pressed="false"
-                  >
-                    <i class="bi bi-moon-fill me-2"></i>
-                    Dark
-                    <i class="bi bi-check-lg ms-auto d-none"></i>
-                  </button>
-                </li>
-                <li>
-                  <button
-                    type="button"
-                    class="dropdown-item d-flex align-items-center active"
-                    data-bs-theme-value="auto"
-                    aria-pressed="true"
-                  >
-                    <i class="bi bi-circle-half me-2"></i>
-                    Auto
-                    <i class="bi bi-check-lg ms-auto d-none"></i>
-                  </button>
-                </li>
-              </ul>
+                <i class="bi bi-sun" data-lte-theme-icon="light" aria-hidden="true"></i>
+                <i
+                  class="bi bi-moon-stars d-none"
+                  data-lte-theme-icon="dark"
+                  aria-hidden="true"
+                ></i>
+                <i
+                  class="bi bi-circle-half d-none"
+                  data-lte-theme-icon="auto"
+                  aria-hidden="true"
+                ></i>
+              </button>
+              <div class="menu" style="--bs-menu-min-width: 9rem">
+                <button
+                  type="button"
+                  class="menu-item"
+                  data-bs-theme-value="light"
+                  aria-pressed="false"
+                >
+                  <i class="bi menu-item-icon bi-sun" aria-hidden="true"></i>
+                  Light
+                  <i class="bi bi-check2 menu-item-check" aria-hidden="true"></i></button
+                ><button
+                  type="button"
+                  class="menu-item"
+                  data-bs-theme-value="dark"
+                  aria-pressed="false"
+                >
+                  <i class="bi menu-item-icon bi-moon-stars" aria-hidden="true"></i>
+                  Dark
+                  <i class="bi bi-check2 menu-item-check" aria-hidden="true"></i></button
+                ><button
+                  type="button"
+                  class="menu-item selected"
+                  data-bs-theme-value="auto"
+                  aria-pressed="true"
+                >
+                  <i class="bi menu-item-icon bi-circle-half" aria-hidden="true"></i>
+                  Auto
+                  <i class="bi bi-check2 menu-item-check" aria-hidden="true"></i>
+                </button>
+              </div>
             </li>
             <!--end::Color Mode Toggle-->
 
-            <!--begin::User Menu Dropdown-->
-            <li class="nav-item dropdown user-menu">
-              <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">
-                <img
-                  src="../assets/img/user2-160x160.jpg"
-                  class="user-image rounded-circle shadow"
-                  alt="Alexander Pierce"
-                />
-                <span class="d-none d-xl-inline">Alexander Pierce</span>
-              </a>
-              <ul class="dropdown-menu dropdown-menu-lg dropdown-menu-end">
-                <!--begin::User Image-->
-                <li class="user-header text-bg-primary">
-                  <img
-                    src="../assets/img/user2-160x160.jpg"
-                    class="rounded-circle shadow"
-                    alt="Alexander Pierce"
-                  />
-                  <p>
-                    Alexander Pierce - Web Developer
-                    <small>Member since Nov. 2023</small>
-                  </p>
-                </li>
-                <!--end::User Image-->
-                <!--begin::Menu Body-->
-                <li class="user-body">
-                  <!--begin::Row-->
-                  <div class="row">
-                    <div class="col-4 text-center">
-                      <a href="#">Followers</a>
-                    </div>
-                    <div class="col-4 text-center">
-                      <a href="#">Sales</a>
-                    </div>
-                    <div class="col-4 text-center">
-                      <a href="#">Friends</a>
-                    </div>
-                  </div>
-                  <!--end::Row-->
-                </li>
-                <!--end::Menu Body-->
-                <!--begin::Menu Footer-->
-                <li class="user-footer">
-                  <a href="#" class="btn btn-outline-secondary">Profile</a>
-                  <!--
-              Sign out with a POST, never a GET link: in your app, wrap this
-              button in <form method="post" action="/logout"> with your CSRF
-              token. It is a plain button here because the static demo host
-              rejects POST requests.
-            -->
-                  <button type="button" class="btn btn-outline-danger float-end">Sign out</button>
-                </li>
-                <!--end::Menu Footer-->
-              </ul>
+            <!--begin::User Menu-->
+            <li class="nav-item">
+              <button
+                type="button"
+                class="nav-link navbar-user"
+                data-bs-toggle="menu"
+                data-bs-placement="bottom-end"
+                aria-expanded="false"
+                aria-label="Account menu for Alexander Pierce"
+              >
+                <span class="avatar avatar-sm">
+                  <img src="../assets/img/user2-160x160.jpg" class="avatar-img" alt="" />
+                </span>
+                <span class="d-none xl:d-inline">Alexander Pierce</span>
+                <i
+                  class="bi bi-chevron-down navbar-user-caret d-none xl:d-inline"
+                  aria-hidden="true"
+                ></i>
+              </button>
+              <div class="menu menu-lg">
+                <div class="menu-profile">
+                  <span class="avatar">
+                    <img src="../assets/img/user2-160x160.jpg" class="avatar-img" alt="" />
+                  </span>
+                  <span class="menu-profile-content">
+                    <span class="menu-profile-name">Alexander Pierce</span>
+                    <span class="menu-profile-meta">alexander@example.com</span>
+                  </span>
+                </div>
+                <hr class="menu-divider" />
+                <a href="#" class="menu-item">
+                  <i class="bi bi-person menu-item-icon" aria-hidden="true"></i>
+                  Profile
+                </a>
+                <a href="#" class="menu-item">
+                  <i class="bi bi-gear menu-item-icon" aria-hidden="true"></i>
+                  Settings
+                </a>
+                <a href="#" class="menu-item">
+                  <i class="bi bi-credit-card menu-item-icon" aria-hidden="true"></i>
+                  Billing
+                  <span class="menu-item-meta">Pro plan</span>
+                </a>
+                <hr class="menu-divider" />
+                <!--
+            Sign out with a POST, never a GET link: in your app, wrap this
+            button in <form method="post" action="/logout"> with your CSRF
+            token. It is a plain button here because the static demo host
+            rejects POST requests.
+          -->
+                <button type="button" class="menu-item theme-danger">
+                  <i class="bi bi-box-arrow-right menu-item-icon" aria-hidden="true"></i>
+                  Sign out
+                </button>
+              </div>
             </li>
-            <!--end::User Menu Dropdown-->
+            <!--end::User Menu-->
           </ul>
           <!--end::End Navbar Links-->
         </div>
@@ -470,23 +390,19 @@
       </nav>
       <!--end::Header-->
       <!--begin::Sidebar (docs mode)-->
-      <aside class="app-sidebar bg-body-secondary shadow" data-bs-theme="dark">
+      <aside class="app-sidebar">
         <!--begin::Sidebar Brand-->
         <div class="sidebar-brand">
           <a href="../docs/introduction.html" class="brand-link">
-            <img
-              src="../assets/img/AdminLTELogo.png"
-              alt="AdminLTE Logo"
-              class="brand-image opacity-75 shadow"
-            />
-            <span class="brand-text fw-light">
-              AdminLTE 4 <span class="opacity-75">&middot; Docs</span>
+            <img src="../assets/img/AdminLTELogo.png" alt="AdminLTE Logo" class="brand-image" />
+            <span class="brand-text">
+              AdminLTE 5 <span class="fg-3 fw-normal">&middot; Docs</span>
             </span>
           </a>
         </div>
         <!--end::Sidebar Brand-->
         <!--begin::Sidebar Search-->
-        <div class="sidebar-search" role="search">
+        <div class="sidebar-search" role="search" aria-label="Documentation menu">
           <label for="sidebar-search-input" class="visually-hidden">Filter docs</label>
           <input
             type="search"
@@ -497,14 +413,14 @@
             data-lte-toggle="sidebar-search"
             data-lte-target="#docs-navigation"
           />
-          <p class="fs-7 text-secondary mt-2 mb-0" data-lte-search-empty role="status" hidden>
+          <p class="fs-xs fg-3 mt-3 mb-0" data-lte-search-empty role="status" hidden>
             No matching pages.
           </p>
         </div>
         <!--end::Sidebar Search-->
         <!--begin::Sidebar Wrapper-->
         <div class="sidebar-wrapper">
-          <nav class="mt-2" aria-label="Documentation navigation">
+          <nav aria-label="Documentation navigation">
             <!--begin::Sidebar Menu-->
             <ul
               class="nav sidebar-menu flex-column"
@@ -582,25 +498,21 @@
                 <ul class="nav nav-treeview">
                   <li class="nav-item">
                     <a href="../docs/components/main-header.html" class="nav-link">
-                      <i class="nav-icon bi bi-circle"></i>
                       <p>Main Header</p>
                     </a>
                   </li>
                   <li class="nav-item">
                     <a href="../docs/components/main-sidebar.html" class="nav-link">
-                      <i class="nav-icon bi bi-circle"></i>
                       <p>Main Sidebar</p>
                     </a>
                   </li>
                   <li class="nav-item">
                     <a href="../docs/components/card.html" class="nav-link">
-                      <i class="nav-icon bi bi-circle"></i>
                       <p>Card</p>
                     </a>
                   </li>
                   <li class="nav-item">
                     <a href="../docs/components/miscellaneous.html" class="nav-link">
-                      <i class="nav-icon bi bi-circle"></i>
                       <p>Miscellaneous</p>
                     </a>
                   </li>
@@ -617,55 +529,46 @@
                 <ul class="nav nav-treeview">
                   <li class="nav-item">
                     <a href="../docs/javascript/plugins-overview.html" class="nav-link">
-                      <i class="nav-icon bi bi-circle"></i>
                       <p>Overview</p>
                     </a>
                   </li>
                   <li class="nav-item">
                     <a href="../docs/javascript/layout.html" class="nav-link">
-                      <i class="nav-icon bi bi-circle"></i>
                       <p>Layout</p>
                     </a>
                   </li>
                   <li class="nav-item">
                     <a href="../docs/javascript/pushmenu.html" class="nav-link">
-                      <i class="nav-icon bi bi-circle"></i>
                       <p>PushMenu</p>
                     </a>
                   </li>
                   <li class="nav-item">
                     <a href="../docs/javascript/treeview.html" class="nav-link">
-                      <i class="nav-icon bi bi-circle"></i>
                       <p>Treeview</p>
                     </a>
                   </li>
                   <li class="nav-item">
                     <a href="../docs/javascript/card-widget.html" class="nav-link">
-                      <i class="nav-icon bi bi-circle"></i>
                       <p>Card Widget</p>
                     </a>
                   </li>
                   <li class="nav-item">
                     <a href="../docs/javascript/direct-chat.html" class="nav-link">
-                      <i class="nav-icon bi bi-circle"></i>
                       <p>Direct Chat</p>
                     </a>
                   </li>
                   <li class="nav-item">
                     <a href="../docs/javascript/fullscreen.html" class="nav-link">
-                      <i class="nav-icon bi bi-circle"></i>
                       <p>Fullscreen</p>
                     </a>
                   </li>
                   <li class="nav-item">
                     <a href="../docs/javascript/sidebar-search.html" class="nav-link">
-                      <i class="nav-icon bi bi-circle"></i>
                       <p>Sidebar Search</p>
                     </a>
                   </li>
                   <li class="nav-item">
                     <a href="../docs/javascript/accessibility.html" class="nav-link">
-                      <i class="nav-icon bi bi-circle"></i>
                       <p>Accessibility</p>
                     </a>
                   </li>
@@ -733,20 +636,17 @@
               </li>
             </ul>
             <!--end::Sidebar Menu-->
-
-            <!-- Back to preview CTA (bottom of sidebar) -->
-            <div class="p-3 mt-3 border-top border-secondary border-opacity-25">
-              <a
-                href="../index.html"
-                class="btn btn-sm btn-outline-light w-100 d-flex align-items-center justify-content-center gap-2"
-              >
-                <i class="bi bi-arrow-left" aria-hidden="true"></i>
-                Back to live preview
-              </a>
-            </div>
           </nav>
         </div>
         <!--end::Sidebar Wrapper-->
+        <!--begin::Sidebar Footer-->
+        <div class="sidebar-footer">
+          <a href="../index.html" class="btn-outline theme-secondary btn-sm w-100">
+            <i class="bi bi-arrow-left" aria-hidden="true"></i>
+            Back to live preview
+          </a>
+        </div>
+        <!--end::Sidebar Footer-->
       </aside>
       <!--end::Sidebar (docs mode)-->
       <!--begin::App Main-->
@@ -815,74 +715,31 @@
       <!--begin::Footer-->
       <footer class="app-footer">
         <!--begin::To the end-->
-        <div class="float-end d-none d-sm-inline">Anything you want</div>
+        <div class="float-end d-none sm:d-inline">Anything you want</div>
         <!--end::To the end-->
         <!--begin::Copyright-->
-        <strong>
-          Copyright &copy; 2014-2026&nbsp;
-          <a href="https://adminlte.io" class="text-decoration-none">AdminLTE.io</a>.
-        </strong>
-        All rights reserved.
+        Copyright &copy; 2014-2026&nbsp;
+        <a href="https://adminlte.io">AdminLTE.io</a>. All rights reserved.
         <!--end::Copyright-->
       </footer>
       <!--end::Footer-->
     </div>
     <!--end::App Wrapper-->
     <!--begin::Script-->
-    <!--begin::Third Party Plugin(OverlayScrollbars)-->
+    <!--begin::Required Plugin(Bootstrap 6)-->
+    <!-- Bootstrap 6 ships as ES modules only. The bundle includes Floating UI and
+     wires up every data-bs-* attribute on its own; nothing is put on window. -->
     <script
-      src="https://cdn.jsdelivr.net/npm/overlayscrollbars@2.17.1/browser/overlayscrollbars.browser.es6.min.js"
+      type="module"
+      src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"
       crossorigin="anonymous"
     ></script>
-    <!--end::Third Party Plugin(OverlayScrollbars)--><!--begin::Required Plugin(popperjs for Bootstrap 5)-->
-    <script
-      src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
-      crossorigin="anonymous"
-    ></script>
-    <!--end::Required Plugin(popperjs for Bootstrap 5)--><!--begin::Required Plugin(Bootstrap 5)-->
-    <script
-      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.min.js"
-      crossorigin="anonymous"
-    ></script>
-    <!--end::Required Plugin(Bootstrap 5)--><!--begin::Required Plugin(AdminLTE)-->
-    <script src="../js/adminlte.js"></script>
+    <!--end::Required Plugin(Bootstrap 6)-->
+    <!--begin::Required Plugin(AdminLTE)-->
+    <!-- AdminLTE 5 is an ES module too. It needs no Bootstrap JavaScript, and its
+     data-lte-* attributes are wired up as soon as it loads. -->
+    <script type="module" src="../js/adminlte.js"></script>
     <!--end::Required Plugin(AdminLTE)-->
-    <!--begin::OverlayScrollbars Configure-->
-    <script>
-      const SELECTOR_SIDEBAR_WRAPPER = '.sidebar-wrapper';
-      const Default = {
-        scrollbarTheme: 'os-theme-light',
-        scrollbarAutoHide: 'leave',
-        scrollbarClickScroll: true,
-      };
-      document.addEventListener('DOMContentLoaded', function () {
-        const sidebarWrapper = document.querySelector(SELECTOR_SIDEBAR_WRAPPER);
-
-        // Disable OverlayScrollbars on mobile devices to prevent touch interference
-        const isMobile = window.innerWidth <= 992;
-
-        if (
-          sidebarWrapper &&
-          globalThis.OverlayScrollbarsGlobal?.OverlayScrollbars !== undefined &&
-          !isMobile
-        ) {
-          OverlayScrollbarsGlobal.OverlayScrollbars(sidebarWrapper, {
-            scrollbars: {
-              theme: Default.scrollbarTheme,
-              autoHide: Default.scrollbarAutoHide,
-              clickScroll: Default.scrollbarClickScroll,
-            },
-          });
-        }
-      });
-    </script>
-    <!--end::OverlayScrollbars Configure-->
-
-    <!--begin::Color Mode Toggle-->
-    <!-- The light/dark/auto switcher ships in adminlte.js as the ColorMode
-     module (since 4.1) — no page script needed. Only the no-flash snippet
-     in <head> stays inline, because it must run before first paint. -->
-    <!--end::Color Mode Toggle-->
 
     <!--email_on-->
     <!--end::Script-->

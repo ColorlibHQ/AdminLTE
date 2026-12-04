@@ -12,7 +12,6 @@ export interface AccessibilityConfig {
 export declare class AccessibilityManager {
     private config;
     private liveRegion;
-    private focusHistory;
     private readonly signal;
     constructor(config?: Partial<AccessibilityConfig>);
     private init;
@@ -30,8 +29,7 @@ export declare class AccessibilityManager {
     private findOwnFeedback;
     private clearFormError;
     private handleFormError;
-    private initModalFocusManagement;
-    private initDropdownFocusManagement;
+    private initMenuFocusManagement;
     announce(message: string, priority?: 'polite' | 'assertive'): void;
     focusElement(selector: string): void;
     trapFocus(container: HTMLElement): void;
