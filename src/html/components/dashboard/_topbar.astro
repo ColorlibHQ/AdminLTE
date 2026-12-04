@@ -121,7 +121,7 @@ const colorModes = [
           <span class="navbar-badge badge theme-danger">{unread}</span>
         </button>
         <div class="menu menu-xl">
-          <h6 class="menu-header">Notifications</h6>
+          <div class="menu-header fw-medium">Notifications</div>
           {notifications.map(item => (
             <a href="#" class:list={["menu-item", { "menu-item-unread": item.unread }]}>
               <span class:list={["avatar avatar-sm avatar-subtle", `theme-${item.theme}`]} aria-hidden="true">
