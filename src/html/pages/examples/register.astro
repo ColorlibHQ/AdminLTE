@@ -1,116 +1,80 @@
 ---
-import Head from "@components/_head.astro"
-import Scripts from "@components/_scripts.astro"
-
-const title = "AdminLTE 4 | Register Page"
-const path = "../../../dist"
-const htmlPath = "..";
+import AuthPage from "@components/_auth-page.astro"
 ---
 
-<!DOCTYPE html>
-<html lang="en">
-  <!--begin::Head-->
-  <head>
-    <Head title={title} path={path} />
-  </head>
-  <!--end::Head-->
-  <!--begin::Body-->
-  <body class="register-page bg-body-secondary">
-    <main class="register-box">
-      <h1 class="register-logo">
-        <a href={htmlPath + "/index2.html"}><b>Admin</b>LTE</a>
-      </h1>
-      <!-- /.register-logo -->
-      <div class="card">
-        <div class="card-body register-card-body">
-          <p class="register-box-msg">Register a new membership</p>
+<AuthPage title="Register" bodyClass="register-page">
+  <main class="register-box">
+    <h1 class="register-logo">
+      <a href="../index.html"><b>Admin</b>LTE</a>
+    </h1>
+    <!--begin::Card-->
+    <div class="card">
+      <div class="card-body register-card-body">
+        <p class="register-box-msg">Create your account</p>
 
-          <form action={htmlPath + "/index3.html"} method="post">
-            <label class="visually-hidden" for="registerName">Full Name</label>
-            <div class="input-group mb-3">
-              <input
-                id="registerName"
-                type="text"
-                class="form-control"
-                placeholder="Full Name"
-              />
-              <div class="input-group-text">
-                <span class="bi bi-person"></span>
-              </div>
-            </div>
-            <label class="visually-hidden" for="registerEmail">Email</label>
-            <div class="input-group mb-3">
-              <input
-                id="registerEmail"
-                type="email"
-                class="form-control"
-                placeholder="Email"
-              />
-              <div class="input-group-text">
-                <span class="bi bi-envelope"></span>
-              </div>
-            </div>
-            <label class="visually-hidden" for="registerPassword">Password</label>
-            <div class="input-group mb-3">
-              <input
-                id="registerPassword"
-                type="password"
-                class="form-control"
-                placeholder="Password"
-              />
-              <div class="input-group-text">
-                <span class="bi bi-lock-fill"></span>
-              </div>
-            </div>
-            <!--begin::Row-->
-            <div class="row">
-              <div class="col-8">
-                <div class="form-check">
-                  <input
-                    class="form-check-input"
-                    type="checkbox"
-                    value=""
-                    id="flexCheckDefault"
-                  />
-                  <label class="form-check-label" for="flexCheckDefault">
-                    I agree to the <a href="#">terms</a>
-                  </label>
-                </div>
-              </div>
-              <!-- /.col -->
-              <div class="col-4">
-                <div class="d-grid gap-2">
-                  <button type="submit" class="btn btn-primary">Register</button>
-                </div>
-              </div>
-              <!-- /.col -->
-            </div>
-            <!--end::Row-->
-          </form>
-
-          <div class="social-auth-links text-center mb-3 d-grid gap-2">
-            <p>- OR -</p>
-            <a href="#" class="btn btn-primary">
-              <i class="bi bi-facebook me-2"></i> Sign up using Facebook
-            </a>
-            <a href="#" class="btn btn-danger">
-              <i class="bi bi-google me-2"></i> Sign up using Google
-            </a>
+        <!--begin::Form-->
+        <form action="../index.html" method="post" class="vstack gap-5">
+          <div class="form-field">
+            <label for="registerName" class="form-label">Full name</label>
+            <input
+              id="registerName"
+              type="text"
+              class="form-control"
+              autocomplete="name"
+              required
+            />
           </div>
-          <!-- /.social-auth-links -->
+          <div class="form-field">
+            <label for="registerEmail" class="form-label">Email</label>
+            <input
+              id="registerEmail"
+              type="email"
+              class="form-control"
+              autocomplete="email"
+              placeholder="name@example.com"
+              required
+            />
+          </div>
+          <div class="form-field">
+            <label for="registerPassword" class="form-label">Password</label>
+            <input
+              id="registerPassword"
+              type="password"
+              class="form-control"
+              autocomplete="new-password"
+              aria-describedby="registerPasswordHelp"
+              minlength="8"
+              required
+            />
+            <div id="registerPasswordHelp" class="form-text">At least 8 characters.</div>
+          </div>
+          <div class="form-field">
+            <input type="checkbox" id="registerTerms" class="check" required />
+            <label for="registerTerms">I agree to the <a href="#">terms of service</a></label>
+          </div>
+          <button type="submit" class="btn-solid theme-primary w-100">Create account</button>
+        </form>
+        <!--end::Form-->
 
-          <p class="mb-0">
-            <a href="login.html" class="text-center">
-              I already have a membership
-            </a>
-          </p>
+        <div class="auth-divider">or</div>
+
+        <!--begin::Other ways in-->
+        <div class="social-auth-links">
+          <a href="#" class="btn-outline theme-secondary">
+            <i class="bi bi-google" aria-hidden="true"></i>
+            Sign up with Google
+          </a>
+          <a href="#" class="btn-outline theme-secondary">
+            <i class="bi bi-github" aria-hidden="true"></i>
+            Sign up with GitHub
+          </a>
         </div>
-        <!-- /.register-card-body -->
+        <!--end::Other ways in-->
       </div>
-    </main>
-    <!-- /.register-box -->
-
-    <Scripts path={path} />
-    <!--end::Script-->
-  </body><!--end::Body-->
-</html>
+    </div>
+    <!--end::Card-->
+    <p class="text-center fs-sm fg-3 mt-5 mb-0">
+      Already have an account? <a href="login.html">Sign in</a>
+    </p>
+  </main>
+</AuthPage>
