@@ -1,0 +1,101 @@
+//
+// Component: Ribbon
+//
+// A diagonal band across the top corner of a positioned parent. `.card` is
+// positioned already; anything else needs `.position-relative`. The band takes
+// its colour from a theme class.
+//
+//   <div class="card">
+//     <div class="ribbon-wrapper">
+//       <div class="ribbon theme-primary">New</div>
+//     </div>
+//     …
+//   </div>
+//
+// The wrapper is a square that clips the band. The band is not centred on that
+// square: a corner ribbon has to hug the corner, and the centre of the square
+// is the point furthest from it. Its centre sits on the corner's bisector
+// instead, 32.5% in from the two edges that meet at the corner.
+//
+
+@use "bootstrap/scss/config" as *;
+@use "bootstrap/scss/mixins/border-radius" as *;
+@use "bootstrap/scss/mixins/tokens" as *;
+
+$lte-ribbon-tokens: () !default;
+
+// stylelint-disable-next-line scss/dollar-variable-default
+$lte-ribbon-tokens: defaults(
+  (
+    --lte-ribbon-size: 4.5rem,
+    --lte-ribbon-font-size: var(--font-size-xs),
+    --lte-ribbon-font-weight: var(--font-weight-semibold),
+    --lte-ribbon-padding-y: var(--spacer-1),
+    --lte-ribbon-color: var(--theme-contrast, var(--fg-body)),
+    --lte-ribbon-bg: var(--theme-bg, var(--bg-3)),
+    --lte-ribbon-box-shadow: var(--box-shadow-sm),
+  ),
+  $lte-ribbon-tokens
+);
+
+@layer components {
+  .ribbon-wrapper {
+    @include tokens($lte-ribbon-tokens);
+
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-end: 0;
+    z-index: 1;
+    width: var(--lte-ribbon-size);
+    height: var(--lte-ribbon-size);
+    overflow: hidden;
+    // Follow the parent's rounded corner instead of cutting a square out of
+    // it.
+    @include border-top-end-radius(inherit);
+  }
+
+  .ribbon-lg {
+    --lte-ribbon-size: 7rem;
+    --lte-ribbon-font-size: var(--font-size-sm);
+  }
+
+  .ribbon-xl {
+    --lte-ribbon-size: 9rem;
+    --lte-ribbon-font-size: var(--font-size-md);
+  }
+
+  .ribbon {
+    position: absolute;
+    inset-block-start: 32.5%;
+    inset-inline-end: 32.5%;
+    // The chord across the corner at the band's inner edge, so the band
+    // reaches both edges of the square and its ends are cut flush.
+    width: calc(var(--lte-ribbon-size) * 1.3);
+    padding-block: var(--lte-ribbon-padding-y);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: var(--lte-ribbon-font-size);
+    font-weight: var(--lte-ribbon-font-weight);
+    line-height: 1.2;
+    color: var(--lte-ribbon-color);
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: .02em;
+    white-space: nowrap;
+    background-color: var(--lte-ribbon-bg);
+    box-shadow: var(--lte-ribbon-box-shadow);
+    rotate: 45deg;
+    translate: 50% -50%;
+
+    // The corner is on the other side in a right-to-left page.
+    &:dir(rtl) {
+      rotate: -45deg;
+      translate: -50% -50%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+  }
+}

@@ -1,0 +1,186 @@
+//
+// Component: Timeline
+//
+// Events in order down a rail. Each direct child of `.timeline` is one entry:
+// a marker on the rail and the item beside it. A `.time-label` between entries
+// starts a new day.
+//
+//   <div class="timeline">
+//     <div class="time-label"><span>10 Feb 2026</span></div>
+//     <div>
+//       <span class="timeline-icon theme-primary"><i class="bi bi-envelope"></i></span>
+//       <div class="timeline-item">
+//         <span class="time">12:05</span>
+//         <h3 class="timeline-header"><a href="#">Support Team</a> sent you an email</h3>
+//         <div class="timeline-body">…</div>
+//         <div class="timeline-footer">…</div>
+//       </div>
+//     </div>
+//   </div>
+//
+// The marker takes its colour from a theme class. On a surface other than the
+// page background (inside a card, say) add `.timeline-inverse`.
+//
+
+@use "bootstrap/scss/config" as *;
+@use "bootstrap/scss/mixins/border-radius" as *;
+@use "bootstrap/scss/mixins/tokens" as *;
+
+$lte-timeline-tokens: () !default;
+
+// stylelint-disable-next-line scss/dollar-variable-default
+$lte-timeline-tokens: defaults(
+  (
+    --lte-timeline-gap: var(--spacer-4),
+    --lte-timeline-spacing: var(--spacer-5),
+    // The surface the timeline stands on; markers are ringed in it so the
+    // rail stops short of them.
+    --lte-timeline-surface: var(--lte-app-bg),
+    --lte-timeline-rail-width: 2px,
+    --lte-timeline-rail-color: var(--border-color),
+    --lte-timeline-icon-size: 2rem,
+    --lte-timeline-icon-font-size: .875rem,
+    --lte-timeline-icon-color: var(--theme-fg, var(--fg-2)),
+    --lte-timeline-icon-bg: var(--theme-bg-subtle, var(--bg-3)),
+    --lte-timeline-item-padding-x: var(--spacer-5),
+    --lte-timeline-item-padding-y: var(--spacer-4),
+    --lte-timeline-item-bg: var(--bg-body),
+    --lte-timeline-item-border-color: var(--border-color),
+    --lte-timeline-item-border-radius: var(--radius-7),
+    --lte-timeline-time-color: var(--fg-3),
+  ),
+  $lte-timeline-tokens
+);
+
+@layer components {
+  .timeline {
+    @include tokens($lte-timeline-tokens);
+
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--lte-timeline-spacing);
+    padding: 0;
+    margin: 0;
+
+    // The rail, centred under the markers.
+    &::before {
+      position: absolute;
+      inset-block: 0;
+      inset-inline-start: calc((var(--lte-timeline-icon-size) - var(--lte-timeline-rail-width)) / 2);
+      width: var(--lte-timeline-rail-width);
+      content: "";
+      background-color: var(--lte-timeline-rail-color);
+      @include border-radius(var(--radius-pill));
+    }
+
+    // An entry: room for the marker, then the item.
+    > :not(.time-label) {
+      position: relative;
+      min-height: var(--lte-timeline-icon-size);
+      padding-inline-start: calc(var(--lte-timeline-icon-size) + var(--lte-timeline-gap));
+    }
+  }
+
+  .timeline-icon {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--lte-timeline-icon-size);
+    height: var(--lte-timeline-icon-size);
+    font-size: var(--lte-timeline-icon-font-size);
+    line-height: 1;
+    color: var(--lte-timeline-icon-color);
+    background-color: var(--lte-timeline-icon-bg);
+    box-shadow: 0 0 0 .25rem var(--lte-timeline-surface);
+    @include border-radius(50%);
+  }
+
+  .timeline-item {
+    color: var(--fg-body);
+    background-color: var(--lte-timeline-item-bg);
+    border: var(--border-width) solid var(--lte-timeline-item-border-color);
+    @include border-radius(var(--lte-timeline-item-border-radius));
+
+    // The time sits at the end of the header line.
+    > .time {
+      float: inline-end;
+      padding: var(--lte-timeline-item-padding-y) var(--lte-timeline-item-padding-x);
+      font-size: var(--font-size-xs);
+      line-height: 1.75;
+      color: var(--lte-timeline-time-color);
+      white-space: nowrap;
+    }
+  }
+
+  .timeline-header {
+    padding: var(--lte-timeline-item-padding-y) var(--lte-timeline-item-padding-x);
+    margin: 0;
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-normal);
+    line-height: 1.5;
+    color: var(--fg-2);
+
+    > a {
+      font-weight: var(--font-weight-semibold);
+      color: var(--fg-body);
+      text-decoration: none;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+
+    // A header with content under it is divided from it.
+    &:not(:last-child) {
+      border-block-end: var(--border-width) solid var(--lte-timeline-item-border-color);
+    }
+  }
+
+  .timeline-body,
+  .timeline-footer {
+    padding: var(--lte-timeline-item-padding-y) var(--lte-timeline-item-padding-x);
+  }
+
+  .timeline-body {
+    font-size: var(--font-size-sm);
+
+    > :last-child {
+      margin-block-end: 0;
+    }
+  }
+
+  .timeline-footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacer-3);
+    padding-block-start: 0;
+  }
+
+  // A date between entries. It sits on the rail, so it is opaque.
+  .time-label {
+    position: relative;
+
+    > span {
+      display: inline-block;
+      padding: var(--spacer-1) var(--spacer-4);
+      font-size: var(--font-size-xs);
+      font-weight: var(--font-weight-semibold);
+      color: var(--theme-contrast, var(--fg-2));
+      background-color: var(--theme-bg, var(--bg-body));
+      border: var(--border-width) solid var(--theme-bg, var(--lte-timeline-item-border-color));
+      box-shadow: 0 0 0 .25rem var(--lte-timeline-surface);
+      @include border-radius(var(--radius-pill));
+    }
+  }
+
+  // On a card or any other surface that is the body colour: the ring matches
+  // it and the items step back one shade.
+  .timeline-inverse {
+    --lte-timeline-surface: var(--bg-body);
+    --lte-timeline-item-bg: var(--bg-1);
+  }
+}

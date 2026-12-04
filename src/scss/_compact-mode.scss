@@ -1,0 +1,34 @@
+//
+// Option: Compact mode
+//
+// `compact-mode` on <body> tightens the shell: a shorter header, closer menu
+// links, less padding round the content. It only changes tokens, so each one
+// can still be set by hand.
+//
+
+@layer components {
+  .compact-mode {
+    --lte-header-height: 2.75rem;
+    --lte-content-padding-y: var(--spacer-4);
+
+    .app-header {
+      --nav-link-padding-y: var(--spacer-1);
+    }
+
+    .app-sidebar {
+      --lte-sidebar-padding-x: var(--spacer-2);
+      --lte-sidebar-padding-y: var(--spacer-2);
+      --lte-sidebar-link-padding-x: var(--spacer-3);
+      --lte-sidebar-link-padding-y: var(--spacer-1);
+      --lte-sidebar-link-gap: var(--spacer-3);
+    }
+
+    .app-main {
+      --lte-content-header-padding-y: var(--spacer-4);
+    }
+
+    .app-footer {
+      --lte-footer-padding-y: var(--spacer-3);
+    }
+  }
+}

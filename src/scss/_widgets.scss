@@ -1,0 +1,224 @@
+//
+// Component: Widgets
+//
+// The profile and activity blocks: a user block, a post, a labelled figure,
+// and two profile cards.
+//
+
+@use "bootstrap/scss/config" as *;
+@use "bootstrap/scss/mixins/border-radius" as *;
+@use "bootstrap/scss/mixins/tokens" as *;
+
+$lte-widget-tokens: () !default;
+
+// stylelint-disable-next-line scss/dollar-variable-default
+$lte-widget-tokens: defaults(
+  (
+    --lte-user-block-avatar-size: 2.5rem,
+    --lte-user-block-gap: var(--spacer-4),
+    --lte-widget-user-header-height: 7.5rem,
+    --lte-widget-user-header-padding: var(--spacer-5),
+    --lte-widget-user-header-color: var(--theme-contrast, var(--fg-body)),
+    --lte-widget-user-header-bg: var(--theme-bg, var(--bg-2)),
+    --lte-widget-user-image-size: 5.5rem,
+  ),
+  $lte-widget-tokens
+);
+
+@layer components {
+  // An avatar beside a name and a line under it, from flat markup: the avatar
+  // spans both rows of text, so nothing has to wrap them.
+  //
+  //   <div class="user-block">
+  //     <img src="…" alt="" />
+  //     <span class="username"><a href="#">Jonathan Burke</a></span>
+  //     <span class="description">Shared publicly · 7:30 PM today</span>
+  //   </div>
+  .user-block {
+    @include tokens($lte-widget-tokens);
+
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: var(--lte-user-block-gap);
+    align-items: center;
+    min-width: 0;
+
+    > img {
+      grid-row: 1 / span 2;
+      width: var(--lte-user-block-avatar-size);
+      height: var(--lte-user-block-avatar-size);
+      object-fit: cover;
+      @include border-radius(50%);
+    }
+
+    .username,
+    .description,
+    .comment {
+      grid-column: 2;
+      min-width: 0;
+    }
+
+    .username {
+      align-self: end;
+      font-weight: var(--font-weight-semibold);
+      line-height: 1.3;
+
+      a {
+        color: var(--fg-body);
+        text-decoration: none;
+
+        &:hover,
+        &:focus-visible {
+          text-decoration: underline;
+        }
+      }
+    }
+
+    .description {
+      align-self: start;
+      font-size: var(--font-size-xs);
+      color: var(--fg-3);
+    }
+
+    .comment {
+      margin-block-start: var(--spacer-3);
+    }
+  }
+
+  .user-block-sm {
+    --lte-user-block-avatar-size: 1.75rem;
+    --lte-user-block-gap: var(--spacer-3);
+
+    .username {
+      font-size: var(--font-size-sm);
+    }
+  }
+
+  // One entry in an activity feed. The rule runs between entries only.
+  .post {
+    padding-block-end: var(--spacer-5);
+    margin-block-end: var(--spacer-5);
+    border-block-end: var(--border-width) solid var(--border-color);
+
+    &:last-of-type {
+      padding-block-end: 0;
+      margin-block-end: 0;
+      border-block-end: 0;
+    }
+
+    .user-block {
+      margin-block-end: var(--spacer-4);
+    }
+  }
+
+  // A figure over its label, usually repeated across the columns of a card
+  // footer.
+  .description-block {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacer-1);
+    align-items: center;
+    text-align: center;
+  }
+
+  .description-header {
+    margin: 0;
+    font-size: var(--font-size-md);
+    font-weight: var(--font-weight-semibold);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.3;
+  }
+
+  .description-text {
+    font-size: var(--font-size-xs);
+    color: var(--fg-3);
+  }
+
+  // Profile card: a banner in the theme colour (or with a background image),
+  // and the avatar across the seam between banner and footer.
+  //
+  //   <div class="card widget-user">
+  //     <div class="widget-user-header theme-primary">
+  //       <h3 class="widget-user-username">Alexander Pierce</h3>
+  //       <p class="widget-user-desc">Founder &amp; CEO</p>
+  //     </div>
+  //     <div class="widget-user-image"><img src="…" alt="" /></div>
+  //     <div class="card-footer"> … </div>
+  //   </div>
+  .widget-user,
+  .widget-user-2 {
+    @include tokens($lte-widget-tokens);
+  }
+
+  .widget-user-header {
+    padding: var(--lte-widget-user-header-padding);
+    color: var(--lte-widget-user-header-color);
+    background-color: var(--lte-widget-user-header-bg);
+    background-position: center;
+    background-size: cover;
+    @include border-top-radius(var(--card-inner-border-radius));
+  }
+
+  .widget-user-username {
+    margin: 0;
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-semibold);
+    line-height: 1.3;
+    color: inherit;
+  }
+
+  .widget-user-desc {
+    margin: 0;
+    font-size: var(--font-size-sm);
+    opacity: .85;
+  }
+
+  .widget-user {
+    .widget-user-header {
+      height: var(--lte-widget-user-header-height);
+      text-align: center;
+    }
+
+    .widget-user-image {
+      position: absolute;
+      inset-block-start: calc(var(--lte-widget-user-header-height) - var(--lte-widget-user-image-size) / 2);
+      inset-inline: 0;
+      width: var(--lte-widget-user-image-size);
+      margin-inline: auto;
+
+      > img {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 1;
+        object-fit: cover;
+        border: 3px solid var(--card-bg);
+        @include border-radius(50%);
+      }
+    }
+
+    // Room for the half of the avatar that hangs below the banner.
+    > .card-footer,
+    > .card-body {
+      padding-block-start: calc(var(--lte-widget-user-image-size) / 2 + var(--spacer-4));
+    }
+  }
+
+  // The same card with the avatar inside the banner, beside the name. It is
+  // shorter, and a long name has room to wrap.
+  .widget-user-2 {
+    --lte-widget-user-image-size: 4rem;
+
+    .widget-user-header {
+      display: flex;
+      gap: var(--spacer-5);
+      align-items: center;
+    }
+
+    .widget-user-image > img {
+      width: var(--lte-widget-user-image-size);
+      height: var(--lte-widget-user-image-size);
+      object-fit: cover;
+      @include border-radius(50%);
+    }
+  }
+}

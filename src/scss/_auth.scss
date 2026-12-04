@@ -1,0 +1,154 @@
+//
+// Pages: Sign in, register, lock screen
+//
+// A page with one centred column: a logo, then a card holding the form. Put
+// `.login-page` (or `.register-page`, `.lockscreen`) on <body>.
+//
+//   <body class="login-page">
+//     <main class="login-box">
+//       <h1 class="login-logo"><a href="/"><b>Admin</b>LTE</a></h1>
+//       <div class="card">
+//         <div class="card-body login-card-body">
+//           <p class="login-box-msg">Sign in to start your session</p>
+//           <form> … </form>
+//         </div>
+//       </div>
+//     </main>
+//   </body>
+//
+
+@use "bootstrap/scss/config" as *;
+@use "bootstrap/scss/mixins/border-radius" as *;
+@use "bootstrap/scss/mixins/tokens" as *;
+
+$lte-auth-tokens: () !default;
+
+// stylelint-disable-next-line scss/dollar-variable-default
+$lte-auth-tokens: defaults(
+  (
+    --lte-auth-width: 25rem,
+    --lte-auth-padding: var(--spacer-5),
+    --lte-auth-bg: var(--lte-app-bg),
+    --lte-auth-card-padding: var(--spacer-7),
+    --lte-auth-logo-font-size: var(--font-size-xl),
+    --lte-auth-logo-color: var(--fg-body),
+    --lte-auth-muted-color: var(--fg-3),
+    --lte-lockscreen-image-size: 5rem,
+  ),
+  $lte-auth-tokens
+);
+
+@layer components {
+  .login-page,
+  .register-page,
+  .lockscreen {
+    @include tokens($lte-auth-tokens);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100dvh;
+    padding: var(--lte-auth-padding);
+    background-color: var(--lte-auth-bg);
+  }
+
+  .login-box,
+  .register-box,
+  .lockscreen-wrapper {
+    width: 100%;
+    max-width: var(--lte-auth-width);
+  }
+
+  .login-logo,
+  .register-logo,
+  .lockscreen-logo {
+    margin-block: 0 var(--spacer-6);
+    font-size: var(--lte-auth-logo-font-size);
+    font-weight: var(--font-weight-normal);
+    line-height: 1.2;
+    text-align: center;
+    letter-spacing: -.01em;
+
+    a {
+      color: var(--lte-auth-logo-color);
+      text-decoration: none;
+    }
+
+    b {
+      font-weight: var(--font-weight-semibold);
+    }
+  }
+
+  .login-card-body,
+  .register-card-body {
+    --card-spacer-x: var(--lte-auth-card-padding);
+    --card-spacer-y: var(--lte-auth-card-padding);
+  }
+
+  // The line that says what the form is for.
+  .login-box-msg,
+  .register-box-msg {
+    margin-block: 0 var(--spacer-6);
+    color: var(--lte-auth-muted-color);
+    text-align: center;
+  }
+
+  // "or" between the form and the other ways to sign in: a word with a rule
+  // on each side.
+  .auth-divider {
+    display: flex;
+    gap: var(--spacer-4);
+    align-items: center;
+    margin-block: var(--spacer-5);
+    font-size: var(--font-size-sm);
+    color: var(--lte-auth-muted-color);
+
+    &::before,
+    &::after {
+      flex: 1 1 0;
+      height: var(--border-width);
+      content: "";
+      background-color: var(--border-color);
+    }
+  }
+
+  .social-auth-links {
+    display: grid;
+    gap: var(--spacer-3);
+  }
+
+  // Lock screen: who is signed in, and a single field to get back in.
+  .lockscreen-wrapper {
+    --lte-auth-width: 22rem;
+
+    text-align: center;
+  }
+
+  .lockscreen-image {
+    margin-block-end: var(--spacer-4);
+
+    > img {
+      width: var(--lte-lockscreen-image-size);
+      height: var(--lte-lockscreen-image-size);
+      object-fit: cover;
+      @include border-radius(50%);
+    }
+  }
+
+  .lockscreen-name {
+    margin-block-end: var(--spacer-5);
+    font-size: var(--font-size-md);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .lockscreen-credentials {
+    margin-block-end: var(--spacer-5);
+  }
+
+  .lockscreen-footer {
+    margin-block-start: var(--spacer-7);
+    font-size: var(--font-size-sm);
+    color: var(--lte-auth-muted-color);
+  }
+}

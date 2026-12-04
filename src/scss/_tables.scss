@@ -1,0 +1,31 @@
+//
+// Component: Tables
+//
+// Bootstrap 6 supplies the table. AdminLTE adds a header row that stays in
+// view while a tall table scrolls inside its container. (A table that is a
+// direct child of a card is laid out by the card: see _cards.scss.)
+//
+//   <div class="table-responsive" style="max-height: 20rem;">
+//     <table class="table table-head-fixed"> … </table>
+//   </div>
+//
+
+@layer components {
+  .table-head-fixed > thead > tr > th {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 1;
+    // An opaque cell, so rows do not show through as they pass under it: the
+    // card's colour inside a card, the page's anywhere else. The rule under
+    // the header is a shadow because a sticky cell's own border scrolls away
+    // with the table.
+    background-color: var(--card-bg, var(--bg-body));
+    border-block-end-width: 0;
+    box-shadow: inset 0 calc(-1 * var(--table-border-width, var(--border-width))) 0 var(--table-border-color, var(--border-color));
+  }
+
+  // A progress bar in a cell takes the cell's line, not a paragraph's margin.
+  .table td > .progress {
+    margin: 0;
+  }
+}

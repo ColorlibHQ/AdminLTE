@@ -64,8 +64,14 @@ $lte-sidebar-tokens: defaults(
   .sidebar-footer,
   .nav-header,
   .nav-arrow,
-  .nav-badge {
+  .nav-badge,
+  .logo-xl {
     display: none;
+  }
+
+  // Logo switch: the mark stands in for the full logo.
+  .logo-xs {
+    display: block;
   }
 
   // Treeview leaves an inline `display` on a submenu it has opened.
@@ -144,6 +150,24 @@ $lte-sidebar-tokens: defaults(
     width: var(--lte-sidebar-icon-box);
     height: var(--lte-sidebar-icon-box);
     object-fit: contain;
+  }
+
+  // Logo switch: two images in the brand link. `.logo-xl`, the full logo,
+  // shows while the sidebar is open; `.logo-xs`, the mark alone, replaces it
+  // on the icon rail.
+  //
+  //   <a href="/" class="brand-link">
+  //     <img src="mark.png" alt="" class="brand-image logo-xs" />
+  //     <img src="logo.png" alt="AdminLTE" class="brand-image logo-xl" />
+  //   </a>
+  .logo-xs {
+    display: none;
+  }
+
+  .brand-image.logo-xl {
+    width: auto;
+    max-width: 100%;
+    height: 1.75rem;
   }
 
   .brand-text {

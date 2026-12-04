@@ -1,0 +1,239 @@
+//
+// Component: Direct chat
+//
+// A conversation inside a card: messages in bubbles, the other person's at the
+// start and yours (`.end`) at the end, in the theme colour. A contacts pane
+// slides over the messages when DirectChat adds `.direct-chat-contacts-open`.
+//
+//   <div class="card direct-chat theme-primary">
+//     <div class="card-header"> … </div>
+//     <div class="card-body">
+//       <div class="direct-chat-messages">
+//         <div class="direct-chat-msg">            <!-- add .end for yours -->
+//           <div class="direct-chat-infos">
+//             <span class="direct-chat-name">Alexander Pierce</span>
+//             <span class="direct-chat-timestamp">2:00 pm</span>
+//           </div>
+//           <img class="direct-chat-img" src="…" alt="" />
+//           <div class="direct-chat-text">…</div>
+//         </div>
+//       </div>
+//       <div class="direct-chat-contacts">
+//         <ul class="contacts-list"> … </ul>
+//       </div>
+//     </div>
+//     <div class="card-footer"> … </div>
+//   </div>
+//
+
+@use "bootstrap/scss/config" as *;
+@use "bootstrap/scss/mixins/border-radius" as *;
+@use "bootstrap/scss/mixins/lists" as *;
+@use "bootstrap/scss/mixins/text-truncate" as *;
+@use "bootstrap/scss/mixins/tokens" as *;
+@use "bootstrap/scss/mixins/transition" as *;
+
+$lte-direct-chat-tokens: () !default;
+
+// stylelint-disable-next-line scss/dollar-variable-default
+$lte-direct-chat-tokens: defaults(
+  (
+    --lte-direct-chat-height: 18rem,
+    --lte-direct-chat-padding: var(--spacer-5),
+    --lte-direct-chat-gap: var(--spacer-4),
+    --lte-direct-chat-avatar-size: 2.25rem,
+    --lte-direct-chat-bubble-padding-x: var(--spacer-4),
+    --lte-direct-chat-bubble-padding-y: var(--spacer-3),
+    --lte-direct-chat-bubble-radius: var(--radius-7),
+    --lte-direct-chat-bubble-max-width: 80%,
+    --lte-direct-chat-bubble-color: var(--fg-body),
+    --lte-direct-chat-bubble-bg: var(--bg-2),
+    --lte-direct-chat-own-color: var(--theme-contrast, var(--primary-contrast)),
+    --lte-direct-chat-own-bg: var(--theme-bg, var(--primary-bg)),
+    --lte-direct-chat-meta-color: var(--fg-3),
+    --lte-direct-chat-contacts-bg: var(--bg-body),
+  ),
+  $lte-direct-chat-tokens
+);
+
+@layer components {
+  .direct-chat {
+    @include tokens($lte-direct-chat-tokens);
+
+    > .card-body {
+      position: relative;
+      padding: 0;
+      overflow: hidden;
+    }
+  }
+
+  .direct-chat-messages {
+    display: flex;
+    flex-direction: column;
+    gap: var(--lte-direct-chat-gap);
+    height: var(--lte-direct-chat-height);
+    padding: var(--lte-direct-chat-padding);
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+
+  // One message: the avatar spans two rows, the name and time sit above the
+  // bubble.
+  .direct-chat-msg {
+    display: grid;
+    grid-template-areas:
+      "lte-chat-img lte-chat-infos"
+      "lte-chat-img lte-chat-text";
+    grid-template-columns: auto 1fr;
+    row-gap: var(--spacer-1);
+    column-gap: var(--spacer-3);
+
+    &.end {
+      grid-template-areas:
+        "lte-chat-infos lte-chat-img"
+        "lte-chat-text lte-chat-img";
+      grid-template-columns: 1fr auto;
+    }
+  }
+
+  .direct-chat-infos {
+    display: flex;
+    grid-area: lte-chat-infos;
+    gap: var(--spacer-3);
+    align-items: baseline;
+    font-size: var(--font-size-xs);
+
+    .end > & {
+      justify-content: flex-end;
+    }
+  }
+
+  .direct-chat-name {
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .direct-chat-timestamp {
+    color: var(--lte-direct-chat-meta-color);
+  }
+
+  .direct-chat-img {
+    grid-area: lte-chat-img;
+    width: var(--lte-direct-chat-avatar-size);
+    height: var(--lte-direct-chat-avatar-size);
+    object-fit: cover;
+    @include border-radius(50%);
+  }
+
+  // The bubble. The corner nearest the avatar is squarer, which is all the
+  // tail a bubble needs.
+  .direct-chat-text {
+    grid-area: lte-chat-text;
+    justify-self: start;
+    max-width: var(--lte-direct-chat-bubble-max-width);
+    padding: var(--lte-direct-chat-bubble-padding-y) var(--lte-direct-chat-bubble-padding-x);
+    font-size: var(--font-size-sm);
+    color: var(--lte-direct-chat-bubble-color);
+    overflow-wrap: anywhere;
+    background-color: var(--lte-direct-chat-bubble-bg);
+    @include border-radius(var(--lte-direct-chat-bubble-radius));
+    @include border-top-start-radius(var(--radius-2));
+
+    .end > & {
+      justify-self: end;
+      color: var(--lte-direct-chat-own-color);
+      background-color: var(--lte-direct-chat-own-bg);
+      @include border-top-start-radius(var(--lte-direct-chat-bubble-radius));
+      @include border-top-end-radius(var(--radius-2));
+
+      a {
+        color: inherit;
+      }
+    }
+  }
+
+  // The contacts pane lies over the messages, off to the side until it is
+  // opened. While it is closed it is hidden as well, so its links are out of
+  // the tab order.
+  .direct-chat-contacts {
+    position: absolute;
+    inset: 0;
+    visibility: hidden;
+    overflow: auto;
+    overscroll-behavior: contain;
+    background-color: var(--lte-direct-chat-contacts-bg);
+    translate: 100% 0;
+    @include transition(translate var(--lte-transition-duration) var(--lte-transition-timing), visibility 0s var(--lte-transition-duration));
+
+    &:dir(rtl) {
+      translate: -100% 0;
+    }
+  }
+
+  .direct-chat-contacts-open .direct-chat-contacts {
+    visibility: visible;
+    translate: 0 0;
+    @include transition(translate var(--lte-transition-duration) var(--lte-transition-timing));
+  }
+
+  .contacts-list {
+    @include list-unstyled();
+    margin: 0;
+
+    > li {
+      border-block-end: var(--border-width) solid var(--border-color);
+
+      &:last-child {
+        border-block-end: 0;
+      }
+    }
+
+    > li > a {
+      display: flex;
+      gap: var(--spacer-4);
+      align-items: center;
+      padding: var(--spacer-4) var(--lte-direct-chat-padding);
+      color: inherit;
+      text-decoration: none;
+
+      &:hover {
+        background-color: var(--bg-1);
+      }
+    }
+  }
+
+  .contacts-list-img {
+    flex-shrink: 0;
+    width: var(--lte-direct-chat-avatar-size);
+    height: var(--lte-direct-chat-avatar-size);
+    object-fit: cover;
+    @include border-radius(50%);
+  }
+
+  .contacts-list-info {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-width: 0;
+    font-size: var(--font-size-sm);
+  }
+
+  .contacts-list-name {
+    display: flex;
+    gap: var(--spacer-3);
+    align-items: baseline;
+    justify-content: space-between;
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .contacts-list-date {
+    flex-shrink: 0;
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-normal);
+    color: var(--lte-direct-chat-meta-color);
+  }
+
+  .contacts-list-msg {
+    color: var(--lte-direct-chat-meta-color);
+    @include text-truncate();
+  }
+}

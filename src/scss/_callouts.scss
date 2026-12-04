@@ -1,0 +1,76 @@
+//
+// Component: Callouts
+//
+// A note set apart from the text around it: a tinted block with a line of the
+// theme colour along its leading edge. An alert reports something that just
+// happened; a callout is part of the page. Colour comes from Bootstrap's
+// theme classes, and without one the callout is neutral.
+//
+//   <div class="callout theme-info">
+//     <h2 class="callout-title">Heads up</h2>
+//     <p>…</p>
+//   </div>
+//
+
+@use "bootstrap/scss/config" as *;
+@use "bootstrap/scss/mixins/border-radius" as *;
+@use "bootstrap/scss/mixins/tokens" as *;
+
+$lte-callout-tokens: () !default;
+
+// stylelint-disable-next-line scss/dollar-variable-default
+$lte-callout-tokens: defaults(
+  (
+    --lte-callout-padding-x: var(--spacer-5),
+    --lte-callout-padding-y: var(--spacer-4),
+    --lte-callout-color: var(--theme-fg-emphasis, var(--fg-body)),
+    --lte-callout-bg: var(--theme-bg-subtle, var(--bg-2)),
+    --lte-callout-accent-width: .25rem,
+    --lte-callout-accent-color: var(--theme-bg, var(--bg-4)),
+    --lte-callout-border-radius: var(--radius-5),
+    --lte-callout-title-font-size: var(--font-size-md),
+    --lte-callout-title-font-weight: var(--font-weight-semibold),
+  ),
+  $lte-callout-tokens
+);
+
+@layer components {
+  .callout {
+    @include tokens($lte-callout-tokens);
+
+    padding: var(--lte-callout-padding-y) var(--lte-callout-padding-x);
+    color: var(--lte-callout-color);
+    background-color: var(--lte-callout-bg);
+    border-inline-start: var(--lte-callout-accent-width) solid var(--lte-callout-accent-color);
+    // Square where the accent runs, rounded at the far end.
+    @include border-end-radius(var(--lte-callout-border-radius));
+
+    > :last-child {
+      margin-block-end: 0;
+    }
+
+    // Inline code takes the callout's own text colour, which is chosen to be
+    // readable on the tint.
+    code {
+      color: inherit;
+    }
+
+    + .callout {
+      margin-block-start: var(--spacer-3);
+    }
+  }
+
+  .callout-title {
+    margin-block: 0 var(--spacer-1);
+    font-size: var(--lte-callout-title-font-size);
+    font-weight: var(--lte-callout-title-font-weight);
+    line-height: 1.5;
+    color: inherit;
+  }
+
+  // A link styled to match the callout rather than the page.
+  .callout-link {
+    font-weight: var(--font-weight-semibold);
+    color: inherit;
+  }
+}
