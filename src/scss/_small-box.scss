@@ -160,7 +160,9 @@ $lte-small-box-tokens: defaults(
     --lte-small-box-color: var(--theme-contrast, var(--primary-contrast));
     --lte-small-box-bg: var(--theme-bg, var(--primary-bg));
     --lte-small-box-border-color: transparent;
-    --lte-small-box-label-color: color-mix(in oklch, var(--lte-small-box-color) 85%, transparent);
+    // The label is small text on the theme colour: anything less than the
+    // full contrast colour fails AA on several themes.
+    --lte-small-box-label-color: var(--lte-small-box-color);
     --lte-small-box-icon-color: var(--lte-small-box-color);
     --lte-small-box-icon-bg: color-mix(in oklch, var(--lte-small-box-color) 16%, transparent);
     --lte-small-box-footer-color: var(--lte-small-box-color);

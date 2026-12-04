@@ -123,10 +123,18 @@ $lte-info-box-tokens: defaults(
     --lte-info-box-color: var(--theme-contrast, var(--primary-contrast));
     --lte-info-box-bg: var(--theme-bg, var(--primary-bg));
     --lte-info-box-border-color: transparent;
-    --lte-info-box-label-color: color-mix(in oklch, var(--lte-info-box-color) 85%, transparent);
+    // The label is small text on the theme colour: anything less than the
+    // full contrast colour fails AA on several themes.
+    --lte-info-box-label-color: var(--lte-info-box-color);
     --lte-info-box-icon-color: var(--lte-info-box-color);
     --lte-info-box-icon-bg: color-mix(in oklch, var(--lte-info-box-color) 16%, transparent);
     --lte-info-box-progress-bg: color-mix(in oklch, var(--lte-info-box-color) 25%, transparent);
     --lte-info-box-progress-bar-bg: var(--lte-info-box-color);
+
+    // Bootstrap's bar prefers the inherited theme colour to its own token,
+    // and here that is the colour of the box it sits on.
+    .progress-bar {
+      background-color: var(--lte-info-box-progress-bar-bg);
+    }
   }
 }

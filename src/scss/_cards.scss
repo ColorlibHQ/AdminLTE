@@ -70,6 +70,13 @@ $lte-card-tokens: defaults(
     --btn-hover-bg: color-mix(in oklch, var(--theme-contrast) 15%, transparent);
   }
 
+  // On a tinted header the tools take its text colour: the contrast colour is
+  // meant for the filled header and all but disappears on a tint.
+  .card-subtle > .card-header .btn-tool {
+    --btn-color: var(--theme-fg-emphasis, var(--lte-card-tool-color));
+    --btn-hover-color: var(--theme-fg-emphasis, var(--lte-card-tool-hover-color));
+  }
+
   // The theme colour as a line along the top edge, and nowhere else.
   .card-outline {
     border-color: var(--card-border-color);
