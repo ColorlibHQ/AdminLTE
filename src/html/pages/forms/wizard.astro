@@ -1,0 +1,365 @@
+---
+import Page from "@components/_page.astro"
+
+const steps = ["Account", "Workspace", "Plan", "Review"]
+
+const plans = [
+  { id: "wizardPlanStarter", value: "Starter", note: "Free. 3 people, 1 project.", checked: false },
+  { id: "wizardPlanTeam", value: "Team", note: "$29 a month. 20 people, any number of projects.", checked: true },
+  { id: "wizardPlanBusiness", value: "Business", note: "$99 a month. Everyone, with an audit log and single sign-on.", checked: false }
+]
+
+const review = [
+  { key: "name", label: "Name" },
+  { key: "email", label: "Email" },
+  { key: "workspace", label: "Workspace" },
+  { key: "address", label: "Address" },
+  { key: "size", label: "Team size" },
+  { key: "plan", label: "Plan" },
+  { key: "billing", label: "Billing" }
+]
+
+const order = [
+  { title: "Ordered", note: "Mon 30 Nov, 09:12", theme: "success", active: true },
+  { title: "Paid", note: "Mon 30 Nov, 09:14", theme: "success", active: true },
+  { title: "Shipped", note: "Wed 2 Dec, 16:40", theme: "primary", active: true },
+  { title: "Delivered", note: "Expected Mon 7 Dec", theme: "secondary", active: false }
+]
+
+const rollout = [
+  { title: "Plan", state: "Complete", theme: "success", active: true },
+  { title: "Build", state: "Complete", theme: "success", active: true },
+  { title: "Review", state: "In progress", theme: "primary", active: true },
+  { title: "Test", state: "Pending", theme: "secondary", active: false },
+  { title: "Release", state: "Pending", theme: "secondary", active: false }
+]
+---
+
+<Page title="Wizard" crumbs={["Home", "Forms"]}>
+  <!-- The stepper is one of the five Bootstrap parts kept in the extras stylesheet. -->
+  <link slot="head" rel="stylesheet" href="../css/adminlte-extras.css" />
+
+  <!--begin::Row-->
+  <div class="row g-5">
+    <!--begin::Col-->
+    <div class="col-12 xl:col-8">
+      <!--begin::Wizard-->
+      <div class="card card-fill">
+        <div class="card-header">
+          <h2 class="card-title">Create a workspace</h2>
+        </div>
+        <div class="card-body gap-6">
+          <!--begin::Steps-->
+          <div class="contains-inline">
+            <ol class="stepper sm:stepper-horizontal w-100" id="wizardSteps">
+              {steps.map((step, index) => (
+                <li class:list={["stepper-item", { active: index === 0 }]} aria-current={index === 0 ? "step" : undefined}>
+                  {step}
+                </li>
+              ))}
+            </ol>
+          </div>
+          <!--end::Steps-->
+
+          <!--begin::Form-->
+          <form id="wizardForm" class="vstack gap-6" novalidate>
+            <!--begin::Step 1-->
+            <section class="vstack gap-5" data-wizard-step aria-labelledby="wizardAccountTitle">
+              <h3 class="fs-lg mb-0" id="wizardAccountTitle" tabindex="-1">Your account</h3>
+              <div class="form-field">
+                <label for="wizardName" class="form-label">Full name</label>
+                <input type="text" class="form-control" id="wizardName" name="name" autocomplete="name" required />
+              </div>
+              <div class="form-field">
+                <label for="wizardEmail" class="form-label">Work email</label>
+                <input
+                  type="email"
+                  class="form-control"
+                  id="wizardEmail"
+                  name="email"
+                  autocomplete="email"
+                  placeholder="name@example.com"
+                  aria-describedby="wizardEmailHelp"
+                  required
+                />
+                <div id="wizardEmailHelp" class="form-text">We send the invitation link here.</div>
+              </div>
+            </section>
+            <!--end::Step 1-->
+
+            <!--begin::Step 2-->
+            <section class="vstack gap-5" data-wizard-step aria-labelledby="wizardWorkspaceTitle" hidden>
+              <h3 class="fs-lg mb-0" id="wizardWorkspaceTitle" tabindex="-1">Your workspace</h3>
+              <div class="form-field">
+                <label for="wizardWorkspace" class="form-label">Workspace name</label>
+                <input type="text" class="form-control" id="wizardWorkspace" name="workspace" autocomplete="organization" required />
+              </div>
+              <div class="form-field">
+                <label for="wizardAddress" class="form-label">Address</label>
+                <div class="input-group">
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="wizardAddress"
+                    name="address"
+                    pattern="[a-z0-9\-]+"
+                    autocomplete="off"
+                    aria-describedby="wizardAddressHelp"
+                    required
+                  />
+                  <span class="input-group-text">.example.com</span>
+                </div>
+                <small id="wizardAddressHelp" class="form-text">Lower-case letters, numbers and hyphens.</small>
+              </div>
+              <div class="form-field">
+                <label for="wizardSize" class="form-label">Team size</label>
+                <select class="form-control" id="wizardSize" name="size">
+                  <option>Just me</option>
+                  <option selected>2 to 10</option>
+                  <option>11 to 50</option>
+                  <option>More than 50</option>
+                </select>
+              </div>
+            </section>
+            <!--end::Step 2-->
+
+            <!--begin::Step 3-->
+            <section class="vstack gap-5" data-wizard-step aria-labelledby="wizardPlanTitle" hidden>
+              <h3 class="fs-lg mb-0" id="wizardPlanTitle" tabindex="-1">Choose a plan</h3>
+              <div class="form-group" role="radiogroup" aria-labelledby="wizardPlanTitle">
+                <div class="vstack gap-1">
+                  {plans.map(plan => (
+                    <div class="form-field form-field-card">
+                      <input type="radio" id={plan.id} class="radio" name="plan" value={plan.value} checked={plan.checked} />
+                      <div class="form-field-content">
+                        <label for={plan.id}>{plan.value}</label>
+                        <small class="form-text">{plan.note}</small>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+              <div class="form-field">
+                <div class="switch">
+                  <input type="checkbox" id="wizardYearly" name="yearly" role="switch" switch />
+                </div>
+                <label for="wizardYearly">Bill yearly and get two months free</label>
+              </div>
+            </section>
+            <!--end::Step 3-->
+
+            <!--begin::Step 4-->
+            <section class="vstack gap-5" data-wizard-step aria-labelledby="wizardReviewTitle" hidden>
+              <h3 class="fs-lg mb-0" id="wizardReviewTitle" tabindex="-1">Check and create</h3>
+              <dl class="wizard-review mb-0">
+                {review.map(item => (
+                  <>
+                    <dt class="fw-normal fg-3">{item.label}</dt>
+                    <dd class="mb-0" data-wizard-review={item.key}></dd>
+                  </>
+                ))}
+              </dl>
+              <div class="form-field">
+                <input type="checkbox" id="wizardTerms" name="terms" class="check" required />
+                <label for="wizardTerms">I agree to the <a href="#">terms of service</a></label>
+              </div>
+            </section>
+            <!--end::Step 4-->
+
+            <!--begin::Buttons-->
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+              <button type="button" class="btn-outline theme-secondary" id="wizardBack" disabled>Back</button>
+              <span class="fs-sm fg-3" id="wizardCount" aria-live="polite">Step 1 of {steps.length}</span>
+              <button type="button" class="btn-solid theme-primary" id="wizardNext">Next</button>
+              <button type="submit" class="btn-solid theme-success" id="wizardSubmit" hidden>Create workspace</button>
+            </div>
+            <!--end::Buttons-->
+          </form>
+          <!--end::Form-->
+
+          <!--begin::Done-->
+          <div class="vstack gap-4 align-items-start" id="wizardDone" hidden>
+            <div class="alert theme-success w-100 mb-0" id="wizardDoneMessage" tabindex="-1">
+              <strong>Workspace created.</strong>
+              This is a demo, so nothing was sent anywhere.
+            </div>
+            <button type="button" class="btn-outline theme-secondary" id="wizardRestart">Start again</button>
+          </div>
+          <!--end::Done-->
+        </div>
+        <div class="card-footer fs-sm fg-3">
+          <code>.stepper</code> draws the steps; a short script on this page
+          moves between them and checks each step's fields before going on.
+          Inside <code>.contains-inline</code>,
+          <code>.sm:stepper-horizontal</code> lays the steps in a row when
+          the card is wide enough, not the window.
+        </div>
+      </div>
+      <!--end::Wizard-->
+    </div>
+    <!--end::Col-->
+    <!--begin::Col-->
+    <div class="col-12 xl:col-4">
+      <!--begin::Vertical stepper-->
+      <div class="card card-fill">
+        <div class="card-header">
+          <h2 class="card-title">Order #1042</h2>
+        </div>
+        <div class="card-body">
+          <ol class="stepper">
+            {order.map(item => (
+              <li class:list={["stepper-item align-items-start", `theme-${item.theme}`, { active: item.active }]}>
+                <div class="pt-1">
+                  <div class="fw-semibold">{item.title}</div>
+                  <small class="fg-3">{item.note}</small>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+        <div class="card-footer fs-sm fg-3">
+          A stepper is vertical unless told otherwise. Each step takes a
+          theme class, and <code>.active</code> marks the ones reached.
+        </div>
+      </div>
+      <!--end::Vertical stepper-->
+    </div>
+    <!--end::Col-->
+    <!--begin::Col-->
+    <div class="col-12">
+      <!--begin::Horizontal stepper-->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Release 5.0</h2>
+        </div>
+        <div class="card-body">
+          <div class="stepper-overflow" tabindex="0" role="region" aria-label="Release 5.0 progress">
+            <ol class="stepper stepper-horizontal w-100">
+              {rollout.map(item => (
+                <li class:list={["stepper-item", `theme-${item.theme}`, { active: item.active }]}>
+                  <div>
+                    <div>{item.title}</div>
+                    <div class="badge badge-subtle">{item.state}</div>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </div>
+        <div class="card-footer fs-sm fg-3">
+          <code>.stepper-overflow</code> lets a row of steps scroll sideways
+          when it is wider than its card.
+        </div>
+      </div>
+      <!--end::Horizontal stepper-->
+    </div>
+    <!--end::Col-->
+  </div>
+  <!--end::Row-->
+
+  <style is:global>
+    /* The summary on the last step: labels in one column, values in the next. */
+    .wizard-review {
+      display: grid;
+      grid-template-columns: max-content 1fr;
+      gap: var(--bs-spacer-3) var(--bs-spacer-7);
+    }
+
+    .wizard-review dd {
+      overflow-wrap: anywhere;
+    }
+  </style>
+
+  <script type="module" slot="scripts" is:inline>
+    const form = document.querySelector('#wizardForm')
+    const done = document.querySelector('#wizardDone')
+    const steps = [...form.querySelectorAll('[data-wizard-step]')]
+    const markers = [...document.querySelectorAll('#wizardSteps .stepper-item')]
+    const back = document.querySelector('#wizardBack')
+    const next = document.querySelector('#wizardNext')
+    const submit = document.querySelector('#wizardSubmit')
+    const count = document.querySelector('#wizardCount')
+    const state = { current: 0 }
+
+    // The last step repeats what was entered.
+    const fillReview = () => {
+      const data = new FormData(form)
+      const values = {
+        name: data.get('name'),
+        email: data.get('email'),
+        workspace: data.get('workspace'),
+        address: `${data.get('address')}.example.com`,
+        size: data.get('size'),
+        plan: data.get('plan'),
+        billing: data.has('yearly') ? 'Yearly' : 'Monthly'
+      }
+
+      for (const output of form.querySelectorAll('[data-wizard-review]')) {
+        output.textContent = values[output.dataset.wizardReview]
+      }
+    }
+
+    const show = index => {
+      state.current = index
+      const last = index === steps.length - 1
+
+      for (const [position, step] of steps.entries()) {
+        step.hidden = position !== index
+      }
+
+      for (const [position, marker] of markers.entries()) {
+        marker.classList.toggle('active', position <= index)
+        marker.removeAttribute('aria-current')
+      }
+
+      markers[index].setAttribute('aria-current', 'step')
+
+      back.disabled = index === 0
+      next.hidden = last
+      submit.hidden = !last
+      count.textContent = `Step ${index + 1} of ${steps.length}`
+
+      if (last) {
+        fillReview()
+      }
+
+      steps[index].querySelector('h3').focus()
+    }
+
+    // checkValidity() fires `invalid` on each field that fails, and AdminLTE
+    // answers that event by marking the field and writing the reason under it.
+    const invalidFields = step => [...step.querySelectorAll('input, select, textarea')].filter(field => !field.checkValidity())
+
+    next.addEventListener('click', () => {
+      const invalid = invalidFields(steps[state.current])
+      if (invalid.length > 0) {
+        invalid[0].focus()
+        return
+      }
+
+      show(state.current + 1)
+    })
+
+    back.addEventListener('click', () => show(state.current - 1))
+
+    form.addEventListener('submit', event => {
+      event.preventDefault()
+      const invalid = invalidFields(steps[state.current])
+      if (invalid.length > 0) {
+        invalid[0].focus()
+        return
+      }
+
+      form.hidden = true
+      done.hidden = false
+      document.querySelector('#wizardDoneMessage').focus()
+    })
+
+    document.querySelector('#wizardRestart').addEventListener('click', () => {
+      form.reset()
+      done.hidden = true
+      form.hidden = false
+      show(0)
+    })
+  </script>
+</Page>

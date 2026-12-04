@@ -1,0 +1,473 @@
+---
+import Page from "@components/_page.astro"
+
+// The caret of a button combobox, as Bootstrap's documentation writes it.
+const caret =
+  '<svg class="combobox-caret" width="10" height="16" viewBox="0 0 10 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M0.46967 5.46967C0.762563 5.17678 1.23744 5.17678 1.53033 5.46967L5 8.93934L8.46967 5.46967C8.76256 5.17678 9.23744 5.17678 9.53033 5.46967C9.82322 5.76256 9.82322 6.23744 9.53033 6.53033L5.53033 10.5303C5.23744 10.8232 4.76256 10.8232 4.46967 10.5303L0.46967 6.53033C0.176777 6.23744 0.176777 5.76256 0.46967 5.46967Z" fill="currentcolor"/></svg>'
+
+// How a date picker shows a date: "4 Dec 2026".
+const dateFormat = JSON.stringify({ day: "numeric", month: "short", year: "numeric" })
+
+const countries = [
+  { value: "au", label: "Australia" },
+  { value: "br", label: "Brazil" },
+  { value: "ca", label: "Canada" },
+  { value: "fr", label: "France" },
+  { value: "de", label: "Germany" },
+  { value: "in", label: "India" },
+  { value: "jp", label: "Japan" },
+  { value: "lv", label: "Latvia" },
+  { value: "mx", label: "Mexico" },
+  { value: "gb", label: "United Kingdom" },
+  { value: "us", label: "United States" }
+]
+
+const roles = [
+  { value: "admin", label: "Administrator", description: "Everything, including billing" },
+  { value: "editor", label: "Editor", description: "Can change and publish content" },
+  { value: "viewer", label: "Viewer", description: "Can read, cannot change" }
+]
+
+const presets = [
+  { days: 1, label: "Today" },
+  { days: 7, label: "Last 7 days" },
+  { days: 30, label: "Last 30 days" }
+]
+
+const levels = [
+  { level: "weak", label: "Weak", filled: 1 },
+  { level: "fair", label: "Fair", filled: 2 },
+  { level: "good", label: "Good", filled: 3 },
+  { level: "strong", label: "Strong", filled: 4 }
+]
+---
+
+<Page title="Advanced Elements" crumbs={["Home", "Forms"]}>
+  <!-- The date picker, the one-time-code input and the strength meter are in the extras stylesheet. -->
+  <link slot="head" rel="stylesheet" href="../css/adminlte-extras.css" />
+
+  <!--begin::Row-->
+  <div class="row g-5">
+    <!--begin::Col-->
+    <div class="col-12">
+      <div class="callout theme-info">
+        Every control on this page is a Bootstrap 6 component, set up from
+        <code>data-bs-*</code> attributes by <code>bootstrap.bundle.min.js</code>.
+        The date picker, the one-time code and the strength meter take their
+        styles from <code>adminlte-extras.css</code>, which this page loads
+        after <code>adminlte.css</code>.
+      </div>
+    </div>
+    <!--end::Col-->
+    <!--begin::Col-->
+    <div class="col-12 xl:col-6">
+      <!--begin::Date ranges-->
+      <div class="card card-fill">
+        <div class="card-header">
+          <h2 class="card-title">Ranges and several dates</h2>
+        </div>
+        <div class="card-body">
+          <form class="vstack gap-5">
+            <div class="vstack gap-2 align-items-start" id="reportDates">
+              <span class="form-label mb-0" id="reportDatesLabel">Report dates</span>
+              <button
+                type="button"
+                class="form-control d-flex align-items-center gap-3 text-start"
+                id="reportDatesButton"
+                aria-labelledby="reportDatesLabel reportDatesValue"
+                data-bs-toggle="datepicker"
+                data-bs-locale="en-GB"
+                data-bs-date-format={dateFormat}
+                data-bs-selection-mode="multiple-ranged"
+                data-bs-display-months-count="2"
+              >
+                <i class="bi bi-calendar-range fg-3" aria-hidden="true"></i>
+                <span id="reportDatesValue" data-bs-datepicker-display>Choose a range</span>
+              </button>
+              <div class="d-flex flex-wrap gap-2" role="group" aria-label="Report date presets">
+                {presets.map(preset => (
+                  <button type="button" class="btn-outline btn-sm theme-secondary" data-report-preset={preset.days}>
+                    {preset.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+            <div class="vstack gap-2 align-items-start">
+              <span class="form-label mb-0" id="daysOffLabel">Days off</span>
+              <button
+                type="button"
+                class="btn-outline theme-success justify-content-start"
+                id="daysOffButton"
+                aria-labelledby="daysOffLabel daysOffValue"
+                data-bs-toggle="datepicker"
+                data-bs-locale="en-GB"
+                data-bs-date-format={dateFormat}
+                data-bs-selection-mode="multiple"
+              >
+                <i class="bi bi-calendar-plus" aria-hidden="true"></i>
+                <span id="daysOffValue" data-bs-datepicker-display>Choose dates</span>
+              </button>
+              <div class="form-text">The calendar stays open while you pick, and takes the button's theme.</div>
+            </div>
+          </form>
+        </div>
+        <div class="card-footer fs-sm fg-3">
+          <code>data-bs-selection-mode</code> is <code>multiple-ranged</code>
+          for a range and <code>multiple</code> for separate dates. The
+          preset buttons call <code>setSelectedDates()</code>. A calendar
+          opened from a button with a theme class marks its dates in that
+          theme.
+        </div>
+      </div>
+      <!--end::Date ranges-->
+    </div>
+    <!--end::Col-->
+    <!--begin::Col-->
+    <div class="col-12 xl:col-6">
+      <!--begin::Date picker-->
+      <div class="card card-fill">
+        <div class="card-header">
+          <h2 class="card-title">Date picker</h2>
+        </div>
+        <div class="card-body">
+          <form class="vstack gap-5">
+            <div class="form-field">
+              <span class="form-label" id="dateButtonLabel">Appointment</span>
+              <button
+                type="button"
+                class="form-control d-flex align-items-center gap-3 text-start"
+                id="dateButton"
+                aria-labelledby="dateButtonLabel dateButtonValue"
+                data-bs-toggle="datepicker"
+                data-bs-locale="en-GB"
+                data-bs-date-format={dateFormat}
+              >
+                <i class="bi bi-calendar-week fg-3" aria-hidden="true"></i>
+                <span id="dateButtonValue" data-bs-datepicker-display>Choose a date</span>
+              </button>
+            </div>
+            {/* Bootstrap 6.0.0-alpha.2 puts aria-expanded on the input it opens
+                from. A plain text input may not carry it, a combobox may: hence
+                the role, as in the ARIA date picker combobox pattern. */}
+            <div class="form-field">
+              <label for="dateTyped" class="form-label">Departure</label>
+              <div class="form-control form-adorn">
+                <input
+                  type="text"
+                  class="form-ghost"
+                  id="dateTyped"
+                  name="departure"
+                  role="combobox"
+                  aria-haspopup="dialog"
+                  aria-expanded="false"
+                  data-bs-toggle="datepicker"
+                  data-bs-toggle-element="#dateTypedButton"
+                  data-bs-show-on-focus="false"
+                  data-bs-locale="en-GB"
+                  aria-describedby="dateTypedHelp"
+                  autocomplete="off"
+                  placeholder="DD/MM/YYYY"
+                />
+                <button type="button" class="btn-icon" id="dateTypedButton" aria-label="Choose the departure date">
+                  <i class="bi bi-calendar-week" aria-hidden="true"></i>
+                </button>
+              </div>
+              <div class="form-text" id="dateTypedHelp">Type DD/MM/YYYY, or use the calendar button.</div>
+            </div>
+            <div class="form-field">
+              <label for="dateWindow" class="form-label">Delivery</label>
+              <input
+                type="text"
+                class="form-control"
+                id="dateWindow"
+                name="delivery"
+                role="combobox"
+                aria-haspopup="dialog"
+                aria-expanded="false"
+                data-bs-toggle="datepicker"
+                data-bs-locale="en-GB"
+                data-bs-date-min="2026-12-07"
+                data-bs-date-max="2026-12-23"
+                aria-describedby="dateWindowHelp"
+                autocomplete="off"
+                placeholder="DD/MM/YYYY"
+              />
+              <div class="form-text" id="dateWindowHelp">We deliver from 7 to 23 December 2026.</div>
+            </div>
+          </form>
+        </div>
+        <div class="card-footer fs-sm fg-3">
+          <code>data-bs-toggle="datepicker"</code> goes on a button or a text
+          input. A named input submits the date as <code>YYYY-MM-DD</code>,
+          whatever format it shows.
+        </div>
+      </div>
+      <!--end::Date picker-->
+    </div>
+    <!--end::Col-->
+    <!--begin::Col-->
+    <div class="col-12 xl:col-6">
+      <!--begin::Inline calendar-->
+      <div class="card card-fill">
+        <div class="card-header">
+          <h2 class="card-title">Calendar in the page</h2>
+        </div>
+        <div class="card-body align-items-center gap-4">
+          <div
+            id="inlineCalendar"
+            data-bs-toggle="datepicker"
+            data-bs-inline="true"
+            data-bs-selection-mode="multiple-ranged"
+            data-bs-selected-dates='["2026-12-07", "2026-12-11"]'
+          >
+            <input type="hidden" name="booking" />
+          </div>
+          <p class="mb-0 fs-sm fg-3" aria-live="polite">
+            Booked: <span id="inlineCalendarValue">7 Dec 2026 to 11 Dec 2026</span>
+          </p>
+        </div>
+        <div class="card-footer fs-sm fg-3">
+          <code>data-bs-inline="true"</code> on a <code>&lt;div&gt;</code>
+          draws the calendar where it stands. A hidden input inside it
+          submits the dates, and <code>change.bs.datepicker</code> reports
+          each change.
+        </div>
+      </div>
+      <!--end::Inline calendar-->
+    </div>
+    <!--end::Col-->
+    <!--begin::Col-->
+    <div class="col-12 xl:col-6">
+      <!--begin::Combobox-->
+      <div class="card card-fill">
+        <div class="card-header">
+          <h2 class="card-title">Search, descriptions and tags</h2>
+        </div>
+        <div class="card-body">
+          <form class="vstack gap-5">
+            <div class="form-field">
+              <span class="form-label" id="comboCountryLabel">Country</span>
+              <button
+                class="form-control combobox-toggle"
+                type="button"
+                id="comboCountry"
+                data-bs-toggle="combobox"
+                data-bs-name="country"
+                data-bs-placeholder="Choose a country"
+                data-bs-search="true"
+                aria-labelledby="comboCountryLabel comboCountryValue"
+                aria-haspopup="listbox"
+                aria-expanded="false"
+                aria-controls="comboCountryMenu"
+              >
+                <span class="combobox-value" id="comboCountryValue">Choose a country</span>
+                <Fragment set:html={caret} />
+              </button>
+              <div class="menu" id="comboCountryMenu" role="listbox" aria-label="Countries">
+                <div class="combobox-search">
+                  <input
+                    type="text"
+                    class="form-control combobox-search-input"
+                    placeholder="Search"
+                    autocomplete="off"
+                    aria-label="Search countries"
+                  />
+                </div>
+                {countries.map(country => (
+                  <button class="menu-item" type="button" data-bs-value={country.value} role="option" aria-selected="false">
+                    {country.label}
+                  </button>
+                ))}
+                <div class="combobox-no-results d-none">No country matches</div>
+              </div>
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="comboRole">Role</label>
+              <div class="combobox" data-bs-toggle="combobox" data-bs-name="role">
+                <input class="form-control combobox-input" id="comboRole" placeholder="Choose a role" />
+              </div>
+              <div class="menu" aria-label="Roles">
+                {roles.map(role => (
+                  <button class="menu-item" type="button" data-bs-value={role.value}>
+                    <span class="menu-item-content">
+                      <span>{role.label}</span>
+                      <small class="menu-item-description">{role.description}</small>
+                    </span>
+                  </button>
+                ))}
+              </div>
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="comboTags">Tags</label>
+              <div
+                class="combobox-control"
+                data-bs-toggle="combobox"
+                data-bs-name="tags"
+                data-bs-multiple="true"
+                data-bs-allow-custom="true"
+              >
+                <input class="form-ghost combobox-input" id="comboTags" placeholder="Type a tag and press Enter" aria-describedby="comboTagsHelp" />
+              </div>
+              <small class="form-text" id="comboTagsHelp">Any text is accepted. Each tag becomes a chip.</small>
+            </div>
+          </form>
+        </div>
+        <div class="card-footer fs-sm fg-3">
+          <code>data-bs-search="true"</code> adds a filter to a button
+          combobox. <code>data-bs-allow-custom="true"</code> accepts values
+          that are not in a list.
+        </div>
+      </div>
+      <!--end::Combobox-->
+    </div>
+    <!--end::Col-->
+    <!--begin::Col-->
+    <div class="col-12 xl:col-6">
+      <!--begin::One-time code-->
+      <div class="card card-fill">
+        <div class="card-header">
+          <h2 class="card-title">One-time code</h2>
+        </div>
+        <div class="card-body">
+          <form class="vstack gap-5">
+            <div class="vstack gap-2 align-items-start">
+              <label class="form-label mb-0" for="otpCode">Verification code</label>
+              <div class="otp" data-bs-otp>
+                <input
+                  type="text"
+                  class="otp-input"
+                  id="otpCode"
+                  name="code"
+                  pattern="[0-9]{6}"
+                  maxlength="6"
+                  inputmode="numeric"
+                  autocomplete="one-time-code"
+                  aria-describedby="otpCodeHelp"
+                />
+              </div>
+              <div id="otpCodeHelp" class="form-text">One field for the whole code: paste it, or let the browser fill it in.</div>
+            </div>
+            <div class="vstack gap-2 align-items-start">
+              <label class="form-label mb-0" for="otpGrouped">In two groups</label>
+              <div class="otp otp-connected" data-bs-otp data-bs-groups="[3,3]">
+                <input type="text" class="otp-input" id="otpGrouped" maxlength="6" inputmode="numeric" autocomplete="off" value="482" />
+              </div>
+            </div>
+            <div class="vstack gap-2 align-items-start">
+              <label class="form-label mb-0" for="otpPin">PIN, hidden as you type</label>
+              <div class="otp otp-connected" data-bs-otp data-bs-mask="true">
+                <input type="text" class="otp-input" id="otpPin" maxlength="4" inputmode="numeric" autocomplete="off" value="12" />
+              </div>
+            </div>
+            <div class="vstack gap-2 align-items-start">
+              <label class="form-label mb-0" for="otpRecovery">Recovery code, letters and digits</label>
+              <div class="otp otp-sm otp-connected" data-bs-otp data-bs-type="alphanumeric" data-bs-groups="[4,4]">
+                <input type="text" class="otp-input" id="otpRecovery" maxlength="8" autocomplete="off" value="K7QD" />
+              </div>
+            </div>
+          </form>
+        </div>
+        <div class="card-footer fs-sm fg-3">
+          <code>.otp</code> with <code>data-bs-otp</code> wraps one input;
+          its <code>maxlength</code> sets the number of boxes. The
+          <a href="../examples/two-step-verification.html">two-step verification</a>
+          page uses it.
+        </div>
+      </div>
+      <!--end::One-time code-->
+    </div>
+    <!--end::Col-->
+    <!--begin::Col-->
+    <div class="col-12 xl:col-6">
+      <!--begin::Password strength-->
+      <div class="card card-fill">
+        <div class="card-header">
+          <h2 class="card-title">Password strength</h2>
+        </div>
+        <div class="card-body">
+          <form class="vstack gap-5">
+            <div>
+              <label for="strengthSegments" class="form-label">Password</label>
+              <input
+                type="password"
+                class="form-control"
+                id="strengthSegments"
+                autocomplete="new-password"
+                aria-describedby="strengthSegmentsText"
+                value="Harbour-42"
+              />
+              <div class="strength" data-bs-strength>
+                <div class="strength-segment"></div>
+                <div class="strength-segment"></div>
+                <div class="strength-segment"></div>
+                <div class="strength-segment"></div>
+              </div>
+              <span class="strength-text" id="strengthSegmentsText" aria-live="polite"></span>
+            </div>
+            <div>
+              <label for="strengthBar" class="form-label">As one bar</label>
+              <input type="password" class="form-control" id="strengthBar" autocomplete="new-password" value="harbour" />
+              <div class="strength-bar" data-bs-strength></div>
+            </div>
+            <div class="row g-4">
+              {levels.map(item => (
+                <div class="col-6 sm:col-3">
+                  <div class="fs-sm fg-3">{item.label}</div>
+                  <div class="strength" data-bs-strength={item.level}>
+                    {[1, 2, 3, 4].map(segment => (
+                      <div class:list={["strength-segment", { active: segment <= item.filled }]} />
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </form>
+        </div>
+        <div class="card-footer fs-sm fg-3">
+          <code>data-bs-strength</code> on the meter finds the password field
+          beside it. The four levels can also be set by hand, with no script.
+          The <a href="../examples/reset-password.html">reset password</a>
+          page uses it.
+        </div>
+      </div>
+      <!--end::Password strength-->
+    </div>
+    <!--end::Col-->
+  </div>
+  <!--end::Row-->
+
+  <script type="module" slot="scripts" is:inline>
+    import { Datepicker } from 'https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js'
+
+    const iso = date => {
+      const month = String(date.getMonth() + 1).padStart(2, '0')
+      const day = String(date.getDate()).padStart(2, '0')
+      return `${date.getFullYear()}-${month}-${day}`
+    }
+
+    // Preset ranges, counted back from today in the visitor's time zone.
+    const reportPicker = Datepicker.getOrCreateInstance(document.querySelector('#reportDatesButton'))
+
+    const applyPreset = days => {
+      const end = new Date()
+      const start = new Date(end)
+      start.setDate(end.getDate() - days + 1)
+      reportPicker.setSelectedDates(days === 1 ? [iso(end)] : [iso(start), iso(end)])
+    }
+
+    for (const button of document.querySelectorAll('[data-report-preset]')) {
+      button.addEventListener('click', () => applyPreset(Number(button.dataset.reportPreset)))
+    }
+
+    applyPreset(7)
+
+    // The calendar in the page reports each change; show it as text.
+    const format = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
+    const booked = document.querySelector('#inlineCalendarValue')
+
+    document.querySelector('#inlineCalendar').addEventListener('change.bs.datepicker', event => {
+      const dates = event.dates.map(date => format.format(new Date(`${date}T00:00:00`)))
+      booked.textContent = dates.length > 0 ? dates.join(' to ') : 'nothing yet'
+    })
+  </script>
+</Page>

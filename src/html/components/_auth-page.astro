@@ -1,10 +1,19 @@
 ---
 // The shell of a page that stands outside the app: sign in, register, lock
 // screen, an error page. It supplies the head, the body class and the
-// scripts; the page supplies everything in between.
+// scripts; the page supplies everything in between and, if it needs them,
+// these slots:
+//
+//   head      extra tags for <head>
+//   scripts   scripts after AdminLTE's own
 import Head from "./_head.astro"
 import Scripts from "./_scripts.astro"
 import { currentPage } from "../../utils/nav.js"
+
+interface Props {
+  title: string
+  bodyClass?: string
+}
 
 const { title, bodyClass = "login-page" } = Astro.props
 
@@ -18,6 +27,7 @@ const path = "../../" + "../".repeat(depth) + "dist"
   <!--begin::Head-->
   <head>
     <Head title={`AdminLTE 5 | ${title}`} path={path} />
+    <slot name="head" />
   </head>
   <!--end::Head-->
   <!--begin::Body-->
@@ -25,6 +35,7 @@ const path = "../../" + "../".repeat(depth) + "dist"
     <slot />
     <!--begin::Script-->
     <Scripts path={path} />
+    <slot name="scripts" />
     <!--end::Script-->
   </body><!--end::Body-->
 </html>

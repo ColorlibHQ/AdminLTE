@@ -173,7 +173,9 @@ const demoNav = prune([
         items: [
           { label: 'Login', href: 'examples/login' },
           { label: 'Register', href: 'examples/register' },
-          { label: 'Forgot Password', href: 'examples/forgot-password' }
+          { label: 'Forgot Password', href: 'examples/forgot-password' },
+          { label: 'Reset Password', href: 'examples/reset-password' },
+          { label: 'Two-step Verification', href: 'examples/two-step-verification' }
         ]
       },
       {

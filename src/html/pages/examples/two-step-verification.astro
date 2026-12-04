@@ -1,0 +1,72 @@
+---
+import AuthPage from "@components/_auth-page.astro"
+---
+
+<AuthPage title="Two-step verification">
+  <!-- The one-time-code input is one of the five Bootstrap parts kept in the extras stylesheet. -->
+  <link slot="head" rel="stylesheet" href="../css/adminlte-extras.css" />
+
+  <main class="login-box">
+    <h1 class="login-logo">
+      <a href="../index.html"><b>Admin</b>LTE</a>
+    </h1>
+    <!--begin::Card-->
+    <div class="card">
+      <div class="card-body login-card-body">
+        <p class="login-box-msg">
+          Enter the 6-digit code from your authenticator app to finish
+          signing in.
+        </p>
+
+        <!--begin::Form-->
+        <form action="../index.html" method="post" class="vstack gap-5">
+          <div class="vstack gap-2 align-items-center">
+            <label class="form-label mb-0" for="verifyCode">Verification code</label>
+            <!--begin::One-time code-->
+            <div class="otp otp-connected" data-bs-otp data-bs-groups="[3,3]">
+              <input
+                type="text"
+                class="otp-input"
+                id="verifyCode"
+                name="code"
+                pattern="[0-9]{6}"
+                maxlength="6"
+                inputmode="numeric"
+                autocomplete="one-time-code"
+                aria-describedby="verifyCodeHelp"
+                required
+              />
+            </div>
+            <!--end::One-time code-->
+            <div id="verifyCodeHelp" class="form-text">You can paste the whole code.</div>
+          </div>
+          <div class="form-field">
+            <input type="checkbox" id="verifyTrust" class="check" />
+            <label for="verifyTrust">Trust this device for 30 days</label>
+          </div>
+          <button type="submit" class="btn-solid theme-primary w-100">Verify</button>
+        </form>
+        <!--end::Form-->
+
+        <div class="auth-divider">or</div>
+
+        <!--begin::Other ways in-->
+        <div class="social-auth-links">
+          <a href="#" class="btn-outline theme-secondary">
+            <i class="bi bi-chat-dots" aria-hidden="true"></i>
+            Text me a code
+          </a>
+          <a href="#" class="btn-outline theme-secondary">
+            <i class="bi bi-key" aria-hidden="true"></i>
+            Use a recovery code
+          </a>
+        </div>
+        <!--end::Other ways in-->
+      </div>
+    </div>
+    <!--end::Card-->
+    <p class="text-center fs-sm fg-3 mt-5 mb-0">
+      Not you? <a href="login.html">Sign in with another account</a>
+    </p>
+  </main>
+</AuthPage>
