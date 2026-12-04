@@ -1,474 +1,282 @@
 ---
-import Head from "@components/_head.astro"
-import Footer from "@components/dashboard/_footer.astro"
-import Topbar from "@components/dashboard/_topbar.astro"
-import Sidenav from "@components/dashboard/_sidenav.astro"
-import Scripts from "@components/_scripts.astro"
+import Page from "@components/_page.astro"
 
-const title = "AdminLTE 4 | Simple Tables"
-const path = "../../../dist"
-const mainPage = "tables"
-const page = "simple";
+const tasks = [
+  { id: 1, name: "Update the billing library", owner: "Lena Fischer", percent: 55, theme: "danger", status: "At risk" },
+  { id: 2, name: "Clean the customer database", owner: "Marcus Bell", percent: 70, theme: "warning", status: "In review" },
+  { id: 3, name: "Move the cron jobs to the queue", owner: "Hannah Okafor", percent: 30, theme: "primary", status: "In progress" },
+  { id: 4, name: "Fix the export timeout", owner: "Tomás Rivera", percent: 90, theme: "success", status: "Almost done" }
+]
+
+const releases = [
+  { version: "5.0.0-alpha.1", date: "Dec 2026", bootstrap: "6.0.0-alpha.2", note: "First preview" },
+  { version: "4.10.4", date: "Nov 2026", bootstrap: "5.3.8", note: "Current stable" },
+  { version: "4.9.0", date: "Oct 2026", bootstrap: "5.3.8", note: "Print styles" },
+  { version: "4.6.0", date: "Sep 2026", bootstrap: "5.3.8", note: "Primary colour sheets" },
+  { version: "4.5.0", date: "Aug 2026", bootstrap: "5.3.7", note: "Designed palette" },
+  { version: "4.1.0", date: "Jul 2026", bootstrap: "5.3.7", note: "Packaging and docs split" },
+  { version: "4.0.2", date: "Jun 2026", bootstrap: "5.3.4", note: "Housekeeping" },
+  { version: "4.0.1", date: "Jun 2026", bootstrap: "5.3.4", note: "Theme flash fix" },
+  { version: "4.0.0", date: "May 2026", bootstrap: "5.3.4", note: "Bootstrap 5, no jQuery" }
+]
+
+const states = [
+  { theme: "", label: "Default", note: "No theme class" },
+  { theme: "primary", label: "Primary", note: "Selected, or the row in focus" },
+  { theme: "success", label: "Success", note: "Paid, shipped, passed" },
+  { theme: "warning", label: "Warning", note: "Needs a look" },
+  { theme: "danger", label: "Danger", note: "Failed, overdue" }
+]
 ---
 
-<!DOCTYPE html>
-<html lang="en">
-  <!--begin::Head-->
-  <head>
-    <Head title={title} path={path} />
-  </head>
-  <!--end::Head-->
-  <!--begin::Body-->
-  <body class="layout-fixed sidebar-expand-lg bg-body-tertiary">
-    <!--begin::App Wrapper-->
-    <div class="app-wrapper">
-      <Topbar path={path} />
-      <Sidenav path={path} mainPage={mainPage} page={page} />
-      <!--begin::App Main-->
-      <main class="app-main">
-        <!--begin::App Content Header-->
-        <div class="app-content-header">
-          <!--begin::Container-->
-          <div class="container-fluid">
-            <!--begin::Row-->
-            <div class="row">
-              <div class="col-sm-6">
-                <h1 class="mb-0 fs-3">Simple Tables</h1>
-              </div>
-              <div class="col-sm-6">
-                <nav aria-label="breadcrumb">
-                  <ol class="breadcrumb float-sm-end">
-                    <li class="breadcrumb-item"><a href="#">Home</a></li>
-                    <li class="breadcrumb-item active" aria-current="page">
-                      Simple Tables
-                    </li>
-                  </ol>
-                </nav>
-              </div>
-            </div>
-            <!--end::Row-->
-          </div>
-          <!--end::Container-->
+<Page title="Simple Tables" crumbs={["Home", "Tables"]}>
+  <!--begin::Row-->
+  <div class="row g-5">
+    <!--begin::Col-->
+    <div class="col-12 xl:col-6">
+      <!--begin::Default-->
+      <div class="card card-fill">
+        <div class="card-header">
+          <h2 class="card-title">In a card</h2>
         </div>
-        <!--end::App Content Header-->
-        <!--begin::App Content-->
-        <div class="app-content">
-          <!--begin::Container-->
-          <div class="container-fluid">
-            <!--begin::Row-->
-            <div class="row">
-              <div class="col-md-6">
-                <div class="card mb-4">
-                  <div class="card-header">
-                    <h3 class="card-title">Bordered Table</h3>
-                  </div>
-                  <!-- /.card-header -->
-                  <div class="card-body">
-                    <table class="table table-bordered">
-                      <thead>
-                        <tr>
-                          <th style="width: 10px">#</th>
-                          <th>Task</th>
-                          <th>Progress</th>
-                          <th style="width: 40px">Label</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        <tr class="align-middle">
-                          <td>1.</td>
-                          <td>Update software</td>
-                          <td>
-                            <div class="progress progress-xs">
-                              <div
-                                class="progress-bar progress-bar-danger"
-                                style="width: 55%"
-                              >
-                              </div>
-                            </div>
-                          </td>
-                          <td><span class="badge text-bg-danger">55%</span></td>
-                        </tr>
-                        <tr class="align-middle">
-                          <td>2.</td>
-                          <td>Clean database</td>
-                          <td>
-                            <div class="progress progress-xs">
-                              <div
-                                class="progress-bar text-bg-warning"
-                                style="width: 70%"
-                              >
-                              </div>
-                            </div>
-                          </td>
-                          <td>
-                            <span class="badge text-bg-warning">70%</span>
-                          </td>
-                        </tr>
-                        <tr class="align-middle">
-                          <td>3.</td>
-                          <td>Cron job running</td>
-                          <td>
-                            <div
-                              class="progress progress-xs progress-striped active"
-                            >
-                              <div
-                                class="progress-bar text-bg-primary"
-                                style="width: 30%"
-                              >
-                              </div>
-                            </div>
-                          </td>
-                          <td>
-                            <span class="badge text-bg-primary">30%</span>
-                          </td>
-                        </tr>
-                        <tr class="align-middle">
-                          <td>4.</td>
-                          <td>Fix and squish bugs</td>
-                          <td>
-                            <div
-                              class="progress progress-xs progress-striped active"
-                            >
-                              <div
-                                class="progress-bar text-bg-success"
-                                style="width: 90%"
-                              >
-                              </div>
-                            </div>
-                          </td>
-                          <td>
-                            <span class="badge text-bg-success">90%</span>
-                          </td>
-                        </tr>
-                      </tbody>
-                    </table>
-                  </div>
-                  <!-- /.card-body -->
-                  <div class="card-footer clearfix">
-                    <ul class="pagination pagination-sm m-0 float-end">
-                      <li class="page-item">
-                        <a class="page-link" href="#">&laquo;</a>
-                      </li>
-                      <li class="page-item">
-                        <a class="page-link" href="#">1</a>
-                      </li>
-                      <li class="page-item">
-                        <a class="page-link" href="#">2</a>
-                      </li>
-                      <li class="page-item">
-                        <a class="page-link" href="#">3</a>
-                      </li>
-                      <li class="page-item">
-                        <a class="page-link" href="#">&raquo;</a>
-                      </li>
-                    </ul>
-                  </div>
-                </div>
-                <!-- /.card -->
-
-                <div class="card mb-4">
-                  <div class="card-header">
-                    <h3 class="card-title">Condensed Full Width Table</h3>
-                  </div>
-                  <!-- /.card-header -->
-                  <div class="card-body p-0">
-                    <table class="table table-sm">
-                      <thead>
-                        <tr>
-                          <th style="width: 10px">#</th>
-                          <th>Task</th>
-                          <th>Progress</th>
-                          <th style="width: 40px">Label</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        <tr class="align-middle">
-                          <td>1.</td>
-                          <td>Update software</td>
-                          <td>
-                            <div class="progress progress-xs">
-                              <div
-                                class="progress-bar progress-bar-danger"
-                                style="width: 55%"
-                              >
-                              </div>
-                            </div>
-                          </td>
-                          <td><span class="badge text-bg-danger">55%</span></td>
-                        </tr>
-                        <tr class="align-middle">
-                          <td>2.</td>
-                          <td>Clean database</td>
-                          <td>
-                            <div class="progress progress-xs">
-                              <div
-                                class="progress-bar text-bg-warning"
-                                style="width: 70%"
-                              >
-                              </div>
-                            </div>
-                          </td>
-                          <td>
-                            <span class="badge text-bg-warning">70%</span>
-                          </td>
-                        </tr>
-                        <tr class="align-middle">
-                          <td>3.</td>
-                          <td>Cron job running</td>
-                          <td>
-                            <div
-                              class="progress progress-xs progress-striped active"
-                            >
-                              <div
-                                class="progress-bar text-bg-primary"
-                                style="width: 30%"
-                              >
-                              </div>
-                            </div>
-                          </td>
-                          <td>
-                            <span class="badge text-bg-primary">30%</span>
-                          </td>
-                        </tr>
-                        <tr class="align-middle">
-                          <td>4.</td>
-                          <td>Fix and squish bugs</td>
-                          <td>
-                            <div
-                              class="progress progress-xs progress-striped active"
-                            >
-                              <div
-                                class="progress-bar text-bg-success"
-                                style="width: 90%"
-                              >
-                              </div>
-                            </div>
-                          </td>
-                          <td>
-                            <span class="badge text-bg-success">90%</span>
-                          </td>
-                        </tr>
-                      </tbody>
-                    </table>
-                  </div>
-                  <!-- /.card-body -->
-                </div>
-                <!-- /.card -->
-              </div>
-              <!-- /.col -->
-              <div class="col-md-6">
-                <div class="card mb-4">
-                  <div class="card-header">
-                    <h3 class="card-title">Simple Full Width Table</h3>
-
-                    <div class="card-tools">
-                      <ul class="pagination pagination-sm float-end">
-                        <li class="page-item">
-                          <a class="page-link" href="#">&laquo;</a>
-                        </li>
-                        <li class="page-item">
-                          <a class="page-link" href="#">1</a>
-                        </li>
-                        <li class="page-item">
-                          <a class="page-link" href="#">2</a>
-                        </li>
-                        <li class="page-item">
-                          <a class="page-link" href="#">3</a>
-                        </li>
-                        <li class="page-item">
-                          <a class="page-link" href="#">&raquo;</a>
-                        </li>
-                      </ul>
+        <div class="table-responsive">
+          <table class="table align-middle">
+            <thead>
+              <tr>
+                <th scope="col">Task</th>
+                <th scope="col" style="width: 30%;">Progress</th>
+                <th scope="col" class="text-end">Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              {tasks.map(task => (
+                <tr>
+                  <td>
+                    <div class="fw-medium">{task.name}</div>
+                    <div class="fs-xs fg-3">{task.owner}</div>
+                  </td>
+                  <td>
+                    <div
+                      class:list={["progress progress-xs", `theme-${task.theme}`]}
+                      role="progressbar"
+                      aria-label={`${task.name}: ${task.percent}%`}
+                      aria-valuenow={task.percent}
+                      aria-valuemin="0"
+                      aria-valuemax="100"
+                    >
+                      <div class="progress-bar" style={`width: ${task.percent}%`}></div>
                     </div>
-                  </div>
-                  <!-- /.card-header -->
-                  <div class="card-body p-0">
-                    <table class="table">
-                      <thead>
-                        <tr>
-                          <th style="width: 10px">#</th>
-                          <th>Task</th>
-                          <th>Progress</th>
-                          <th style="width: 40px">Label</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        <tr class="align-middle">
-                          <td>1.</td>
-                          <td>Update software</td>
-                          <td>
-                            <div class="progress progress-xs">
-                              <div
-                                class="progress-bar progress-bar-danger"
-                                style="width: 55%"
-                              >
-                              </div>
-                            </div>
-                          </td>
-                          <td><span class="badge text-bg-danger">55%</span></td>
-                        </tr>
-                        <tr class="align-middle">
-                          <td>2.</td>
-                          <td>Clean database</td>
-                          <td>
-                            <div class="progress progress-xs">
-                              <div
-                                class="progress-bar text-bg-warning"
-                                style="width: 70%"
-                              >
-                              </div>
-                            </div>
-                          </td>
-                          <td>
-                            <span class="badge text-bg-warning">70%</span>
-                          </td>
-                        </tr>
-                        <tr class="align-middle">
-                          <td>3.</td>
-                          <td>Cron job running</td>
-                          <td>
-                            <div
-                              class="progress progress-xs progress-striped active"
-                            >
-                              <div
-                                class="progress-bar text-bg-primary"
-                                style="width: 30%"
-                              >
-                              </div>
-                            </div>
-                          </td>
-                          <td>
-                            <span class="badge text-bg-primary">30%</span>
-                          </td>
-                        </tr>
-                        <tr class="align-middle">
-                          <td>4.</td>
-                          <td>Fix and squish bugs</td>
-                          <td>
-                            <div
-                              class="progress progress-xs progress-striped active"
-                            >
-                              <div
-                                class="progress-bar text-bg-success"
-                                style="width: 90%"
-                              >
-                              </div>
-                            </div>
-                          </td>
-                          <td>
-                            <span class="badge text-bg-success">90%</span>
-                          </td>
-                        </tr>
-                      </tbody>
-                    </table>
-                  </div>
-                  <!-- /.card-body -->
-                </div>
-                <!-- /.card -->
-
-                <div class="card mb-4">
-                  <div class="card-header">
-                    <h3 class="card-title">Striped Full Width Table</h3>
-                  </div>
-                  <!-- /.card-header -->
-                  <div class="card-body p-0">
-                    <table class="table table-striped">
-                      <thead>
-                        <tr>
-                          <th style="width: 10px">#</th>
-                          <th>Task</th>
-                          <th>Progress</th>
-                          <th style="width: 40px">Label</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        <tr class="align-middle">
-                          <td>1.</td>
-                          <td>Update software</td>
-                          <td>
-                            <div class="progress progress-xs">
-                              <div
-                                class="progress-bar progress-bar-danger"
-                                style="width: 55%"
-                              >
-                              </div>
-                            </div>
-                          </td>
-                          <td><span class="badge text-bg-danger">55%</span></td>
-                        </tr>
-                        <tr class="align-middle">
-                          <td>2.</td>
-                          <td>Clean database</td>
-                          <td>
-                            <div class="progress progress-xs">
-                              <div
-                                class="progress-bar text-bg-warning"
-                                style="width: 70%"
-                              >
-                              </div>
-                            </div>
-                          </td>
-                          <td>
-                            <span class="badge text-bg-warning">70%</span>
-                          </td>
-                        </tr>
-                        <tr class="align-middle">
-                          <td>3.</td>
-                          <td>Cron job running</td>
-                          <td>
-                            <div
-                              class="progress progress-xs progress-striped active"
-                            >
-                              <div
-                                class="progress-bar text-bg-primary"
-                                style="width: 30%"
-                              >
-                              </div>
-                            </div>
-                          </td>
-                          <td>
-                            <span class="badge text-bg-primary">30%</span>
-                          </td>
-                        </tr>
-                        <tr class="align-middle">
-                          <td>4.</td>
-                          <td>Fix and squish bugs</td>
-                          <td>
-                            <div
-                              class="progress progress-xs progress-striped active"
-                            >
-                              <div
-                                class="progress-bar text-bg-success"
-                                style="width: 90%"
-                              >
-                              </div>
-                            </div>
-                          </td>
-                          <td>
-                            <span class="badge text-bg-success">90%</span>
-                          </td>
-                        </tr>
-                      </tbody>
-                    </table>
-                  </div>
-                  <!-- /.card-body -->
-                </div>
-                <!-- /.card -->
-              </div>
-              <!-- /.col -->
-            </div>
-            <!--end::Row-->
-          </div>
-          <!--end::Container-->
+                  </td>
+                  <td class="text-end">
+                    <span class:list={["badge badge-subtle", `theme-${task.theme}`]}>{task.status}</span>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
-        <!--end::App Content-->
-      </main>
-      <!--end::App Main-->
-      <Footer />
+        <div class="card-footer d-flex flex-wrap align-items-center justify-content-between gap-3">
+          <span class="fs-sm fg-3">4 of 23 tasks</span>
+          <nav aria-label="Task pages">
+            <ul class="pagination pagination-sm mb-0">
+              <li class="page-item"><a class="page-link" href="#" aria-label="Previous page"><i class="bi bi-chevron-left" aria-hidden="true"></i></a></li>
+              <li class="page-item"><a class="page-link active" href="#" aria-current="page">1</a></li>
+              <li class="page-item"><a class="page-link" href="#">2</a></li>
+              <li class="page-item"><a class="page-link" href="#">3</a></li>
+              <li class="page-item"><a class="page-link" href="#" aria-label="Next page"><i class="bi bi-chevron-right" aria-hidden="true"></i></a></li>
+            </ul>
+          </nav>
+        </div>
+      </div>
+      <!--end::Default-->
     </div>
-    <!--end::App Wrapper-->
-    <!--begin::Script-->
-    <Scripts path={path} />
-    <!--end::Script-->
-  </body><!--end::Body-->
-</html>
+    <!--end::Col-->
+    <!--begin::Col-->
+    <div class="col-12 xl:col-6">
+      <!--begin::Striped-->
+      <div class="card card-fill">
+        <div class="card-header">
+          <h2 class="card-title">Striped rows that light up under the pointer</h2>
+        </div>
+        <div class="table-responsive">
+          <table class="table table-striped table-hover align-middle">
+            <thead>
+              <tr>
+                <th scope="col">#</th>
+                <th scope="col">Task</th>
+                <th scope="col">Owner</th>
+                <th scope="col" class="text-end">Done</th>
+              </tr>
+            </thead>
+            <tbody>
+              {tasks.map(task => (
+                <tr>
+                  <td>{task.id}</td>
+                  <td>{task.name}</td>
+                  <td>{task.owner}</td>
+                  <td class="text-end">{task.percent}%</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <div class="card-footer fs-sm fg-3">
+          <code>.table.table-striped.table-hover</code>
+        </div>
+      </div>
+      <!--end::Striped-->
+    </div>
+    <!--end::Col-->
+    <!--begin::Col-->
+    <div class="col-12 xl:col-6">
+      <!--begin::Bordered-->
+      <div class="card card-fill">
+        <div class="card-header">
+          <h2 class="card-title">Bordered and small</h2>
+        </div>
+        <div class="card-body">
+          <p class="fs-sm fg-3">
+            Inside <code>.card-body</code> a table keeps its own edges.
+            <code>.table-bordered</code> rules every cell and
+            <code>.table-sm</code> halves the padding.
+          </p>
+          <div class="table-responsive">
+            <table class="table table-bordered table-sm mb-0">
+              <thead>
+                <tr>
+                  <th scope="col">#</th>
+                  <th scope="col">Task</th>
+                  <th scope="col">Owner</th>
+                  <th scope="col" class="text-end">Done</th>
+                </tr>
+              </thead>
+              <tbody>
+                {tasks.map(task => (
+                  <tr>
+                    <td>{task.id}</td>
+                    <td>{task.name}</td>
+                    <td>{task.owner}</td>
+                    <td class="text-end">{task.percent}%</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <!--end::Bordered-->
+    </div>
+    <!--end::Col-->
+    <!--begin::Col-->
+    <div class="col-12 xl:col-6">
+      <!--begin::Row colours-->
+      <div class="card card-fill">
+        <div class="card-header">
+          <h2 class="card-title">Row colours</h2>
+        </div>
+        <div class="table-responsive">
+          <table class="table align-middle">
+            <thead>
+              <tr>
+                <th scope="col">Class on the row</th>
+                <th scope="col">Use it for</th>
+              </tr>
+            </thead>
+            <tbody>
+              {states.map(state => (
+                <tr class={state.theme ? `theme-${state.theme}` : undefined}>
+                  <th scope="row">
+                    {state.theme ? <code>.theme-{state.theme}</code> : state.label}
+                  </th>
+                  <td>{state.note}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <div class="card-footer fs-sm fg-3">
+          A theme class works on the table, a row or a single cell. Colour
+          alone does not reach everyone: say the state in the text too.
+        </div>
+      </div>
+      <!--end::Row colours-->
+    </div>
+    <!--end::Col-->
+    <!--begin::Col-->
+    <div class="col-12">
+      <!--begin::Fixed head-->
+      <div class="card card-fill">
+        <div class="card-header">
+          <h2 class="card-title">A head that stays in view</h2>
+        </div>
+        <div class="table-responsive" style="max-height: 17rem;" tabindex="0" role="region" aria-label="Releases">
+          <table class="table table-head-fixed">
+            <thead>
+              <tr>
+                <th scope="col">Version</th>
+                <th scope="col">Released</th>
+                <th scope="col">Bootstrap</th>
+                <th scope="col">Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              {releases.map(release => (
+                <tr>
+                  <td class="text-nowrap">{release.version}</td>
+                  <td class="text-nowrap">{release.date}</td>
+                  <td>{release.bootstrap}</td>
+                  <td>{release.note}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <div class="card-footer fs-sm fg-3">
+          <code>.table-head-fixed</code> in a <code>.table-responsive</code>
+          with a height. Scroll the table.
+        </div>
+      </div>
+      <!--end::Fixed head-->
+    </div>
+    <!--end::Col-->
+    <!--begin::Col-->
+    <div class="col-12">
+      <!--begin::Stacked-->
+      <div class="card card-fill">
+        <div class="card-header">
+          <h2 class="card-title">Rows that stack in a narrow space</h2>
+        </div>
+        <div class="table-responsive">
+          <table class="table md:table-stacked">
+            <thead>
+              <tr>
+                <th scope="col">Task</th>
+                <th scope="col">Owner</th>
+                <th scope="col">Done</th>
+                <th scope="col">Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              {tasks.map(task => (
+                <tr>
+                  <td data-cell="Task">{task.name}</td>
+                  <td data-cell="Owner">{task.owner}</td>
+                  <td data-cell="Done">{task.percent}%</td>
+                  <td data-cell="Status">{task.status}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <div class="card-footer fs-sm fg-3">
+          <code>.md:table-stacked</code> turns each row into a block when its
+          container is narrower than <code>md</code>. The labels come from
+          <code>data-cell</code>. Narrow the window to see it.
+        </div>
+      </div>
+      <!--end::Stacked-->
+    </div>
+    <!--end::Col-->
+  </div>
+  <!--end::Row-->
+</Page>
