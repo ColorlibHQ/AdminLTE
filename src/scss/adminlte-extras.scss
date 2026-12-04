@@ -1,0 +1,30 @@
+/*!
+ *   AdminLTE v5.0.0-alpha.1 - Bootstrap extras
+ *   Author: Colorlib
+ *   Website: AdminLTE.io <https://adminlte.io>
+ *   License: Open source - MIT <https://opensource.org/licenses/MIT>
+ */
+
+// The five parts of Bootstrap 6 that `adminlte.css` leaves out: carousel,
+// stepper, date picker, one-time-code input and password strength meter.
+// Load this sheet as well when a page uses one of them:
+//
+//   <link rel="stylesheet" href="css/adminlte.css" />
+//   <link rel="stylesheet" href="css/adminlte-extras.css" />
+//
+// The order of the two does not matter. Bootstrap's styles live in cascade
+// layers, and this sheet states the order of those layers too, so it holds
+// whichever one the browser reads first.
+//
+// In a Sass build, skip this file and `@use` only the parts you need, after
+// AdminLTE:
+//
+//   @use "admin-lte/src/scss/adminlte";
+//   @use "bootstrap/scss/carousel";
+
+@use "layers";
+@use "bootstrap/scss/forms/strength";
+@use "bootstrap/scss/forms/otp-input";
+@use "bootstrap/scss/forms/datepicker";
+@use "bootstrap/scss/carousel";
+@use "bootstrap/scss/stepper";

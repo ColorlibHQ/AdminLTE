@@ -7,21 +7,22 @@
 // it open to an override from the application's own
 // `@use "admin-lte/src/scss/adminlte" with (...)`.
 //
+// The parts are forwarded one by one, in Bootstrap's own order, and not
+// through `bootstrap/scss/bootstrap`. That is so five of them can be left out:
+// carousel, stepper, date picker, one-time-code input and password strength
+// meter. A dashboard seldom needs them, and together they are a tenth of
+// Bootstrap's CSS. They are in `adminlte-extras.scss`; a Sass build can also
+// `@use` any of them straight from Bootstrap.
+//
 
-@forward "bootstrap/scss/bootstrap" with (
-  $root-tokens: (
-    --body-font-family: "'Source Sans 3 Variable', 'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', 'Noto Sans', 'Liberation Sans', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'",
-    // Bootstrap's light-mode link is its primary base, 3.6:1 on white.
-    --link-color: light-dark(var(--blue-600), var(--blue-400)),
-  ) !default,
-  // Cards are the page's main surface: a plain header on the card's own
-  // background, divided from the body by a hairline, with the same inline
-  // padding as the body so titles and content share a left edge.
-  $card-tokens: (
-    --card-cap-bg: transparent,
-    --card-cap-padding-x: var(--spacer-6),
-    --card-cap-padding-y: var(--spacer-4),
-  ) !default,
+@forward "bootstrap/scss/banner";
+
+// Configuration variables and maps. Emits no CSS.
+@forward "bootstrap/scss/config";
+
+@forward "bootstrap/scss/colors";
+
+@forward "bootstrap/scss/theme" with (
   // Theme colours
   //
   // Bootstrap 6.0.0-alpha.2 sets white text on its 500 steps and uses the 600
@@ -94,3 +95,70 @@
     ),
   ) !default
 );
+
+// Global tokens and the cascade layer order.
+@forward "bootstrap/scss/root" with (
+  $root-tokens: (
+    --body-font-family: "'Source Sans 3 Variable', 'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', 'Noto Sans', 'Liberation Sans', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'",
+    // Bootstrap's light-mode link is its primary base, 3.6:1 on white.
+    --link-color: light-dark(var(--blue-600), var(--blue-400)),
+  ) !default
+);
+
+@forward "bootstrap/scss/content";
+@forward "bootstrap/scss/layout";
+
+// Forms. Left out: strength, otp-input, datepicker.
+@forward "bootstrap/scss/forms/labels";
+@forward "bootstrap/scss/forms/form-text";
+@forward "bootstrap/scss/forms/form-control";
+@forward "bootstrap/scss/forms/check";
+@forward "bootstrap/scss/forms/radio";
+@forward "bootstrap/scss/forms/switch";
+@forward "bootstrap/scss/forms/form-range";
+@forward "bootstrap/scss/forms/floating-labels";
+@forward "bootstrap/scss/forms/input-group";
+@forward "bootstrap/scss/forms/form-adorn";
+@forward "bootstrap/scss/forms/combobox-control";
+@forward "bootstrap/scss/forms/combobox";
+@forward "bootstrap/scss/forms/form-field";
+@forward "bootstrap/scss/forms/validation";
+
+@forward "bootstrap/scss/buttons";
+
+// Components. Left out: carousel, stepper. (Chip stays: a combobox that
+// takes several values shows each one as a chip.)
+@forward "bootstrap/scss/accordion";
+@forward "bootstrap/scss/alert";
+@forward "bootstrap/scss/avatar";
+@forward "bootstrap/scss/badge";
+@forward "bootstrap/scss/breadcrumb";
+@forward "bootstrap/scss/chip";
+@forward "bootstrap/scss/card" with (
+  // Cards are the page's main surface: a plain header on the card's own
+  // background, divided from the body by a hairline, with the same inline
+  // padding as the body so titles and content share a left edge.
+  $card-tokens: (
+    --card-cap-bg: transparent,
+    --card-cap-padding-x: var(--spacer-6),
+    --card-cap-padding-y: var(--spacer-4),
+  ) !default
+);
+@forward "bootstrap/scss/dialog";
+@forward "bootstrap/scss/menu";
+@forward "bootstrap/scss/list-group";
+@forward "bootstrap/scss/nav";
+@forward "bootstrap/scss/nav-overflow";
+@forward "bootstrap/scss/navbar";
+@forward "bootstrap/scss/drawer";
+@forward "bootstrap/scss/pagination";
+@forward "bootstrap/scss/placeholder";
+@forward "bootstrap/scss/popover";
+@forward "bootstrap/scss/progress";
+@forward "bootstrap/scss/spinner";
+@forward "bootstrap/scss/toasts";
+@forward "bootstrap/scss/tooltip";
+@forward "bootstrap/scss/transitions";
+
+@forward "bootstrap/scss/helpers";
+@forward "bootstrap/scss/utilities/api";

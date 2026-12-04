@@ -1,0 +1,10 @@
+//
+// Bootstrap 6's cascade layers, in order.
+//
+// Bootstrap declares this order in its root module. A stylesheet that is built
+// without that module, and may be read by the browser before the one that has
+// it, states the order again here: a layer that is first seen out of place
+// stays out of place.
+//
+
+@layer colors, config, root, reboot, layout, content, forms, components, custom, helpers, utilities;

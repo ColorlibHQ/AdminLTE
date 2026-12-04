@@ -48,7 +48,7 @@
     "dev": "npm-run-all --parallel watch docs-serve",
     "build": "npm-run-all clean compile",
     "css": "npm-run-all css-compile css-prefix css-minify",
-    "css-compile": "sass --style expanded --load-path=\"node_modules\" --source-map --embed-sources --no-error-css --quiet-deps src/scss/adminlte.scss:dist/css/adminlte.css",
+    "css-compile": "sass --style expanded --load-path=\"node_modules\" --source-map --embed-sources --no-error-css --quiet-deps src/scss/adminlte.scss:dist/css/adminlte.css src/scss/adminlte-extras.scss:dist/css/adminlte-extras.css",
     "css-lint": "stylelint \"src/scss/**/*.scss\" --cache --cache-location .cache/.stylelintcache --report-needless-disables",
     "css-minify": "node src/config/css-minify.mjs",
     "css-prefix": "postcss --config src/config/postcss.config.mjs --replace \"dist/css/*.css\" \"!dist/css/*.min.css\"",
