@@ -1,5 +1,14 @@
 # [AdminLTE — Bootstrap 5 Admin Dashboard](https://adminlte.io)
 
+> [!IMPORTANT]
+> **This is the `v5-dev` branch: AdminLTE 5.0.0-alpha.1, built on Bootstrap 6.0.0-alpha.2.**
+> It is a preview, not for production: class names and markup can still change, and
+> part of the demo has not been converted yet. Try it with `npm install admin-lte@next`
+> and read [the changelog](CHANGELOG.md) for what is different. The stable release is
+> AdminLTE 4 on Bootstrap 5, on the [`master`](https://github.com/ColorlibHQ/AdminLTE/tree/master)
+> branch, and it is maintained for as long as Bootstrap 5 is. The rest of this page
+> still describes AdminLTE 4.
+
 [![npm version](https://img.shields.io/npm/v/admin-lte/latest.svg)](https://www.npmjs.com/package/admin-lte)
 [![Packagist](https://img.shields.io/packagist/v/almasaeed2010/adminlte.svg)](https://packagist.org/packages/almasaeed2010/adminlte)
 [![cdn version](https://data.jsdelivr.com/v1/package/npm/admin-lte/badge)](https://www.jsdelivr.com/package/npm/admin-lte)

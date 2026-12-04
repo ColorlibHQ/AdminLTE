@@ -5,6 +5,38 @@ All notable changes to AdminLTE will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [5.0.0-alpha.1] - Unreleased
+
+> The first preview of AdminLTE 5, built on Bootstrap 6.0.0-alpha.2. It is an alpha on top of an alpha: class names, tokens and markup can still change before 5.0.0, and it is not meant for production. Install it with `npm install admin-lte@next`. AdminLTE 4 stays on Bootstrap 5 and keeps getting fixes for as long as Bootstrap 5 does; the entries under "Unreleased" below belong to that line.
+
+### Changed
+
+- **Bootstrap 6.** AdminLTE 5 needs exactly `bootstrap@6.0.0-alpha.2` (a peer dependency, pinned, because Bootstrap's alphas change markup between releases). Every component and page is written for Bootstrap 6 markup: `btn-solid` / `btn-outline` with a theme class, `.check` / `.radio` / `.switch` / `.form-field` forms, `<dialog class="dialog">`, `<dialog class="drawer">`, `<details class="accordion-item">`, `.menu` in place of dropdowns.
+- **Colour is a theme class.** `theme-primary`, `theme-secondary`, `theme-success`, `theme-danger`, `theme-warning`, `theme-info`, `theme-accent` and `theme-inverse` go on the component: `.small-box.theme-success`, `.info-box.theme-info`, `.card.theme-primary`, `.ribbon.theme-danger`, `.timeline-icon.theme-warning`, `.callout.theme-info`. The per-colour AdminLTE classes of 4.x (`card-primary`, `text-bg-*` on boxes, `bg-*` ribbons and timeline markers, `toast-*`) are gone.
+- **Quieter defaults.** A small box or an info box is a bordered card whose only colour is its icon. Add `.small-box-solid` or `.info-box-solid` for the filled tile of earlier versions. A card's coloured header comes from Bootstrap (`.card.theme-*`, `.card-subtle.theme-*`); `.card-outline.theme-*` keeps the accent line.
+- **Responsive classes use Bootstrap 6's prefix.** `lg:sidebar-expand` replaces `sidebar-expand-lg` on `<body>`. The 4.x spelling is still accepted.
+- **One stylesheet for both directions.** AdminLTE and Bootstrap 6 are written with logical properties, so `adminlte.css` serves left-to-right and right-to-left pages: set `dir="rtl"` on `<html>`. The `*.rtl.css` files are no longer built.
+- **Sass modules.** The source uses `@use` and `@forward`. Configure it with `@use "admin-lte/src/scss/adminlte" with (…)`; every component keeps its values in a token map (`$lte-card-tokens`, `$lte-sidebar-tokens`, …) that is written to `--lte-*` custom properties. The styles sit in Bootstrap's cascade layers, so plain un-layered CSS of your own overrides them without `!important`.
+- **JavaScript is an ES module only.** `dist/js/adminlte.js` is loaded with `<script type="module">` or imported from a bundler. There is no UMD build, no `adminlte` global and no `adminlte.esm.js`. Bootstrap 6's JavaScript is ES-module-only too.
+- **Skip links are offered only for targets that exist.** A page without navigation, such as a sign-in page, no longer gets a "Skip to navigation" link that goes nowhere, and a link points at the id its target already has.
+- **The header's icon-only links work with any icon set.** They were recognised by Bootstrap Icons' `.bi` class; an icon is now any `<i>` or `<svg>`.
+
+### Added
+
+- **`adminlte-extras.css`**, an opt-in second stylesheet with the Bootstrap 6 components most dashboards never load: password strength, one-time-code input, datepicker, carousel and stepper. Load it after `adminlte.css`. Leaving them out keeps `adminlte.min.css` under 60 kB gzipped with all of Bootstrap's other components and all of AdminLTE's.
+- **Callouts** take a title (`.callout-title`).
+- **Demo pages for what Bootstrap 6 adds:** combobox with chips, range with a value bubble, drawer, avatars, chips, rows that stack in a narrow container, theme classes on table rows.
+- **Layout pages that explain themselves.** Each layout page lists the classes on `<body>` that make it and what each one does.
+
+### Removed
+
+- The optional colour sheets (`adminlte-colors.css`, `adminlte-colors-v3.css`), `data-lte-primary`, the Select2 theme (`adminlte-select2.css`) and `adminlte-docs.css`. The colour sheets and the Select2 theme are planned to return in a later alpha.
+- `nav-indent`, `nav-compact`, the dropdown colour variants and the per-colour toast classes. Bootstrap 6's `.toast.theme-*` covers the last.
+
+### Not in this alpha yet
+
+- 35 of the 4.x demo and documentation pages have not been converted and are not in the build: the two alternative dashboards, the mailbox, the page examples (profile, invoice, calendar, kanban, chat and others), the charts, data tables, the advanced form pages, the theme generator and seven documentation pages. The sidebar lists only the pages that exist.
+
 ## [Unreleased]
 
 ### Fixed
