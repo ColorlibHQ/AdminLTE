@@ -48,5 +48,9 @@ jobs:
           # since the previous tag. Replaces the discontinued
           # endaft/action-changelog action.
           generate_release_notes: true
+          # A tag with a hyphen (5.0.0-alpha.1, 5.0.0-rc.1) is a pre-release.
+          # Without this GitHub would show it as the repository's latest
+          # release, ahead of the current stable version.
+          prerelease: ${{ contains(github.ref_name, '-') }}
           files: |
             admin-lte-${{env.RELEASE_VERSION}}.zip
