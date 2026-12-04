@@ -40,8 +40,9 @@ $lte-timeline-tokens: defaults(
     --lte-timeline-rail-color: var(--border-color),
     --lte-timeline-icon-size: 2rem,
     --lte-timeline-icon-font-size: .875rem,
-    --lte-timeline-icon-color: var(--theme-fg, var(--fg-2)),
-    --lte-timeline-icon-bg: var(--theme-bg-subtle, var(--bg-3)),
+    // A marker without a theme class
+    --lte-timeline-icon-color: var(--fg-2),
+    --lte-timeline-icon-bg: var(--bg-3),
     --lte-timeline-item-padding-x: var(--spacer-5),
     --lte-timeline-item-padding-y: var(--spacer-4),
     --lte-timeline-item-bg: var(--bg-body),
@@ -93,8 +94,10 @@ $lte-timeline-tokens: defaults(
     height: var(--lte-timeline-icon-size);
     font-size: var(--lte-timeline-icon-font-size);
     line-height: 1;
-    color: var(--lte-timeline-icon-color);
-    background-color: var(--lte-timeline-icon-bg);
+    // The theme class is on the marker, below the element that holds the
+    // tokens, so its colours are read here and not through a token.
+    color: var(--theme-fg, var(--lte-timeline-icon-color));
+    background-color: var(--theme-bg-subtle, var(--lte-timeline-icon-bg));
     box-shadow: 0 0 0 .25rem var(--lte-timeline-surface);
     @include border-radius(50%);
   }

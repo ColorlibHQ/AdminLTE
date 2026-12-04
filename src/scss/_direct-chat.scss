@@ -2,10 +2,11 @@
 // Component: Direct chat
 //
 // A conversation inside a card: messages in bubbles, the other person's at the
-// start and yours (`.end`) at the end, in the theme colour. A contacts pane
+// start and yours (`.end`) at the end, in the primary colour. A contacts pane
 // slides over the messages when DirectChat adds `.direct-chat-contacts-open`.
+// For bubbles in another colour, put a theme class on `.direct-chat-messages`.
 //
-//   <div class="card direct-chat theme-primary">
+//   <div class="card direct-chat">
 //     <div class="card-header"> … </div>
 //     <div class="card-body">
 //       <div class="direct-chat-messages">
@@ -48,8 +49,9 @@ $lte-direct-chat-tokens: defaults(
     --lte-direct-chat-bubble-max-width: 80%,
     --lte-direct-chat-bubble-color: var(--fg-body),
     --lte-direct-chat-bubble-bg: var(--bg-2),
-    --lte-direct-chat-own-color: var(--theme-contrast, var(--primary-contrast)),
-    --lte-direct-chat-own-bg: var(--theme-bg, var(--primary-bg)),
+    // Your own messages, when no theme class is set
+    --lte-direct-chat-own-color: var(--primary-contrast),
+    --lte-direct-chat-own-bg: var(--primary-bg),
     --lte-direct-chat-meta-color: var(--fg-3),
     --lte-direct-chat-contacts-bg: var(--bg-body),
   ),
@@ -140,8 +142,10 @@ $lte-direct-chat-tokens: defaults(
 
     .end > & {
       justify-self: end;
-      color: var(--lte-direct-chat-own-color);
-      background-color: var(--lte-direct-chat-own-bg);
+      // Read here, not through a token: the theme class sits below the card
+      // that holds the tokens.
+      color: var(--theme-contrast, var(--lte-direct-chat-own-color));
+      background-color: var(--theme-bg, var(--lte-direct-chat-own-bg));
       @include border-top-start-radius(var(--lte-direct-chat-bubble-radius));
       @include border-top-end-radius(var(--radius-2));
 

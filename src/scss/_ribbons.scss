@@ -31,8 +31,9 @@ $lte-ribbon-tokens: defaults(
     --lte-ribbon-font-size: var(--font-size-xs),
     --lte-ribbon-font-weight: var(--font-weight-semibold),
     --lte-ribbon-padding-y: var(--spacer-1),
-    --lte-ribbon-color: var(--theme-contrast, var(--fg-body)),
-    --lte-ribbon-bg: var(--theme-bg, var(--bg-3)),
+    // A band without a theme class
+    --lte-ribbon-color: var(--fg-body),
+    --lte-ribbon-bg: var(--bg-3),
     --lte-ribbon-box-shadow: var(--box-shadow-sm),
   ),
   $lte-ribbon-tokens
@@ -77,12 +78,14 @@ $lte-ribbon-tokens: defaults(
     font-size: var(--lte-ribbon-font-size);
     font-weight: var(--lte-ribbon-font-weight);
     line-height: 1.2;
-    color: var(--lte-ribbon-color);
+    // The theme class is on the band, below the wrapper that holds the
+    // tokens, so its colours are read here and not through a token.
+    color: var(--theme-contrast, var(--lte-ribbon-color));
     text-align: center;
     text-transform: uppercase;
     letter-spacing: .02em;
     white-space: nowrap;
-    background-color: var(--lte-ribbon-bg);
+    background-color: var(--theme-bg, var(--lte-ribbon-bg));
     box-shadow: var(--lte-ribbon-box-shadow);
     rotate: 45deg;
     translate: 50% -50%;

@@ -18,8 +18,9 @@ $lte-widget-tokens: defaults(
     --lte-user-block-gap: var(--spacer-4),
     --lte-widget-user-header-height: 7.5rem,
     --lte-widget-user-header-padding: var(--spacer-5),
-    --lte-widget-user-header-color: var(--theme-contrast, var(--fg-body)),
-    --lte-widget-user-header-bg: var(--theme-bg, var(--bg-2)),
+    // A banner without a theme class
+    --lte-widget-user-header-color: var(--fg-body),
+    --lte-widget-user-header-bg: var(--bg-2),
     --lte-widget-user-image-size: 5.5rem,
   ),
   $lte-widget-tokens
@@ -152,8 +153,10 @@ $lte-widget-tokens: defaults(
 
   .widget-user-header {
     padding: var(--lte-widget-user-header-padding);
-    color: var(--lte-widget-user-header-color);
-    background-color: var(--lte-widget-user-header-bg);
+    // The theme class is on the banner, below the card that holds the
+    // tokens, so its colours are read here and not through a token.
+    color: var(--theme-contrast, var(--lte-widget-user-header-color));
+    background-color: var(--theme-bg, var(--lte-widget-user-header-bg));
     background-position: center;
     background-size: cover;
     @include border-top-radius(var(--card-inner-border-radius));
@@ -170,7 +173,6 @@ $lte-widget-tokens: defaults(
   .widget-user-desc {
     margin: 0;
     font-size: var(--font-size-sm);
-    opacity: .85;
   }
 
   .widget-user {
