@@ -310,13 +310,14 @@ export class AccessibilityManager {
           if (node.nodeType === Node.ELEMENT_NODE) {
             const element = node as Element
             
-            // Check for error messages
-            if (element.matches('.alert-danger, .invalid-feedback, .error')) {
+            // Check for error messages. A Bootstrap 6 alert takes its colour
+            // from a theme class.
+            if (element.matches('.alert.theme-danger, .invalid-feedback, .error')) {
               this.announce(element.textContent || 'Error occurred', 'assertive')
             }
             
             // Check for success messages
-            if (element.matches('.alert-success, .success')) {
+            if (element.matches('.alert.theme-success, .success')) {
               this.announce(element.textContent || 'Success', 'polite')
             }
           }
@@ -415,9 +416,15 @@ export class AccessibilityManager {
     })
   }
 
+  // The element Bootstrap 6 wraps around a control, if there is one. A
+  // message goes after the wrapper, never inside it.
+  private findFieldWrapper(input: HTMLInputElement): Element | null {
+    return input.closest('.input-group, .form-adorn, .form-floating, .switch, .combobox-control, .form-range')
+  }
+
   // A message the page already provides for this field: a Bootstrap
-  // `.invalid-feedback` / `.invalid-tooltip` beside it (or beside its
-  // `.input-group` / `.form-check`), or one it points to via aria-describedby.
+  // `.invalid-feedback` / `.invalid-tooltip` beside it, beside its wrapper or
+  // anywhere in its `.form-field`, or one it points to via aria-describedby.
   private findOwnFeedback(input: HTMLInputElement, generatedId: string): HTMLElement | null {
     const isFeedback = (element: Element | null): element is HTMLElement =>
       element instanceof HTMLElement &&
@@ -432,7 +439,7 @@ export class AccessibilityManager {
       }
     }
 
-    const containers = [input.parentElement, input.closest('.input-group, .form-check')?.parentElement]
+    const containers = [input.parentElement, this.findFieldWrapper(input)?.parentElement]
     for (const container of containers) {
       const children = container ? Array.from(container.children) : []
       const feedback = children.find(child => isFeedback(child))
@@ -441,7 +448,9 @@ export class AccessibilityManager {
       }
     }
 
-    return null
+    const inField = input.closest('.form-field')?.querySelector('.invalid-feedback, .invalid-tooltip') ?? null
+
+    return isFeedback(inField) ? inField : null
   }
 
   private clearFormError(input: HTMLInputElement): void {
@@ -504,11 +513,13 @@ export class AccessibilityManager {
       errorElement.className = 'invalid-feedback'
       errorElement.setAttribute('role', 'alert')
 
-      // Always append the error element as the last child of the parent.
-      // This prevents breaking layouts where inputs use Bootstrap's
-      // `.input-group-text` decorators, ensuring the error stays below
-      // the entire input group.
-      input.parentNode?.append(errorElement)
+      // Append the message as the last child of the parent, or of the
+      // wrapper's parent when the control has one. Bootstrap 6 shows a
+      // message that follows the control or its wrapper, and a message
+      // inside an input group, a switch or an adorned control would break
+      // its layout.
+      const host = this.findFieldWrapper(input)?.parentNode ?? input.parentNode
+      host?.append(errorElement)
     }
     
     errorElement.textContent = input.validationMessage

@@ -135,11 +135,13 @@
     }
 
     // The shell is navigation, not content, so it stays off the page. Bring
-    // one part back with Bootstrap's `.print:d-block` or `.print:d-flex`, or
-    // the whole shell with `data-lte-print="app"` on <html> or <body>.
+    // the whole shell back with `data-lte-print="app"` on <html> or <body>,
+    // or one part with a `display` of your own inside `@media print`
+    // (Bootstrap 6.0.0-alpha.2 generates no print utilities).
     //
     // No `!important` here, and no `display` forced anywhere else in this
-    // block: utilities sit in a later cascade layer and have to keep winning.
+    // block: a page's own rules and utilities come later in the cascade and
+    // have to keep winning.
     html:not([data-lte-print~="app"]) body:not([data-lte-print~="app"]) :is(.app-header, .app-sidebar, .app-footer) {
       display: none;
     }

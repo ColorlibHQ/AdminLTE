@@ -174,6 +174,39 @@ describe('accessibility form errors', () => {
     expect(document.querySelectorAll('.invalid-feedback')).toHaveLength(1)
   })
 
+  it('finds the page message of a switch in its .form-field', async () => {
+    document.body.innerHTML = `
+      <main><div class="form-field">
+        <div class="switch"><input type="checkbox" id="terms" role="switch" required></div>
+        <label for="terms">Accept the terms</label>
+        <div class="invalid-feedback">Accept the terms to continue.</div>
+      </div></main>
+    `
+    await buildManager()
+    const input = document.querySelector('#terms') as HTMLInputElement
+    setValid(input, false)
+    input.dispatchEvent(new Event('invalid'))
+
+    expect(document.querySelectorAll('.invalid-feedback')).toHaveLength(1)
+    expect(input.classList.contains('is-invalid')).toBe(true)
+  })
+
+  it('puts a generated message after the wrapper of the control, not inside it', async () => {
+    document.body.innerHTML = `
+      <main><div class="form-field">
+        <label class="form-control form-adorn"><input id="pin" class="form-ghost" required></label>
+      </div></main>
+    `
+    await buildManager()
+    const input = document.querySelector('#pin') as HTMLInputElement
+    setValid(input, false)
+    input.dispatchEvent(new Event('invalid'))
+
+    const message = document.querySelector('#pin-error') as HTMLElement
+    expect(message.parentElement?.classList.contains('form-field')).toBe(true)
+    expect(message.previousElementSibling?.classList.contains('form-adorn')).toBe(true)
+  })
+
   it('still generates a message when the page has none, and clears it once valid', async () => {
     document.body.innerHTML = '<main><div><input id="name" aria-describedby="name-help" required><div id="name-help">Help</div></div></main>'
     await buildManager()
@@ -214,6 +247,56 @@ describe('accessibility form errors', () => {
 
     expect(document.querySelector('#skip-error')).toBeNull()
     expect(input.classList.contains('is-invalid')).toBe(false)
+  })
+})
+
+/**
+ * Messages added to the page: a Bootstrap 6 alert has no `alert-danger` or
+ * `alert-success` class, only a theme class.
+ */
+const addAlert = async (theme: string, text: string) => {
+  document.body.innerHTML = '<main id="main"></main>'
+  const accessibility = await import('../../src/ts/accessibility')
+  const manager = accessibility.initAccessibility({
+    announcements: true,
+    skipLinks: false,
+    focusManagement: false,
+    keyboardNavigation: false,
+    reducedMotion: false
+  })
+  const announce = vi.spyOn(manager, 'announce')
+  const alert = document.createElement('div')
+  alert.className = `alert theme-${theme}`
+  alert.textContent = text
+  document.querySelector('main')?.append(alert)
+  // The observer reports in a microtask.
+  await Promise.resolve()
+
+  return announce
+}
+
+describe('accessibility announcements', () => {
+  beforeEach(() => {
+    vi.resetModules()
+    document.body.replaceChildren()
+  })
+
+  it('announces a Bootstrap 6 danger alert at once', async () => {
+    const announce = await addAlert('danger', 'The payment failed.')
+
+    expect(announce).toHaveBeenCalledWith('The payment failed.', 'assertive')
+  })
+
+  it('announces a Bootstrap 6 success alert politely', async () => {
+    const announce = await addAlert('success', 'Saved.')
+
+    expect(announce).toHaveBeenCalledWith('Saved.', 'polite')
+  })
+
+  it('does not announce an alert of another colour', async () => {
+    const announce = await addAlert('info', 'A new version is out.')
+
+    expect(announce).not.toHaveBeenCalled()
   })
 })
 
