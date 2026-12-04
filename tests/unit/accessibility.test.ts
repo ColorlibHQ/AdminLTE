@@ -95,6 +95,33 @@ describe('accessibility skip targets', () => {
     expect(document.querySelector('main')?.id).toBe('main')
     expect(document.querySelector('main')?.getAttribute('tabindex')).toBe('-1')
   })
+
+  it('offers no link to navigation on a page that has none', async () => {
+    document.body.innerHTML = '<main><form></form></main>'
+
+    await buildManager()
+
+    const links = [...document.querySelectorAll('.skip-link')].map(link => link.getAttribute('href'))
+    expect(links).toEqual(['#main'])
+  })
+
+  it('links to the id a target already has', async () => {
+    document.body.innerHTML = '<nav id="topbar"></nav><main id="content"></main>'
+
+    await buildManager()
+
+    const links = [...document.querySelectorAll('.skip-link')].map(link => link.getAttribute('href'))
+    expect(links).toEqual(['#content', '#topbar'])
+    expect(document.querySelector('#main')).toBeNull()
+  })
+
+  it('adds no skip links when the page has neither target', async () => {
+    document.body.innerHTML = '<div>Plain page</div>'
+
+    await buildManager()
+
+    expect(document.querySelector('.skip-links')).toBeNull()
+  })
 })
 
 /**

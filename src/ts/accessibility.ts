@@ -84,36 +84,49 @@ export class AccessibilityManager {
 
   // WCAG 2.4.1: Bypass Blocks
   private addSkipLinks(): void {
+    // Targets first: a link is offered only for a target the page has. A
+    // sign-in page has no navigation, and "Skip to navigation" there would
+    // be a link that goes nowhere.
+    const targets = this.ensureSkipTargets()
+
     // Same Turbo snapshot concern as createLiveRegion: skip links restored
     // with a cached <body> must not be injected a second time.
     if (document.querySelector('.skip-links')) {
-      this.ensureSkipTargets()
       return
     }
 
+    const labels: Array<[string, string]> = [
+      ['main', 'Skip to main content'],
+      ['navigation', 'Skip to navigation']
+    ]
+
     const skipLinksContainer = document.createElement('div')
     skipLinksContainer.className = 'skip-links'
-    
-    const skipToMain = document.createElement('a')
-    skipToMain.href = '#main'
-    skipToMain.className = 'skip-link'
-    skipToMain.textContent = 'Skip to main content'
-    
-    const skipToNav = document.createElement('a')
-    skipToNav.href = '#navigation'
-    skipToNav.className = 'skip-link'
-    skipToNav.textContent = 'Skip to navigation'
 
-    skipLinksContainer.append(skipToMain)
-    skipLinksContainer.append(skipToNav)
-    
+    for (const [name, label] of labels) {
+      const targetId = targets.get(name)
+
+      if (!targetId) {
+        continue
+      }
+
+      const skipLink = document.createElement('a')
+      skipLink.href = `#${targetId}`
+      skipLink.className = 'skip-link'
+      skipLink.textContent = label
+      skipLinksContainer.append(skipLink)
+    }
+
+    if (skipLinksContainer.childElementCount === 0) {
+      return
+    }
+
     document.body.insertBefore(skipLinksContainer, document.body.firstChild)
-
-    // Ensure targets exist and are focusable
-    this.ensureSkipTargets()
   }
 
-  private ensureSkipTargets(): void {
+  // Finds the element each skip link goes to, makes it focusable, and returns
+  // the id to link to. A target that already has an id of its own keeps it.
+  private ensureSkipTargets(): Map<string, string> {
     // An element the page already gave the id to always wins. This used to be
     // one querySelector over `#navigation, nav, [role="navigation"]`, but a
     // selector list returns the first match in *document order* rather than
@@ -125,6 +138,7 @@ export class AccessibilityManager {
       ['main', 'main, [role="main"]'],
       ['navigation', 'nav, [role="navigation"]']
     ]
+    const found = new Map<string, string>()
 
     for (const [id, fallbackSelector] of targets) {
       const target = document.getElementById(id) ?? document.querySelector(fallbackSelector)
@@ -140,7 +154,11 @@ export class AccessibilityManager {
       if (!target.hasAttribute('tabindex')) {
         target.setAttribute('tabindex', '-1')
       }
+
+      found.set(id, target.id)
     }
+
+    return found
   }
 
   // WCAG 2.4.3: Focus Order & 2.4.7: Focus Visible
