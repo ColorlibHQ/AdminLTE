@@ -2,11 +2,13 @@
 // Callouts
 //
 
+// The neutral defaults use Bootstrap's adaptive tokens, which match gray-100 /
+// gray-300 in light mode and follow data-bs-theme="dark".
 .callout {
   padding: 1.25rem;
   color: var(--#{$lte-prefix}callout-color, inherit);
-  background-color: var(--#{$lte-prefix}callout-bg, var(--bs-gray-100));
-  border-left: .25rem solid var(--#{$lte-prefix}callout-border, var(--bs-gray-300));
+  background-color: var(--#{$lte-prefix}callout-bg, var(--#{$prefix}tertiary-bg));
+  border-left: .25rem solid var(--#{$lte-prefix}callout-border, var(--#{$prefix}border-color));
 
   // Tint plain links and inline code to the variant's emphasis color so they
   // stay readable on the subtle background (falls back to the defaults in an
