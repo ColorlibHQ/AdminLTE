@@ -3,7 +3,7 @@ import { convertPathToHtml } from "../../../utils/index.js"
 import { currentPage, demoNav } from "../../../utils/nav.js"
 import NavTree from "./_nav-tree.astro"
 
-const { path } = Astro.props
+const { path, logoSwitch = false } = Astro.props
 const htmlPath = convertPathToHtml(path);
 
 // Smart path resolution: calculate relative path based on directory depth
@@ -18,18 +18,35 @@ const deploymentPath = depth === 0 ? './' : '../'.repeat(depth);
   <!--begin::Sidebar Brand-->
   <div class="sidebar-brand">
     <!--begin::Brand Link-->
-    <a href={htmlPath + "/index.html"} class="brand-link">
-      <!--begin::Brand Image-->
-      <img
-        src={deploymentPath + "assets/img/AdminLTELogo.png"}
-        alt="AdminLTE Logo"
-        class="brand-image"
-      />
-      <!--end::Brand Image-->
-      <!--begin::Brand Text-->
-      <span class="brand-text">AdminLTE 5</span>
-      <!--end::Brand Text-->
-    </a>
+    {logoSwitch ?
+      <a href={htmlPath + "/index.html"} class="brand-link">
+        <!--begin::Brand Image, icon rail-->
+        <img
+          src={deploymentPath + "assets/img/AdminLTELogo.png"}
+          alt="AdminLTE"
+          class="brand-image logo-xs"
+        />
+        <!--end::Brand Image, icon rail-->
+        <!--begin::Brand Image, open sidebar-->
+        <img
+          src={deploymentPath + "assets/img/AdminLTEFullLogo.png"}
+          alt="AdminLTE"
+          class="brand-image logo-xl"
+        />
+        <!--end::Brand Image, open sidebar-->
+      </a> :
+      <a href={htmlPath + "/index.html"} class="brand-link">
+        <!--begin::Brand Image-->
+        <img
+          src={deploymentPath + "assets/img/AdminLTELogo.png"}
+          alt="AdminLTE Logo"
+          class="brand-image"
+        />
+        <!--end::Brand Image-->
+        <!--begin::Brand Text-->
+        <span class="brand-text">AdminLTE 5</span>
+        <!--end::Brand Text-->
+      </a>}
     <!--end::Brand Link-->
   </div>
   <!--end::Sidebar Brand-->

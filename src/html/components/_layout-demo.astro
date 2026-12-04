@@ -1,0 +1,72 @@
+---
+// What every layout page shows: the classes on <body> that make the layout,
+// what each one does, and enough content under it to scroll the page.
+const { classes = [], filler = 9 } = Astro.props
+
+const about: Record<string, string> = {
+  "lg:sidebar-expand": "From the lg breakpoint up, the sidebar is part of the page. Below it, the sidebar is an overlay that the button in the header opens.",
+  "layout-fixed": "The sidebar stays in view, as tall as the window, while the page scrolls. Its menu scrolls on its own.",
+  "fixed-header": "The header stays at the top of the window.",
+  "fixed-footer": "The footer stays at the bottom of the window.",
+  "sidebar-mini": "A collapsed sidebar narrows to a rail of icons instead of leaving the page.",
+  "sidebar-collapse": "The sidebar starts collapsed. The button in the header adds and removes this class.",
+  "sidebar-without-hover": "The icon rail stays a rail while the pointer is over it."
+}
+
+// The widths of the lines in a placeholder card, as percentages.
+const lines = [45, 92, 84, 68]
+---
+
+<!--begin::Layout notes-->
+<div class="card mb-7">
+  <div class="card-header">
+    <h2 class="card-title">How this layout is made</h2>
+  </div>
+  <div class="card-body">
+    <slot />
+  </div>
+  {classes.length > 0 && (
+    <div class="table-responsive border-top">
+      <table class="table align-middle">
+        <thead>
+          <tr>
+            <th scope="col">Class on <code>&lt;body&gt;</code></th>
+            <th scope="col">What it does</th>
+          </tr>
+        </thead>
+        <tbody>
+          {classes.map((name: string) => (
+            <tr>
+              <td class="text-nowrap"><code>{name}</code></td>
+              <td>{about[name]}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  )}
+</div>
+<!--end::Layout notes-->
+
+<!--begin::Content to scroll-->
+<h2 class="fs-md fw-semibold mb-2">Content to scroll</h2>
+<p class="fs-sm fg-3 mb-4">
+  Placeholder cards, so the page is longer than the window.
+</p>
+<div class="row g-5" aria-hidden="true">
+  {Array.from({ length: filler }, () => (
+    <div class="col-12 md:col-6 xl:col-4">
+      <div class="card">
+        <div class="card-body">
+          {lines.map((width, index) => (
+            <span
+              class:list={["placeholder d-block rounded-3", index === 0 ? "mb-5" : "mb-3"]}
+              style={`width: ${width}%`}
+            ></span>
+          ))}
+        </div>
+      </div>
+    </div>
+  ))}
+</div>
+<!--end::Content to scroll-->

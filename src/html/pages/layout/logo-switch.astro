@@ -1,221 +1,31 @@
 ---
-import Head from "@components/_head.astro"
-import Footer from "@components/dashboard/_footer.astro"
-import Topbar from "@components/dashboard/_topbar.astro"
-import Scripts from "@components/_scripts.astro"
-import { convertPathToHtml } from "../../../utils/index.js"
+import LayoutDemo from "@components/_layout-demo.astro"
+import Page from "@components/_page.astro"
 
-const title = "AdminLTE 4 | Sidebar Mini"
-const path = "../../../dist"
-const htmlPath = convertPathToHtml(path);
+const classes = ["layout-fixed", "fixed-header", "lg:sidebar-expand", "sidebar-mini", "sidebar-collapse"]
 
-// Smart path resolution: calculate relative path based on directory depth
-const pathname = Astro.url.pathname;
-const pathSegments = pathname.split('/').filter(segment => segment !== '');
-const depth = pathSegments.length > 0 ? pathSegments.length - 1 : 0;
-const deploymentPath = depth === 0 ? './' : '../'.repeat(depth);
+const markup = `<a href="index.html" class="brand-link">
+  <img src="assets/img/logo-mark.png" alt="AdminLTE" class="brand-image logo-xs" />
+  <img src="assets/img/logo-full.png" alt="AdminLTE" class="brand-image logo-xl" />
+</a>`
 ---
 
-<!DOCTYPE html>
-<html lang="en">
-  <!--begin::Head-->
-  <head>
-    <Head title={title} path={path} />
-  </head>
-  <!--end::Head-->
-  <!--begin::Body-->
-  <body class="layout-fixed sidebar-expand-lg sidebar-mini bg-body-tertiary">
-    <!--begin::App Wrapper-->
-    <div class="app-wrapper">
-      <Topbar path={path} />
-      <!--begin::Sidebar-->
-      <aside class="app-sidebar bg-body-secondary shadow" data-bs-theme="dark">
-        <!--begin::Sidebar Brand-->
-        <div class="sidebar-brand">
-          <!--begin::Brand Link-->
-          <a href={htmlPath + "/index.html"} class="brand-link logo-switch">
-            <!--begin::Brand Image Small-->
-            <img
-              src={deploymentPath + "assets/img/AdminLTELogo.png"}
-              alt="AdminLTE Logo Small"
-              class="brand-image-xl logo-xs opacity-75 shadow"
-            />
-            <!--end::Brand Image Small-->
-            <!--begin::Brand Image Large-->
-            <img
-              src={deploymentPath + "assets/img/AdminLTEFullLogo.png"}
-              alt="AdminLTE Logo Large"
-              class="brand-image-xs logo-xl opacity-75"
-            />
-            <!--end::Brand Image Large-->
-          </a>
-          <!--end::Brand Link-->
-        </div>
-        <!-- Sidebar -->
-        <!--begin::Sidebar Wrapper-->
-        <div class="sidebar-wrapper">
-          <nav class="mt-2" aria-label="Main navigation">
-            <!--begin::Sidebar Menu-->
-            <ul
-              class="nav sidebar-menu flex-column"
-              data-lte-toggle="treeview"
-              data-accordion="false"
-            >
-              <li class="nav-header">MULTI LEVEL EXAMPLE</li>
-              <li class="nav-item">
-                <a href="#" class="nav-link">
-                  <i class="nav-icon bi bi-circle-fill"></i>
-                  <p>Level 1</p>
-                </a>
-              </li>
-              <li class="nav-item">
-                <a href="#" class="nav-link">
-                  <i class="nav-icon bi bi-circle-fill"></i>
-                  <p>
-                    Level 1
-                    <i class="nav-arrow bi bi-chevron-right"></i>
-                  </p>
-                </a>
-                <ul class="nav nav-treeview">
-                  <li class="nav-item">
-                    <a href="#" class="nav-link">
-                      <i class="nav-icon bi bi-circle"></i>
-                      <p>Level 2</p>
-                    </a>
-                  </li>
-                  <li class="nav-item">
-                    <a href="#" class="nav-link">
-                      <i class="nav-icon bi bi-circle"></i>
-                      <p>
-                        Level 2
-                        <i class="nav-arrow bi bi-chevron-right"></i>
-                      </p>
-                    </a>
-                    <ul class="nav nav-treeview">
-                      <li class="nav-item">
-                        <a href="#" class="nav-link">
-                          <i class="nav-icon bi bi-record-circle-fill"></i>
-                          <p>Level 3</p>
-                        </a>
-                      </li>
-                      <li class="nav-item">
-                        <a href="#" class="nav-link">
-                          <i class="nav-icon bi bi-record-circle-fill"></i>
-                          <p>Level 3</p>
-                        </a>
-                      </li>
-                      <li class="nav-item">
-                        <a href="#" class="nav-link">
-                          <i class="nav-icon bi bi-record-circle-fill"></i>
-                          <p>Level 3</p>
-                        </a>
-                      </li>
-                    </ul>
-                  </li>
-                  <li class="nav-item">
-                    <a href="#" class="nav-link">
-                      <i class="nav-icon bi bi-circle"></i>
-                      <p>Level 2</p>
-                    </a>
-                  </li>
-                </ul>
-              </li>
-              <li class="nav-item">
-                <a href="#" class="nav-link">
-                  <i class="nav-icon bi bi-circle-fill"></i>
-                  <p>Level 1</p>
-                </a>
-              </li>
-            </ul>
-            <!--end::Sidebar Menu-->
-          </nav>
-        </div>
-        <!--end::Sidebar Wrapper-->
-      </aside>
-      <!--end::Sidebar-->
-      <!--begin::App Main-->
-      <main class="app-main">
-        <!--begin::App Content Header-->
-        <div class="app-content-header">
-          <!--begin::Container-->
-          <div class="container-fluid">
-            <!--begin::Row-->
-            <div class="row">
-              <div class="col-sm-6">
-                <h1 class="mb-0 fs-3">Logo Switch</h1>
-              </div>
-              <div class="col-sm-6">
-                <nav aria-label="breadcrumb">
-                  <ol class="breadcrumb float-sm-end">
-                    <li class="breadcrumb-item"><a href="#">Home</a></li>
-                    <li class="breadcrumb-item active" aria-current="page">
-                      Logo Switch
-                    </li>
-                  </ol>
-                </nav>
-              </div>
-            </div>
-            <!--end::Row-->
-          </div>
-          <!--end::Container-->
-        </div>
-        <!--end::App Content Header-->
-        <!--begin::App Content-->
-        <div class="app-content">
-          <!--begin::Container-->
-          <div class="container-fluid">
-            <!--begin::Row-->
-            <div class="row">
-              <div class="col-12">
-                <!-- Default box -->
-                <div class="card">
-                  <div class="card-header">
-                    <h3 class="card-title">Title</h3>
-
-                    <div class="card-tools">
-                      <button
-                        type="button"
-                        class="btn btn-tool"
-                        data-lte-toggle="card-collapse"
-                        aria-label="Collapse card"
-                        title="Collapse"
-                      >
-                        <i data-lte-icon="expand" class="bi bi-plus-lg"></i>
-                        <i data-lte-icon="collapse" class="bi bi-dash-lg"></i>
-                      </button>
-                      <button
-                        type="button"
-                        class="btn btn-tool"
-                        data-lte-toggle="card-remove"
-                        aria-label="Remove card"
-                        title="Remove"
-                      >
-                        <i class="bi bi-x-lg"></i>
-                      </button>
-                    </div>
-                  </div>
-                  <div class="card-body">
-                    Start creating your amazing application!
-                  </div>
-                  <!-- /.card-body -->
-                  <div class="card-footer">Footer</div>
-                  <!-- /.card-footer-->
-                </div>
-                <!-- /.card -->
-              </div>
-            </div>
-            <!--begin::Row-->
-          </div>
-          <!--end::Container-->
-        </div>
-        <!--end::App Content-->
-      </main>
-      <!--end::App Main-->
-      <Footer />
-    </div>
-    <!--end::App Wrapper-->
-    <!--begin::Script-->
-    <Scripts path={path} />
-    <!--end::Script-->
-  </body><!--end::Body-->
-</html>
+<Page
+  title="Sidebar Mini + Logo Switch"
+  crumbs={["Home", "Layout Options"]}
+  bodyClass={classes.join(" ")}
+  logoSwitch
+>
+  <LayoutDemo classes={classes}>
+    <p>
+      The brand holds two images. The icon rail shows the mark; the open
+      sidebar shows the full logo. Move the pointer over the rail, or press
+      the sidebar button in the header, to see them change places.
+    </p>
+    <p>
+      Give the small image <code>.logo-xs</code> and the wide one
+      <code>.logo-xl</code>, both inside <code>.brand-link</code>:
+    </p>
+    <pre class="mb-0"><code>{markup}</code></pre>
+  </LayoutDemo>
+</Page>

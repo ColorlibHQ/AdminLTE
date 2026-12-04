@@ -1,148 +1,47 @@
 ---
-import Head from "@components/_head.astro"
-import Footer from "@components/dashboard/_footer.astro"
-import Topbar from "@components/dashboard/_topbar.astro"
-import Sidenav from "@components/dashboard/_sidenav.astro"
-import Scripts from "@components/_scripts.astro"
+import LayoutDemo from "@components/_layout-demo.astro"
+import Page from "@components/_page.astro"
 
-const title = "AdminLTE 4 | Layout Custom Area"
-const path = "../../../dist"
-const mainPage = "layout"
-const page = "layout-custom-area";
+const classes = ["layout-fixed", "fixed-header", "lg:sidebar-expand"]
 ---
 
-<!DOCTYPE html>
-<html lang="en">
-<!--begin::Head-->
-<head>
-  <Head title={title} path={path}/>
-</head>
-<!--end::Head-->
-<!--begin::Body-->
-<body class="layout-fixed sidebar-expand-lg bg-body-tertiary">
-<!--begin::App Wrapper-->
-<div class="app-wrapper">
-  <Topbar path={path}/>
-  <Sidenav path={path} mainPage={mainPage} page={page}/>
-
-    <!--begin::App Main-->
-    <main class="app-main">
-      <!--begin::App Content Top Area-->
-      <div class="app-content-top-area">
-        <!--begin::Container-->
-        <div class="container-fluid">
-          <div class="row">
-            <div class="col-md-6">
-              <div>App Content Top Area</div>
-            </div>
-
-            <div class="col-md-6 text-end">
-              <button type="submit" class="btn btn-primary" name="save" value="create">Create Admin</button>
-            </div>
-          </div>
-        </div>
-        <!--end::Container-->
+<Page title="Layout + Custom Area" crumbs={["Home", "Layout Options"]} bodyClass={classes.join(" ")}>
+  <!--begin::App Content Top Area-->
+  <div class="app-content-top-area" slot="top">
+    <!--begin::Container-->
+    <div class="container-fluid">
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-4">
+        <span>
+          <code>.app-content-top-area</code>: a notice, filters, or the actions for the whole page
+        </span>
+        <button type="button" class="btn-solid theme-primary btn-sm">Create admin</button>
       </div>
-      <!--end::App Content Bottom Area-->
-      <!--begin::App Content Header-->
-      <div class="app-content-header">
-        <!--begin::Container-->
-        <div class="container-fluid">
-          <!--begin::Row-->
-          <div class="row">
-            <div class="col-sm-8">
-              <h1 class="mb-0 fs-3"> Layout Custom Area </h1>
-            </div>
-            <div class="col-sm-4">
-              <nav aria-label="breadcrumb">
-                <ol class="breadcrumb float-sm-end">
-                  <li class="breadcrumb-item"><a href="#">Home</a></li>
-                  <li class="breadcrumb-item active" aria-current="page">
-                    Fixed Layout
-                  </li>
-                </ol>
-              </nav>
-            </div>
-          </div>
-          <!--end::Row-->
-        </div>
-        <!--end::Container-->
-      </div>
-      <!--end::App Content Header-->
-      <!--begin::App Content-->
-      <div class="app-content">
-        <!--begin::Container-->
-        <div class="container-fluid">
-          <!--begin::Row-->
-          <div class="row">
-            <div class="col-12">
-              <!-- Default box -->
-              <div class="card">
-                <div class="card-header">
-                  <h3 class="card-title">Title</h3>
+    </div>
+    <!--end::Container-->
+  </div>
+  <!--end::App Content Top Area-->
 
-                  <div class="card-tools">
-                    <button
-                      type="button"
-                      class="btn btn-tool"
-                      data-lte-toggle="card-collapse"
-                      aria-label="Collapse card"
-                      title="Collapse"
-                    >
-                      <i data-lte-icon="expand" class="bi bi-plus-lg"></i>
-                      <i data-lte-icon="collapse" class="bi bi-dash-lg"></i>
-                    </button>
-                    <button
-                      type="button"
-                      class="btn btn-tool"
-                      data-lte-toggle="card-remove"
-                      aria-label="Remove card"
-                      title="Remove"
-                    >
-                      <i class="bi bi-x-lg"></i>
-                    </button>
-                  </div>
-                </div>
-                <div class="card-body">
-                  Start creating your amazing application!
-                </div>
-                <!-- /.card-body -->
-                <div class="card-footer">Footer</div>
-                <!-- /.card-footer-->
-              </div>
-              <!-- /.card -->
-            </div>
-          </div>
-          <!--end::Row-->
-        </div>
-        <!--end::Container-->
-      </div>
-      <!--end::App Content-->
+  <LayoutDemo classes={classes} filler={6}>
+    <p class="mb-0">
+      Two optional bands run the full width of the main area: one above the
+      page header and one under the content, against the footer. They are
+      direct children of <code>.app-main</code>, placed before
+      <code>.app-content-header</code> and after <code>.app-content</code>.
+    </p>
+  </LayoutDemo>
 
-      <!--begin::App Content Bottom Area-->
-      <div class="app-content-bottom-area">
-         <!--begin::Container-->
-         <div class="container-fluid">
-           <div class="row">
-             <div class="col-md-6">
-               <div>App Content Bottom Area</div>
-             </div>
-
-             <div class="col-md-6 text-end">
-               <button type="submit" class="btn btn-secondary" name="save" value="create">Refresh</button>
-             </div>
-           </div>
-         </div>
-        <!--end::Container-->
+  <!--begin::App Content Bottom Area-->
+  <div class="app-content-bottom-area" slot="bottom">
+    <!--begin::Container-->
+    <div class="container-fluid">
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-4">
+        <span>
+          <code>.app-content-bottom-area</code>: a summary, or the buttons that save a long form
+        </span>
+        <button type="button" class="btn-outline theme-secondary btn-sm">Refresh</button>
       </div>
-      <!--end::App Content Bottom Area-->
-    </main>
-    <!--end::App Main-->
-    <Footer/>
-</div>
-<!--end::App Wrapper-->
-<!--begin::Script-->
-<Scripts path={path}/>
-<!--end::Script-->
-</body><!--end::Body-->
-</html>
+    </div>
+    <!--end::Container-->
+  </div>
+  <!--end::App Content Bottom Area-->
+</Page>

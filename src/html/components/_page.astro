@@ -4,7 +4,9 @@
 // if it needs them, these slots:
 //
 //   actions   buttons at the end of the page header
+//   top       a full-width area above the page header (.app-content-top-area)
 //   lead      full-width content between the page header and the content
+//   bottom    a full-width area under the content (.app-content-bottom-area)
 //   head      extra tags for <head>
 //   scripts   scripts after AdminLTE's own
 //
@@ -24,7 +26,10 @@ const {
   crumbs = ["Home"],
   bodyClass = "layout-fixed fixed-header lg:sidebar-expand",
   lang = "en",
-  dir
+  dir,
+  // Two logos in the sidebar brand: the mark on the icon rail, the full logo
+  // when the sidebar is open.
+  logoSwitch = false
 } = Astro.props
 
 // "widgets/small-box" is one folder deep, so its assets are one level up.
@@ -47,9 +52,10 @@ const mainPage = page.startsWith("docs/") ? "docs" : undefined
     <!--begin::App Wrapper-->
     <div class="app-wrapper">
       <Topbar path={path} />
-      <Sidenav path={path} mainPage={mainPage} />
+      <Sidenav path={path} mainPage={mainPage} logoSwitch={logoSwitch} />
       <!--begin::App Main-->
       <main class="app-main">
+        <slot name="top" />
         <!--begin::App Content Header-->
         <div class="app-content-header">
           <!--begin::Container-->
@@ -89,6 +95,7 @@ const mainPage = page.startsWith("docs/") ? "docs" : undefined
           <!--end::Container-->
         </div>
         <!--end::App Content-->
+        <slot name="bottom" />
       </main>
       <!--end::App Main-->
       <Footer />
