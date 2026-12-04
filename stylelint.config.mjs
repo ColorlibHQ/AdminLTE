@@ -100,7 +100,10 @@ export default {
           border: 'none',
           outline: 'none'
         },
-        'function-disallowed-list': ['calc', 'lighten', 'darken'],
+        // Bootstrap 6 token maps are Sass maps keyed by custom property names,
+        // which this rule reads as declarations that forgot their `var()`.
+        'custom-property-no-missing-var-function': null,
+        'function-disallowed-list': ['lighten', 'darken'],
         'keyframes-name-pattern': null,
         'property-disallowed-list': [
           'border-radius',

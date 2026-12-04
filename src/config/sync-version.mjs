@@ -9,10 +9,6 @@ import pkg from '../../package.json' with { type: 'json' }
 // but the SCSS/TS source banners are literals, so they are synced here instead.
 const banners = [
   'src/scss/adminlte.scss',
-  'src/scss/adminlte-docs.scss',
-  'src/scss/adminlte-select2.scss',
-  'src/scss/adminlte-colors.scss',
-  'src/scss/adminlte-colors-v3.scss',
   'src/ts/adminlte.ts'
 ]
 

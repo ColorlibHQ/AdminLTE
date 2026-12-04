@@ -1,45 +1,82 @@
-.app-main {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  grid-area: #{$lte-prefix}app-main;
-  max-width: 100vw;
-  padding-bottom: $lte-app-main-padding-bottom;
-  @include transition($lte-transition-speed $lte-transition-fn);
+//
+// Core: App main
+//
+// The scrolling column: an optional page header, the content, and optional
+// full-width areas above and below it.
+//
 
+@use "bootstrap/scss/config" as *;
+@use "bootstrap/scss/mixins/tokens" as *;
+
+$lte-main-tokens: () !default;
+
+// stylelint-disable-next-line scss/dollar-variable-default
+$lte-main-tokens: defaults(
+  (
+    --lte-content-header-padding-y: var(--spacer-5),
+    --lte-content-title-font-size: var(--font-size-xl),
+    --lte-content-title-font-weight: var(--font-weight-semibold),
+    --lte-content-area-bg: var(--bg-body),
+    --lte-content-area-color: var(--fg-2),
+    --lte-content-area-border-color: var(--border-color),
+    --lte-content-area-padding-y: var(--spacer-5),
+  ),
+  $lte-main-tokens
+);
+
+@layer components {
+  .app-main {
+    @include tokens($lte-main-tokens);
+
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    grid-area: lte-app-main;
+    max-width: 100vw;
+    padding-block-end: var(--lte-content-padding-y);
+  }
+
+  // Page title, description, breadcrumb and page-level actions.
   .app-content-header {
-    padding: 1rem $lte-content-padding-x;
+    padding: var(--lte-content-header-padding-y) var(--lte-content-padding-x);
+  }
 
-    .breadcrumb {
-      padding: 0;
-      margin-bottom: 0;
-      line-height: 2.5rem;
+  // A breadcrumb above the title: smaller, and pulled back by its first
+  // link's padding so its text starts on the title's left edge.
+  .app-content-header .breadcrumb {
+    --breadcrumb-font-size: var(--font-size-sm);
+    --breadcrumb-link-padding-x: var(--spacer-3);
 
-      a {
-        // Bootstrap's default link blue is only 4.26:1 against the
-        // body-secondary background the demo uses behind the content header;
-        // the hover shade clears WCAG AA's 4.5:1 in both color modes.
-        color: var(--#{$prefix}link-hover-color);
-        text-decoration: none;
-      }
-    }
+    margin-block-end: var(--spacer-1);
+    margin-inline-start: calc(-1 * var(--breadcrumb-link-padding-x));
+  }
+
+  .app-content-title {
+    margin: 0;
+    font-size: var(--lte-content-title-font-size);
+    font-weight: var(--lte-content-title-font-weight);
+    line-height: 1.25;
+    letter-spacing: -.01em;
+  }
+
+  .app-content {
+    padding: 0 var(--lte-content-padding-x);
   }
 
   .app-content-top-area,
   .app-content-bottom-area {
-    color: $lte-app-content-bottom-area-color;
-    background-color: $lte-app-content-bottom-area-bg;
+    padding: var(--lte-content-area-padding-y) var(--lte-content-padding-x);
+    color: var(--lte-content-area-color);
+    background-color: var(--lte-content-area-bg);
   }
 
   .app-content-top-area {
-    padding: $lte-app-content-top-area-padding-y $lte-app-content-top-area-padding-x;
-    border-bottom: $lte-app-content-top-area-top-border;
+    border-block-end: var(--border-width) solid var(--lte-content-area-border-color);
   }
 
+  // Sits flush against the footer: cancel the padding under the content.
   .app-content-bottom-area {
-    padding: $lte-app-content-bottom-area-padding-y $lte-app-content-bottom-area-padding-x;
-    margin-top: auto;
-    margin-bottom: $lte-app-content-bottom-area-margin-bottom;
-    border-top: $lte-app-content-bottom-area-top-border;
+    margin-block: auto calc(-1 * var(--lte-content-padding-y));
+    border-block-start: var(--border-width) solid var(--lte-content-area-border-color);
   }
 }

@@ -8,21 +8,16 @@ const banner = `/*!
  * Licensed under MIT (https://github.com/ColorlibHQ/AdminLTE/blob/master/LICENSE)
  */`
 
+// ES modules only, like Bootstrap 6: load the file with
+// `<script type="module">` or import it from a bundler. There is no UMD build
+// and no `adminlte` global.
 export default {
   input: 'src/ts/adminlte.ts',
-  output: [
-    {
-      file: 'dist/js/adminlte.js',
-      format: 'umd',
-      banner,
-      name: 'adminlte'
-    },
-    {
-      file: 'dist/js/adminlte.esm.js',
-      format: 'esm',
-      banner
-    }
-  ],
+  output: {
+    file: 'dist/js/adminlte.js',
+    format: 'esm',
+    banner
+  },
   plugins: [
     typescript({
       tsconfig: './tsconfig.json',

@@ -53,6 +53,22 @@ describe('ColorMode', () => {
     expect(document.querySelector('[data-lte-theme-icon="light"]')?.classList.contains('d-none')).toBe(true)
   })
 
+  it('marks the current choice in a Bootstrap 6 menu with .selected, not .active', () => {
+    document.body.innerHTML = `
+      <button type="button" class="menu-item" data-bs-theme-value="light" aria-pressed="false">Light</button>
+      <button type="button" class="menu-item selected" data-bs-theme-value="dark" aria-pressed="true">Dark</button>
+    `
+    new ColorMode().setTheme('light')
+
+    const lightToggle = document.querySelector('[data-bs-theme-value="light"]') as HTMLElement
+    const darkToggle = document.querySelector('[data-bs-theme-value="dark"]') as HTMLElement
+
+    expect(lightToggle.classList.contains('selected')).toBe(true)
+    expect(lightToggle.classList.contains('active')).toBe(false)
+    expect(lightToggle.getAttribute('aria-pressed')).toBe('true')
+    expect(darkToggle.classList.contains('selected')).toBe(false)
+  })
+
   it('ignores garbage in localStorage', () => {
     localStorage.setItem('lte-theme', 'purple')
     expect(new ColorMode().getStoredTheme()).toBeNull()

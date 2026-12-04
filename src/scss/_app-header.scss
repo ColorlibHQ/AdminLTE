@@ -1,133 +1,204 @@
-@use "sass:map";
-
 //
-// Core: Main Header
+// Core: App header
+//
+// A Bootstrap `.navbar` placed in the header track of the app grid.
 //
 
-.app-header {
-  z-index: $lte-zindex-app-header;
-  grid-area: #{$lte-prefix}app-header;
-  max-width: 100vw;
-  border-bottom: $lte-app-header-bottom-border;
-  @include transition($lte-transition-speed $lte-transition-fn);
+@use "bootstrap/scss/config" as *;
+@use "bootstrap/scss/layout/breakpoints" as *;
+@use "bootstrap/scss/mixins/border-radius" as *;
+@use "bootstrap/scss/mixins/focus-ring" as *;
+@use "bootstrap/scss/mixins/tokens" as *;
+@use "bootstrap/scss/mixins/transition" as *;
 
-  .nav-link {
-    position: relative;
-    height: $nav-link-height;
+$lte-header-tokens: () !default;
+
+// stylelint-disable-next-line scss/dollar-variable-default
+$lte-header-tokens: defaults(
+  (
+    --lte-header-bg: var(--bg-body),
+    --lte-header-border-color: var(--border-color),
+    --lte-header-padding-x: var(--spacer-3),
+    // The frosted look a sticky header takes on while content scrolls under it
+    --lte-header-sticky-bg: color-mix(in oklch, var(--lte-header-bg) 80%, transparent),
+    --lte-header-sticky-backdrop-filter: blur(8px) saturate(180%),
+  ),
+  $lte-header-tokens
+);
+
+$lte-search-tokens: () !default;
+
+// stylelint-disable-next-line scss/dollar-variable-default
+$lte-search-tokens: defaults(
+  (
+    --lte-search-width: 16rem,
+    --lte-search-focus-width: 20rem,
+    --lte-search-bg: var(--bg-1),
+    --lte-search-hover-bg: var(--bg-2),
+    --lte-search-border-color: var(--border-color),
+    --lte-search-icon-color: var(--fg-3),
+    --lte-search-icon-space: 2.25rem,
+  ),
+  $lte-search-tokens
+);
+
+@layer components {
+  .app-header {
+    @include tokens($lte-header-tokens);
+
+    // Bootstrap's navbar tokens: fill the header track and drop the block
+    // padding, so the nav links centre in a bar of exactly the header height.
+    --navbar-min-height: var(--lte-header-height);
+    --navbar-padding-y: 0;
+    --navbar-padding-x: var(--lte-header-padding-x);
+    --navbar-bg: var(--lte-header-bg);
+
+    z-index: var(--lte-z-header);
+    grid-area: lte-app-header;
+    max-width: 100vw;
+    border-block-end: var(--border-width) solid var(--lte-header-border-color);
+
+    // Links in the header get a hover surface, as toolbar buttons do.
+    .navbar-nav {
+      --nav-link-hover-bg: var(--bg-2);
+    }
+
+    .nav-link.show {
+      background-color: var(--bg-2);
+    }
+
+    // A link that holds nothing but icons (and perhaps a count) is square, so
+    // a row of them reads as a toolbar. Wrap a text label in a <span> to keep
+    // a link out of this.
+    .nav-link:has(> .bi):not(:has(> :not(.bi, .navbar-badge))) {
+      position: relative;
+      min-width: 2.25rem;
+      min-height: 2.25rem;
+      padding-inline: var(--spacer-3);
+    }
+
+    .nav-link > .bi {
+      font-size: 1.125rem;
+      line-height: 1;
+    }
   }
 
-  // On a phone the right-hand item row (messages, notifications, fullscreen,
-  // user menu) is a few pixels wider than the viewport at Bootstrap's default
-  // 1rem link padding, which put a horizontal scrollbar on every page. Halve
-  // the padding below `sm`; from `sm` up nothing changes.
-  @include media-breakpoint-down(sm) {
-    --#{$prefix}navbar-nav-link-padding-x: #{$navbar-nav-link-padding-x * .5};
+  // The account button: an avatar, and from `xl` up the name beside it.
+  .navbar-user {
+    --nav-link-padding-y: .125rem;
+    --nav-link-padding-x: var(--spacer-2);
 
-    // Inside a `.navbar`, Bootstrap places a dropdown menu without Popper
-    // (`data-bs-popper="static"`), aligned to its own toggle. A 280px menu
-    // under an icon in the middle of the header then starts off the left edge
-    // of a phone screen. Position the menus against the header instead, so
-    // each one spans it with a small margin on both sides.
-    .navbar-nav > .dropdown {
-      position: static;
+    font-weight: var(--font-weight-medium);
 
-      > .dropdown-menu[data-bs-popper] {
-        right: .5rem;
-        left: .5rem;
-        width: auto;
-        min-width: 0;
-        max-width: none;
+    // Three classes, to outweigh the icon size the header gives its links.
+    > .bi.navbar-user-caret {
+      font-size: .75rem;
+      color: var(--fg-3);
+    }
+  }
+
+  // A count pinned to the corner of a header icon.
+  .navbar-badge {
+    --badge-padding-x: .3125rem;
+    --badge-padding-y: 0;
+    --badge-font-size: .625rem;
+
+    position: absolute;
+    inset-block-start: .125rem;
+    inset-inline-end: .125rem;
+    min-width: 1rem;
+    min-height: 1rem;
+    pointer-events: none;
+  }
+
+  // Search in the header: a quiet pill, the icon inside it. It widens a little
+  // while it has focus.
+  .navbar-search {
+    @include tokens($lte-search-tokens);
+
+    position: relative;
+    width: var(--lte-search-width);
+    max-width: 100%;
+    @include transition(width var(--lte-transition-duration) var(--lte-transition-timing));
+
+    &:focus-within {
+      width: var(--lte-search-focus-width);
+    }
+
+    .form-control {
+      --control-bg: var(--lte-search-bg);
+      --control-border-color: var(--lte-search-border-color);
+
+      padding-inline-start: var(--lte-search-icon-space);
+      @include border-radius(var(--radius-pill));
+
+      &:hover:not(:focus) {
+        --control-bg: var(--lte-search-hover-bg);
       }
     }
-  }
-}
 
-// Navbar search: a quiet pill with the icon inside; the icon is the submit
-// button. Widens a little while it has focus. Below `xl` the demo shows an
-// icon link to the search page instead (see the Topbar markup).
-.navbar-search {
-  --#{$lte-prefix}search-field-width: #{$lte-search-field-width};
-  --#{$lte-prefix}search-field-focus-width: #{$lte-search-field-focus-width};
-  @include lte-search-field();
+    // The icon is the submit button.
+    .navbar-search-submit {
+      position: absolute;
+      inset-block: 0;
+      inset-inline-start: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: var(--lte-search-icon-space);
+      padding: 0;
+      color: var(--lte-search-icon-color);
+      background: transparent;
+      border: 0;
+      @include border-radius(var(--radius-pill));
 
-  .navbar-search-field {
-    position: relative;
-    width: var(--#{$lte-prefix}search-field-width);
-    max-width: 100%;
-    @include transition(width .2s ease-in-out);
-  }
+      &:hover {
+        color: var(--fg-body);
+      }
 
-  &:focus-within .navbar-search-field {
-    width: var(--#{$lte-prefix}search-field-focus-width);
-  }
-
-  .form-control {
-    padding-left: $lte-search-field-icon-space;
-  }
-
-  .navbar-search-submit {
-    position: absolute;
-    top: 50%;
-    left: $lte-search-field-padding-x;
-    display: flex;
-    align-items: center;
-    padding: 0;
-    line-height: 1;
-    color: var(--#{$lte-prefix}search-field-icon-color);
-    background: transparent;
-    border: 0;
-    transform: translateY(-50%);
-    @include border-radius($border-radius-pill);
-
-    &:hover,
-    &:focus-visible {
-      color: var(--#{$lte-prefix}search-field-color);
+      &:focus-visible {
+        @include focus-ring();
+      }
     }
 
-    &:focus-visible {
-      outline: 2px solid var(--#{$prefix}focus-ring-color);
-      outline-offset: 2px;
+    // A keyboard hint at the far end of the field, e.g. <kbd>/</kbd>.
+    .navbar-search-hint {
+      position: absolute;
+      inset-block-start: 50%;
+      inset-inline-end: var(--spacer-3);
+      font-size: var(--font-size-xs);
+      color: var(--fg-3);
+      pointer-events: none;
+      transform: translateY(-50%);
+    }
+
+    &:focus-within .navbar-search-hint {
+      display: none;
     }
   }
-}
 
-// Navbar badge
-.navbar-badge {
-  position: absolute;
-  top: 9px;
-  right: 5px;
-  padding: 2px 4px;
-  font-size: .6rem;
-  font-weight: 400;
-}
+  .fixed-header {
+    .app-header {
+      position: sticky;
+      inset-block-start: 0;
+      background-color: var(--lte-header-sticky-bg);
+      backdrop-filter: var(--lte-header-sticky-backdrop-filter);
+    }
 
-.fixed-header {
-  .app-header {
-    position: sticky;
-    top: 0;
-    z-index: $lte-zindex-fixed-header;
-  }
-
-  // Fixes #6020: when only `fixed-header` is used (without `layout-fixed`),
-  // the sidebar — including its branding — used to scroll with the page
-  // because nothing made it sticky. Pin the sidebar so the brand and menu
-  // stay visible while the page content scrolls beneath the fixed header.
-  // Only applied on `sidebar-expand-*` breakpoints, since the mobile sidebar
-  // is an off-canvas overlay that handles its own positioning.
-  @each $breakpoint in map.keys($grid-breakpoints) {
-    $next: breakpoint-next($breakpoint, $grid-breakpoints);
-    $infix: breakpoint-infix($next, $grid-breakpoints);
-
-    &.sidebar-expand#{$infix} {
-      @include media-breakpoint-up($next) {
-        .app-sidebar {
-          position: sticky;
-          top: 0;
-          max-height: 100vh;
-
-          .sidebar-wrapper {
-            overflow-x: hidden;
-            overflow-y: auto;
+    // With a fixed header but no `layout-fixed`, pin the sidebar too. Its
+    // brand would otherwise scroll away under the header that stays put
+    // (#6020). Below the breakpoint the sidebar is an overlay and positions
+    // itself.
+    @include loop-breakpoints-down() using ($breakpoint, $next, $prefix) {
+      @if $next {
+        &:is(.#{$prefix}sidebar-expand, .sidebar-expand-#{$next}) {
+          @include media-breakpoint-up($next) {
+            .app-sidebar {
+              position: sticky;
+              inset-block-start: 0;
+              align-self: start;
+              height: 100dvh;
+            }
           }
         }
       }

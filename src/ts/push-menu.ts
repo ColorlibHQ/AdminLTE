@@ -65,7 +65,7 @@ type Config = {
 const Defaults: Config = {
   // Matches the CSS convention (breakpoint-max = breakpoint - .02) so that a
   // window of exactly 992px is classified as desktop by both JS and CSS.
-  sidebarBreakpoint: 991.98,
+  sidebarBreakpoint: 1023.98,
   enablePersistence: false
 }
 

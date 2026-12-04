@@ -5,12 +5,12 @@ import Topbar from "@components/dashboard/_topbar.astro"
 import Sidenav from "@components/dashboard/_sidenav.astro"
 import Scripts from "@components/_scripts.astro"
 
-const title = "AdminLTE 4 | Starter Page"
+const title = "AdminLTE 5 | Starter Page"
 const path = "../../dist"
 const page = "starter";
 ---
 
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <!--begin::Head-->
   <head>
@@ -18,7 +18,7 @@ const page = "starter";
   </head>
   <!--end::Head-->
   <!--begin::Body-->
-  <body class="layout-fixed sidebar-expand-lg bg-body-tertiary">
+  <body class="layout-fixed fixed-header lg:sidebar-expand">
     <!--begin::App Wrapper-->
     <div class="app-wrapper">
       <Topbar path={path} />
@@ -29,23 +29,18 @@ const page = "starter";
         <div class="app-content-header">
           <!--begin::Container-->
           <div class="container-fluid">
-            <!--begin::Row-->
-            <div class="row">
-              <div class="col-sm-6">
-                <h1 class="mb-0 fs-3">Starter Page</h1>
-              </div>
-              <div class="col-sm-6">
-                <nav aria-label="breadcrumb">
-                  <ol class="breadcrumb float-sm-end">
-                    <li class="breadcrumb-item"><a href="#">Home</a></li>
-                    <li class="breadcrumb-item active" aria-current="page">
-                      Starter Page
-                    </li>
-                  </ol>
-                </nav>
-              </div>
-            </div>
-            <!--end::Row-->
+            <nav aria-label="breadcrumb">
+              <ol class="breadcrumb">
+                <li class="breadcrumb-item">
+                  <a class="breadcrumb-link" href="#">Home</a>
+                </li>
+                <li class="breadcrumb-divider"></li>
+                <li class="breadcrumb-item" aria-current="page">
+                  <a class="breadcrumb-link active" href="#">Starter Page</a>
+                </li>
+              </ol>
+            </nav>
+            <h1 class="app-content-title">Starter Page</h1>
           </div>
           <!--end::Container-->
         </div>
@@ -55,30 +50,29 @@ const page = "starter";
           <!--begin::Container-->
           <div class="container-fluid">
             <!--begin::Row-->
-            <div class="row">
+            <div class="row g-5">
               <div class="col-12">
                 <!--begin::Card-->
                 <div class="card">
                   <div class="card-header">
-                    <h3 class="card-title">Starter Card</h3>
-
+                    <h2 class="card-title">Starter Card</h2>
                     <div class="card-tools">
                       <button
                         type="button"
-                        class="btn btn-tool"
+                        class="btn-icon btn-sm btn-tool"
                         data-lte-toggle="card-collapse"
                         aria-label="Collapse card"
                       >
-                        <i data-lte-icon="expand" class="bi bi-plus-lg"></i>
-                        <i data-lte-icon="collapse" class="bi bi-dash-lg"></i>
+                        <i data-lte-icon="collapse" class="bi bi-chevron-up" aria-hidden="true"></i>
+                        <i data-lte-icon="expand" class="bi bi-chevron-down" aria-hidden="true"></i>
                       </button>
                       <button
                         type="button"
-                        class="btn btn-tool"
+                        class="btn-icon btn-sm btn-tool"
                         data-lte-toggle="card-remove"
                         aria-label="Remove card"
                       >
-                        <i class="bi bi-x-lg"></i>
+                        <i class="bi bi-x-lg" aria-hidden="true"></i>
                       </button>
                     </div>
                   </div>

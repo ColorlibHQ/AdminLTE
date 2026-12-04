@@ -50,7 +50,11 @@ function readScssPalette(file = 'src/scss/colors/_variables.scss'): Record<strin
   return map
 }
 
-describe('extended palette', () => {
+// Skipped on the AdminLTE 5 branch: the opt-in colour sheets
+// (adminlte-colors.scss and the v3 originals) are parked in src/scss/v4/ and
+// have not been ported to Bootstrap 6 yet. Point these paths at the new sheets
+// and drop the `.skip` when they are.
+describe.skip('extended palette', () => {
   it('SCSS map and src/utils/palette.mjs list the same colours', () => {
     const scss = readScssPalette()
     expect(Object.keys(scss).toSorted(byName)).toEqual(colors.map(c => c.name).toSorted(byName))

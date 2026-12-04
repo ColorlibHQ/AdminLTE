@@ -1,17 +1,20 @@
 # https://github.com/browserslist/browserslist#readme
-# Updated for ES2022 compatibility
+#
+# AdminLTE 5 follows Bootstrap 6's browser floor exactly: its CSS is built on
+# light-dark(), oklch(), color-mix(), :has(), container queries and the native
+# <dialog> element, and ships no fallbacks below these versions.
+# https://getbootstrap.com/docs/6.0/getting-started/browsers-devices/
 
->= 0.5%
 last 2 major versions
 not dead
-Chrome >= 97
-Firefox >= 104
-Firefox ESR
-iOS >= 15.4
-Safari >= 15.4
-Edge >= 97
-not Explorer <= 11
-not ie 11
-not android 4.4.3
-not ios_saf < 15.4
-not kaios <= 2.5 # fix floating label issues in Firefox (see https://github.com/postcss/autoprefixer/issues/1533)
+
+Chrome >= 138
+Edge >= 138
+Firefox >= 147
+iOS >= 26
+Safari >= 26
+
+not and_uc > 0
+not and_qq > 0
+not kaios > 0
+not op_mini all

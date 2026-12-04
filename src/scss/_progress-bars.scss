@@ -1,68 +1,60 @@
-@use "sass:map";
-
 //
-// Component: Progress Bar
+// Component: Progress bars
+//
+// Bootstrap 6 supplies the bar. AdminLTE adds three thinner sizes and a
+// labelled row, which stacked make a meter list: a name, a figure and a bar
+// per line, the bars aligned so their lengths compare.
 //
 
-//General CSS
-.progress {
-  @include box-shadow(null);
-  @include border-radius($lte-progress-bar-border-radius);
+@use "bootstrap/scss/config" as *;
 
-  // Vertical bars
-  &.vertical {
-    position: relative;
-    display: inline-block;
-    width: 30px;
-    height: 200px;
-    margin-right: 10px;
+@layer components {
+  // A flat track: the inset shadow reads as noise on a thin bar.
+  .progress {
+    --progress-box-shadow: none;
+  }
 
-    > .progress-bar {
-      position: absolute;
-      bottom: 0;
-      width: 100%;
-    }
+  .progress-sm {
+    --progress-height: .625rem;
+  }
 
-    //Sizes
-    &.sm,
-    &.progress-sm {
-      width: 20px;
-    }
+  .progress-xs {
+    --progress-height: .375rem;
+  }
 
-    &.xs,
-    &.progress-xs {
-      width: 10px;
-    }
+  .progress-xxs {
+    --progress-height: .1875rem;
+  }
 
-    &.xxs,
-    &.progress-xxs {
-      width: 3px;
+  // A bar under its label:
+  //
+  //   <div class="progress-group">
+  //     <div class="progress-group-header">
+  //       <span>Direct</span>
+  //       <span class="progress-group-value">$18,350</span>
+  //     </div>
+  //     <div class="progress progress-xs" role="progressbar" …> … </div>
+  //   </div>
+  .progress-group {
+    + .progress-group {
+      margin-block-start: var(--spacer-5);
     }
   }
-}
 
-.progress-group {
-  margin-bottom: map.get($spacers, 2);
-}
+  .progress-group-header {
+    display: flex;
+    gap: var(--spacer-4);
+    align-items: baseline;
+    justify-content: space-between;
+    margin-block-end: var(--spacer-2);
+    font-size: var(--font-size-sm);
+  }
 
-// size variation
-.progress-sm {
-  height: 10px;
-}
-
-.progress-xs {
-  height: 7px;
-}
-
-.progress-xxs {
-  height: 3px;
-}
-
-// Remove margins from progress bars when put in a table
-.table {
-  tr > td {
-    .progress {
-      margin: 0;
-    }
+  // The figure at the end of the header. Anything after it (a share, a unit)
+  // can be set quieter with `.fg-3`.
+  .progress-group-value {
+    font-weight: var(--font-weight-medium);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
   }
 }

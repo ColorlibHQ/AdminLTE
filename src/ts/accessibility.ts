@@ -16,7 +16,6 @@ export interface AccessibilityConfig {
 export class AccessibilityManager {
   private config: AccessibilityConfig
   private liveRegion: HTMLElement | null = null
-  private focusHistory: HTMLElement[] = []
   // Listeners bound to `document` survive Turbo's <body> swap, so they are
   // registered with this signal and torn down before the next re-init.
   private readonly signal: AbortSignal = getLifecycleSignal()
@@ -149,32 +148,36 @@ export class AccessibilityManager {
     // Note: focus must never be wrapped at the document edges — trapping Tab
     // inside the page prevents keyboard users from reaching browser chrome
     // and is itself a WCAG 2.1.2 (No Keyboard Trap) failure. Focus trapping
-    // is only legitimate inside active modal dialogs, which Bootstrap already
-    // handles.
+    // is only legitimate inside an open modal dialog, and the browser does
+    // that itself for the native <dialog> Bootstrap 6 uses.
     document.addEventListener('keydown', (event) => {
       if (event.key === 'Escape') {
         this.handleEscapeKey(event)
       }
     }, { signal: this.signal })
 
-    // Focus management for modals and dropdowns
-    this.initModalFocusManagement()
-    this.initDropdownFocusManagement()
+    // Dialogs need nothing here: a native <dialog> moves focus in when it
+    // opens and back to the trigger when it closes.
+    this.initMenuFocusManagement()
   }
 
   private handleEscapeKey(event: KeyboardEvent): void {
-    // Close dropdowns, but let Bootstrap handle its own modal keyboard behavior
-    const activeModal = document.querySelector('.modal.show')
-
-    if (activeModal) {
-      // Do not interfere — Bootstrap handles Escape for modals,
-      // including respecting keyboard: false and stacked modals
+    // An open dialog owns Escape: the browser closes it, and Bootstrap decides
+    // whether a static one may close at all.
+    if (document.querySelector('dialog[open]')) {
       return
     }
 
-    const activeDropdown = document.querySelector('.dropdown-menu.show')
-    if (activeDropdown) {
-      const toggleButton = document.querySelector('[data-bs-toggle="dropdown"][aria-expanded="true"]') as HTMLElement
+    // Bootstrap's Menu closes on Escape while focus is on its toggle or
+    // inside it. This covers the rest of the page: Escape closes an open menu
+    // wherever focus happens to be.
+    const target = event.target instanceof Element ? event.target : null
+    if (target?.closest('.menu, [data-bs-toggle="menu"]')) {
+      return
+    }
+
+    if (document.querySelector('.menu.show')) {
+      const toggleButton = document.querySelector<HTMLElement>('[data-bs-toggle="menu"][aria-expanded="true"]')
       toggleButton?.click()
       event.preventDefault()
     }
@@ -192,8 +195,9 @@ export class AccessibilityManager {
         return
       }
 
-      // Handle arrow key navigation for menus
-      if (target.closest('.nav, .navbar-nav, .dropdown-menu')) {
+      // Arrow keys move between the links of a nav. Bootstrap's Menu handles
+      // its own items, so an open `.menu` is left to it.
+      if (target.closest('.nav, .navbar-nav') && !target.closest('.menu')) {
         this.handleMenuNavigation(event)
       }
 
@@ -211,8 +215,8 @@ export class AccessibilityManager {
     }
 
     const currentElement = event.target as HTMLElement
-    const menuItems = (Array.from(currentElement.closest('.nav, .navbar-nav, .dropdown-menu')?.querySelectorAll('a, button') || []) as HTMLElement[])
-      // Skip items hidden inside collapsed submenus or closed dropdowns.
+    const menuItems = (Array.from(currentElement.closest('.nav, .navbar-nav')?.querySelectorAll('a, button') || []) as HTMLElement[])
+      // Skip items hidden inside collapsed submenus or closed menus.
       .filter(item => item.offsetParent !== null)
     const currentIndex = menuItems.indexOf(currentElement)
 
@@ -506,73 +510,41 @@ export class AccessibilityManager {
     this.announce(`Error in ${input.labels?.[0]?.textContent || input.name}: ${input.validationMessage}`, 'assertive')
   }
 
-  // Modal focus management
-  private initModalFocusManagement(): void {
-    // Capture the trigger on `show` — before Bootstrap (or the `shown`
-    // handler below) moves focus into the modal. Capturing on `shown` would
-    // store an element inside the modal itself, so closing it would "restore"
-    // focus to a now-hidden node and drop focus to <body>.
-    document.addEventListener('show.bs.modal', () => {
-      this.focusHistory.push(document.activeElement as HTMLElement)
-    }, { signal: this.signal })
-
-    document.addEventListener('shown.bs.modal', (event) => {
-      const modal = event.target as HTMLElement
-      // Respect an explicit [autofocus] before falling back to the first
-      // focusable control.
-      const autofocusElement = modal.querySelector('[autofocus]') as HTMLElement | null
-      const firstFocusable = autofocusElement ||
-        (modal.querySelector('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])') as HTMLElement | null)
-
-      firstFocusable?.focus()
-    }, { signal: this.signal })
-
-    document.addEventListener('hidden.bs.modal', () => {
-      // Restore previous focus, unless the trigger has since been removed
-      // from the document (e.g. a delete-confirmation modal removing its row).
-      const previousElement = this.focusHistory.pop()
-      if (previousElement?.isConnected) {
-        previousElement.focus()
-      }
-    }, { signal: this.signal })
-  }
-
-  // Dropdown focus management
-  // When a dropdown is opened from the keyboard (Enter or Space on its
-  // toggle), move focus to its first item, as the WAI-ARIA menu button pattern
-  // expects. Pointer opens leave focus on the toggle, like Bootstrap does.
-  private initDropdownFocusManagement(): void {
+  // Menu focus management
+  // When a menu is opened from the keyboard (Enter or Space on its toggle),
+  // move focus to its first item, as the WAI-ARIA menu button pattern expects.
+  // Pointer opens leave focus on the toggle, like Bootstrap does.
+  private initMenuFocusManagement(): void {
     let openedByKeyboard = false
 
     document.addEventListener('keydown', (event) => {
       openedByKeyboard = (event.key === 'Enter' || event.key === ' ') &&
         event.target instanceof Element &&
-        event.target.closest('[data-bs-toggle="dropdown"]') !== null
+        event.target.closest('[data-bs-toggle="menu"]') !== null
     }, { capture: true, signal: this.signal })
 
     document.addEventListener('pointerdown', () => {
       openedByKeyboard = false
     }, { capture: true, signal: this.signal })
 
-    document.addEventListener('shown.bs.dropdown', (event) => {
+    document.addEventListener('shown.bs.menu', (event) => {
       if (!openedByKeyboard) {
         return
       }
 
       openedByKeyboard = false
 
-      // Bootstrap fires `shown.bs.dropdown` on the toggle, and the menu is its
-      // sibling (or sits elsewhere in the same `.dropdown` parent), never its
-      // child.
+      // Bootstrap fires `shown.bs.menu` on the toggle, and the menu is its
+      // sibling (or sits elsewhere in the same parent), never its child.
       const toggle = event.target as HTMLElement
-      const menu = (toggle.nextElementSibling?.matches('.dropdown-menu') ? toggle.nextElementSibling : null) ??
-        toggle.parentElement?.querySelector(':scope > .dropdown-menu')
+      const menu = (toggle.nextElementSibling?.matches('.menu') ? toggle.nextElementSibling : null) ??
+        toggle.parentElement?.querySelector(':scope > .menu')
 
       if (!menu || menu.contains(document.activeElement)) {
         return
       }
 
-      const items = Array.from(menu.querySelectorAll<HTMLElement>('.dropdown-item, a[href], button, input, select, textarea'))
+      const items = Array.from(menu.querySelectorAll<HTMLElement>('.menu-item, a[href], button, input, select, textarea'))
       const firstItem = items.find(item =>
         !item.matches(':disabled, .disabled, [aria-disabled="true"]') && item.getClientRects().length > 0
       )

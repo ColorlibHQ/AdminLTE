@@ -2,21 +2,50 @@
 // Misc: Miscellaneous
 //
 
-// Image sizes
-.img-size-64,
-.img-size-50,
-.img-size-32 {
-  height: auto;
-}
+@use "bootstrap/scss/mixins/border-radius" as *;
 
-.img-size-64 {
-  width: 64px;
-}
+@layer components {
+  // Fixed image widths
+  .img-size-64,
+  .img-size-50,
+  .img-size-32 {
+    height: auto;
+  }
 
-.img-size-50 {
-  width: 50px;
-}
+  .img-size-64 {
+    width: 64px;
+  }
 
-.img-size-32 {
-  width: 32px;
+  .img-size-50 {
+    width: 50px;
+  }
+
+  .img-size-32 {
+    width: 32px;
+  }
+
+  // A change against the last period: an arrow and a figure, coloured by the
+  // theme class it is given.
+  //
+  //   <span class="trend theme-success"><i class="bi bi-arrow-up-short"></i>12.5%</span>
+  .trend {
+    display: inline-flex;
+    gap: .125rem;
+    align-items: center;
+    font-weight: var(--font-weight-medium);
+    font-variant-numeric: tabular-nums;
+    color: var(--theme-fg, var(--fg-2));
+    white-space: nowrap;
+  }
+
+  // A dot of the theme colour, for a status or a chart legend.
+  .status-dot {
+    display: inline-block;
+    flex-shrink: 0;
+    width: .5rem;
+    height: .5rem;
+    vertical-align: middle;
+    background-color: var(--theme-bg, var(--fg-4));
+    @include border-radius(50%);
+  }
 }

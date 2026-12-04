@@ -43,8 +43,9 @@ const SELECTOR_DATA_REMOVE = '[data-lte-toggle="card-remove"]'
 const SELECTOR_DATA_COLLAPSE = '[data-lte-toggle="card-collapse"]'
 const SELECTOR_DATA_MAXIMIZE = '[data-lte-toggle="card-maximize"]'
 const SELECTOR_CARD = `.${CLASS_NAME_CARD}`
-const SELECTOR_CARD_BODY = '.card-body'
-const SELECTOR_CARD_FOOTER = '.card-footer'
+// Everything under the header collapses: the body and footer, and a table or
+// list group placed straight in the card.
+const SELECTOR_CARD_CONTENT = ':scope > :not(.card-header)'
 
 type Config = {
   animationSpeed: number;
@@ -101,7 +102,7 @@ class CardWidget extends BaseComponent {
     this._parent.classList.remove(CLASS_NAME_EXPANDING)
 
     // Only target direct children to avoid affecting nested cards
-    const elm = this._parent.querySelectorAll(`:scope > ${SELECTOR_CARD_BODY}, :scope > ${SELECTOR_CARD_FOOTER}`)
+    const elm = this._parent.querySelectorAll(SELECTOR_CARD_CONTENT)
 
     elm.forEach(el => {
       if (el instanceof HTMLElement) {
@@ -133,7 +134,7 @@ class CardWidget extends BaseComponent {
     this._parent.classList.remove(CLASS_NAME_COLLAPSING, CLASS_NAME_COLLAPSED)
 
     // Only target direct children to avoid affecting nested cards
-    const elm = this._parent.querySelectorAll(`:scope > ${SELECTOR_CARD_BODY}, :scope > ${SELECTOR_CARD_FOOTER}`)
+    const elm = this._parent.querySelectorAll(SELECTOR_CARD_CONTENT)
 
     elm.forEach(el => {
       if (el instanceof HTMLElement) {

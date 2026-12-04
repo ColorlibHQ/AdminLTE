@@ -1,23 +1,29 @@
 //
-// Core: Layout
+// Core: App wrapper
+//
+// A two-column grid: the sidebar spans every row, the header, main and footer
+// stack in the second column.
 //
 
-.app-wrapper {
-  position: relative;
-  display: grid;
-  grid-template-areas:
-    "#{$lte-prefix}app-sidebar #{$lte-prefix}app-header"
-    "#{$lte-prefix}app-sidebar #{$lte-prefix}app-main"
-    "#{$lte-prefix}app-sidebar #{$lte-prefix}app-footer";
-  grid-template-rows: min-content 1fr min-content;
-  grid-template-columns: auto 1fr;
-  gap: 0;
-  align-content: stretch;
-  align-items: stretch;
-  max-width: 100vw;
-  min-height: 100vh;
+@layer components {
+  .app-wrapper {
+    position: relative;
+    display: grid;
+    grid-template-areas:
+      "lte-app-sidebar lte-app-header"
+      "lte-app-sidebar lte-app-main"
+      "lte-app-sidebar lte-app-footer";
+    grid-template-rows: min-content 1fr min-content;
+    grid-template-columns: auto 1fr;
+    align-items: stretch;
+    max-width: 100vw;
+    // `dvh` tracks a mobile browser's collapsing address bar; `vh` would leave
+    // the footer under it.
+    min-height: 100dvh;
+    background-color: var(--lte-app-bg);
 
-  > * {
-    min-width: 0;
+    > * {
+      min-width: 0;
+    }
   }
 }

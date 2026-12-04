@@ -12,11 +12,15 @@
 <!--end::Third Party Plugin(Chart.js)-->
 <!--begin::Chart.js theme preset-->
 <script is:inline>
-  // Styles every Chart.js chart on the page from AdminLTE's CSS variables —
-  // font, text, gridlines, tooltip and legend — and keeps them in step with the
+  // Styles every Chart.js chart on the page from AdminLTE's CSS variables:
+  // font, text, gridlines, tooltip and legend. It keeps them in step with the
   // colour mode (ColorMode, the OS in auto mode, or your own code) and with
-  // `dir="rtl"`. Canvas can't read CSS, so the values are resolved here and
-  // re-applied to every chart whenever <html data-bs-theme> or dir changes.
+  // `dir="rtl"`.
+  //
+  // Canvas can't read CSS, and Bootstrap 6 colours are expressions such as
+  // `light-dark(var(--bs-gray-900), var(--bs-gray-050))` that only the
+  // browser can work out. So each colour is resolved by painting it onto a
+  // one-pixel canvas and reading the pixel back as plain sRGB.
   ;(() => {
     "use strict"
     const { Chart } = globalThis
@@ -25,47 +29,88 @@
     }
 
     const root = document.documentElement
-    const cssVar = (name, fallback = "") => getComputedStyle(root).getPropertyValue(name).trim() || fallback
 
-    // "#0d6efd" (or "#06f") + 0.3 -> "rgba(13, 110, 253, 0.3)"; anything else is returned as is.
-    const alpha = (color, opacity) => {
-      let hex = String(color).trim().replace(/^#/, "")
-      if (!/^[\da-f]{3}([\da-f]{3})?$/i.test(hex)) {
-        return color
+    // A hidden element in the page, so `light-dark()` follows the colour mode.
+    const probe = document.createElement("span")
+    probe.hidden = true
+    document.body.append(probe)
+    const pixel = document.createElement("canvas").getContext("2d", { willReadFrequently: true })
+    pixel.canvas.width = 1
+    pixel.canvas.height = 1
+
+    // Any CSS colour -> "rgb(r, g, b)" or "rgba(r, g, b, a)". Accepts a custom
+    // property name ("--bs-primary-bg") or a colour expression. An optional
+    // opacity (0-1) is multiplied in.
+    // Resolved colours are kept until the colour mode changes.
+    const resolved = new Map()
+    const color = (value, opacity = 1) => {
+      const key = `${value}|${opacity}`
+      if (!resolved.has(key)) {
+        probe.style.color = ""
+        probe.style.color = value.startsWith("--") ? `var(${value})` : value
+        pixel.clearRect(0, 0, 1, 1)
+        pixel.fillStyle = getComputedStyle(probe).color
+        pixel.fillRect(0, 0, 1, 1)
+        const [r, g, b, a] = pixel.getImageData(0, 0, 1, 1).data
+        const alpha = Math.round((a / 255) * opacity * 1000) / 1000
+        resolved.set(key, alpha === 1 ? `rgb(${r}, ${g}, ${b})` : `rgba(${r}, ${g}, ${b}, ${alpha})`)
       }
 
-      if (hex.length === 3) {
-        hex = [...hex].map(c => c + c).join("")
-      }
-
-      const [r, g, b] = [0, 2, 4].map(i => Number.parseInt(hex.slice(i, i + 2), 16))
-      return `rgba(${r}, ${g}, ${b}, ${opacity})`
+      return resolved.get(key)
     }
 
-    // Scriptable backgroundColor for area charts: the line colour fading to transparent.
-    const areaFill = (color, from = 0.35, to = 0) => context => {
+    const cssVar = (name, fallback = "") => getComputedStyle(root).getPropertyValue(name).trim() || fallback
+
+    // Scriptable backgroundColor for an area chart: a light wash of the line
+    // colour that fades out towards the baseline.
+    const areaFill = (value, from = 0.16, to = 0) => context => {
       const { ctx, chartArea } = context.chart
       if (!chartArea) {
-        return alpha(color, from)
+        return color(value, from)
       }
 
       const gradient = ctx.createLinearGradient(0, chartArea.top, 0, chartArea.bottom)
-      gradient.addColorStop(0, alpha(color, from))
-      gradient.addColorStop(1, alpha(color, to))
+      gradient.addColorStop(0, color(value, from))
+      gradient.addColorStop(1, color(value, to))
       return gradient
     }
+
+    // A hairline that follows the pointer along the x axis, so the reader aims
+    // at a date and not at a two-pixel line. On by default for line charts.
+    const crosshair = {
+      id: "lteCrosshair",
+      afterDatasetsDraw(chart, _args, options) {
+        const [active] = chart.tooltip?.getActiveElements() ?? []
+        if (!options.enabled || !active) {
+          return
+        }
+
+        const { ctx, chartArea } = chart
+        const x = Math.round(active.element.x) + 0.5
+        ctx.save()
+        ctx.beginPath()
+        ctx.moveTo(x, chartArea.top)
+        ctx.lineTo(x, chartArea.bottom)
+        ctx.lineWidth = 1
+        ctx.strokeStyle = options.color
+        ctx.stroke()
+        ctx.restore()
+      }
+    }
+    Chart.register(crosshair)
 
     // The theme colours currently in Chart.defaults.
     let applied = []
 
     const apply = () => {
-      const text = cssVar("--bs-secondary-color", "#6c757d")
-      const body = cssVar("--bs-body-color", "#212529")
-      const surface = cssVar("--bs-body-bg", "#fff")
-      const grid = `rgba(${cssVar("--bs-emphasis-color-rgb", "0, 0, 0")}, 0.08)`
+      resolved.clear()
+      const text = color("--bs-fg-3")
+      const body = color("--bs-fg-body")
+      const surface = color("--bs-bg-body")
+      const grid = color("--bs-border-color")
       const rtl = root.getAttribute("dir") === "rtl"
       const d = Chart.defaults
-      applied = [text, grid]
+      applied = [text, body, surface, grid]
 
       d.font.family = cssVar("--bs-body-font-family", d.font.family)
       d.font.size = 12
@@ -80,39 +125,58 @@
       d.set("scales.linear", { border: { display: false } })
       d.set("scales.category", { grid: { display: false } })
 
+      // Thin marks: a 2px line, no points until one is hovered, and then a dot
+      // ringed in the surface colour so it stays legible on top of the line.
       d.elements.line.borderWidth = 2
+      d.elements.line.borderJoinStyle = "round"
+      d.elements.line.borderCapStyle = "round"
       d.elements.point.radius = 0
       d.elements.point.hoverRadius = 5
-      d.elements.point.hitRadius = 8
+      d.elements.point.hitRadius = 12
       d.elements.point.hoverBorderWidth = 2
       d.elements.point.borderColor = surface
+      d.elements.point.hoverBorderColor = surface
+      // Bars are rounded at the data end only, and never fill their slot.
       d.elements.bar.borderRadius = 4
+      d.datasets.bar.maxBarThickness = 24
       d.elements.arc.borderColor = surface
       d.elements.arc.borderWidth = 2
 
       const { legend, tooltip } = d.plugins
       legend.position = "bottom"
       legend.rtl = rtl
-      Object.assign(legend.labels, { color: body, usePointStyle: true, pointStyle: "circle", boxWidth: 8, boxHeight: 8, padding: 16 })
+      Object.assign(legend.labels, { color: body, usePointStyle: true, pointStyle: "rectRounded", boxWidth: 8, boxHeight: 8, padding: 16 })
 
       Object.assign(tooltip, {
         rtl,
         backgroundColor: surface,
-        borderColor: cssVar("--bs-border-color", "#dee2e6"),
+        borderColor: grid,
         borderWidth: 1,
-        titleColor: cssVar("--bs-emphasis-color", "#000"),
+        titleColor: text,
         bodyColor: body,
-        titleFont: { weight: "600" },
+        titleFont: { weight: "400" },
+        bodyFont: { weight: "600" },
         padding: 10,
-        cornerRadius: 6,
-        caretSize: 5,
-        boxPadding: 4,
+        cornerRadius: 8,
+        caretSize: 0,
+        boxPadding: 6,
         usePointStyle: true
       })
+
+      d.plugins.lteCrosshair = { enabled: false, color: color("--bs-fg-4") }
 
       // Line and bar charts share one tooltip per x value, like a dashboard should.
       for (const type of ["line", "bar"]) {
         Chart.overrides[type].interaction = { mode: "index", intersect: false }
+      }
+
+      // Line charts: a crosshair under the pointer, and line keys in the
+      // legend and the tooltip.
+      Chart.overrides.line.plugins = {
+        ...Chart.overrides.line.plugins,
+        lteCrosshair: { enabled: true },
+        legend: { labels: { pointStyle: "line", boxWidth: 16 } },
+        tooltip: { callbacks: { labelPointStyle: () => ({ pointStyle: "line", rotation: 0 }) } }
       }
     }
 
@@ -142,12 +206,16 @@
 
     apply()
     new MutationObserver(refresh).observe(root, { attributes: true, attributeFilter: ["data-bs-theme", "dir"] })
+    // In auto mode the page follows the OS, and no attribute changes.
+    globalThis.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", refresh)
     // The web font may arrive after the first draw; redraw so labels use it.
     document.fonts?.addEventListener("loadingdone", refresh)
 
-    // Helpers for the page's own chart code.
+    // Helpers for the page's own chart code. Pass colours as functions
+    // (`borderColor: () => color("--bs-primary-bg")`) and they are worked out
+    // again whenever the colour mode changes.
     // eslint-disable-next-line unicorn/no-global-object-property-assignment
-    globalThis.lteChartTheme = { cssVar, alpha, areaFill, refresh }
+    globalThis.lteChartTheme = { color, alpha: color, cssVar, areaFill, refresh }
   })()
 </script>
 <!--end::Chart.js theme preset-->

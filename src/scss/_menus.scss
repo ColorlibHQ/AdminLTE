@@ -1,0 +1,71 @@
+//
+// Component: Menus
+//
+// Bootstrap 6's Menu (the former Dropdown) covers the header's notification,
+// message and account menus. AdminLTE adds two widths, a profile block for the
+// top of an account menu, a trailing note for an item, and a footer link.
+//
+
+@use "bootstrap/scss/config" as *;
+@use "bootstrap/scss/mixins/border-radius" as *;
+@use "bootstrap/scss/mixins/text-truncate" as *;
+
+@layer components {
+  // Wider menus, for items that carry a description.
+  .menu-lg {
+    --menu-min-width: 18rem;
+  }
+
+  .menu-xl {
+    --menu-min-width: 22rem;
+  }
+
+  // Who is signed in: an avatar beside a name and a second line.
+  .menu-profile {
+    display: flex;
+    gap: var(--spacer-4);
+    align-items: center;
+    padding: var(--spacer-3) var(--menu-item-padding-x);
+  }
+
+  .menu-profile-content {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    line-height: 1.3;
+  }
+
+  .menu-profile-name {
+    font-weight: var(--font-weight-semibold);
+    @include text-truncate();
+  }
+
+  .menu-profile-meta {
+    font-size: var(--font-size-xs);
+    color: var(--fg-3);
+    @include text-truncate();
+  }
+
+  // A note at the end of an item: a time, a count, a keyboard shortcut.
+  .menu-item-meta {
+    flex-shrink: 0;
+    align-self: flex-start;
+    margin-inline-start: auto;
+    font-size: var(--font-size-xs);
+    color: color-mix(in oklch, currentcolor 65%, transparent);
+    white-space: nowrap;
+  }
+
+  // An unread item.
+  .menu-item-unread .menu-item-content > :first-child {
+    font-weight: var(--font-weight-semibold);
+  }
+
+  // A closing link under the items: "See all notifications".
+  .menu-footer {
+    --menu-item-color: var(--fg-2);
+
+    justify-content: center;
+    font-weight: var(--font-weight-medium);
+  }
+}

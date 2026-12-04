@@ -1,0 +1,45 @@
+//
+// AdminLTE root tokens
+//
+// The values the whole shell shares. Like Bootstrap 6's own tokens they are
+// plain custom properties, so a page can change any of them at runtime:
+//
+//   <html style="--lte-sidebar-width: 18rem">
+//
+// Bootstrap's tokens are written without a prefix here (`var(--spacer-5)`) and
+// become `--bs-*` in the build; AdminLTE's keep the `--lte-` they are written
+// with.
+//
+
+@use "bootstrap/scss/config" as *;
+@use "bootstrap/scss/mixins/tokens" as *;
+
+$lte-root-tokens: () !default;
+
+// stylelint-disable-next-line scss/dollar-variable-default
+$lte-root-tokens: defaults(
+  (
+    // Shell geometry
+    --lte-header-height: 3.5rem,
+    --lte-sidebar-width: 16rem,
+    --lte-content-padding-x: var(--spacer-3),
+    --lte-content-padding-y: var(--spacer-5),
+    // One easing and duration for everything the shell animates
+    --lte-transition-duration: .2s,
+    --lte-transition-timing: cubic-bezier(.4, 0, .2, 1),
+    // Above Bootstrap's fixed elements, below drawers and dialogs
+    --lte-z-header: calc(var(--z-fixed) + 2),
+    --lte-z-sidebar-overlay: calc(var(--z-fixed) + 4),
+    --lte-z-sidebar: calc(var(--z-fixed) + 6),
+    // The page behind the cards
+    --lte-app-bg: var(--bg-1),
+  ),
+  $lte-root-tokens
+);
+
+@layer root {
+  :root,
+  :host {
+    @include tokens($lte-root-tokens);
+  }
+}

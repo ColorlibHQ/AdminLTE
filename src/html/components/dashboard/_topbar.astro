@@ -11,52 +11,61 @@ const deploymentPath = depth === 0 ? './' : '../'.repeat(depth);
 const { path } = Astro.props
 const htmlPath = path ? convertPathToHtml(path) : ""
 const isDocsPage = pathname.includes("/docs/")
+
+const notifications = [
+  { icon: "bi-bag-check", theme: "success", title: "Order #4821 was paid", note: "Lena Fischer · $1,240.00", time: "3 min", unread: true },
+  { icon: "bi-person-plus", theme: "primary", title: "8 new customers signed up", note: "Most came from the spring campaign", time: "1 h", unread: true },
+  { icon: "bi-exclamation-triangle", theme: "warning", title: "Stock is low on 3 products", note: "Reorder before Friday", time: "5 h", unread: true },
+  { icon: "bi-file-earmark-bar-graph", theme: "secondary", title: "The weekly report is ready", note: "Revenue is up 12.5% on last week", time: "2 d", unread: false }
+]
+const unread = notifications.filter(item => item.unread).length
+
+const languages = [
+  { code: "en", name: "English" },
+  { code: "es", name: "Español" },
+  { code: "fr", name: "Français" },
+  { code: "de", name: "Deutsch" },
+  { code: "ar", name: "العربية" }
+]
+
+const colorModes = [
+  { value: "light", icon: "bi-sun", label: "Light" },
+  { value: "dark", icon: "bi-moon-stars", label: "Dark" },
+  { value: "auto", icon: "bi-circle-half", label: "Auto" }
+]
 ---
 
 <!--begin::Header-->
-<nav class="app-header navbar navbar-expand bg-body">
+<nav class="app-header navbar navbar-expand" aria-label="Top bar">
   <!--begin::Container-->
   <div class="container-fluid">
     <!--begin::Start Navbar Links-->
-    <ul class="navbar-nav">
+    <ul class="nav navbar-nav">
       <li class="nav-item">
-        <a
+        <button
+          type="button"
           class="nav-link"
           data-lte-toggle="sidebar"
-          href="#"
-          role="button"
           aria-label="Toggle sidebar"
         >
-          <i class="bi bi-list"></i>
-        </a>
+          <i class="bi bi-layout-sidebar" aria-hidden="true"></i>
+        </button>
       </li>
       {isDocsPage ?
         <>
-          <li class="nav-item d-none d-md-block">
-            <a href={htmlPath + "/docs/introduction.html"} class="nav-link">
-              <i class="bi bi-book me-1" aria-hidden="true" />
-              Documentation
-            </a>
+          <li class="nav-item d-none md:d-flex">
+            <a href={htmlPath + "/docs/introduction.html"} class="nav-link">Documentation</a>
           </li>
-          <li class="nav-item d-none d-md-block">
-            <a href={htmlPath + "/index.html"} class="nav-link">
-              <i class="bi bi-arrow-left me-1" aria-hidden="true" />
-              Back to live preview
-            </a>
+          <li class="nav-item d-none md:d-flex">
+            <a href={htmlPath + "/index.html"} class="nav-link">Back to live preview</a>
           </li>
         </> :
         <>
-          <li class="nav-item d-none d-md-block">
-            <a href={htmlPath + "/index.html"} class="nav-link">
-              <i class="bi bi-grid-1x2 me-1" aria-hidden="true" />
-              Live preview
-            </a>
+          <li class="nav-item d-none md:d-flex">
+            <a href={htmlPath + "/index.html"} class="nav-link">Live preview</a>
           </li>
-          <li class="nav-item d-none d-md-block">
-            <a href={htmlPath + "/docs/introduction.html"} class="nav-link">
-              <i class="bi bi-book me-1" aria-hidden="true" />
-              Documentation
-            </a>
+          <li class="nav-item d-none md:d-flex">
+            <a href={htmlPath + "/docs/introduction.html"} class="nav-link">Documentation</a>
           </li>
         </>}
     </ul>
@@ -64,35 +73,30 @@ const isDocsPage = pathname.includes("/docs/")
 
     <!--begin::Navbar Search-->
     <form
-      class="navbar-search d-none d-xl-block ms-3"
+      class="navbar-search d-none xl:d-block ms-4"
       role="search"
+      aria-label="Site"
       action={htmlPath + "/pages/search-results.html"}
     >
       <label for="navbar-search-input" class="visually-hidden">Search</label>
-      <div class="navbar-search-field">
-        <input
-          type="search"
-          id="navbar-search-input"
-          name="q"
-          class="form-control"
-          placeholder="Search…"
-          autocomplete="off"
-        />
-        <button
-          class="navbar-search-submit"
-          type="submit"
-          aria-label="Submit search"
-        >
-          <i class="bi bi-search" aria-hidden="true"></i>
-        </button>
-      </div>
+      <input
+        type="search"
+        id="navbar-search-input"
+        name="q"
+        class="form-control"
+        placeholder="Search…"
+        autocomplete="off"
+      />
+      <button class="navbar-search-submit" type="submit" aria-label="Submit search">
+        <i class="bi bi-search" aria-hidden="true"></i>
+      </button>
     </form>
     <!--end::Navbar Search-->
 
     <!--begin::End Navbar Links-->
-    <ul class="navbar-nav ms-auto">
+    <ul class="nav navbar-nav ms-auto">
       <!--begin::Search (small screens: the field above is hidden, so link to the search page)-->
-      <li class="nav-item d-xl-none">
+      <li class="nav-item xl:d-none">
         <a
           class="nav-link"
           href={htmlPath + "/pages/search-results.html"}
@@ -102,295 +106,178 @@ const isDocsPage = pathname.includes("/docs/")
         </a>
       </li>
       <!--end::Search-->
-      <!--begin::Messages Dropdown Menu-->
-      <li class="nav-item dropdown">
-        <a
-          class="nav-link"
-          data-bs-toggle="dropdown"
-          href="#"
-          aria-label="Messages: 3 unread"
-        >
-          <i class="bi bi-chat-text"></i>
-          <span class="navbar-badge badge text-bg-danger">3</span>
-        </a>
-        <div class="dropdown-menu dropdown-menu-lg dropdown-menu-end">
-          <a href="#" class="dropdown-item">
-            <!--begin::Message-->
-            <div class="d-flex">
-              <div class="flex-shrink-0">
-                <img
-                  src={deploymentPath + "assets/img/user1-128x128.jpg"}
-                  alt=""
-                  class="img-size-50 rounded-circle me-3"
-                />
-              </div>
-              <div class="flex-grow-1">
-                <p class="dropdown-item-title">
-                  Brad Diesel
-                  <span class="float-end fs-7 text-danger"
-                  ><i class="bi bi-star-fill"></i></span
-                  >
-                </p>
-                <p class="fs-7">Call me whenever you can...</p>
-                <p class="fs-7 text-secondary">
-                  <i class="bi bi-clock-fill me-1"></i> 4 Hours Ago
-                </p>
-              </div>
-            </div>
-            <!--end::Message-->
-          </a>
-          <div class="dropdown-divider"></div>
-          <a href="#" class="dropdown-item">
-            <!--begin::Message-->
-            <div class="d-flex">
-              <div class="flex-shrink-0">
-                <img
-                  src={deploymentPath + "assets/img/user8-128x128.jpg"}
-                  alt=""
-                  class="img-size-50 rounded-circle me-3"
-                />
-              </div>
-              <div class="flex-grow-1">
-                <p class="dropdown-item-title">
-                  John Pierce
-                  <span class="float-end fs-7 text-secondary">
-                    <i class="bi bi-star-fill"></i>
-                  </span>
-                </p>
-                <p class="fs-7">I got your message bro</p>
-                <p class="fs-7 text-secondary">
-                  <i class="bi bi-clock-fill me-1"></i> 4 Hours Ago
-                </p>
-              </div>
-            </div>
-            <!--end::Message-->
-          </a>
-          <div class="dropdown-divider"></div>
-          <a href="#" class="dropdown-item">
-            <!--begin::Message-->
-            <div class="d-flex">
-              <div class="flex-shrink-0">
-                <img
-                  src={deploymentPath + "assets/img/user3-128x128.jpg"}
-                  alt=""
-                  class="img-size-50 rounded-circle me-3"
-                />
-              </div>
-              <div class="flex-grow-1">
-                <p class="dropdown-item-title">
-                  Nora Silvester
-                  <span class="float-end fs-7 text-warning">
-                    <i class="bi bi-star-fill"></i>
-                  </span>
-                </p>
-                <p class="fs-7">The subject goes here</p>
-                <p class="fs-7 text-secondary">
-                  <i class="bi bi-clock-fill me-1"></i> 4 Hours Ago
-                </p>
-              </div>
-            </div>
-            <!--end::Message-->
-          </a>
-          <div class="dropdown-divider"></div>
-          <a href="#" class="dropdown-item dropdown-footer">See All Messages</a>
-        </div>
-      </li>
-      <!--end::Messages Dropdown Menu-->
 
-      <!--begin::Notifications Dropdown Menu-->
-      <li class="nav-item dropdown">
-        <a
+      <!--begin::Notifications Menu-->
+      <li class="nav-item">
+        <button
+          type="button"
           class="nav-link"
-          data-bs-toggle="dropdown"
-          href="#"
-          aria-label="Notifications: 15 unread"
+          data-bs-toggle="menu"
+          data-bs-placement="bottom-end"
+          aria-expanded="false"
+          aria-label={`Notifications: ${unread} unread`}
         >
-          <i class="bi bi-bell-fill"></i>
-          <span class="navbar-badge badge text-bg-warning">15</span>
-        </a>
-        <div class="dropdown-menu dropdown-menu-lg dropdown-menu-end">
-          <span class="dropdown-item dropdown-header">15 Notifications</span>
-          <div class="dropdown-divider"></div>
-          <a href="#" class="dropdown-item">
-            <i class="bi bi-envelope me-2"></i> 4 new messages
-            <span class="float-end text-secondary fs-7">3 mins</span>
-          </a>
-          <div class="dropdown-divider"></div>
-          <a href="#" class="dropdown-item">
-            <i class="bi bi-people-fill me-2"></i> 8 friend requests
-            <span class="float-end text-secondary fs-7">12 hours</span>
-          </a>
-          <div class="dropdown-divider"></div>
-          <a href="#" class="dropdown-item">
-            <i class="bi bi-file-earmark-fill me-2"></i> 3 new reports
-            <span class="float-end text-secondary fs-7">2 days</span>
-          </a>
-          <div class="dropdown-divider"></div>
-          <a href="#" class="dropdown-item dropdown-footer">
-            See All Notifications
-          </a>
+          <i class="bi bi-bell" aria-hidden="true"></i>
+          <span class="navbar-badge badge theme-danger">{unread}</span>
+        </button>
+        <div class="menu menu-xl">
+          <h6 class="menu-header">Notifications</h6>
+          {notifications.map(item => (
+            <a href="#" class:list={["menu-item", { "menu-item-unread": item.unread }]}>
+              <span class:list={["avatar avatar-sm avatar-subtle", `theme-${item.theme}`]} aria-hidden="true">
+                <i class:list={["bi", item.icon]}></i>
+              </span>
+              <span class="menu-item-content">
+                <span>{item.title}</span>
+                <span class="menu-item-description">{item.note}</span>
+              </span>
+              <span class="menu-item-meta">{item.time}</span>
+            </a>
+          ))}
+          <hr class="menu-divider" />
+          <a href="#" class="menu-item menu-footer">See all notifications</a>
         </div>
       </li>
-      <!--end::Notifications Dropdown Menu-->
+      <!--end::Notifications Menu-->
 
       <!--begin::Language Menu-->
       <!-- Markup only: swapping the locale is the application's job. The docs
            Recipes page shows how to wire this to a real locale switch. -->
-      <li class="nav-item dropdown">
-        <a
+      <li class="nav-item d-none sm:d-flex">
+        <button
+          type="button"
           class="nav-link"
-          href="#"
-          id="language-menu"
-          data-bs-toggle="dropdown"
+          data-bs-toggle="menu"
+          data-bs-placement="bottom-end"
           aria-expanded="false"
           aria-label="Change language, current language English"
         >
           <i class="bi bi-translate" aria-hidden="true"></i>
-        </a>
-        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="language-menu">
-          <li>
-            <a class="dropdown-item active" href="#" hreflang="en" aria-current="true">
-              English
-              <i class="bi bi-check-lg ms-2" aria-hidden="true"></i>
+        </button>
+        <div class="menu">
+          {languages.map(language => (
+            <a
+              href="#"
+              hreflang={language.code}
+              lang={language.code}
+              class:list={["menu-item", { selected: language.code === "en" }]}
+              aria-current={language.code === "en" ? "true" : undefined}
+            >
+              {language.name}
+              <i class="bi bi-check2 menu-item-check" aria-hidden="true"></i>
             </a>
-          </li>
-          <li><a class="dropdown-item" href="#" hreflang="es">Español</a></li>
-          <li><a class="dropdown-item" href="#" hreflang="fr">Français</a></li>
-          <li><a class="dropdown-item" href="#" hreflang="de">Deutsch</a></li>
-          <li><a class="dropdown-item" href="#" hreflang="ar">العربية</a></li>
-        </ul>
+          ))}
+        </div>
       </li>
       <!--end::Language Menu-->
 
       <!--begin::Fullscreen Toggle-->
-      <li class="nav-item">
-        <a
+      <li class="nav-item d-none sm:d-flex">
+        <button
+          type="button"
           class="nav-link"
-          href="#"
           data-lte-toggle="fullscreen"
           aria-label="Toggle fullscreen"
         >
-          <i data-lte-icon="maximize" class="bi bi-arrows-fullscreen"></i>
-          <i data-lte-icon="minimize" class="bi bi-fullscreen-exit d-none"></i>
-        </a>
+          <i data-lte-icon="maximize" class="bi bi-arrows-fullscreen" aria-hidden="true"></i>
+          <i data-lte-icon="minimize" class="bi bi-fullscreen-exit d-none" aria-hidden="true"></i>
+        </button>
       </li>
       <!--end::Fullscreen Toggle-->
 
-      <!--begin::Color Mode Toggle (#6010)-->
-      <li class="nav-item dropdown">
-        <a
+      <!--begin::Color Mode Toggle-->
+      <li class="nav-item">
+        <button
+          type="button"
           class="nav-link"
-          href="#"
-          id="bd-theme"
-          aria-label="Toggle color scheme"
-          data-bs-toggle="dropdown"
+          data-bs-toggle="menu"
+          data-bs-placement="bottom-end"
           aria-expanded="false"
+          aria-label="Toggle color scheme"
         >
-          <i class="bi bi-sun-fill" data-lte-theme-icon="light"></i>
-          <i class="bi bi-moon-fill d-none" data-lte-theme-icon="dark"></i>
-          <i class="bi bi-circle-half d-none" data-lte-theme-icon="auto"></i>
-        </a>
-        <ul
-          class="dropdown-menu dropdown-menu-end"
-          aria-labelledby="bd-theme"
-          style="--bs-dropdown-min-width: 8rem;"
-        >
-          <li>
+          <i class="bi bi-sun" data-lte-theme-icon="light" aria-hidden="true"></i>
+          <i class="bi bi-moon-stars d-none" data-lte-theme-icon="dark" aria-hidden="true"></i>
+          <i class="bi bi-circle-half d-none" data-lte-theme-icon="auto" aria-hidden="true"></i>
+        </button>
+        <div class="menu" style="--bs-menu-min-width: 9rem;">
+          {colorModes.map(mode => (
             <button
               type="button"
-              class="dropdown-item d-flex align-items-center"
-              data-bs-theme-value="light"
-              aria-pressed="false"
+              class:list={["menu-item", { selected: mode.value === "auto" }]}
+              data-bs-theme-value={mode.value}
+              aria-pressed={mode.value === "auto" ? "true" : "false"}
             >
-              <i class="bi bi-sun-fill me-2"></i>
-              Light
-              <i class="bi bi-check-lg ms-auto d-none"></i>
+              <i class:list={["bi menu-item-icon", mode.icon]} aria-hidden="true"></i>
+              {mode.label}
+              <i class="bi bi-check2 menu-item-check" aria-hidden="true"></i>
             </button>
-          </li>
-          <li>
-            <button
-              type="button"
-              class="dropdown-item d-flex align-items-center"
-              data-bs-theme-value="dark"
-              aria-pressed="false"
-            >
-              <i class="bi bi-moon-fill me-2"></i>
-              Dark
-              <i class="bi bi-check-lg ms-auto d-none"></i>
-            </button>
-          </li>
-          <li>
-            <button
-              type="button"
-              class="dropdown-item d-flex align-items-center active"
-              data-bs-theme-value="auto"
-              aria-pressed="true"
-            >
-              <i class="bi bi-circle-half me-2"></i>
-              Auto
-              <i class="bi bi-check-lg ms-auto d-none"></i>
-            </button>
-          </li>
-        </ul>
+          ))}
+        </div>
       </li>
       <!--end::Color Mode Toggle-->
 
-      <!--begin::User Menu Dropdown-->
-      <li class="nav-item dropdown user-menu">
-        <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">
-          <img
-            src={deploymentPath + "assets/img/user2-160x160.jpg"}
-            class="user-image rounded-circle shadow"
-            alt="Alexander Pierce"
-          />
-          <span class="d-none d-xl-inline">Alexander Pierce</span>
-        </a>
-        <ul class="dropdown-menu dropdown-menu-lg dropdown-menu-end">
-          <!--begin::User Image-->
-          <li class="user-header text-bg-primary">
+      <!--begin::User Menu-->
+      <li class="nav-item">
+        <button
+          type="button"
+          class="nav-link navbar-user"
+          data-bs-toggle="menu"
+          data-bs-placement="bottom-end"
+          aria-expanded="false"
+          aria-label="Account menu for Alexander Pierce"
+        >
+          <span class="avatar avatar-sm">
             <img
               src={deploymentPath + "assets/img/user2-160x160.jpg"}
-              class="rounded-circle shadow"
-              alt="Alexander Pierce"
+              class="avatar-img"
+              alt=""
             />
-            <p>
-              Alexander Pierce - Web Developer
-              <small>Member since Nov. 2023</small>
-            </p>
-          </li>
-          <!--end::User Image-->
-          <!--begin::Menu Body-->
-          <li class="user-body">
-            <!--begin::Row-->
-            <div class="row">
-              <div class="col-4 text-center">
-                <a href="#">Followers</a>
-              </div>
-              <div class="col-4 text-center">
-                <a href="#">Sales</a>
-              </div>
-              <div class="col-4 text-center">
-                <a href="#">Friends</a>
-              </div>
-            </div>
-            <!--end::Row-->
-          </li>
-          <!--end::Menu Body-->
-          <!--begin::Menu Footer-->
-          <li class="user-footer">
-            <a href="#" class="btn btn-outline-secondary">Profile</a>
-            <!--
-              Sign out with a POST, never a GET link: in your app, wrap this
-              button in <form method="post" action="/logout"> with your CSRF
-              token. It is a plain button here because the static demo host
-              rejects POST requests.
-            -->
-            <button type="button" class="btn btn-outline-danger float-end">Sign out</button>
-          </li>
-          <!--end::Menu Footer-->
-        </ul>
+          </span>
+          <span class="d-none xl:d-inline">Alexander Pierce</span>
+          <i class="bi bi-chevron-down navbar-user-caret d-none xl:d-inline" aria-hidden="true"></i>
+        </button>
+        <div class="menu menu-lg">
+          <div class="menu-profile">
+            <span class="avatar">
+              <img
+                src={deploymentPath + "assets/img/user2-160x160.jpg"}
+                class="avatar-img"
+                alt=""
+              />
+            </span>
+            <span class="menu-profile-content">
+              <span class="menu-profile-name">Alexander Pierce</span>
+              <span class="menu-profile-meta">alexander@example.com</span>
+            </span>
+          </div>
+          <hr class="menu-divider" />
+          <a href="#" class="menu-item">
+            <i class="bi bi-person menu-item-icon" aria-hidden="true"></i>
+            Profile
+          </a>
+          <a href="#" class="menu-item">
+            <i class="bi bi-gear menu-item-icon" aria-hidden="true"></i>
+            Settings
+          </a>
+          <a href="#" class="menu-item">
+            <i class="bi bi-credit-card menu-item-icon" aria-hidden="true"></i>
+            Billing
+            <span class="menu-item-meta">Pro plan</span>
+          </a>
+          <hr class="menu-divider" />
+          <!--
+            Sign out with a POST, never a GET link: in your app, wrap this
+            button in <form method="post" action="/logout"> with your CSRF
+            token. It is a plain button here because the static demo host
+            rejects POST requests.
+          -->
+          <button type="button" class="menu-item theme-danger">
+            <i class="bi bi-box-arrow-right menu-item-icon" aria-hidden="true"></i>
+            Sign out
+          </button>
+        </div>
       </li>
-      <!--end::User Menu Dropdown-->
+      <!--end::User Menu-->
     </ul>
     <!--end::End Navbar Links-->
   </div>

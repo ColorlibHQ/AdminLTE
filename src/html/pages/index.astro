@@ -6,7 +6,7 @@ import Sidenav from "@components/dashboard/_sidenav.astro"
 import Scripts from "@components/_scripts.astro"
 import ChartJs from "@components/_chartjs.astro"
 
-const title = "AdminLTE v4 | Dashboard"
+const title = "AdminLTE 5 | Dashboard"
 const path = "../../dist"
 const mainPage = "dashboard"
 const page = "index";
@@ -16,6 +16,51 @@ const pathname = Astro.url.pathname;
 const pathSegments = pathname.split('/').filter(segment => segment !== '');
 const depth = pathSegments.length > 0 ? pathSegments.length - 1 : 0;
 const deploymentPath = depth === 0 ? './' : '../'.repeat(depth);
+
+// Everything on this page is sample data for one period: the last 30 days.
+const period = "previous 30 days"
+
+// `good` says whether the change is good news; it picks the colour. The arrow
+// and the wording carry the direction, so colour never stands alone.
+const stats = [
+  { label: "Revenue", value: "$48,290", change: "12.5%", up: true, good: true, icon: "bi-currency-dollar", theme: "primary" },
+  { label: "Orders", value: "1,284", change: "8.2%", up: true, good: true, icon: "bi-bag", theme: "info" },
+  { label: "New customers", value: "356", change: "3.1%", up: false, good: false, icon: "bi-people", theme: "success" },
+  { label: "Refunds", value: "$1,120", change: "0.6%", up: false, good: true, icon: "bi-arrow-counterclockwise", theme: "warning" }
+]
+
+// Largest first. The shares are of the $48,290 above and add up to 100.
+const channels = [
+  { name: "Direct", amount: "$18,350", share: 38 },
+  { name: "Organic search", amount: "$13,038", share: 27 },
+  { name: "Paid ads", amount: "$8,692", share: 18 },
+  { name: "Email", amount: "$5,312", share: 11 },
+  { name: "Social", amount: "$2,898", share: 6 }
+]
+
+const statuses = {
+  paid: { label: "Paid", theme: "success" },
+  pending: { label: "Pending", theme: "warning" },
+  shipped: { label: "Shipped", theme: "info" },
+  refunded: { label: "Refunded", theme: "danger" }
+}
+
+const orders = [
+  { id: "#4821", customer: "Lena Fischer", image: "user3-128x128.jpg", date: "Dec 4, 2026", status: statuses.paid, total: "$1,240.00" },
+  { id: "#4820", customer: "Marcus Bell", image: "user1-128x128.jpg", date: "Dec 4, 2026", status: statuses.pending, total: "$312.50" },
+  { id: "#4819", customer: "Priya Raman", image: "user4-128x128.jpg", date: "Dec 3, 2026", status: statuses.shipped, total: "$86.00" },
+  { id: "#4818", customer: "Tomás Herrera", image: "user6-128x128.jpg", date: "Dec 3, 2026", status: statuses.paid, total: "$529.90" },
+  { id: "#4817", customer: "Hannah Okafor", image: "user5-128x128.jpg", date: "Dec 2, 2026", status: statuses.refunded, total: "$74.25" },
+  { id: "#4816", customer: "Jonas Lindqvist", image: "user8-128x128.jpg", date: "Dec 2, 2026", status: statuses.paid, total: "$198.00" }
+]
+
+const activity = [
+  { icon: "bi-bag-check", theme: "success", who: "Lena Fischer", what: "paid for order #4821", when: "3 minutes ago" },
+  { icon: "bi-person-plus", theme: "primary", who: "Marcus Bell", what: "created an account", when: "1 hour ago" },
+  { icon: "bi-arrow-counterclockwise", theme: "danger", who: "Hannah Okafor", what: "was refunded for order #4817", when: "4 hours ago" },
+  { icon: "bi-chat-left-text", theme: "info", who: "Priya Raman", what: "left a review on Wireless headphones", when: "Yesterday" },
+  { icon: "bi-box-seam", theme: "secondary", who: "Warehouse", what: "restocked 3 products", when: "2 days ago" }
+]
 ---
 
 <!doctype html>
@@ -23,18 +68,10 @@ const deploymentPath = depth === 0 ? './' : '../'.repeat(depth);
   <!--begin::Head-->
   <head>
     <Head title={title} path={path} />
-
-    <!-- jsvectormap -->
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/jsvectormap@1.7.0/dist/jsvectormap.min.css"
-      integrity="sha256-Zshqz6X+Rs2Rf5sPtiSba+rwLBL1ZTyLBppbYOstR9M="
-      crossorigin="anonymous"
-    />
   </head>
   <!--end::Head-->
   <!--begin::Body-->
-  <body class="layout-fixed sidebar-expand-lg bg-body-tertiary">
+  <body class="layout-fixed fixed-header lg:sidebar-expand sidebar-mini">
     <!--begin::App Wrapper-->
     <div class="app-wrapper">
       <Topbar path={path} />
@@ -45,23 +82,66 @@ const deploymentPath = depth === 0 ? './' : '../'.repeat(depth);
         <div class="app-content-header">
           <!--begin::Container-->
           <div class="container-fluid">
-            <!--begin::Row-->
-            <div class="row">
-              <div class="col-sm-6">
-                <h1 class="mb-0 fs-3">Dashboard</h1>
-              </div>
-              <div class="col-sm-6">
+            <div class="d-flex flex-wrap align-items-end justify-content-between gap-4">
+              <div>
                 <nav aria-label="breadcrumb">
-                  <ol class="breadcrumb float-sm-end">
-                    <li class="breadcrumb-item"><a href="#">Home</a></li>
-                    <li class="breadcrumb-item active" aria-current="page">
-                      Dashboard
+                  <ol class="breadcrumb">
+                    <li class="breadcrumb-item">
+                      <a class="breadcrumb-link" href="#">Home</a>
+                    </li>
+                    <li class="breadcrumb-divider"></li>
+                    <li class="breadcrumb-item" aria-current="page">
+                      <a class="breadcrumb-link active" href="#">Dashboard</a>
                     </li>
                   </ol>
                 </nav>
+                <h1 class="app-content-title">Dashboard</h1>
               </div>
+              <!--begin::Page actions-->
+              <!-- One period for the whole page: every figure below is for
+                   the range picked here. Markup only: filtering the data is
+                   the application's job. -->
+              <div class="d-flex gap-3">
+                <div>
+                  <button
+                    type="button"
+                    class="btn-outline theme-secondary"
+                    data-bs-toggle="menu"
+                    data-bs-placement="bottom-end"
+                    aria-expanded="false"
+                  >
+                    <i class="bi bi-calendar3" aria-hidden="true"></i>
+                    Last 30 days
+                    <i class="bi bi-chevron-down fs-xs" aria-hidden="true"></i>
+                  </button>
+                  <div class="menu">
+                    <button type="button" class="menu-item">
+                      Today
+                      <i class="bi bi-check2 menu-item-check" aria-hidden="true"></i>
+                    </button>
+                    <button type="button" class="menu-item">
+                      Last 7 days
+                      <i class="bi bi-check2 menu-item-check" aria-hidden="true"></i>
+                    </button>
+                    <button type="button" class="menu-item selected" aria-current="true">
+                      Last 30 days
+                      <i class="bi bi-check2 menu-item-check" aria-hidden="true"></i>
+                    </button>
+                    <button type="button" class="menu-item">
+                      Last 90 days
+                      <i class="bi bi-check2 menu-item-check" aria-hidden="true"></i>
+                    </button>
+                    <hr class="menu-divider" />
+                    <button type="button" class="menu-item">Custom range…</button>
+                  </div>
+                </div>
+                <button type="button" class="btn-solid theme-primary">
+                  <i class="bi bi-download" aria-hidden="true"></i>
+                  Export
+                </button>
+              </div>
+              <!--end::Page actions-->
             </div>
-            <!--end::Row-->
           </div>
           <!--end::Container-->
         </div>
@@ -71,510 +151,191 @@ const deploymentPath = depth === 0 ? './' : '../'.repeat(depth);
           <!--begin::Container-->
           <div class="container-fluid">
             <!--begin::Row-->
-            <div class="row">
-              <!--begin::Col-->
-              <div class="col-lg-3 col-6">
-                <!--begin::Small Box Widget 1-->
-                <div class="small-box text-bg-primary">
-                  <div class="inner">
-                    <h3>150</h3>
-
-                    <p>New Orders</p>
+            <div class="row g-5">
+              <!--begin::Stats-->
+              {stats.map(stat => (
+                <div class="col-12 sm:col-6 xl:col-3">
+                  <div class:list={["small-box", `theme-${stat.theme}`]}>
+                    <div class="inner">
+                      <p class="small-box-label">{stat.label}</p>
+                      <div class="small-box-value">{stat.value}</div>
+                      <div class="small-box-meta">
+                        <span class:list={["trend", stat.good ? "theme-success" : "theme-danger"]}>
+                          <i class:list={["bi", stat.up ? "bi-arrow-up-short" : "bi-arrow-down-short"]} aria-hidden="true"></i>
+                          <span class="visually-hidden">{stat.up ? "Up" : "Down"}</span>
+                          {stat.change}
+                        </span>
+                        <span>vs. {period}</span>
+                      </div>
+                    </div>
+                    <span class="small-box-icon" aria-hidden="true">
+                      <i class:list={["bi", stat.icon]}></i>
+                    </span>
                   </div>
-                  <svg
-                    class="small-box-icon"
-                    fill="currentColor"
-                    viewBox="0 0 24 24"
-                    xmlns="http://www.w3.org/2000/svg"
-                    aria-hidden="true"
-                  >
-                    <path
-                      d="M2.25 2.25a.75.75 0 000 1.5h1.386c.17 0 .318.114.362.278l2.558 9.592a3.752 3.752 0 00-2.806 3.63c0 .414.336.75.75.75h15.75a.75.75 0 000-1.5H5.378A2.25 2.25 0 017.5 15h11.218a.75.75 0 00.674-.421 60.358 60.358 0 002.96-7.228.75.75 0 00-.525-.965A60.864 60.864 0 005.68 4.509l-.232-.867A1.875 1.875 0 003.636 2.25H2.25zM3.75 20.25a1.5 1.5 0 113 0 1.5 1.5 0 01-3 0zM16.5 20.25a1.5 1.5 0 113 0 1.5 1.5 0 01-3 0z"
-                    ></path>
-                  </svg>
-                  <a
-                    href="#"
-                    class="small-box-footer link-light link-underline-opacity-0 link-underline-opacity-50-hover"
-                  >
-                    More info <i class="bi bi-link-45deg"></i>
-                  </a>
                 </div>
-                <!--end::Small Box Widget 1-->
-              </div>
-              <!--end::Col-->
-              <div class="col-lg-3 col-6">
-                <!--begin::Small Box Widget 2-->
-                <div class="small-box text-bg-success">
-                  <div class="inner">
-                    <h3>53<sup class="fs-5">%</sup></h3>
+              ))}
+              <!--end::Stats-->
 
-                    <p>Bounce Rate</p>
+              <!--begin::Revenue-->
+              <div class="col-12 lg:col-8">
+                <div class="card card-fill">
+                  <div class="card-header">
+                    <h2 class="card-title">Revenue by month</h2>
+                    <div class="card-tools">
+                      <button
+                        type="button"
+                        class="btn-icon btn-sm btn-tool"
+                        data-lte-toggle="card-maximize"
+                        aria-label="Maximize card"
+                      >
+                        <i data-lte-icon="maximize" class="bi bi-arrows-angle-expand" aria-hidden="true"></i>
+                        <i data-lte-icon="minimize" class="bi bi-arrows-angle-contract" aria-hidden="true"></i>
+                      </button>
+                      <button
+                        type="button"
+                        class="btn-icon btn-sm btn-tool"
+                        data-lte-toggle="card-collapse"
+                        aria-label="Collapse card"
+                      >
+                        <i data-lte-icon="collapse" class="bi bi-chevron-up" aria-hidden="true"></i>
+                        <i data-lte-icon="expand" class="bi bi-chevron-down" aria-hidden="true"></i>
+                      </button>
+                    </div>
                   </div>
-                  <svg
-                    class="small-box-icon"
-                    fill="currentColor"
-                    viewBox="0 0 24 24"
-                    xmlns="http://www.w3.org/2000/svg"
-                    aria-hidden="true"
-                  >
-                    <path
-                      d="M18.375 2.25c-1.035 0-1.875.84-1.875 1.875v15.75c0 1.035.84 1.875 1.875 1.875h.75c1.035 0 1.875-.84 1.875-1.875V4.125c0-1.036-.84-1.875-1.875-1.875h-.75zM9.75 8.625c0-1.036.84-1.875 1.875-1.875h.75c1.036 0 1.875.84 1.875 1.875v11.25c0 1.035-.84 1.875-1.875 1.875h-.75a1.875 1.875 0 01-1.875-1.875V8.625zM3 13.125c0-1.036.84-1.875 1.875-1.875h.75c1.036 0 1.875.84 1.875 1.875v6.75c0 1.035-.84 1.875-1.875 1.875h-.75A1.875 1.875 0 013 19.875v-6.75z"
-                    ></path>
-                  </svg>
-                  <a
-                    href="#"
-                    class="small-box-footer link-light link-underline-opacity-0 link-underline-opacity-50-hover"
-                  >
-                    More info <i class="bi bi-link-45deg"></i>
-                  </a>
+                  <div class="card-body">
+                    <!-- The canvas is for sighted readers; the table the page
+                         script builds from the same numbers is for everyone
+                         else. -->
+                    <figure class="mb-0" aria-labelledby="revenue-chart-title">
+                      <figcaption id="revenue-chart-title" class="visually-hidden">
+                        Revenue by month, this year compared with last year
+                      </figcaption>
+                      <div class="position-relative" style="height: 20rem">
+                        <canvas id="revenue-chart" aria-hidden="true"></canvas>
+                      </div>
+                      <table id="revenue-chart-data" class="visually-hidden"></table>
+                    </figure>
+                  </div>
                 </div>
-                <!--end::Small Box Widget 2-->
               </div>
-              <!--end::Col-->
-              <div class="col-lg-3 col-6">
-                <!--begin::Small Box Widget 3-->
-                <div class="small-box text-bg-warning">
-                  <div class="inner">
-                    <h3>44</h3>
+              <!--end::Revenue-->
 
-                    <p>User Registrations</p>
+              <!--begin::Channels-->
+              <div class="col-12 lg:col-4">
+                <div class="card card-fill">
+                  <div class="card-header">
+                    <h2 class="card-title">Sales by channel</h2>
                   </div>
-                  <svg
-                    class="small-box-icon"
-                    fill="currentColor"
-                    viewBox="0 0 24 24"
-                    xmlns="http://www.w3.org/2000/svg"
-                    aria-hidden="true"
-                  >
-                    <path
-                      d="M6.25 6.375a4.125 4.125 0 118.25 0 4.125 4.125 0 01-8.25 0zM3.25 19.125a7.125 7.125 0 0114.25 0v.003l-.001.119a.75.75 0 01-.363.63 13.067 13.067 0 01-6.761 1.873c-2.472 0-4.786-.684-6.76-1.873a.75.75 0 01-.364-.63l-.001-.122zM19.75 7.5a.75.75 0 00-1.5 0v2.25H16a.75.75 0 000 1.5h2.25v2.25a.75.75 0 001.5 0v-2.25H22a.75.75 0 000-1.5h-2.25V7.5z"
-                    ></path>
-                  </svg>
-                  <a
-                    href="#"
-                    class="small-box-footer link-dark link-underline-opacity-0 link-underline-opacity-50-hover"
-                  >
-                    More info <i class="bi bi-link-45deg"></i>
-                  </a>
+                  <div class="card-body">
+                    <div>
+                      {channels.map(channel => (
+                        <div class="progress-group">
+                          <div class="progress-group-header">
+                            <span>{channel.name}</span>
+                            <span>
+                              <span class="progress-group-value">{channel.amount}</span>
+                              <span class="fg-3">&middot; {channel.share}%</span>
+                            </span>
+                          </div>
+                          <div
+                            class="progress progress-xs"
+                            role="progressbar"
+                            aria-label={`${channel.name}, share of revenue`}
+                            aria-valuenow={channel.share}
+                            aria-valuemin="0"
+                            aria-valuemax="100"
+                          >
+                            <div class="progress-bar" style={`width: ${channel.share}%`}></div>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
                 </div>
-                <!--end::Small Box Widget 3-->
               </div>
-              <!--end::Col-->
-              <div class="col-lg-3 col-6">
-                <!--begin::Small Box Widget 4-->
-                <div class="small-box text-bg-danger">
-                  <div class="inner">
-                    <h3>65</h3>
+              <!--end::Channels-->
 
-                    <p>Unique Visitors</p>
+              <!--begin::Orders-->
+              <div class="col-12 lg:col-8">
+                <div class="card card-fill">
+                  <div class="card-header">
+                    <h2 class="card-title">Recent orders</h2>
+                    <div class="card-tools">
+                      <a href="#" class="btn-text btn-sm theme-primary">View all</a>
+                    </div>
                   </div>
-                  <svg
-                    class="small-box-icon"
-                    fill="currentColor"
-                    viewBox="0 0 24 24"
-                    xmlns="http://www.w3.org/2000/svg"
-                    aria-hidden="true"
-                  >
-                    <path
-                      clip-rule="evenodd"
-                      fill-rule="evenodd"
-                      d="M2.25 13.5a8.25 8.25 0 018.25-8.25.75.75 0 01.75.75v6.75H18a.75.75 0 01.75.75 8.25 8.25 0 01-16.5 0z"
-                    ></path>
-                    <path
-                      clip-rule="evenodd"
-                      fill-rule="evenodd"
-                      d="M12.75 3a.75.75 0 01.75-.75 8.25 8.25 0 018.25 8.25.75.75 0 01-.75.75h-7.5a.75.75 0 01-.75-.75V3z"
-                    ></path>
-                  </svg>
-                  <a
-                    href="#"
-                    class="small-box-footer link-light link-underline-opacity-0 link-underline-opacity-50-hover"
-                  >
-                    More info <i class="bi bi-link-45deg"></i>
-                  </a>
+                  <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+                      <thead>
+                        <tr>
+                          <th scope="col">Order</th>
+                          <th scope="col">Customer</th>
+                          <th scope="col">Date</th>
+                          <th scope="col">Status</th>
+                          <th scope="col" class="text-end">Total</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {orders.map(order => (
+                          <tr>
+                            <th scope="row" class="fw-medium">
+                              <a href="#">{order.id}</a>
+                            </th>
+                            <td>
+                              <div class="d-flex align-items-center gap-3 text-nowrap">
+                                <span class="avatar avatar-xs">
+                                  <img
+                                    src={deploymentPath + "assets/img/" + order.image}
+                                    class="avatar-img"
+                                    alt=""
+                                    loading="lazy"
+                                  />
+                                </span>
+                                {order.customer}
+                              </div>
+                            </td>
+                            <td class="fg-3 text-nowrap">{order.date}</td>
+                            <td>
+                              <span class:list={["badge badge-subtle", `theme-${order.status.theme}`]}>
+                                {order.status.label}
+                              </span>
+                            </td>
+                            <td class="text-end font-tabular-nums">{order.total}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
                 </div>
-                <!--end::Small Box Widget 4-->
               </div>
-              <!--end::Col-->
+              <!--end::Orders-->
+
+              <!--begin::Activity-->
+              <div class="col-12 lg:col-4">
+                <div class="card card-fill">
+                  <div class="card-header">
+                    <h2 class="card-title">Recent activity</h2>
+                  </div>
+                  <ul class="list-group list-group-flush">
+                    {activity.map(item => (
+                      <li class="list-group-item d-flex gap-4">
+                        <span class:list={["avatar avatar-sm avatar-subtle flex-shrink-0", `theme-${item.theme}`]} aria-hidden="true">
+                          <i class:list={["bi", item.icon]}></i>
+                        </span>
+                        <div class="min-w-0">
+                          <div class="fs-sm">
+                            <span class="fw-medium">{item.who}</span> {item.what}
+                          </div>
+                          <div class="fs-xs fg-3">{item.when}</div>
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+              <!--end::Activity-->
             </div>
             <!--end::Row-->
-            <!--begin::Row-->
-            <div class="row">
-              <!-- Start col -->
-              <div class="col-lg-7 connectedSortable">
-                <div class="card mb-4">
-                  <div class="card-header">
-                    <h3 class="card-title">Sales Value</h3>
-                  </div>
-
-                  <div class="card-body">
-                    <div class="position-relative" style="height: 300px">
-                      <canvas id="revenue-chart" role="img" aria-label="Area chart of digital goods and electronics sales, January to July 2023"></canvas>
-                    </div>
-                  </div>
-                </div>
-                <!-- /.card -->
-
-                <!-- DIRECT CHAT -->
-                <div class="card direct-chat direct-chat-primary mb-4">
-                  <div class="card-header">
-                    <h3 class="card-title">Direct Chat</h3>
-
-                    <div class="card-tools">
-                      <span
-                        title="3 New Messages"
-                        class="badge text-bg-primary"
-                      >
-                        3
-                      </span>
-                      <button
-                        type="button"
-                        class="btn btn-tool"
-                        data-lte-toggle="card-collapse"
-                        aria-label="Collapse card"
-                      >
-                        <i data-lte-icon="expand" class="bi bi-plus-lg"></i>
-                        <i data-lte-icon="collapse" class="bi bi-dash-lg"></i>
-                      </button>
-                      <button
-                        type="button"
-                        class="btn btn-tool"
-                        title="Contacts"
-                        data-lte-toggle="chat-pane"
-                      >
-                        <i class="bi bi-chat-text-fill"></i>
-                      </button>
-                      <button
-                        type="button"
-                        class="btn btn-tool"
-                        data-lte-toggle="card-remove"
-                        aria-label="Remove card"
-                      >
-                        <i class="bi bi-x-lg"></i>
-                      </button>
-                    </div>
-                  </div>
-                  <!-- /.card-header -->
-                  <div class="card-body">
-                    <!-- Conversations are loaded here -->
-                    <div class="direct-chat-messages" role="log" tabindex="0" aria-label="Chat messages">
-                      <!-- Message. Default to the start -->
-                      <div class="direct-chat-msg">
-                        <div class="direct-chat-infos clearfix">
-                          <span class="direct-chat-name float-start">
-                            Alexander Pierce
-                          </span>
-                          <span class="direct-chat-timestamp float-end">
-                            23 Jan 2:00 pm
-                          </span>
-                        </div>
-                        <!-- /.direct-chat-infos -->
-                        <img
-                          class="direct-chat-img"
-                          src={deploymentPath + "assets/img/user1-128x128.jpg"}
-                          alt="message user image"
-                        />
-                        <!-- /.direct-chat-img -->
-                        <div class="direct-chat-text">
-                          Is this template really for free? That's unbelievable!
-                        </div>
-                        <!-- /.direct-chat-text -->
-                      </div>
-                      <!-- /.direct-chat-msg -->
-
-                      <!-- Message to the end -->
-                      <div class="direct-chat-msg end">
-                        <div class="direct-chat-infos clearfix">
-                          <span class="direct-chat-name float-end">
-                            Sarah Bullock
-                          </span>
-                          <span class="direct-chat-timestamp float-start">
-                            23 Jan 2:05 pm
-                          </span>
-                        </div>
-                        <!-- /.direct-chat-infos -->
-                        <img
-                          class="direct-chat-img"
-                          src={deploymentPath + "assets/img/user3-128x128.jpg"}
-                          alt="message user image"
-                        />
-                        <!-- /.direct-chat-img -->
-                        <div class="direct-chat-text">
-                          You better believe it!
-                        </div>
-                        <!-- /.direct-chat-text -->
-                      </div>
-                      <!-- /.direct-chat-msg -->
-
-                      <!-- Message. Default to the start -->
-                      <div class="direct-chat-msg">
-                        <div class="direct-chat-infos clearfix">
-                          <span class="direct-chat-name float-start">
-                            Alexander Pierce
-                          </span>
-                          <span class="direct-chat-timestamp float-end">
-                            23 Jan 5:37 pm
-                          </span>
-                        </div>
-                        <!-- /.direct-chat-infos -->
-                        <img
-                          class="direct-chat-img"
-                          src={deploymentPath + "assets/img/user1-128x128.jpg"}
-                          alt="message user image"
-                        />
-                        <!-- /.direct-chat-img -->
-                        <div class="direct-chat-text">
-                          Working with AdminLTE on a great new app! Wanna join?
-                        </div>
-                        <!-- /.direct-chat-text -->
-                      </div>
-                      <!-- /.direct-chat-msg -->
-
-                      <!-- Message to the end -->
-                      <div class="direct-chat-msg end">
-                        <div class="direct-chat-infos clearfix">
-                          <span class="direct-chat-name float-end">
-                            Sarah Bullock
-                          </span>
-                          <span class="direct-chat-timestamp float-start">
-                            23 Jan 6:10 pm
-                          </span>
-                        </div>
-                        <!-- /.direct-chat-infos -->
-                        <img
-                          class="direct-chat-img"
-                          src={deploymentPath + "assets/img/user3-128x128.jpg"}
-                          alt="message user image"
-                        />
-                        <!-- /.direct-chat-img -->
-                        <div class="direct-chat-text">I would love to.</div>
-                        <!-- /.direct-chat-text -->
-                      </div>
-                      <!-- /.direct-chat-msg -->
-                    </div>
-                    <!-- /.direct-chat-messages-->
-
-                    <!-- Contacts are loaded here -->
-                    <div class="direct-chat-contacts">
-                      <ul class="contacts-list">
-                        <li>
-                          <a href="#">
-                            <img
-                              class="contacts-list-img"
-                              src={deploymentPath + "assets/img/user1-128x128.jpg"}
-                              alt="User Avatar"
-                            />
-
-                            <div class="contacts-list-info">
-                              <span class="contacts-list-name">
-                                Count Dracula
-                                <small class="contacts-list-date float-end">
-                                  2/28/2023
-                                </small>
-                              </span>
-                              <span class="contacts-list-msg">
-                                How have you been? I was...
-                              </span>
-                            </div>
-                            <!-- /.contacts-list-info -->
-                          </a>
-                        </li>
-                        <!-- End Contact Item -->
-                        <li>
-                          <a href="#">
-                            <img
-                              class="contacts-list-img"
-                              src={deploymentPath + "assets/img/user7-128x128.jpg"}
-                              alt="User Avatar"
-                            />
-
-                            <div class="contacts-list-info">
-                              <span class="contacts-list-name">
-                                Sarah Doe
-                                <small class="contacts-list-date float-end">
-                                  2/23/2023
-                                </small>
-                              </span>
-                              <span class="contacts-list-msg">
-                                I will be waiting for...
-                              </span>
-                            </div>
-                            <!-- /.contacts-list-info -->
-                          </a>
-                        </li>
-                        <!-- End Contact Item -->
-                        <li>
-                          <a href="#">
-                            <img
-                              class="contacts-list-img"
-                              src={deploymentPath + "assets/img/user3-128x128.jpg"}
-                              alt="User Avatar"
-                            />
-
-                            <div class="contacts-list-info">
-                              <span class="contacts-list-name">
-                                Nadia Jolie
-                                <small class="contacts-list-date float-end">
-                                  2/20/2023
-                                </small>
-                              </span>
-                              <span class="contacts-list-msg">
-                                I'll call you back at...
-                              </span>
-                            </div>
-                            <!-- /.contacts-list-info -->
-                          </a>
-                        </li>
-                        <!-- End Contact Item -->
-                        <li>
-                          <a href="#">
-                            <img
-                              class="contacts-list-img"
-                              src={deploymentPath + "assets/img/user5-128x128.jpg"}
-                              alt="User Avatar"
-                            />
-
-                            <div class="contacts-list-info">
-                              <span class="contacts-list-name">
-                                Nora S. Vans
-                                <small class="contacts-list-date float-end">
-                                  2/10/2023
-                                </small>
-                              </span>
-                              <span class="contacts-list-msg">
-                                Where is your new...
-                              </span>
-                            </div>
-                            <!-- /.contacts-list-info -->
-                          </a>
-                        </li>
-                        <!-- End Contact Item -->
-                        <li>
-                          <a href="#">
-                            <img
-                              class="contacts-list-img"
-                              src={deploymentPath + "assets/img/user6-128x128.jpg"}
-                              alt="User Avatar"
-                            />
-
-                            <div class="contacts-list-info">
-                              <span class="contacts-list-name">
-                                John K.
-                                <small class="contacts-list-date float-end">
-                                  1/27/2023
-                                </small>
-                              </span>
-                              <span class="contacts-list-msg">
-                                Can I take a look at...
-                              </span>
-                            </div>
-                            <!-- /.contacts-list-info -->
-                          </a>
-                        </li>
-                        <!-- End Contact Item -->
-                        <li>
-                          <a href="#">
-                            <img
-                              class="contacts-list-img"
-                              src={deploymentPath + "assets/img/user8-128x128.jpg"}
-                              alt="User Avatar"
-                            />
-
-                            <div class="contacts-list-info">
-                              <span class="contacts-list-name">
-                                Kenneth M.
-                                <small class="contacts-list-date float-end">
-                                  1/4/2023
-                                </small>
-                              </span>
-                              <span class="contacts-list-msg">
-                                Never mind I found...
-                              </span>
-                            </div>
-                            <!-- /.contacts-list-info -->
-                          </a>
-                        </li>
-                        <!-- End Contact Item -->
-                      </ul>
-                      <!-- /.contacts-list -->
-                    </div>
-                    <!-- /.direct-chat-pane -->
-                  </div>
-                  <!-- /.card-body -->
-                  <div class="card-footer">
-                    <form action="#" method="post">
-                      <div class="input-group">
-                        <input
-                          type="text"
-                          name="message"
-                          placeholder="Type Message ..."
-                          class="form-control"
-                        />
-                        <span class="input-group-append">
-                          <button type="button" class="btn btn-primary">
-                            Send
-                          </button>
-                        </span>
-                      </div>
-                    </form>
-                  </div>
-                  <!-- /.card-footer-->
-                </div>
-                <!-- /.direct-chat -->
-              </div>
-              <!-- /.Start col -->
-
-              <!-- Start col -->
-              <div class="col-lg-5 connectedSortable">
-                <div
-                  class="card text-white bg-primary bg-gradient border-primary mb-4"
-                >
-                  <div class="card-header border-0">
-                    <h3 class="card-title">Sales Value</h3>
-                    <div class="card-tools">
-                      <button
-                        type="button"
-                        class="btn btn-primary btn-sm"
-                        data-lte-toggle="card-collapse"
-                        aria-label="Collapse card"
-                      >
-                        <i data-lte-icon="expand" class="bi bi-plus-lg"></i>
-                        <i data-lte-icon="collapse" class="bi bi-dash-lg"></i>
-                      </button>
-                    </div>
-                  </div>
-                  <div class="card-body">
-                    <div id="world-map" style="height: 220px"></div>
-                  </div>
-                  <div class="card-footer border-0">
-                    <!--begin::Row-->
-                    <div class="row">
-                      <div class="col-4 text-center">
-                        <div class="position-relative" style="height: 50px">
-                          <canvas id="sparkline-1" role="img" aria-label="Visitors trend"></canvas>
-                        </div>
-                        <div class="text-white">Visitors</div>
-                      </div>
-                      <div class="col-4 text-center">
-                        <div class="position-relative" style="height: 50px">
-                          <canvas id="sparkline-2" role="img" aria-label="Online trend"></canvas>
-                        </div>
-                        <div class="text-white">Online</div>
-                      </div>
-                      <div class="col-4 text-center">
-                        <div class="position-relative" style="height: 50px">
-                          <canvas id="sparkline-3" role="img" aria-label="Sales trend"></canvas>
-                        </div>
-                        <div class="text-white">Sales</div>
-                      </div>
-                    </div>
-                    <!--end::Row-->
-                  </div>
-                </div>
-              </div>
-              <!-- /.Start col -->
-            </div>
-            <!-- /.row (main row) -->
           </div>
           <!--end::Container-->
         </div>
@@ -586,153 +347,84 @@ const deploymentPath = depth === 0 ? './' : '../'.repeat(depth);
     <!--end::App Wrapper-->
     <!--begin::Script-->
     <Scripts path={path} />
-
-    <!-- OPTIONAL SCRIPTS -->
-
-    <!-- sortablejs -->
-    <script
-      src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.7/Sortable.min.js"
-      crossorigin="anonymous"></script>
-
-    <!-- sortablejs -->
-    <script is:inline>
-// Make every column sortable, so cards can move both ways between them
-document.querySelectorAll('.connectedSortable').forEach(column => {
-  new Sortable(column, {
-    group: 'shared',
-    handle: '.card-header'
-  })
-})
-
-const cardHeaders = document.querySelectorAll(
-  '.connectedSortable .card-header'
-)
-cardHeaders.forEach(cardHeader => {
-  cardHeader.style.cursor = 'move'
-})
-    </script>
-
-    <!-- Chart.js + AdminLTE chart theme -->
     <ChartJs />
 
-    <!-- Chart.js -->
+    <!--begin::Revenue chart-->
     <script is:inline>
-// NOTICE!! DO NOT USE ANY OF THIS JAVASCRIPT
-// IT'S ALL JUST JUNK FOR DEMO
-// ++++++++++++++++++++++++++++++++++++++++++
-
-const { areaFill } = globalThis.lteChartTheme
-
-new Chart(document.querySelector('#revenue-chart'), {
-  type: 'line',
-  data: {
-    labels: ["Jan '23", "Feb '23", "Mar '23", "Apr '23", "May '23", "Jun '23", "Jul '23"],
-    datasets: [
-      {
-        label: 'Digital Goods',
-        data: [28, 48, 40, 19, 86, 27, 90],
-        borderColor: '#0d6efd',
-        backgroundColor: areaFill('#0d6efd'),
-        pointBackgroundColor: '#0d6efd',
-        fill: true,
-        tension: 0.4
-      },
-      {
-        label: 'Electronics',
-        data: [65, 59, 80, 81, 56, 55, 40],
-        borderColor: '#20c997',
-        backgroundColor: areaFill('#20c997'),
-        pointBackgroundColor: '#20c997',
-        fill: true,
-        tension: 0.4
-      }
-    ]
-  },
-  options: {
-    plugins: {
-      legend: {
-        display: false
-      },
-      tooltip: {
-        callbacks: {
-          title: ([item]) => `${new Date(2023, item.dataIndex).toLocaleString('en', { month: 'long' })} 2023`
+      ;(() => {
+        "use strict"
+        const canvas = document.querySelector("#revenue-chart")
+        const table = document.querySelector("#revenue-chart-data")
+        if (!canvas || !globalThis.Chart || !globalThis.lteChartTheme) {
+          return
         }
-      }
-    },
-    scales: {
-      y: {
-        beginAtZero: true
-      }
-    }
-  }
-})
-    </script>
 
-    <!-- jsvectormap -->
-    <script
-      src="https://cdn.jsdelivr.net/npm/jsvectormap@1.7.0/dist/jsvectormap.min.js"
-      integrity="sha256-yjoBT8ZtgknE2gcA8yvWExzw8LsIAfj6/r/XAw889Qw="
-      crossorigin="anonymous"></script>
-    <script
-      src="https://cdn.jsdelivr.net/npm/jsvectormap@1.7.0/dist/maps/world.js"
-      integrity="sha256-3jwsIc9jvdlaTPxHelZqSxiVedrrJhV+jssQEAAiTt0="
-      crossorigin="anonymous"></script>
+        const { color, areaFill } = globalThis.lteChartTheme
+        const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+        // This year is the story; last year is there to measure it against.
+        const series = [
+          { label: "This year", token: "--bs-primary-base", fill: true, data: [28_400, 31_200, 29_800, 34_100, 36_900, 35_200, 39_800, 42_300, 40_100, 44_600, 47_200, 48_290] },
+          { label: "Last year", token: "--bs-fg-4", fill: false, data: [24_100, 25_800, 27_300, 26_900, 30_200, 31_800, 30_900, 33_400, 35_100, 34_800, 38_200, 42_900] }
+        ]
+        const money = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 })
+        const compact = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", notation: "compact" })
 
-    <!-- jsvectormap -->
-    <script is:inline>
-      // World map by jsVectorMap
-      const worldMap = new jsVectorMap({
-        selector: '#world-map',
-        map: 'world'
-      });
-
-      // jsVectorMap does not watch its container, so redraw it whenever the
-      // container changes size: window resize, sidebar toggle, or the card
-      // being dragged to the other column. While the page is still loading,
-      // jsVectorMap waits for DOMContentLoaded to build the map, so skip any
-      // call that comes before it has a container.
-      new ResizeObserver(() => {
-        if (worldMap.container) worldMap.updateSize();
-      }).observe(
-        document.querySelector('#world-map')
-      );
-
-      // Sparkline charts
-      const sparkline = (selector, data) =>
-        new Chart(document.querySelector(selector), {
-          type: 'line',
+        // Colours are functions, so they are worked out again when the colour
+        // mode changes.
+        new globalThis.Chart(canvas, {
+          type: "line",
           data: {
-            labels: data.map((value, index) => index + 1),
-            datasets: [
-              {
-                data,
-                borderColor: '#DCE6EC',
-                backgroundColor: 'rgba(220, 230, 236, 0.3)',
-                pointBackgroundColor: '#DCE6EC',
-                fill: true
-              }
-            ]
+            labels: months,
+            datasets: series.map(item => ({
+              label: item.label,
+              data: item.data,
+              borderColor: () => color(item.token),
+              pointHoverBackgroundColor: () => color(item.token),
+              backgroundColor: item.fill ? areaFill(item.token) : "transparent",
+              fill: item.fill,
+              tension: 0.3
+            }))
           },
           options: {
-            layout: { padding: { top: 2 } },
-            plugins: {
-              legend: { display: false },
-              tooltip: {
-                displayColors: false,
-                callbacks: { title: () => '' }
+            scales: {
+              y: {
+                beginAtZero: true,
+                ticks: { maxTicksLimit: 6, callback: value => compact.format(value) }
               }
             },
-            scales: {
-              x: { display: false },
-              y: { display: false, min: 0 }
+            plugins: {
+              legend: { position: "top", align: "end" },
+              tooltip: {
+                callbacks: {
+                  // The figure leads; the series name follows it.
+                  label: context => ` ${money.format(context.parsed.y)}  ${context.dataset.label}`
+                }
+              }
             }
           }
         })
 
-      sparkline('#sparkline-1', [1000, 1200, 920, 927, 931, 1027, 819, 930, 1021])
-      sparkline('#sparkline-2', [515, 519, 520, 522, 652, 810, 370, 627, 319, 630, 921])
-      sparkline('#sparkline-3', [15, 19, 20, 22, 33, 27, 31, 27, 19, 30, 21])
+        // The same numbers as a table, for screen readers and for anyone who
+        // wants the exact figures.
+        const cell = (tag, text, scope) => {
+          const element = document.createElement(tag)
+          element.textContent = text
+          if (scope) {
+            element.scope = scope
+          }
+
+          return element
+        }
+
+        const head = table.createTHead().insertRow()
+        head.append(cell("th", "Month", "col"), ...series.map(item => cell("th", item.label, "col")))
+        const body = table.createTBody()
+        for (const [index, month] of months.entries()) {
+          body.insertRow().append(cell("th", month, "row"), ...series.map(item => cell("td", money.format(item.data[index]))))
+        }
+      })()
     </script>
+    <!--end::Revenue chart-->
     <!--end::Script-->
   </body><!--end::Body-->
 </html>

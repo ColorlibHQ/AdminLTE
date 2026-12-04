@@ -1,644 +1,448 @@
-@use "sass:map";
+//
+// Core: App sidebar
+//
+// The navigation column. On a wide screen it is part of the app grid and can
+// collapse to an icon rail (`sidebar-mini`) or slide out of view. Below the
+// `{breakpoint}:sidebar-expand` breakpoint it is an overlay that PushMenu
+// opens over the page.
+//
+// It follows the page's colour mode. For a sidebar that is always dark, put
+// `data-bs-theme="dark"` on the `<aside>`: every colour here resolves through
+// `light-dark()`, so no extra class is needed.
+//
 
-.app-sidebar {
-  --#{$lte-prefix}sidebar-hover-bg: #{$lte-sidebar-hover-bg};
-  --#{$lte-prefix}sidebar-color: #{$lte-sidebar-color};
-  --#{$lte-prefix}sidebar-hover-color: #{$lte-sidebar-hover-color};
-  --#{$lte-prefix}sidebar-active-color: #{$lte-sidebar-active-color};
-  --#{$lte-prefix}sidebar-menu-active-bg: #{$lte-sidebar-menu-active-bg};
-  --#{$lte-prefix}sidebar-menu-active-color: #{$lte-sidebar-menu-active-color};
-  --#{$lte-prefix}sidebar-submenu-bg: #{$lte-sidebar-submenu-bg};
-  --#{$lte-prefix}sidebar-submenu-color: #{$lte-sidebar-submenu-color};
-  --#{$lte-prefix}sidebar-submenu-hover-color: #{$lte-sidebar-submenu-hover-color};
-  --#{$lte-prefix}sidebar-submenu-hover-bg: #{$lte-sidebar-submenu-hover-bg};
-  --#{$lte-prefix}sidebar-submenu-active-color: #{$lte-sidebar-submenu-active-color};
-  --#{$lte-prefix}sidebar-submenu-active-bg: #{$lte-sidebar-submenu-active-bg};
-  --#{$lte-prefix}sidebar-header-color: #{$lte-sidebar-header-color};
+@use "bootstrap/scss/config" as *;
+@use "bootstrap/scss/layout/breakpoints" as *;
+@use "bootstrap/scss/mixins/box-shadow" as *;
+@use "bootstrap/scss/mixins/tokens" as *;
+@use "bootstrap/scss/mixins/transition" as *;
 
-  z-index: $lte-zindex-sidebar;
-  // A column: brand and filter keep their size, .sidebar-wrapper takes the
-  // rest and scrolls (#6104). Anything else placed above or below the menu
-  // just works, without a hard-coded height calc.
-  display: flex;
-  flex-direction: column;
-  grid-area: #{$lte-prefix}app-sidebar;
-  min-width: var(--#{$lte-prefix}sidebar-width);
-  max-width: var(--#{$lte-prefix}sidebar-width);
-  @include transition($lte-sidebar-transition);
+$lte-sidebar-tokens: () !default;
+
+// stylelint-disable-next-line scss/dollar-variable-default
+$lte-sidebar-tokens: defaults(
+  (
+    --lte-sidebar-bg: var(--bg-body),
+    --lte-sidebar-color: var(--fg-2),
+    --lte-sidebar-border-color: var(--border-color),
+    --lte-sidebar-padding-x: var(--spacer-3),
+    --lte-sidebar-padding-y: var(--spacer-3),
+    --lte-sidebar-box-shadow: var(--box-shadow-lg),
+    // Links
+    --lte-sidebar-link-padding-x: var(--spacer-4),
+    --lte-sidebar-link-padding-y: var(--spacer-2),
+    --lte-sidebar-link-gap: var(--spacer-4),
+    --lte-sidebar-link-font-size: var(--font-size-sm),
+    --lte-sidebar-link-color: var(--fg-2),
+    --lte-sidebar-link-hover-color: var(--fg-body),
+    --lte-sidebar-link-hover-bg: var(--bg-2),
+    --lte-sidebar-link-active-color: var(--primary-fg-emphasis),
+    --lte-sidebar-link-active-bg: var(--primary-bg-subtle),
+    --lte-sidebar-link-active-font-weight: var(--font-weight-medium),
+    // Icons sit in a fixed box, so labels line up whatever the glyph's width
+    --lte-sidebar-icon-box: 1.5rem,
+    --lte-sidebar-icon-size: 1.125rem,
+    --lte-sidebar-icon-color: var(--fg-3),
+    // Section headings and nested levels
+    --lte-sidebar-header-color: var(--fg-3),
+    --lte-sidebar-header-font-size: var(--font-size-xs),
+    --lte-sidebar-guide-color: var(--border-color),
+    // The collapsed rail is exactly as wide as one icon and its padding
+    --lte-sidebar-mini-width: calc(var(--lte-sidebar-padding-x) * 2 + var(--lte-sidebar-link-padding-x) * 2 + var(--lte-sidebar-icon-box) + var(--border-width) * 3),
+  ),
+  $lte-sidebar-tokens
+);
+
+// Content of a sidebar that is collapsed to the icon rail: only icons remain.
+@mixin lte-sidebar-rail() {
+  .brand-text,
+  .sidebar-menu p {
+    opacity: 0;
+  }
+
+  .sidebar-search,
+  .sidebar-footer,
+  .nav-header,
+  .nav-arrow,
+  .nav-badge {
+    display: none;
+  }
+
+  // Treeview leaves an inline `display` on a submenu it has opened.
+  .nav-treeview {
+    display: none !important;
+  }
+
+  // The current page is inside a submenu the rail hides, so its parent
+  // carries the accent instead.
+  .nav-link.active:has(+ .nav-treeview) {
+    color: var(--lte-sidebar-link-active-color);
+    background-color: var(--lte-sidebar-link-active-bg);
+
+    .nav-icon {
+      color: inherit;
+    }
+  }
+
+  // Keep a divider where a section heading was.
+  .nav-header + .nav-item {
+    margin-block-start: var(--spacer-3);
+  }
 }
 
-.sidebar-brand {
-  display: flex;
-  flex: 0 0 auto;
-  align-items: center;
-  justify-content: center;
-  height: $lte-app-header-height;
-  padding: $lte-brand-link-padding-y $lte-brand-link-padding-x;
-  overflow: hidden;
-  font-size: $navbar-brand-font-size;
-  white-space: nowrap;
-  border-bottom: $lte-brand-link-border-buttom solid var(--#{$prefix}border-color);
-  @include transition(width $lte-transition-speed $lte-transition-fn);
+@layer components {
+  .app-sidebar {
+    @include tokens($lte-sidebar-tokens);
+
+    z-index: var(--lte-z-sidebar);
+    // A column: the brand and the filter keep their size, .sidebar-wrapper
+    // takes the rest and scrolls.
+    display: flex;
+    flex-direction: column;
+    grid-area: lte-app-sidebar;
+    min-width: var(--lte-sidebar-width);
+    max-width: var(--lte-sidebar-width);
+    // Labels are clipped, not reflowed, while the width animates.
+    overflow: hidden;
+    color: var(--lte-sidebar-color);
+    background-color: var(--lte-sidebar-bg);
+    border-inline-end: var(--border-width) solid var(--lte-sidebar-border-color);
+    @include transition-props(
+      "min-width, max-width, margin, box-shadow",
+      var(--lte-transition-duration),
+      var(--lte-transition-timing)
+    );
+  }
+
+  .sidebar-brand {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    // The same height as the header beside it, so their borders meet.
+    height: var(--lte-header-height);
+    padding-inline: calc(var(--lte-sidebar-padding-x) + var(--lte-sidebar-link-padding-x) + var(--border-width));
+    overflow: hidden;
+    white-space: nowrap;
+    border-block-end: var(--border-width) solid var(--lte-sidebar-border-color);
+  }
 
   .brand-link {
     display: flex;
+    gap: var(--lte-sidebar-link-gap);
     align-items: center;
+    min-width: 0;
+    color: var(--fg-body);
     text-decoration: none;
 
-    .brand-image {
-      float: left;
-      width: auto;
-      max-height: 33px;
-      line-height: .8;
+    &:hover {
+      color: var(--fg-body);
     }
+  }
 
-    .brand-image-xs {
-      float: left;
-      width: auto;
-      max-height: 33px;
-      margin-top: -.1rem;
-      line-height: .8;
-    }
-
-    .brand-image-xl {
-      width: auto;
-      max-height: 40px;
-      line-height: .8;
-
-      &.single {
-        margin-top: -.3rem;
-      }
-    }
+  .brand-image {
+    flex: 0 0 auto;
+    width: var(--lte-sidebar-icon-box);
+    height: var(--lte-sidebar-icon-box);
+    object-fit: contain;
   }
 
   .brand-text {
-    margin-left: .5rem;
-    color: rgba(var(--#{$prefix}emphasis-color-rgb), .8);
-    @include transition(flex $lte-transition-speed $lte-transition-fn, width $lte-transition-speed $lte-transition-fn);
-    &:hover {
-      color: var(--#{$prefix}emphasis-color);
-    }
-  }
-}
-
-.sidebar-wrapper {
-  flex: 1 1 auto;
-  min-height: 0;
-  padding-top: $lte-sidebar-padding-y;
-  padding-right: $lte-sidebar-padding-x;
-  padding-bottom: $lte-sidebar-padding-y;
-  padding-left: $lte-sidebar-padding-x;
-  overscroll-behavior: contain;
-  @include scrollbar-color-gray();
-  @include scrollbar-width-thin();
-
-  .nav-item {
-    max-width: 100%;
+    font-size: var(--font-size-md);
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: -.01em;
+    @include transition(opacity var(--lte-transition-duration) var(--lte-transition-timing));
   }
 
-  .nav-link {
-    display: flex;
-    justify-content: flex-start;
+  // The filter field above the menu. It sits outside .sidebar-wrapper so it
+  // stays put while the menu scrolls under it.
+  .sidebar-search {
+    flex: 0 0 auto;
+    padding: var(--lte-sidebar-padding-y) var(--lte-sidebar-padding-x) 0;
 
-    p {
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-  }
-  .nav-icon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 1.5rem;
-    max-width: 1.5rem;
-  }
-
-  // Sidebar Menu. First level links
-  .sidebar-menu > .nav-item {
-    // links
-    > .nav-link {
-      color: var(--#{$lte-prefix}sidebar-color);
-
-      &:hover,
-      &:focus {
-        color: var(--#{$lte-prefix}sidebar-hover-color);
-        background-color: var(--#{$lte-prefix}sidebar-hover-bg);
-      }
-
-      &.active {
-        color: var(--#{$lte-prefix}sidebar-menu-active-color);
-        background-color: var(--#{$lte-prefix}sidebar-menu-active-bg);
-      }
-    }
-
-    // Open state
-    &.menu-open > .nav-link {
-      color: var(--#{$lte-prefix}sidebar-hover-color);
-      background-color: var(--#{$lte-prefix}sidebar-hover-bg);
-
-      &.active {
-        color: var(--#{$lte-prefix}sidebar-menu-active-color);
-        background-color: var(--#{$lte-prefix}sidebar-menu-active-bg);
-      }
-    }
-
-    // First Level Submenu
-    > .nav-treeview {
-      background-color: var(--#{$lte-prefix}sidebar-submenu-bg);
+    .form-control {
+      --control-bg: var(--bg-1);
     }
   }
 
-  // Section Heading
-  .nav-header {
-    display: inline;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    color: var(--#{$lte-prefix}sidebar-header-color);
-    background-color: inherit;
+  .sidebar-wrapper {
+    flex: 1 1 auto;
+    min-height: 0;
+    padding: var(--lte-sidebar-padding-y) var(--lte-sidebar-padding-x);
+    overflow: hidden auto;
+    overscroll-behavior: contain;
+    scrollbar-color: var(--bg-4) transparent;
+    scrollbar-width: thin;
   }
 
-  // All links within the sidebar menu
-  a {
-    color: var(--#{$lte-prefix}sidebar-color);
+  // Pinned under the menu: a user block, an upgrade notice, a version.
+  .sidebar-footer {
+    flex: 0 0 auto;
+    padding: var(--lte-sidebar-padding-y) var(--lte-sidebar-padding-x);
+    border-block-start: var(--border-width) solid var(--lte-sidebar-border-color);
   }
 
-  // All submenus
-  .nav-treeview {
-    > .nav-item {
-      > .nav-link {
-        color: var(--#{$lte-prefix}sidebar-submenu-color);
-
-        &:hover,
-        &:focus {
-          color: var(--#{$lte-prefix}sidebar-submenu-hover-color);
-          background-color: var(--#{$lte-prefix}sidebar-submenu-hover-bg);
-        }
-
-        &.active {
-          color: var(--#{$lte-prefix}sidebar-submenu-active-color);
-          background-color: var(--#{$lte-prefix}sidebar-submenu-active-bg);
-        }
-      }
-    }
-  }
-}
-
-// Sidebar navigation menu
-.sidebar-menu {
-  // All levels
-  .nav-item {
-    > .nav-link {
-      margin-bottom: .2rem;
-
-      .nav-arrow {
-        @include transition(transform $lte-transition-fn $lte-transition-speed);
-        transform: translateY(-50%) #{"/*rtl:append:rotate(180deg)*/"};
-        animation-name: fadeIn;
-        animation-duration: $lte-transition-speed;
-        animation-fill-mode: both;
-      }
-    }
-  }
-
-  // All levels
-  .nav-link > .nav-badge,
-  .nav-link > p > .nav-badge {
-    position: absolute;
-    top: 50%;
-    right: 1rem;
-    transform: translateY(-50%);
-  }
-
-  .nav-link > .nav-arrow,
-  .nav-link > p > .nav-arrow {
-    position: absolute;
-    top: 50%;
-    right: 1rem;
-  }
-
-  .nav-link {
-    position: relative;
-    width: 100%;
-    @include transition(width $lte-transition-fn $lte-transition-speed);
-    @include border-radius($border-radius);
-
-    p {
-      display: inline;
-      padding-left: .5rem;
-      margin: 0;
-    }
-  }
-
-  .nav-header {
-    position: relative;
-    width: 100%;
-    padding: $nav-link-padding-y ($nav-link-padding-y * 1.5);
-    font-size: .9rem;
-    @include transition(width $lte-transition-fn $lte-transition-speed);
-  }
-
-  // Tree view menu
-  .nav-treeview {
-    display: none;
-    padding: 0;
-    list-style: none;
-  }
-
-  .menu-open {
-    > .nav-treeview {
-      display: block;
-    }
-
-    > .nav-link {
-      .nav-arrow {
-        transform: translateY(-50%) rotate(90deg) #{"/*rtl:ignore*/"};
-      }
-    }
-  }
-
-  // Override: ensure badges/arrows are aligned to the end (right in LTR, left in RTL)
-  .nav-link > .nav-badge,
-  .nav-link > p > .nav-badge,
-  .nav-link > .nav-arrow,
-  .nav-link > p > .nav-arrow {
-    right: 1rem !important; // place at end in LTR
-    left: auto !important;
-  }
-}
-
-.nav-indent {
-  .nav-treeview {
-    padding-left: $lte-sidebar-padding-x;
-  }
-}
-
-.nav-compact.nav-indent {
-  .nav-treeview {
-    padding-left: 0;
-
-    .nav-item {
-      padding-left: $lte-sidebar-padding-x;
-    }
-  }
-}
-
-.sidebar-mini.sidebar-collapse.nav-indent {
-  .app-sidebar:hover {
-    .nav-treeview {
-      padding-left: 0;
-
-      .nav-item {
-        padding-left: $lte-sidebar-padding-x;
-      }
-    }
-  }
-}
-
-.sidebar-collapse {
-  &.nav-compact.nav-indent {
-    .nav-treeview {
-      .nav-item {
-        padding-left: 0;
-      }
-    }
-  }
-}
-
-.nav-compact .nav-link {
-  @include border-radius(0);
-  margin-bottom: 0 !important;
-}
-
-// A fix for text overflow while transitioning from sidebar mini to full sidebar
-.sidebar-menu,
-.sidebar-menu > .nav-header,
-.sidebar-menu .nav-link {
-  white-space: nowrap;
-}
-
-// Sidebar search: the filter field above the menu. It sits outside
-// .sidebar-wrapper so it stays put while the menu scrolls under it.
-.sidebar-search {
-  flex: 0 0 auto;
-  padding: $lte-sidebar-padding-y ($lte-sidebar-padding-x * 2);
-  @include lte-search-field();
-}
-
-// Logo style
-.logo-xs,
-.logo-xl {
-  position: absolute;
-  visibility: visible;
-  opacity: 1;
-
-  &.brand-image-xs {
-    top: 12px;
-    left: 18px;
-  }
-
-  &.brand-image-xl {
-    top: 6px;
-    left: 12px;
-  }
-}
-
-.logo-xs {
-  visibility: hidden;
-  opacity: 0;
-
-  &.brand-image-xl {
-    top: 8px;
-    left: 16px;
-  }
-}
-
-.brand-link {
-  &.logo-switch {
-    &::before {
-      content: "\00a0";
-    }
-  }
-}
-
-.sidebar-mini.sidebar-collapse {
-  .app-sidebar {
-    min-width: $lte-sidebar-mini-width;
-    max-width: $lte-sidebar-mini-width;
-  }
-
-  // Make the sidebar headers
-  .sidebar-menu .nav-header {
-    display: none;
-  }
-
-  // A text field can't render usefully in the mini rail; it returns on hover
-  // together with the labels it filters.
-  .app-sidebar:not(:hover) .sidebar-search {
-    display: none;
+  // The menu is a Bootstrap `.nav`; these are its tokens. A submenu is a
+  // `.nav` as well and would reset them to Bootstrap's, so it is named too.
+  .sidebar-menu,
+  .sidebar-menu .nav-treeview {
+    // Spacing comes from the links, not from the flex gap: Treeview shows a
+    // submenu as a block while it slides open, and a gap would vanish there.
+    --nav-gap: 0;
+    --nav-link-gap: var(--lte-sidebar-link-gap);
+    --nav-link-justify: flex-start;
+    --nav-link-padding-x: var(--lte-sidebar-link-padding-x);
+    --nav-link-padding-y: var(--lte-sidebar-link-padding-y);
+    --nav-link-color: var(--lte-sidebar-link-color);
+    --nav-link-hover-color: var(--lte-sidebar-link-hover-color);
+    --nav-link-hover-bg: var(--lte-sidebar-link-hover-bg);
+    --nav-link-active-color: var(--lte-sidebar-link-active-color);
+    --nav-link-active-bg: var(--lte-sidebar-link-active-bg);
   }
 
   .sidebar-menu {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    font-size: var(--lte-sidebar-link-font-size);
+    white-space: nowrap;
+
+    // Bootstrap lays a nav item out as a row; here it stacks its link and
+    // the submenu under it.
+    .nav-item {
+      display: block;
+      min-width: 0;
+    }
+
     .nav-link {
-      width: $lte-sidebar-mini-width - $lte-sidebar-padding-x * 2;
+      position: relative;
+      width: 100%;
+      margin-block-end: .125rem;
 
+      // The label. It may carry a `.nav-arrow` or a `.nav-badge` at its end.
       p {
-        display: inline-block;
-        width: 0;
-        white-space: nowrap;
+        flex: 1 1 auto;
+        min-width: 0;
+        margin: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        @include transition(opacity var(--lte-transition-duration) var(--lte-transition-timing));
+
+        &:has(.nav-arrow, .nav-badge) {
+          padding-inline-end: 1.5rem;
+        }
+
+        // Both: the badge moves over to make room for the arrow.
+        &:has(.nav-arrow):has(.nav-badge) {
+          padding-inline-end: 3.5rem;
+
+          .nav-badge {
+            inset-inline-end: calc(var(--lte-sidebar-link-padding-x) + 1.25rem);
+          }
+        }
+      }
+
+      &.active {
+        font-weight: var(--lte-sidebar-link-active-font-weight);
+
+        .nav-icon {
+          color: inherit;
+        }
       }
     }
-    .nav-badge,
-    .nav-arrow {
-      display: none;
-      animation-name: fadeOut;
-      animation-duration: $lte-transition-speed;
-      animation-fill-mode: both;
+
+    // A parent is not the current page, even when it is marked active: it
+    // takes the stronger text colour and leaves the accent to the link inside
+    // it.
+    .menu-open > .nav-link,
+    .nav-link.active:has(+ .nav-treeview) {
+      color: var(--lte-sidebar-link-hover-color);
+      background-color: transparent;
+
+      &:hover {
+        background-color: var(--lte-sidebar-link-hover-bg);
+      }
+
+      .nav-icon {
+        color: var(--lte-sidebar-icon-color);
+      }
     }
   }
 
-  .brand-text {
-    display: inline-block;
-    max-width: 0;
-    margin-left: 0;
-    overflow: hidden;
+  .nav-icon {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    width: var(--lte-sidebar-icon-box);
+    font-size: var(--lte-sidebar-icon-size);
+    line-height: 1;
+    color: var(--lte-sidebar-icon-color);
   }
 
-  .sidebar-menu .nav-link p,
-  .brand-text,
-  .logo-xl,
+  .nav-arrow,
+  .nav-badge {
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-end: var(--lte-sidebar-link-padding-x);
+    // `translate`, not `transform`: it is applied before `rotate`, so turning
+    // the arrow does not turn this offset with it.
+    translate: 0 -50%;
+  }
+
   .nav-arrow {
-    visibility: hidden;
-    animation-name: fadeOut;
-    animation-duration: $lte-transition-speed;
-    animation-fill-mode: both;
-  }
+    font-size: .75rem;
+    color: var(--lte-sidebar-icon-color);
+    @include transition(rotate var(--lte-transition-duration) var(--lte-transition-timing));
 
-
-  .logo-xs {
-    display: inline-block;
-    visibility: visible;
-    animation-name: fadeIn;
-    animation-duration: $lte-transition-speed;
-    animation-fill-mode: both;
-  }
-
-  &:not(.sidebar-without-hover) {
-    .app-sidebar:hover {
-      min-width: var(--#{$lte-prefix}sidebar-width);
-      max-width: var(--#{$lte-prefix}sidebar-width);
-
-      .sidebar-menu .nav-header {
-        display: inline;
-      }
-
-      .sidebar-menu .nav-link {
-        width: auto;
-      }
-
-      .sidebar-menu .nav-link p,
-      .brand-text,
-      .logo-xl {
-        visibility: visible;
-        width: auto;
-        margin-left: 0;
-        animation-name: fadeIn;
-        animation-duration: $lte-transition-speed;
-        animation-fill-mode: both;
-      }
-
-      .brand-text {
-        display: inline;
-        max-width: inherit;
-        margin-left: .5rem;
-        animation-name: fadeIn;
-        animation-duration: $lte-transition-speed;
-        animation-fill-mode: both;
-      }
-
-      .nav-badge,
-      .nav-arrow {
-        display: inline-block;
-        visibility: visible;
-        animation-name: fadeIn;
-        animation-duration: $lte-transition-speed;
-        animation-delay: $lte-transition-speed;
-        animation-fill-mode: both;
-      }
-
-      .nav-link p {
-        padding-left: .5rem;
-      }
-
-      .logo-xs {
-        visibility: hidden;
-        animation-name: fadeOut;
-        animation-duration: $lte-transition-speed;
-        animation-fill-mode: both;
-      }
+    // A chevron that points along the reading direction…
+    &:dir(rtl) {
+      scale: -1 1;
     }
   }
-}
 
-.sidebar-collapse:not(.sidebar-mini) {
-  .app-sidebar {
-    margin-left: calc(var(--#{$lte-prefix}sidebar-width) * -1); // stylelint-disable-line function-disallowed-list
+  // …and down once its submenu is open.
+  .menu-open > .nav-link .nav-arrow {
+    rotate: 90deg;
+
+    &:dir(rtl) {
+      rotate: -90deg;
+    }
   }
-}
 
-.sidebar-expand {
-  @each $breakpoint in map.keys($grid-breakpoints) {
-    $next: breakpoint-next($breakpoint, $grid-breakpoints);
-    $infix: breakpoint-infix($next, $grid-breakpoints);
+  .nav-header {
+    padding: var(--spacer-4) var(--lte-sidebar-link-padding-x) var(--spacer-2);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: var(--lte-sidebar-header-font-size);
+    font-weight: var(--font-weight-medium);
+    color: var(--lte-sidebar-header-color);
+    text-transform: uppercase;
+    letter-spacing: .04em;
+  }
 
-    /* stylelint-disable-next-line scss/selector-no-union-class-name */
-    &#{$infix} {
-      @include media-breakpoint-up($next) {
-        &.layout-fixed {
-          .app-main-wrapper {
-            display: flex;
-            flex-direction: column;
-            min-height: 100vh;
-          }
-          .app-sidebar-wrapper {
-            position: relative;
-          }
-          .app-main {
-            flex: 1 1 auto;
-            overflow: auto;
-          }
-          .app-sidebar {
+  // Nested levels hang off a guide line under the parent's icon.
+  .nav-treeview {
+    display: none;
+    padding-inline-start: var(--spacer-4);
+    margin-block: 0 .125rem;
+    margin-inline-start: calc(var(--lte-sidebar-link-padding-x) + var(--lte-sidebar-icon-box) / 2);
+    border-inline-start: var(--border-width) solid var(--lte-sidebar-guide-color);
+  }
+
+  .menu-open > .nav-treeview {
+    display: block;
+  }
+
+  // `{breakpoint}:sidebar-expand` on <body> picks the width from which the
+  // sidebar is part of the page. `sidebar-expand-{breakpoint}`, the AdminLTE 4
+  // spelling, is still accepted. Below that width the sidebar is an overlay
+  // that PushMenu opens and closes; the rail and the collapsed state belong to
+  // the wide layout only.
+  @include loop-breakpoints-down() using ($breakpoint, $next, $prefix) {
+    @if $next {
+      :is(.#{$prefix}sidebar-expand, .sidebar-expand-#{$next}) {
+        @include media-breakpoint-up($next) {
+          // The sidebar stays in view while the page scrolls.
+          &.layout-fixed .app-sidebar {
             position: sticky;
-            top: 0;
-            bottom: 0;
-            max-height: 100vh;
+            inset-block-start: 0;
+            align-self: start;
+            height: 100dvh;
+          }
 
-            .sidebar-wrapper {
-              overflow-x: hidden;
-              overflow-y: auto;
+          // Icon rail
+          //
+          // `sidebar-mini sidebar-collapse` narrows the sidebar to its icons.
+          // It opens over the page on hover, unless `sidebar-without-hover`
+          // is set too.
+          &.sidebar-mini.sidebar-collapse {
+            .app-sidebar {
+              min-width: var(--lte-sidebar-mini-width);
+              max-width: var(--lte-sidebar-mini-width);
+
+              &:not(:hover) {
+                @include lte-sidebar-rail();
+              }
+            }
+
+            &.sidebar-without-hover .app-sidebar {
+              @include lte-sidebar-rail();
+            }
+
+            // Opened by hover: full width again, but the grid track stays one
+            // rail wide (the negative margin), so the page does not move.
+            &:not(.sidebar-without-hover) .app-sidebar:hover {
+              min-width: var(--lte-sidebar-width);
+              max-width: var(--lte-sidebar-width);
+              margin-inline-end: calc(var(--lte-sidebar-mini-width) - var(--lte-sidebar-width));
+              @include box-shadow(var(--lte-sidebar-box-shadow));
+            }
+          }
+
+          // Without `sidebar-mini`, collapsing slides the sidebar out of the
+          // grid.
+          &.sidebar-collapse:not(.sidebar-mini) .app-sidebar {
+            margin-inline-start: calc(-1 * var(--lte-sidebar-width));
+          }
+        }
+
+        @include media-breakpoint-down($next) {
+          // PushMenu reads this to learn where the overlay behaviour starts.
+          // Bootstrap 6 writes its queries as `width < 1024px`; PushMenu
+          // compares with `<=`, hence the .02px.
+          &::before {
+            display: none;
+            content: "#{breakpoint-max($next) - .02px}";
+          }
+
+          .app-sidebar {
+            position: fixed;
+            inset-block: 0;
+            inset-inline-start: 0;
+            // The rail never applies here, whatever classes are set.
+            min-width: var(--lte-sidebar-width);
+            max-width: min(var(--lte-sidebar-width), 85vw);
+            margin-inline: calc(-1 * var(--lte-sidebar-width)) 0;
+          }
+
+          &.sidebar-open {
+            .app-sidebar {
+              margin-inline-start: 0;
+              @include box-shadow(var(--lte-sidebar-box-shadow));
+            }
+
+            .sidebar-overlay {
+              position: fixed;
+              inset: 0;
+              z-index: var(--lte-z-sidebar-overlay);
+              cursor: pointer;
+              background-color: color-mix(in oklch, var(--black) 40%, transparent);
+              backdrop-filter: blur(2px);
+              animation: lte-fade-in var(--lte-transition-duration) var(--lte-transition-timing) both;
             }
           }
         }
-
-        &.sidebar-open {
-          .nav-link > .nav-badge,
-          .nav-link > p > .nav-badge {
-            animation-name: fadeIn;
-            animation-duration: $lte-transition-speed;
-            animation-delay: $lte-transition-speed;
-            animation-fill-mode: both;
-          }
-          .nav-link > .nav-arrow,
-          .nav-link > p > .nav-arrow {
-            animation-name: fadeIn;
-            animation-duration: $lte-transition-speed;
-            animation-delay: $lte-transition-speed;
-            animation-fill-mode: both;
-          }
-        }
-      }
-
-      @include media-breakpoint-down($next) {
-        $max: breakpoint-max($next);
-
-        &::before {
-          display: none;
-          content: "#{$max}";
-        }
-
-        .app-sidebar {
-          position: fixed;
-          top: 0;
-          bottom: 0;
-          max-height: 100vh;
-          margin-left: calc(var(--#{$lte-prefix}sidebar-width) * -1); // stylelint-disable-line function-disallowed-list
-
-          .sidebar-wrapper {
-            overflow-x: hidden;
-            overflow-y: auto;
-          }
-        }
-
-        &.sidebar-open {
-          .app-sidebar {
-            margin-left: 0;
-          }
-
-          .sidebar-overlay {
-            position: absolute;
-            inset: 0;
-            z-index: $lte-zindex-sidebar-overlay;
-            visibility: visible;
-            width: 100%;
-            height: 100%;
-            cursor: pointer;
-            background-color: rgba(0, 0, 0, .2);
-            animation-name: fadeIn;
-            animation-fill-mode: both;
-          }
-        }
       }
     }
   }
-}
 
-.sidebar-menu .nav-link p,
-.app-sidebar .brand-text,
-.app-sidebar .logo-xs,
-.app-sidebar .logo-xl {
-  @include transition(margin-left $lte-transition-speed linear, opacity $lte-transition-speed ease, visibility $lte-transition-speed ease);
-}
+  @keyframes lte-fade-in {
+    from {
+      opacity: 0;
+    }
+  }
 
-// To prevent onload transition and animation
-.app-loaded {
-  &.sidebar-mini.sidebar-collapse {
-    .sidebar-menu .nav-link p,
-    .brand-text {
-      animation-duration: $lte-transition-speed;
+  // Nothing in the shell animates until Layout has marked the page loaded, or
+  // while it holds transitions during a resize.
+  body:not(.app-loaded),
+  .hold-transition {
+    .app-header,
+    .app-sidebar,
+    .app-main,
+    .app-footer,
+    .brand-text,
+    .sidebar-menu p,
+    .nav-arrow {
+      @include transition(none);
     }
   }
 }
-body:not(.app-loaded) {
-  .app-header,
-  .app-sidebar,
-  .app-main,
-  .app-footer {
-    @include transition(none !important);
-    animation-duration: 0s !important;
-  }
-}
-.hold-transition {
-  .app-header,
-  .app-sidebar,
-  .app-main,
-  .app-footer,
-  .nav-arrow,
-  .nav-badge {
-    @include transition(none !important);
-    animation-duration: 0s !important;
-  }
-}
-
-@if $enable-dark-mode {
-  @include color-mode(dark) {
-    // `&` is the `[data-bs-theme="dark"]` selector color-mode() wraps this in.
-    // stylelint-disable-next-line nesting-selector-no-missing-scoping-root
-    &.app-sidebar,
-    .app-sidebar {
-      --#{$lte-prefix}sidebar-hover-bg: #{$lte-sidebar-hover-bg-dark};
-      --#{$lte-prefix}sidebar-color: #{$lte-sidebar-color-dark};
-      --#{$lte-prefix}sidebar-hover-color: #{$lte-sidebar-hover-color-dark};
-      --#{$lte-prefix}sidebar-active-color: #{$lte-sidebar-active-color-dark};
-      --#{$lte-prefix}sidebar-menu-active-bg: #{$lte-sidebar-menu-active-bg-dark};
-      --#{$lte-prefix}sidebar-menu-active-color: #{$lte-sidebar-menu-active-color-dark};
-      --#{$lte-prefix}sidebar-submenu-bg: #{$lte-sidebar-submenu-bg-dark};
-      --#{$lte-prefix}sidebar-submenu-color: #{$lte-sidebar-submenu-color-dark};
-      --#{$lte-prefix}sidebar-submenu-hover-color: #{$lte-sidebar-submenu-hover-color-dark};
-      --#{$lte-prefix}sidebar-submenu-hover-bg: #{$lte-sidebar-submenu-hover-bg-dark};
-      --#{$lte-prefix}sidebar-submenu-active-color: #{$lte-sidebar-submenu-active-color-dark};
-      --#{$lte-prefix}sidebar-submenu-active-bg: #{$lte-sidebar-submenu-active-bg-dark};
-      --#{$lte-prefix}sidebar-header-color: #{$lte-sidebar-header-color-dark};
-    }
-  }
-}
-

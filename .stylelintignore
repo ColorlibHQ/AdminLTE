@@ -6,3 +6,6 @@
 **/docs_html/
 **/plugins/
 **/.cache/
+
+# AdminLTE 4 styles kept as the porting backlog; not compiled.
+src/scss/v4/

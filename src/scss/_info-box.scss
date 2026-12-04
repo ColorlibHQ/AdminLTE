@@ -1,40 +1,84 @@
-@use "sass:map";
-
 //
-// Component: Info Box
+// Component: Info box
+//
+// An icon beside a label and a figure, with an optional progress line. Colour
+// comes from Bootstrap's theme classes and tints only the icon and the bar;
+// add `.info-box-solid` to fill the whole box.
+//
+//   <div class="info-box theme-info"> … </div>
 //
 
-.info-box {
-  @include box-shadow($lte-card-shadow);
-  @include border-radius($border-radius);
+@use "bootstrap/scss/config" as *;
+@use "bootstrap/scss/mixins/border-radius" as *;
+@use "bootstrap/scss/mixins/box-shadow" as *;
+@use "bootstrap/scss/mixins/tokens" as *;
 
-  position: relative;
-  display: flex;
-  width: 100%;
-  min-height: 80px;
-  padding: .5rem;
-  margin-bottom: map.get($spacers, 3);
-  color: var(--#{$prefix}body-color);
-  background-color: var(--#{$prefix}body-bg);
+$lte-info-box-tokens: () !default;
 
-  .progress {
-    height: 2px;
-    margin: 5px 0;
-    background-color: rgba(var(--#{$lte-prefix}card-variant-color-rgb), .125);
+// stylelint-disable-next-line scss/dollar-variable-default
+$lte-info-box-tokens: defaults(
+  (
+    --lte-info-box-padding: var(--spacer-5),
+    --lte-info-box-gap: var(--spacer-5),
+    --lte-info-box-color: var(--fg-body),
+    --lte-info-box-bg: var(--bg-body),
+    --lte-info-box-border-color: var(--border-color),
+    --lte-info-box-border-radius: var(--radius-7),
+    --lte-info-box-box-shadow: none,
+    --lte-info-box-label-color: var(--fg-3),
+    --lte-info-box-label-font-size: var(--font-size-sm),
+    --lte-info-box-number-font-size: var(--font-size-xl),
+    --lte-info-box-number-font-weight: var(--font-weight-semibold),
+    --lte-info-box-icon-size: 3rem,
+    --lte-info-box-icon-font-size: 1.375rem,
+    --lte-info-box-icon-color: var(--theme-fg, var(--fg-2)),
+    --lte-info-box-icon-bg: var(--theme-bg-subtle, var(--bg-2)),
+    --lte-info-box-progress-height: .25rem,
+    --lte-info-box-progress-bg: var(--bg-2),
+    --lte-info-box-progress-bar-bg: var(--theme-bg, var(--primary-bg)),
+  ),
+  $lte-info-box-tokens
+);
 
-    .progress-bar {
-      background-color: var(--#{$lte-prefix}card-variant-color);
+@layer components {
+  .info-box {
+    @include tokens($lte-info-box-tokens);
+
+    position: relative;
+    display: flex;
+    gap: var(--lte-info-box-gap);
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    padding: var(--lte-info-box-padding);
+    color: var(--lte-info-box-color);
+    background-color: var(--lte-info-box-bg);
+    border: var(--border-width) solid var(--lte-info-box-border-color);
+    @include border-radius(var(--lte-info-box-border-radius));
+    @include box-shadow(var(--lte-info-box-box-shadow));
+
+    .progress {
+      --progress-height: var(--lte-info-box-progress-height);
+      --progress-bg: var(--lte-info-box-progress-bg);
+      --progress-bar-bg: var(--lte-info-box-progress-bar-bg);
+      --progress-box-shadow: none;
+
+      margin-block: var(--spacer-2) var(--spacer-1);
     }
   }
 
   .info-box-icon {
-    display: flex;
+    display: inline-flex;
+    flex-shrink: 0;
     align-items: center;
     justify-content: center;
-    width: 70px;
-    font-size: 1.875rem;
-    text-align: center;
-    @include border-radius($border-radius);
+    width: var(--lte-info-box-icon-size);
+    height: var(--lte-info-box-icon-size);
+    font-size: var(--lte-info-box-icon-font-size);
+    line-height: 1;
+    color: var(--lte-info-box-icon-color);
+    background-color: var(--lte-info-box-icon-bg);
+    @include border-radius(var(--radius-5));
 
     > img {
       max-width: 100%;
@@ -46,88 +90,43 @@
     flex: 1;
     flex-direction: column;
     justify-content: center;
-    padding: 0 10px;
-    line-height: 1.8;
+    // Lets the label truncate instead of widening the box.
+    min-width: 0;
+  }
+
+  .info-box-text,
+  .progress-description {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: var(--lte-info-box-label-font-size);
+    color: var(--lte-info-box-label-color);
+    white-space: nowrap;
   }
 
   .info-box-number {
     display: block;
-    margin-top: .25rem;
-    font-weight: $font-weight-bold;
-  }
-
-  .progress-description,
-  .info-box-text {
-    display: block;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-
-  .info-box-more {
-    display: block;
+    font-size: var(--lte-info-box-number-font-size);
+    font-weight: var(--lte-info-box-number-font-weight);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.3;
+    letter-spacing: -.01em;
   }
 
   .progress-description {
     margin: 0;
-
+    font-size: var(--font-size-xs);
   }
 
-  @include media-breakpoint-up(md) {
-    .col-xl-2 &,
-    .col-lg-2 &,
-    .col-md-2 & {
-      .progress-description {
-        display: none;
-      }
-    }
-
-    .col-xl-3 &,
-    .col-lg-3 &,
-    .col-md-3 & {
-      .progress-description {
-        display: none;
-      }
-    }
-  }
-
-  @include media-breakpoint-up(lg) {
-    .col-xl-2 &,
-    .col-lg-2 &,
-    .col-md-2 & {
-      .progress-description {
-        @include font-size(.75rem);
-        display: block;
-      }
-    }
-
-    .col-xl-3 &,
-    .col-lg-3 &,
-    .col-md-3 & {
-      .progress-description {
-        @include font-size(.75rem);
-        display: block;
-      }
-    }
-  }
-
-  @include media-breakpoint-up(xl) {
-    .col-xl-2 &,
-    .col-lg-2 &,
-    .col-md-2 & {
-      .progress-description {
-        @include font-size(1rem);
-        display: block;
-      }
-    }
-
-    .col-xl-3 &,
-    .col-lg-3 &,
-    .col-md-3 & {
-      .progress-description {
-        @include font-size(1rem);
-        display: block;
-      }
-    }
+  // The filled box. Without a theme class it takes the primary colour.
+  .info-box-solid {
+    --lte-info-box-color: var(--theme-contrast, var(--primary-contrast));
+    --lte-info-box-bg: var(--theme-bg, var(--primary-bg));
+    --lte-info-box-border-color: transparent;
+    --lte-info-box-label-color: color-mix(in oklch, var(--lte-info-box-color) 85%, transparent);
+    --lte-info-box-icon-color: var(--lte-info-box-color);
+    --lte-info-box-icon-bg: color-mix(in oklch, var(--lte-info-box-color) 16%, transparent);
+    --lte-info-box-progress-bg: color-mix(in oklch, var(--lte-info-box-color) 25%, transparent);
+    --lte-info-box-progress-bar-bg: var(--lte-info-box-color);
   }
 }

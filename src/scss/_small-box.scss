@@ -1,127 +1,183 @@
 //
-// Component: Small Box
+// Component: Small box
+//
+// One figure and what it measures. The default is a quiet card whose only
+// colour is the icon; add `.small-box-solid` for the filled tile AdminLTE has
+// always had. Colour comes from Bootstrap's theme classes:
+//
+//   <div class="small-box theme-success"> … </div>
 //
 
-.small-box {
-  @include border-radius($border-radius);
-  @include box-shadow($lte-card-shadow);
-  position: relative;
-  display: block;
-  margin-bottom: 1.25rem;
-  --bs-link-color-rgb: none;
-  --bs-link-hover-color-rgb: none;
-  --bs-heading-color: none;
+@use "bootstrap/scss/config" as *;
+@use "bootstrap/scss/layout/breakpoints" as *;
+@use "bootstrap/scss/mixins/border-radius" as *;
+@use "bootstrap/scss/mixins/box-shadow" as *;
+@use "bootstrap/scss/mixins/tokens" as *;
+@use "bootstrap/scss/mixins/transition" as *;
 
-  // content wrapper
-  > .inner {
-    padding: 10px;
-  }
+$lte-small-box-tokens: () !default;
 
-  > .small-box-footer {
+// stylelint-disable-next-line scss/dollar-variable-default
+$lte-small-box-tokens: defaults(
+  (
+    --lte-small-box-padding-x: var(--spacer-6),
+    --lte-small-box-padding-y: var(--spacer-5),
+    --lte-small-box-gap: var(--spacer-1),
+    --lte-small-box-color: var(--fg-body),
+    --lte-small-box-bg: var(--bg-body),
+    --lte-small-box-border-color: var(--border-color),
+    --lte-small-box-border-radius: var(--radius-7),
+    --lte-small-box-box-shadow: none,
+    --lte-small-box-label-color: var(--fg-3),
+    --lte-small-box-label-font-size: var(--font-size-sm),
+    --lte-small-box-value-font-size: var(--font-size-2xl),
+    --lte-small-box-value-font-weight: var(--font-weight-semibold),
+    --lte-small-box-icon-size: 2.5rem,
+    --lte-small-box-icon-font-size: 1.25rem,
+    --lte-small-box-icon-color: var(--theme-fg, var(--fg-2)),
+    --lte-small-box-icon-bg: var(--theme-bg-subtle, var(--bg-2)),
+    --lte-small-box-footer-color: var(--fg-2),
+    --lte-small-box-footer-bg: transparent,
+    --lte-small-box-footer-hover-bg: var(--bg-1),
+  ),
+  $lte-small-box-tokens
+);
+
+@layer components {
+  .small-box {
+    @include tokens($lte-small-box-tokens);
+
     position: relative;
-    z-index: 10;
-    display: block;
-    padding: 3px 0;
-    text-align: center;
-    background-color: rgba($black, .07);
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    // Its own query container: the figure responds to the width of the box,
+    // whatever column it has been placed in.
+    container-type: inline-size;
+    color: var(--lte-small-box-color);
+    background-color: var(--lte-small-box-bg);
+    border: var(--border-width) solid var(--lte-small-box-border-color);
+    @include border-radius(var(--lte-small-box-border-radius));
+    @include box-shadow(var(--lte-small-box-box-shadow));
 
-    &:hover {
-      background-color: rgba($black, .1);
+    > .inner {
+      display: flex;
+      flex: 1 1 auto;
+      flex-direction: column;
+      gap: var(--lte-small-box-gap);
+      // Room for the icon, so a long label wraps before it reaches it.
+      padding: var(--lte-small-box-padding-y) calc(var(--lte-small-box-padding-x) + var(--lte-small-box-icon-size) + var(--spacer-3)) var(--lte-small-box-padding-y) var(--lte-small-box-padding-x);
+      padding-inline: var(--lte-small-box-padding-x) calc(var(--lte-small-box-padding-x) + var(--lte-small-box-icon-size) + var(--spacer-3));
+
+      > * {
+        margin: 0;
+      }
+    }
+
+    // The label
+    p {
+      font-size: var(--lte-small-box-label-font-size);
+      color: var(--lte-small-box-label-color);
     }
   }
 
-  h3 {
-    @include font-size(2.2rem);
-    padding: 0;
-    margin: 0 0 10px;
-    font-weight: 700;
+  // The figure. `h3` is the AdminLTE 4 markup and still works.
+  .small-box-value,
+  .small-box h3 {
+    font-size: var(--lte-small-box-value-font-size);
+    font-weight: var(--lte-small-box-value-font-weight);
+    line-height: 1.2;
+    letter-spacing: -.02em;
     white-space: nowrap;
-  }
 
-  @include media-breakpoint-up(lg) {
-    .col-xl-2 &,
-    .col-lg-2 &,
-    .col-md-2 & {
-      h3 {
-        @include font-size(1.6rem);
-      }
-    }
-
-    .col-xl-3 &,
-    .col-lg-3 &,
-    .col-md-3 & {
-      h3 {
-        @include font-size(1.6rem);
-      }
+    // A unit or suffix set smaller than the figure: 53<sup>%</sup>
+    sup {
+      inset-block-start: -.6em;
+      font-size: .5em;
+      font-weight: var(--font-weight-medium);
+      letter-spacing: 0;
     }
   }
 
-  @include media-breakpoint-up(xl) {
-    .col-xl-2 &,
-    .col-lg-2 &,
-    .col-md-2 & {
-      h3 {
-        @include font-size(2.2rem);
-      }
-    }
-
-    .col-xl-3 &,
-    .col-lg-3 &,
-    .col-md-3 & {
-      h3 {
-        @include font-size(2.2rem);
-      }
-    }
+  // The label, as a class rather than a bare <p>, shown above the figure.
+  .small-box-label {
+    order: -1;
+    font-size: var(--lte-small-box-label-font-size);
+    color: var(--lte-small-box-label-color);
   }
 
-  p {
-    font-size: 1rem;
-
-    > small {
-      display: block;
-      margin-top: 5px;
-      font-size: .9rem;
-      color: $gray-100;
-    }
+  // A line under the figure: a change since last period, a target.
+  .small-box-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacer-3);
+    align-items: center;
+    padding-block-start: var(--spacer-2);
+    font-size: var(--font-size-xs);
+    color: var(--lte-small-box-label-color);
   }
 
-  h3,
-  p {
-    z-index: 5;
-  }
-
-  // the icon
   .small-box-icon {
     position: absolute;
-    top: 15px;
-    right: 15px;
-    z-index: 0;
-    height: 70px;
-    font-size: 70px;
-    color: rgba($black, .15);
-    @include transition(transform $lte-transition-speed linear);
+    inset-block-start: var(--lte-small-box-padding-y);
+    inset-inline-end: var(--lte-small-box-padding-x);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--lte-small-box-icon-size);
+    height: var(--lte-small-box-icon-size);
+    padding: calc((var(--lte-small-box-icon-size) - var(--lte-small-box-icon-font-size)) / 2);
+    font-size: var(--lte-small-box-icon-font-size);
+    line-height: 1;
+    color: var(--lte-small-box-icon-color);
+    background-color: var(--lte-small-box-icon-bg);
+    @include border-radius(var(--radius-5));
   }
 
-  // Small box hover state
-  &:hover {
-    // Animate icons on small box hover
-    .small-box-icon {
-      transform: scale(1.1);
+  .small-box-footer {
+    display: flex;
+    gap: var(--spacer-2);
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--spacer-3) var(--lte-small-box-padding-x);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+    color: var(--lte-small-box-footer-color);
+    text-decoration: none;
+    background-color: var(--lte-small-box-footer-bg);
+    border-block-start: var(--border-width) solid var(--lte-small-box-border-color);
+    @include border-bottom-radius(calc(var(--lte-small-box-border-radius) - var(--border-width)));
+    @include transition(background-color var(--lte-transition-duration) var(--lte-transition-timing));
+
+    &:hover {
+      color: var(--lte-small-box-footer-color);
+      background-color: var(--lte-small-box-footer-hover-bg);
     }
   }
-}
 
-@include media-breakpoint-down(sm) {
-  // No need for icons on very small devices
-  .small-box {
-    text-align: center;
+  // The filled tile. Without a theme class it takes the primary colour.
+  .small-box-solid {
+    --lte-small-box-color: var(--theme-contrast, var(--primary-contrast));
+    --lte-small-box-bg: var(--theme-bg, var(--primary-bg));
+    --lte-small-box-border-color: transparent;
+    --lte-small-box-label-color: color-mix(in oklch, var(--lte-small-box-color) 85%, transparent);
+    --lte-small-box-icon-color: var(--lte-small-box-color);
+    --lte-small-box-icon-bg: color-mix(in oklch, var(--lte-small-box-color) 16%, transparent);
+    --lte-small-box-footer-color: var(--lte-small-box-color);
+    --lte-small-box-footer-bg: color-mix(in oklch, var(--black) 8%, transparent);
+    --lte-small-box-footer-hover-bg: color-mix(in oklch, var(--black) 14%, transparent);
+  }
 
-    .small-box-icon {
-      display: none;
+  // In a narrow box the figure steps down a size and the icon gets smaller.
+  @container (width < 14rem) {
+    .small-box-value,
+    .small-box h3 {
+      font-size: var(--font-size-xl);
     }
 
-    p {
-      font-size: 12px;
+    .small-box-icon {
+      --lte-small-box-icon-size: 2rem;
+      --lte-small-box-icon-font-size: 1rem;
     }
   }
 }

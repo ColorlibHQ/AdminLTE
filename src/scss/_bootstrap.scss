@@ -1,0 +1,96 @@
+//
+// Bootstrap 6, configured for AdminLTE.
+//
+// Bootstrap 6 keeps almost every visual value in a CSS custom property, so
+// AdminLTE has little to configure in Sass: the body font, the card header,
+// and the theme colours. Each value is passed with `!default`, which leaves
+// it open to an override from the application's own
+// `@use "admin-lte/src/scss/adminlte" with (...)`.
+//
+
+@forward "bootstrap/scss/bootstrap" with (
+  $root-tokens: (
+    --body-font-family: "'Source Sans 3 Variable', 'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', 'Noto Sans', 'Liberation Sans', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'",
+    // Bootstrap's light-mode link is its primary base, 3.6:1 on white.
+    --link-color: light-dark(var(--blue-600), var(--blue-400)),
+  ) !default,
+  // Cards are the page's main surface: a plain header on the card's own
+  // background, divided from the body by a hairline, with the same inline
+  // padding as the body so titles and content share a left edge.
+  $card-tokens: (
+    --card-cap-bg: transparent,
+    --card-cap-padding-x: var(--spacer-6),
+    --card-cap-padding-y: var(--spacer-4),
+  ) !default,
+  // Theme colours
+  //
+  // Bootstrap 6.0.0-alpha.2 sets white text on its 500 steps and uses the 600
+  // steps for coloured text, and several of those pairs fall short of WCAG AA
+  // (4.5:1): white on primary is 3.6:1, on success 2.8:1, and success text on
+  // its own subtle background 3.6:1. AdminLTE keeps Bootstrap's ramps and
+  // moves each role along them to the first step that passes, measured in
+  // both colour modes:
+  //
+  //   bg   white text on it:               primary 5.4, success 4.9, danger 4.8
+  //   fg   on the body and on bg-subtle:   every theme 5.0 or better
+  //
+  // Bootstrap merges this map one level deep, so a theme named here has to
+  // list all of its keys. The other themes are left as Bootstrap has them.
+  $theme-colors: (
+    "primary": (
+      "base": var(--blue-500),
+      "fg": light-dark(var(--blue-700), var(--blue-400)),
+      "fg-emphasis": light-dark(var(--blue-800), var(--blue-200)),
+      "bg": var(--blue-600),
+      "bg-subtle": light-dark(var(--blue-100), var(--blue-900)),
+      "bg-muted": light-dark(var(--blue-200), var(--blue-800)),
+      "border": light-dark(var(--blue-300), var(--blue-600)),
+      "focus-ring": light-dark(color-mix(in oklch, var(--blue-500) 50%, var(--bg-body)), color-mix(in oklch, var(--blue-500) 75%, var(--bg-body))),
+      "contrast": var(--white)
+    ),
+    "success": (
+      "base": var(--green-500),
+      "fg": light-dark(var(--green-700), var(--green-400)),
+      "fg-emphasis": light-dark(var(--green-800), var(--green-300)),
+      "bg": color-mix(in oklch, var(--black) 20%, var(--green-500)),
+      "bg-subtle": light-dark(var(--green-100), var(--green-900)),
+      "bg-muted": light-dark(var(--green-200), var(--green-800)),
+      "border": light-dark(var(--green-300), var(--green-600)),
+      "focus-ring": light-dark(color-mix(in oklch, var(--green-500) 50%, var(--bg-body)), color-mix(in oklch, var(--green-500) 75%, var(--bg-body))),
+      "contrast": var(--white)
+    ),
+    "danger": (
+      "base": var(--red-500),
+      "fg": light-dark(var(--red-600), var(--red-400)),
+      "fg-emphasis": light-dark(var(--red-800), var(--red-300)),
+      "bg": color-mix(in oklch, var(--black) 4%, var(--red-500)),
+      "bg-subtle": light-dark(var(--red-100), var(--red-900)),
+      "bg-muted": light-dark(var(--red-200), var(--red-800)),
+      "border": light-dark(var(--red-300), var(--red-600)),
+      "focus-ring": light-dark(color-mix(in oklch, var(--red-500) 50%, var(--bg-body)), color-mix(in oklch, var(--red-500) 75%, var(--bg-body))),
+      "contrast": var(--white)
+    ),
+    "warning": (
+      "base": var(--yellow-500),
+      "fg": light-dark(var(--yellow-800), var(--yellow-400)),
+      "fg-emphasis": light-dark(var(--yellow-800), var(--yellow-300)),
+      "bg": var(--yellow-500),
+      "bg-subtle": light-dark(var(--yellow-100), var(--yellow-900)),
+      "bg-muted": light-dark(var(--yellow-200), var(--yellow-800)),
+      "border": light-dark(var(--yellow-300), var(--yellow-600)),
+      "focus-ring": light-dark(color-mix(in oklch, var(--yellow-500) 50%, var(--bg-body)), color-mix(in oklch, var(--yellow-400) 85%, var(--bg-body))),
+      "contrast": var(--gray-900)
+    ),
+    "info": (
+      "base": var(--cyan-500),
+      "fg": light-dark(var(--cyan-700), var(--cyan-400)),
+      "fg-emphasis": light-dark(var(--cyan-800), var(--cyan-300)),
+      "bg": var(--cyan-500),
+      "bg-subtle": light-dark(var(--cyan-100), var(--cyan-900)),
+      "bg-muted": light-dark(var(--cyan-200), var(--cyan-800)),
+      "border": light-dark(var(--cyan-300), var(--cyan-600)),
+      "focus-ring": light-dark(color-mix(in oklch, var(--cyan-500) 50%, var(--bg-body)), color-mix(in oklch, var(--cyan-500) 75%, var(--bg-body))),
+      "contrast": var(--gray-900)
+    ),
+  ) !default
+);

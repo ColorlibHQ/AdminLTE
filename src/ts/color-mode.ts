@@ -183,7 +183,10 @@ class ColorMode {
   _showActiveTheme(theme: Theme): void {
     document.querySelectorAll(SELECTOR_TOGGLE).forEach(toggle => {
       const isActive = toggle.getAttribute(ATTRIBUTE_TOGGLE) === theme
-      toggle.classList.toggle('active', isActive)
+      // A Bootstrap 6 menu marks the current choice with `.selected` (a tick);
+      // `.active` there is the pressed look. Any other toggle, such as a
+      // button in a group, takes `.active`.
+      toggle.classList.toggle(toggle.classList.contains('menu-item') ? 'selected' : 'active', isActive)
       toggle.setAttribute('aria-pressed', String(isActive))
       toggle.querySelector('.bi-check-lg')?.classList.toggle('d-none', !isActive)
     })

@@ -47,6 +47,20 @@ describe('CardWidget', () => {
     expect(collapsed).toHaveBeenCalledTimes(1)
   })
 
+  it('collapse() folds everything under the header, not only the body and footer', () => {
+    const card = buildCard()
+    // AdminLTE 5 puts a table or a list group straight in the card.
+    card.querySelector('.card-body')?.insertAdjacentHTML('afterend', '<div class="table-responsive">Table</div>')
+    const table = card.querySelector('.table-responsive') as HTMLElement
+    const header = card.querySelector('.card-header') as HTMLElement
+
+    new CardWidget(card, { animationSpeed: SPEED }).collapse()
+    vi.advanceTimersByTime(SPEED + 10)
+
+    expect(table.style.display).toBe('none')
+    expect(header.style.display).toBe('')
+  })
+
   it('a cancelable collapse event can veto the action', () => {
     const card = buildCard()
     const widget = new CardWidget(card, { animationSpeed: SPEED })

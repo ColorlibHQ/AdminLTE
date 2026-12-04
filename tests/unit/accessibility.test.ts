@@ -191,17 +191,17 @@ describe('accessibility form errors', () => {
 })
 
 /**
- * Dropdown focus: Bootstrap fires `shown.bs.dropdown` on the toggle, and the
- * old handler looked for the menu inside the toggle, so it never ran.
+ * Menu focus: Bootstrap 6 fires `shown.bs.menu` on the toggle, and the menu is
+ * the toggle's sibling, never its child.
  */
-const buildDropdown = async () => {
+const buildMenu = async () => {
   document.body.innerHTML = `
-    <main><div class="dropdown">
-      <button id="toggle" data-bs-toggle="dropdown" aria-expanded="false">Menu</button>
-      <ul class="dropdown-menu show">
-        <li><a class="dropdown-item disabled" href="#">Disabled</a></li>
-        <li><a id="first" class="dropdown-item" href="#">Profile</a></li>
-      </ul>
+    <main><div>
+      <button id="toggle" data-bs-toggle="menu" aria-expanded="false">Menu</button>
+      <div class="menu show">
+        <a class="menu-item disabled" href="#">Disabled</a>
+        <a id="first" class="menu-item" href="#">Profile</a>
+      </div>
     </div></main>
   `
   const accessibility = await import('../../src/ts/accessibility')
@@ -220,26 +220,26 @@ const buildDropdown = async () => {
   return document.querySelector('#toggle') as HTMLButtonElement
 }
 
-describe('accessibility dropdown focus', () => {
+describe('accessibility menu focus', () => {
   beforeEach(() => {
     vi.resetModules()
     document.body.replaceChildren()
   })
 
   it('moves focus to the first enabled item when opened with Enter', async () => {
-    const toggle = await buildDropdown()
+    const toggle = await buildMenu()
     toggle.focus()
     toggle.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }))
-    toggle.dispatchEvent(new Event('shown.bs.dropdown', { bubbles: true }))
+    toggle.dispatchEvent(new Event('shown.bs.menu', { bubbles: true }))
 
     expect(document.activeElement?.id).toBe('first')
   })
 
   it('leaves focus on the toggle when opened with the pointer', async () => {
-    const toggle = await buildDropdown()
+    const toggle = await buildMenu()
     toggle.focus()
     toggle.dispatchEvent(new Event('pointerdown', { bubbles: true }))
-    toggle.dispatchEvent(new Event('shown.bs.dropdown', { bubbles: true }))
+    toggle.dispatchEvent(new Event('shown.bs.menu', { bubbles: true }))
 
     expect(document.activeElement?.id).toBe('toggle')
   })
