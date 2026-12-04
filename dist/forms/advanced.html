@@ -1,0 +1,1637 @@
+<!doctype html>
+<html lang="en">
+  <!--begin::Head-->
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <title>AdminLTE 5 | Advanced Elements</title>
+
+    <!--begin::Theme Init (prevents flash of incorrect theme on load, #6043)-->
+    <script>
+      (() => {
+        'use strict';
+        const root = document.documentElement;
+
+        // Applications with their own theming opt out of AdminLTE's color mode
+        // entirely, here as well as in the bundle.
+        if (root.getAttribute('data-lte-color-mode') === 'off') {
+          return;
+        }
+
+        const STORAGE_KEY = 'lte-theme';
+        let stored = null;
+        try {
+          stored = localStorage.getItem(STORAGE_KEY);
+        } catch {
+          // localStorage may be unavailable (private mode, sandboxed iframe).
+        }
+        // Mirror the precedence in color-mode.ts: the visitor's stored choice
+        // wins, then a theme this page declared itself, then the OS preference.
+        const authored = root.getAttribute('data-bs-theme');
+        let resolved = 'light';
+        if (stored === 'dark' || stored === 'light') {
+          resolved = stored;
+        } else if (authored === 'dark' || authored === 'light') {
+          resolved = authored;
+        } else if (globalThis.matchMedia('(prefers-color-scheme: dark)').matches) {
+          resolved = 'dark';
+        }
+        root.setAttribute('data-bs-theme', resolved);
+        root.style.colorScheme = resolved;
+        // Flag values computed here, so the bundle does not mistake them for a
+        // theme the page declared and stop following the OS preference.
+        if (resolved !== authored) {
+          root.setAttribute('data-lte-theme-resolved', '');
+        }
+      })();
+    </script>
+    <!--end::Theme Init-->
+
+    <!--begin::Accessibility Meta Tags-->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#16181d" media="(prefers-color-scheme: dark)" />
+    <!--end::Accessibility Meta Tags-->
+
+    <!--begin::Primary Meta Tags-->
+    <meta name="title" content="AdminLTE 5 | Advanced Elements" />
+    <meta name="author" content="ColorlibHQ" />
+    <meta
+      name="description"
+      content="AdminLTE is a free Bootstrap 6 admin dashboard template, built with vanilla JS and designed with accessibility in mind."
+    />
+    <meta
+      name="keywords"
+      content="bootstrap 6, bootstrap, bootstrap 6 admin dashboard, bootstrap 6 dashboard, bootstrap 6 admin template, vanilla js admin template, colorlibhq, colorlibhq dashboard, colorlibhq admin dashboard, accessible admin panel"
+    />
+    <!--end::Primary Meta Tags-->
+
+    <!--begin::Accessibility Features-->
+    <!-- Skip links will be dynamically added by accessibility.js -->
+    <meta name="supported-color-schemes" content="light dark" />
+    <link rel="preload" href="../css/adminlte.css" as="style" />
+    <!--end::Accessibility Features-->
+
+    <!--begin::Fonts-->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@fontsource-variable/source-sans-3@5.3.1/index.css"
+      integrity="sha256-xFoR/UzWc6ck+vYpOq9FttDuD1GEBjJhDK+PoqvBAlk="
+      crossorigin="anonymous"
+      media="print"
+      onload="this.media = 'all'"
+    />
+    <!--end::Fonts-->
+
+    <!--begin::Third Party Plugin(Bootstrap Icons)-->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css"
+      crossorigin="anonymous"
+    />
+    <!--end::Third Party Plugin(Bootstrap Icons)-->
+
+    <!--begin::Required Plugin(AdminLTE)-->
+    <link rel="stylesheet" href="../css/adminlte.css" />
+    <!--end::Required Plugin(AdminLTE)-->
+
+    <link rel="stylesheet" href="../css/adminlte-extras.css" />
+  </head>
+  <!--end::Head-->
+  <!--begin::Body-->
+  <body class="layout-fixed fixed-header lg:sidebar-expand">
+    <!--begin::App Wrapper-->
+    <div class="app-wrapper">
+      <!--begin::Header-->
+      <nav class="app-header navbar navbar-expand" aria-label="Top bar">
+        <!--begin::Container-->
+        <div class="container-fluid">
+          <!--begin::Start Navbar Links-->
+          <ul class="nav navbar-nav">
+            <li class="nav-item">
+              <button
+                type="button"
+                class="nav-link"
+                data-lte-toggle="sidebar"
+                aria-label="Toggle sidebar"
+              >
+                <i class="bi bi-layout-sidebar" aria-hidden="true"></i>
+              </button>
+            </li>
+
+            <li class="nav-item d-none md:d-flex">
+              <a href="../index.html" class="nav-link">Live preview</a>
+            </li>
+            <li class="nav-item d-none md:d-flex">
+              <a href="../docs/introduction.html" class="nav-link">Documentation</a>
+            </li>
+          </ul>
+          <!--end::Start Navbar Links-->
+
+          <!--begin::Navbar Search-->
+          <form
+            class="navbar-search d-none xl:d-block ms-4"
+            role="search"
+            aria-label="Site"
+            action="#"
+          >
+            <label for="navbar-search-input" class="visually-hidden">Search</label>
+            <input
+              type="search"
+              id="navbar-search-input"
+              name="q"
+              class="form-control"
+              placeholder="Search…"
+              autocomplete="off"
+            />
+            <button class="navbar-search-submit" type="submit" aria-label="Submit search">
+              <i class="bi bi-search" aria-hidden="true"></i>
+            </button>
+          </form>
+          <!--end::Navbar Search-->
+
+          <!--begin::End Navbar Links-->
+          <ul class="nav navbar-nav ms-auto">
+            <!--begin::Search (small screens: the field above is hidden, so link to the search page)-->
+
+            <!--end::Search-->
+
+            <!--begin::Notifications Menu-->
+            <li class="nav-item">
+              <button
+                type="button"
+                class="nav-link"
+                data-bs-toggle="menu"
+                data-bs-placement="bottom-end"
+                aria-expanded="false"
+                aria-label="Notifications: 3 unread"
+              >
+                <i class="bi bi-bell" aria-hidden="true"></i>
+                <span class="navbar-badge badge theme-danger">3</span>
+              </button>
+              <div class="menu menu-xl">
+                <div class="menu-header fw-medium">Notifications</div>
+                <a href="#" class="menu-item menu-item-unread">
+                  <span class="avatar avatar-sm avatar-subtle theme-success" aria-hidden="true">
+                    <i class="bi bi-bag-check"></i>
+                  </span>
+                  <span class="menu-item-content">
+                    <span>Order #4821 was paid</span>
+                    <span class="menu-item-description">Lena Fischer · $1,240.00</span>
+                  </span>
+                  <span class="menu-item-meta">3 min</span> </a
+                ><a href="#" class="menu-item menu-item-unread">
+                  <span class="avatar avatar-sm avatar-subtle theme-primary" aria-hidden="true">
+                    <i class="bi bi-person-plus"></i>
+                  </span>
+                  <span class="menu-item-content">
+                    <span>8 new customers signed up</span>
+                    <span class="menu-item-description">Most came from the spring campaign</span>
+                  </span>
+                  <span class="menu-item-meta">1 h</span> </a
+                ><a href="#" class="menu-item menu-item-unread">
+                  <span class="avatar avatar-sm avatar-subtle theme-warning" aria-hidden="true">
+                    <i class="bi bi-exclamation-triangle"></i>
+                  </span>
+                  <span class="menu-item-content">
+                    <span>Stock is low on 3 products</span>
+                    <span class="menu-item-description">Reorder before Friday</span>
+                  </span>
+                  <span class="menu-item-meta">5 h</span> </a
+                ><a href="#" class="menu-item">
+                  <span class="avatar avatar-sm avatar-subtle theme-secondary" aria-hidden="true">
+                    <i class="bi bi-file-earmark-bar-graph"></i>
+                  </span>
+                  <span class="menu-item-content">
+                    <span>The weekly report is ready</span>
+                    <span class="menu-item-description">Revenue is up 12.5% on last week</span>
+                  </span>
+                  <span class="menu-item-meta">2 d</span>
+                </a>
+                <hr class="menu-divider" />
+                <a href="#" class="menu-item menu-footer">See all notifications</a>
+              </div>
+            </li>
+            <!--end::Notifications Menu-->
+
+            <!--begin::Language Menu-->
+            <!-- Markup only: swapping the locale is the application's job. The docs
+           Recipes page shows how to wire this to a real locale switch. -->
+            <li class="nav-item d-none sm:d-flex">
+              <button
+                type="button"
+                class="nav-link"
+                data-bs-toggle="menu"
+                data-bs-placement="bottom-end"
+                aria-expanded="false"
+                aria-label="Change language, current language English"
+              >
+                <i class="bi bi-translate" aria-hidden="true"></i>
+              </button>
+              <div class="menu">
+                <a href="#" hreflang="en" lang="en" class="menu-item selected" aria-current="true">
+                  English
+                  <i class="bi bi-check2 menu-item-check" aria-hidden="true"></i> </a
+                ><a href="#" hreflang="es" lang="es" class="menu-item">
+                  Español
+                  <i class="bi bi-check2 menu-item-check" aria-hidden="true"></i> </a
+                ><a href="#" hreflang="fr" lang="fr" class="menu-item">
+                  Français
+                  <i class="bi bi-check2 menu-item-check" aria-hidden="true"></i> </a
+                ><a href="#" hreflang="de" lang="de" class="menu-item">
+                  Deutsch
+                  <i class="bi bi-check2 menu-item-check" aria-hidden="true"></i> </a
+                ><a href="#" hreflang="ar" lang="ar" class="menu-item">
+                  العربية
+                  <i class="bi bi-check2 menu-item-check" aria-hidden="true"></i>
+                </a>
+              </div>
+            </li>
+            <!--end::Language Menu-->
+
+            <!--begin::Fullscreen Toggle-->
+            <li class="nav-item d-none sm:d-flex">
+              <button
+                type="button"
+                class="nav-link"
+                data-lte-toggle="fullscreen"
+                aria-label="Toggle fullscreen"
+              >
+                <i data-lte-icon="maximize" class="bi bi-arrows-fullscreen" aria-hidden="true"></i>
+                <i
+                  data-lte-icon="minimize"
+                  class="bi bi-fullscreen-exit d-none"
+                  aria-hidden="true"
+                ></i>
+              </button>
+            </li>
+            <!--end::Fullscreen Toggle-->
+
+            <!--begin::Color Mode Toggle-->
+            <li class="nav-item">
+              <button
+                type="button"
+                class="nav-link"
+                data-bs-toggle="menu"
+                data-bs-placement="bottom-end"
+                aria-expanded="false"
+                aria-label="Toggle color scheme"
+              >
+                <i class="bi bi-sun" data-lte-theme-icon="light" aria-hidden="true"></i>
+                <i
+                  class="bi bi-moon-stars d-none"
+                  data-lte-theme-icon="dark"
+                  aria-hidden="true"
+                ></i>
+                <i
+                  class="bi bi-circle-half d-none"
+                  data-lte-theme-icon="auto"
+                  aria-hidden="true"
+                ></i>
+              </button>
+              <div class="menu" style="--bs-menu-min-width: 9rem">
+                <button
+                  type="button"
+                  class="menu-item"
+                  data-bs-theme-value="light"
+                  aria-pressed="false"
+                >
+                  <i class="bi menu-item-icon bi-sun" aria-hidden="true"></i>
+                  Light
+                  <i class="bi bi-check2 menu-item-check" aria-hidden="true"></i></button
+                ><button
+                  type="button"
+                  class="menu-item"
+                  data-bs-theme-value="dark"
+                  aria-pressed="false"
+                >
+                  <i class="bi menu-item-icon bi-moon-stars" aria-hidden="true"></i>
+                  Dark
+                  <i class="bi bi-check2 menu-item-check" aria-hidden="true"></i></button
+                ><button
+                  type="button"
+                  class="menu-item selected"
+                  data-bs-theme-value="auto"
+                  aria-pressed="true"
+                >
+                  <i class="bi menu-item-icon bi-circle-half" aria-hidden="true"></i>
+                  Auto
+                  <i class="bi bi-check2 menu-item-check" aria-hidden="true"></i>
+                </button>
+              </div>
+            </li>
+            <!--end::Color Mode Toggle-->
+
+            <!--begin::User Menu-->
+            <li class="nav-item">
+              <button
+                type="button"
+                class="nav-link navbar-user"
+                data-bs-toggle="menu"
+                data-bs-placement="bottom-end"
+                aria-expanded="false"
+                aria-label="Account menu for Alexander Pierce"
+              >
+                <span class="avatar avatar-sm">
+                  <img src="../assets/img/user2-160x160.jpg" class="avatar-img" alt="" />
+                </span>
+                <span class="d-none xl:d-inline">Alexander Pierce</span>
+                <i
+                  class="bi bi-chevron-down navbar-user-caret d-none xl:d-inline"
+                  aria-hidden="true"
+                ></i>
+              </button>
+              <div class="menu menu-lg">
+                <div class="menu-profile">
+                  <span class="avatar">
+                    <img src="../assets/img/user2-160x160.jpg" class="avatar-img" alt="" />
+                  </span>
+                  <span class="menu-profile-content">
+                    <span class="menu-profile-name">Alexander Pierce</span>
+                    <span class="menu-profile-meta">alexander@example.com</span>
+                  </span>
+                </div>
+                <hr class="menu-divider" />
+                <a href="#" class="menu-item">
+                  <i class="bi bi-person menu-item-icon" aria-hidden="true"></i>
+                  Profile
+                </a>
+                <a href="#" class="menu-item">
+                  <i class="bi bi-gear menu-item-icon" aria-hidden="true"></i>
+                  Settings
+                </a>
+                <a href="#" class="menu-item">
+                  <i class="bi bi-credit-card menu-item-icon" aria-hidden="true"></i>
+                  Billing
+                  <span class="menu-item-meta">Pro plan</span>
+                </a>
+                <hr class="menu-divider" />
+                <!--
+            Sign out with a POST, never a GET link: in your app, wrap this
+            button in <form method="post" action="/logout"> with your CSRF
+            token. It is a plain button here because the static demo host
+            rejects POST requests.
+          -->
+                <button type="button" class="menu-item theme-danger">
+                  <i class="bi bi-box-arrow-right menu-item-icon" aria-hidden="true"></i>
+                  Sign out
+                </button>
+              </div>
+            </li>
+            <!--end::User Menu-->
+          </ul>
+          <!--end::End Navbar Links-->
+        </div>
+        <!--end::Container-->
+      </nav>
+      <!--end::Header-->
+      <!--begin::Sidebar-->
+      <aside class="app-sidebar">
+        <!--begin::Sidebar Brand-->
+        <div class="sidebar-brand">
+          <!--begin::Brand Link-->
+          <a href="../index.html" class="brand-link">
+            <!--begin::Brand Image-->
+            <img src="../assets/img/AdminLTELogo.png" alt="AdminLTE Logo" class="brand-image" />
+            <!--end::Brand Image-->
+            <!--begin::Brand Text-->
+            <span class="brand-text">AdminLTE 5</span>
+            <!--end::Brand Text-->
+          </a>
+          <!--end::Brand Link-->
+        </div>
+        <!--end::Sidebar Brand-->
+        <!--begin::Sidebar Search-->
+        <div class="sidebar-search" role="search" aria-label="Menu">
+          <label for="sidebar-search-input" class="visually-hidden">Filter menu</label>
+          <input
+            type="search"
+            id="sidebar-search-input"
+            class="form-control form-control-sm"
+            placeholder="Filter menu…"
+            autocomplete="off"
+            data-lte-toggle="sidebar-search"
+            data-lte-target="#navigation"
+          />
+          <p class="fs-xs fg-3 mt-3 mb-0" data-lte-search-empty role="status" hidden>
+            No matching pages.
+          </p>
+        </div>
+        <!--end::Sidebar Search-->
+        <!--begin::Sidebar Wrapper-->
+        <div class="sidebar-wrapper">
+          <nav aria-label="Main navigation">
+            <!--begin::Sidebar Menu-->
+            <ul
+              class="nav sidebar-menu flex-column"
+              data-lte-toggle="treeview"
+              data-accordion="false"
+              id="navigation"
+            >
+              <li class="nav-item">
+                <a href="#" class="nav-link">
+                  <i class="nav-icon bi bi-speedometer" aria-hidden="true"></i>
+                  <p>
+                    Dashboard
+
+                    <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
+                  </p>
+                </a>
+                <ul class="nav nav-treeview">
+                  <li class="nav-item">
+                    <a href="../index.html" class="nav-link">
+                      <p>Dashboard v1</p>
+                    </a>
+                  </li>
+                </ul>
+              </li>
+
+              <li class="nav-item">
+                <a href="../starter.html" class="nav-link">
+                  <i class="nav-icon bi bi-file-earmark" aria-hidden="true"></i>
+                  <p>Starter Page</p>
+                </a>
+              </li>
+
+              <li class="nav-item">
+                <a href="#" class="nav-link">
+                  <i class="nav-icon bi bi-box-seam-fill" aria-hidden="true"></i>
+                  <p>
+                    Widgets
+
+                    <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
+                  </p>
+                </a>
+                <ul class="nav nav-treeview">
+                  <li class="nav-item">
+                    <a href="../widgets/small-box.html" class="nav-link">
+                      <p>Small Box</p>
+                    </a>
+                  </li>
+
+                  <li class="nav-item">
+                    <a href="../widgets/info-box.html" class="nav-link">
+                      <p>Info Box</p>
+                    </a>
+                  </li>
+
+                  <li class="nav-item">
+                    <a href="../widgets/cards.html" class="nav-link">
+                      <p>Cards</p>
+                    </a>
+                  </li>
+
+                  <li class="nav-item">
+                    <a href="../widgets/social.html" class="nav-link">
+                      <p>Social &amp; Post</p>
+                    </a>
+                  </li>
+                </ul>
+              </li>
+
+              <li class="nav-item">
+                <a href="#" class="nav-link">
+                  <i class="nav-icon bi bi-clipboard-fill" aria-hidden="true"></i>
+                  <p>
+                    Layout Options
+
+                    <span class="nav-badge badge">12</span>
+                    <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
+                  </p>
+                </a>
+                <ul class="nav nav-treeview">
+                  <li class="nav-item">
+                    <a href="../layout/unfixed-sidebar.html" class="nav-link">
+                      <p>Default Sidebar</p>
+                    </a>
+                  </li>
+
+                  <li class="nav-item">
+                    <a href="../layout/fixed-sidebar.html" class="nav-link">
+                      <p>Fixed Sidebar</p>
+                    </a>
+                  </li>
+
+                  <li class="nav-item">
+                    <a href="../layout/fixed-header.html" class="nav-link">
+                      <p>Fixed Header</p>
+                    </a>
+                  </li>
+
+                  <li class="nav-item">
+                    <a href="../layout/fixed-footer.html" class="nav-link">
+                      <p>Fixed Footer</p>
+                    </a>
+                  </li>
+
+                  <li class="nav-item">
+                    <a href="../layout/fixed-complete.html" class="nav-link">
+                      <p>Fixed Complete</p>
+                    </a>
+                  </li>
+
+                  <li class="nav-item">
+                    <a href="../layout/layout-custom-area.html" class="nav-link">
+                      <p>
+                        Layout
+                        <small>+ Custom Area</small>
+                      </p>
+                    </a>
+                  </li>
+
+                  <li class="nav-item">
+                    <a href="../layout/sidebar-mini.html" class="nav-link">
+                      <p>Sidebar Mini</p>
+                    </a>
+                  </li>
+
+                  <li class="nav-item">
+                    <a href="../layout/collapsed-sidebar.html" class="nav-link">
+                      <p>
+                        Sidebar Mini
+                        <small>+ Collapsed</small>
+                      </p>
+                    </a>
+                  </li>
+
+                  <li class="nav-item">
+                    <a href="../layout/collapsed-sidebar-without-hover.html" class="nav-link">
+                      <p>
+                        Sidebar Mini
+                        <small>+ Collapsed + No Hover</small>
+                      </p>
+                    </a>
+                  </li>
+
+                  <li class="nav-item">
+                    <a href="../layout/logo-switch.html" class="nav-link">
+                      <p>
+                        Sidebar Mini
+                        <small>+ Logo Switch</small>
+                      </p>
+                    </a>
+                  </li>
+
+                  <li class="nav-item">
+                    <a href="../layout/top-nav.html" class="nav-link">
+                      <p>
+                        Top Nav
+                        <small>+ No Sidebar</small>
+                      </p>
+                    </a>
+                  </li>
+
+                  <li class="nav-item">
+                    <a href="../layout/layout-rtl.html" class="nav-link">
+                      <p>Layout RTL</p>
+                    </a>
+                  </li>
+                </ul>
+              </li>
+
+              <li class="nav-item">
+                <a href="#" class="nav-link">
+                  <i class="nav-icon bi bi-tree-fill" aria-hidden="true"></i>
+                  <p>
+                    UI Elements
+
+                    <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
+                  </p>
+                </a>
+                <ul class="nav nav-treeview">
+                  <li class="nav-item">
+                    <a href="../UI/general.html" class="nav-link">
+                      <p>General</p>
+                    </a>
+                  </li>
+
+                  <li class="nav-item">
+                    <a href="../UI/icons.html" class="nav-link">
+                      <p>Icons</p>
+                    </a>
+                  </li>
+
+                  <li class="nav-item">
+                    <a href="../UI/timeline.html" class="nav-link">
+                      <p>Timeline</p>
+                    </a>
+                  </li>
+
+                  <li class="nav-item">
+                    <a href="../UI/ribbons.html" class="nav-link">
+                      <p>Ribbons</p>
+                    </a>
+                  </li>
+                </ul>
+              </li>
+
+              <li class="nav-item menu-open">
+                <a href="#" class="nav-link active">
+                  <i class="nav-icon bi bi-pencil-square" aria-hidden="true"></i>
+                  <p>
+                    Forms
+
+                    <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
+                  </p>
+                </a>
+                <ul class="nav nav-treeview">
+                  <li class="nav-item">
+                    <a href="../forms/elements.html" class="nav-link">
+                      <p>Elements</p>
+                    </a>
+                  </li>
+
+                  <li class="nav-item">
+                    <a href="../forms/wizard.html" class="nav-link">
+                      <p>Wizard</p>
+                    </a>
+                  </li>
+
+                  <li class="nav-item">
+                    <a href="../forms/advanced.html" class="nav-link active" aria-current="page">
+                      <p>Advanced Elements</p>
+                    </a>
+                  </li>
+                </ul>
+              </li>
+
+              <li class="nav-item">
+                <a href="#" class="nav-link">
+                  <i class="nav-icon bi bi-table" aria-hidden="true"></i>
+                  <p>
+                    Tables
+
+                    <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
+                  </p>
+                </a>
+                <ul class="nav nav-treeview">
+                  <li class="nav-item">
+                    <a href="../tables/simple.html" class="nav-link">
+                      <p>Simple Tables</p>
+                    </a>
+                  </li>
+                </ul>
+              </li>
+
+              <li class="nav-header">Pages</li>
+
+              <li class="nav-item">
+                <a href="#" class="nav-link">
+                  <i class="nav-icon bi bi-file-earmark-text" aria-hidden="true"></i>
+                  <p>
+                    Pages
+
+                    <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
+                  </p>
+                </a>
+                <ul class="nav nav-treeview">
+                  <li class="nav-item">
+                    <a href="#" class="nav-link">
+                      <p>
+                        Error
+
+                        <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
+                      </p>
+                    </a>
+                    <ul class="nav nav-treeview">
+                      <li class="nav-item">
+                        <a href="../pages/404.html" class="nav-link">
+                          <p>404</p>
+                        </a>
+                      </li>
+
+                      <li class="nav-item">
+                        <a href="../pages/500.html" class="nav-link">
+                          <p>500</p>
+                        </a>
+                      </li>
+
+                      <li class="nav-item">
+                        <a href="../pages/maintenance.html" class="nav-link">
+                          <p>Maintenance</p>
+                        </a>
+                      </li>
+                    </ul>
+                  </li>
+                </ul>
+              </li>
+
+              <li class="nav-header">Examples</li>
+
+              <li class="nav-item">
+                <a href="#" class="nav-link">
+                  <i class="nav-icon bi bi-box-arrow-in-right" aria-hidden="true"></i>
+                  <p>
+                    Auth
+
+                    <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
+                  </p>
+                </a>
+                <ul class="nav nav-treeview">
+                  <li class="nav-item">
+                    <a href="#" class="nav-link">
+                      <p>
+                        Version 1
+
+                        <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
+                      </p>
+                    </a>
+                    <ul class="nav nav-treeview">
+                      <li class="nav-item">
+                        <a href="../examples/login.html" class="nav-link">
+                          <p>Login</p>
+                        </a>
+                      </li>
+
+                      <li class="nav-item">
+                        <a href="../examples/register.html" class="nav-link">
+                          <p>Register</p>
+                        </a>
+                      </li>
+
+                      <li class="nav-item">
+                        <a href="../examples/forgot-password.html" class="nav-link">
+                          <p>Forgot Password</p>
+                        </a>
+                      </li>
+
+                      <li class="nav-item">
+                        <a href="../examples/reset-password.html" class="nav-link">
+                          <p>Reset Password</p>
+                        </a>
+                      </li>
+
+                      <li class="nav-item">
+                        <a href="../examples/two-step-verification.html" class="nav-link">
+                          <p>Two-step Verification</p>
+                        </a>
+                      </li>
+                    </ul>
+                  </li>
+
+                  <li class="nav-item">
+                    <a href="#" class="nav-link">
+                      <p>
+                        Version 2
+
+                        <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
+                      </p>
+                    </a>
+                    <ul class="nav nav-treeview">
+                      <li class="nav-item">
+                        <a href="../examples/login-v2.html" class="nav-link">
+                          <p>Login</p>
+                        </a>
+                      </li>
+
+                      <li class="nav-item">
+                        <a href="../examples/register-v2.html" class="nav-link">
+                          <p>Register</p>
+                        </a>
+                      </li>
+                    </ul>
+                  </li>
+
+                  <li class="nav-item">
+                    <a href="../examples/lockscreen.html" class="nav-link">
+                      <p>Lockscreen</p>
+                    </a>
+                  </li>
+                </ul>
+              </li>
+
+              <li class="nav-header">Multi level example</li>
+
+              <li class="nav-item">
+                <a href="#" class="nav-link">
+                  <i class="nav-icon bi bi-layers" aria-hidden="true"></i>
+                  <p>Level 1</p>
+                </a>
+              </li>
+
+              <li class="nav-item">
+                <a href="#" class="nav-link">
+                  <i class="nav-icon bi bi-layers" aria-hidden="true"></i>
+                  <p>
+                    Level 1
+
+                    <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
+                  </p>
+                </a>
+                <ul class="nav nav-treeview">
+                  <li class="nav-item">
+                    <a href="#" class="nav-link">
+                      <p>Level 2</p>
+                    </a>
+                  </li>
+
+                  <li class="nav-item">
+                    <a href="#" class="nav-link">
+                      <p>
+                        Level 2
+
+                        <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
+                      </p>
+                    </a>
+                    <ul class="nav nav-treeview">
+                      <li class="nav-item">
+                        <a href="#" class="nav-link">
+                          <p>Level 3</p>
+                        </a>
+                      </li>
+
+                      <li class="nav-item">
+                        <a href="#" class="nav-link">
+                          <p>Level 3</p>
+                        </a>
+                      </li>
+
+                      <li class="nav-item">
+                        <a href="#" class="nav-link">
+                          <p>Level 3</p>
+                        </a>
+                      </li>
+                    </ul>
+                  </li>
+
+                  <li class="nav-item">
+                    <a href="#" class="nav-link">
+                      <p>Level 2</p>
+                    </a>
+                  </li>
+                </ul>
+              </li>
+
+              <li class="nav-item">
+                <a href="#" class="nav-link">
+                  <i class="nav-icon bi bi-layers" aria-hidden="true"></i>
+                  <p>Level 1</p>
+                </a>
+              </li>
+
+              <li class="nav-header">Labels</li>
+
+              <li class="nav-item">
+                <a href="#" class="nav-link">
+                  <span class="nav-icon"><span class="status-dot theme-danger"></span></span>
+
+                  <p>Important</p>
+                </a>
+              </li>
+
+              <li class="nav-item">
+                <a href="#" class="nav-link">
+                  <span class="nav-icon"><span class="status-dot theme-warning"></span></span>
+
+                  <p>Warning</p>
+                </a>
+              </li>
+
+              <li class="nav-item">
+                <a href="#" class="nav-link">
+                  <span class="nav-icon"><span class="status-dot theme-info"></span></span>
+
+                  <p>Informational</p>
+                </a>
+              </li>
+            </ul>
+            <!--end::Sidebar Menu-->
+          </nav>
+        </div>
+        <!--end::Sidebar Wrapper-->
+        <!--begin::Sidebar Footer-->
+        <div class="sidebar-footer">
+          <a href="../docs/introduction.html" class="btn-outline theme-secondary btn-sm w-100">
+            <i class="bi bi-book" aria-hidden="true"></i>
+            View documentation
+          </a>
+        </div>
+        <!--end::Sidebar Footer-->
+      </aside>
+      <!--end::Sidebar-->
+      <!--begin::App Main-->
+      <main class="app-main">
+        <!--begin::App Content Header-->
+        <div class="app-content-header">
+          <!--begin::Container-->
+          <div class="container-fluid">
+            <div class="d-flex flex-wrap align-items-end justify-content-between gap-4">
+              <div>
+                <nav aria-label="breadcrumb">
+                  <ol class="breadcrumb">
+                    <li class="breadcrumb-item">
+                      <a class="breadcrumb-link" href="#">Home</a>
+                    </li>
+                    <li class="breadcrumb-divider"></li>
+
+                    <li class="breadcrumb-item">
+                      <a class="breadcrumb-link" href="#">Forms</a>
+                    </li>
+                    <li class="breadcrumb-divider"></li>
+
+                    <li class="breadcrumb-item" aria-current="page">
+                      <a class="breadcrumb-link active" href="#">Advanced Elements</a>
+                    </li>
+                  </ol>
+                </nav>
+                <h1 class="app-content-title">Advanced Elements</h1>
+              </div>
+            </div>
+          </div>
+          <!--end::Container-->
+        </div>
+        <!--end::App Content Header-->
+
+        <!--begin::App Content-->
+        <div class="app-content">
+          <!--begin::Container-->
+          <div class="container-fluid">
+            <div class="row g-5">
+              <!--begin::Col-->
+              <div class="col-12">
+                <div class="callout theme-info">
+                  Every control on this page is a Bootstrap 6 component, set up from
+                  <code>data-bs-*</code> attributes by <code>bootstrap.bundle.min.js</code>. The
+                  date picker, the one-time code and the strength meter take their styles from
+                  <code>adminlte-extras.css</code>, which this page loads after
+                  <code>adminlte.css</code>.
+                </div>
+              </div>
+              <!--end::Col-->
+              <!--begin::Col-->
+              <div class="col-12 xl:col-6">
+                <!--begin::Date ranges-->
+                <div class="card card-fill">
+                  <div class="card-header">
+                    <h2 class="card-title">Ranges and several dates</h2>
+                  </div>
+                  <div class="card-body">
+                    <form class="vstack gap-5">
+                      <div class="vstack gap-2 align-items-start" id="reportDates">
+                        <span class="form-label mb-0" id="reportDatesLabel">Report dates</span>
+                        <button
+                          type="button"
+                          class="form-control d-flex align-items-center gap-3 text-start"
+                          id="reportDatesButton"
+                          aria-labelledby="reportDatesLabel reportDatesValue"
+                          data-bs-toggle="datepicker"
+                          data-bs-locale="en-GB"
+                          data-bs-date-format='{"day":"numeric","month":"short","year":"numeric"}'
+                          data-bs-selection-mode="multiple-ranged"
+                          data-bs-display-months-count="2"
+                        >
+                          <i class="bi bi-calendar-range fg-3" aria-hidden="true"></i>
+                          <span id="reportDatesValue" data-bs-datepicker-display
+                            >Choose a range</span
+                          >
+                        </button>
+                        <div
+                          class="d-flex flex-wrap gap-2"
+                          role="group"
+                          aria-label="Report date presets"
+                        >
+                          <button
+                            type="button"
+                            class="btn-outline btn-sm theme-secondary"
+                            data-report-preset="1"
+                          >
+                            Today</button
+                          ><button
+                            type="button"
+                            class="btn-outline btn-sm theme-secondary"
+                            data-report-preset="7"
+                          >
+                            Last 7 days</button
+                          ><button
+                            type="button"
+                            class="btn-outline btn-sm theme-secondary"
+                            data-report-preset="30"
+                          >
+                            Last 30 days
+                          </button>
+                        </div>
+                      </div>
+                      <div class="vstack gap-2 align-items-start">
+                        <span class="form-label mb-0" id="daysOffLabel">Days off</span>
+                        <button
+                          type="button"
+                          class="btn-outline theme-success justify-content-start"
+                          id="daysOffButton"
+                          aria-labelledby="daysOffLabel daysOffValue"
+                          data-bs-toggle="datepicker"
+                          data-bs-locale="en-GB"
+                          data-bs-date-format='{"day":"numeric","month":"short","year":"numeric"}'
+                          data-bs-selection-mode="multiple"
+                        >
+                          <i class="bi bi-calendar-plus" aria-hidden="true"></i>
+                          <span id="daysOffValue" data-bs-datepicker-display>Choose dates</span>
+                        </button>
+                        <div class="form-text">
+                          The calendar stays open while you pick, and takes the button's theme.
+                        </div>
+                      </div>
+                    </form>
+                  </div>
+                  <div class="card-footer fs-sm fg-3">
+                    <code>data-bs-selection-mode</code> is <code>multiple-ranged</code> for a range
+                    and <code>multiple</code> for separate dates. The preset buttons call
+                    <code>setSelectedDates()</code>. A calendar opened from a button with a theme
+                    class marks its dates in that theme.
+                  </div>
+                </div>
+                <!--end::Date ranges-->
+              </div>
+              <!--end::Col-->
+              <!--begin::Col-->
+              <div class="col-12 xl:col-6">
+                <!--begin::Date picker-->
+                <div class="card card-fill">
+                  <div class="card-header">
+                    <h2 class="card-title">Date picker</h2>
+                  </div>
+                  <div class="card-body">
+                    <form class="vstack gap-5">
+                      <div class="form-field">
+                        <span class="form-label" id="dateButtonLabel">Appointment</span>
+                        <button
+                          type="button"
+                          class="form-control d-flex align-items-center gap-3 text-start"
+                          id="dateButton"
+                          aria-labelledby="dateButtonLabel dateButtonValue"
+                          data-bs-toggle="datepicker"
+                          data-bs-locale="en-GB"
+                          data-bs-date-format='{"day":"numeric","month":"short","year":"numeric"}'
+                        >
+                          <i class="bi bi-calendar-week fg-3" aria-hidden="true"></i>
+                          <span id="dateButtonValue" data-bs-datepicker-display>Choose a date</span>
+                        </button>
+                      </div>
+
+                      <div class="form-field">
+                        <label for="dateTyped" class="form-label">Departure</label>
+                        <div class="form-control form-adorn">
+                          <input
+                            type="text"
+                            class="form-ghost"
+                            id="dateTyped"
+                            name="departure"
+                            role="combobox"
+                            aria-haspopup="dialog"
+                            aria-expanded="false"
+                            data-bs-toggle="datepicker"
+                            data-bs-toggle-element="#dateTypedButton"
+                            data-bs-show-on-focus="false"
+                            data-bs-locale="en-GB"
+                            aria-describedby="dateTypedHelp"
+                            autocomplete="off"
+                            placeholder="DD/MM/YYYY"
+                          />
+                          <button
+                            type="button"
+                            class="btn-icon"
+                            id="dateTypedButton"
+                            aria-label="Choose the departure date"
+                          >
+                            <i class="bi bi-calendar-week" aria-hidden="true"></i>
+                          </button>
+                        </div>
+                        <div class="form-text" id="dateTypedHelp">
+                          Type DD/MM/YYYY, or use the calendar button.
+                        </div>
+                      </div>
+                      <div class="form-field">
+                        <label for="dateWindow" class="form-label">Delivery</label>
+                        <input
+                          type="text"
+                          class="form-control"
+                          id="dateWindow"
+                          name="delivery"
+                          role="combobox"
+                          aria-haspopup="dialog"
+                          aria-expanded="false"
+                          data-bs-toggle="datepicker"
+                          data-bs-locale="en-GB"
+                          data-bs-date-min="2026-12-07"
+                          data-bs-date-max="2026-12-23"
+                          aria-describedby="dateWindowHelp"
+                          autocomplete="off"
+                          placeholder="DD/MM/YYYY"
+                        />
+                        <div class="form-text" id="dateWindowHelp">
+                          We deliver from 7 to 23 December 2026.
+                        </div>
+                      </div>
+                    </form>
+                  </div>
+                  <div class="card-footer fs-sm fg-3">
+                    <code>data-bs-toggle="datepicker"</code> goes on a button or a text input. A
+                    named input submits the date as <code>YYYY-MM-DD</code>, whatever format it
+                    shows.
+                  </div>
+                </div>
+                <!--end::Date picker-->
+              </div>
+              <!--end::Col-->
+              <!--begin::Col-->
+              <div class="col-12 xl:col-6">
+                <!--begin::Inline calendar-->
+                <div class="card card-fill">
+                  <div class="card-header">
+                    <h2 class="card-title">Calendar in the page</h2>
+                  </div>
+                  <div class="card-body align-items-center gap-4">
+                    <div
+                      id="inlineCalendar"
+                      data-bs-toggle="datepicker"
+                      data-bs-inline="true"
+                      data-bs-selection-mode="multiple-ranged"
+                      data-bs-selected-dates='["2026-12-07", "2026-12-11"]'
+                    >
+                      <input type="hidden" name="booking" />
+                    </div>
+                    <p class="mb-0 fs-sm fg-3" aria-live="polite">
+                      Booked: <span id="inlineCalendarValue">7 Dec 2026 to 11 Dec 2026</span>
+                    </p>
+                  </div>
+                  <div class="card-footer fs-sm fg-3">
+                    <code>data-bs-inline="true"</code> on a <code>&lt;div&gt;</code> draws the
+                    calendar where it stands. A hidden input inside it submits the dates, and
+                    <code>change.bs.datepicker</code> reports each change.
+                  </div>
+                </div>
+                <!--end::Inline calendar-->
+              </div>
+              <!--end::Col-->
+              <!--begin::Col-->
+              <div class="col-12 xl:col-6">
+                <!--begin::Combobox-->
+                <div class="card card-fill">
+                  <div class="card-header">
+                    <h2 class="card-title">Search, descriptions and tags</h2>
+                  </div>
+                  <div class="card-body">
+                    <form class="vstack gap-5">
+                      <div class="form-field">
+                        <span class="form-label" id="comboCountryLabel">Country</span>
+                        <button
+                          class="form-control combobox-toggle"
+                          type="button"
+                          id="comboCountry"
+                          data-bs-toggle="combobox"
+                          data-bs-name="country"
+                          data-bs-placeholder="Choose a country"
+                          data-bs-search="true"
+                          aria-labelledby="comboCountryLabel comboCountryValue"
+                          aria-haspopup="listbox"
+                          aria-expanded="false"
+                          aria-controls="comboCountryMenu"
+                        >
+                          <span class="combobox-value" id="comboCountryValue"
+                            >Choose a country</span
+                          >
+                          <svg
+                            class="combobox-caret"
+                            width="10"
+                            height="16"
+                            viewBox="0 0 10 16"
+                            fill="none"
+                            xmlns="http://www.w3.org/2000/svg"
+                            aria-hidden="true"
+                          >
+                            <path
+                              d="M0.46967 5.46967C0.762563 5.17678 1.23744 5.17678 1.53033 5.46967L5 8.93934L8.46967 5.46967C8.76256 5.17678 9.23744 5.17678 9.53033 5.46967C9.82322 5.76256 9.82322 6.23744 9.53033 6.53033L5.53033 10.5303C5.23744 10.8232 4.76256 10.8232 4.46967 10.5303L0.46967 6.53033C0.176777 6.23744 0.176777 5.76256 0.46967 5.46967Z"
+                              fill="currentcolor"
+                            />
+                          </svg>
+                        </button>
+                        <div
+                          class="menu"
+                          id="comboCountryMenu"
+                          role="listbox"
+                          aria-label="Countries"
+                        >
+                          <div class="combobox-search">
+                            <input
+                              type="text"
+                              class="form-control combobox-search-input"
+                              placeholder="Search"
+                              autocomplete="off"
+                              aria-label="Search countries"
+                            />
+                          </div>
+                          <button
+                            class="menu-item"
+                            type="button"
+                            data-bs-value="au"
+                            role="option"
+                            aria-selected="false"
+                          >
+                            Australia</button
+                          ><button
+                            class="menu-item"
+                            type="button"
+                            data-bs-value="br"
+                            role="option"
+                            aria-selected="false"
+                          >
+                            Brazil</button
+                          ><button
+                            class="menu-item"
+                            type="button"
+                            data-bs-value="ca"
+                            role="option"
+                            aria-selected="false"
+                          >
+                            Canada</button
+                          ><button
+                            class="menu-item"
+                            type="button"
+                            data-bs-value="fr"
+                            role="option"
+                            aria-selected="false"
+                          >
+                            France</button
+                          ><button
+                            class="menu-item"
+                            type="button"
+                            data-bs-value="de"
+                            role="option"
+                            aria-selected="false"
+                          >
+                            Germany</button
+                          ><button
+                            class="menu-item"
+                            type="button"
+                            data-bs-value="in"
+                            role="option"
+                            aria-selected="false"
+                          >
+                            India</button
+                          ><button
+                            class="menu-item"
+                            type="button"
+                            data-bs-value="jp"
+                            role="option"
+                            aria-selected="false"
+                          >
+                            Japan</button
+                          ><button
+                            class="menu-item"
+                            type="button"
+                            data-bs-value="lv"
+                            role="option"
+                            aria-selected="false"
+                          >
+                            Latvia</button
+                          ><button
+                            class="menu-item"
+                            type="button"
+                            data-bs-value="mx"
+                            role="option"
+                            aria-selected="false"
+                          >
+                            Mexico</button
+                          ><button
+                            class="menu-item"
+                            type="button"
+                            data-bs-value="gb"
+                            role="option"
+                            aria-selected="false"
+                          >
+                            United Kingdom</button
+                          ><button
+                            class="menu-item"
+                            type="button"
+                            data-bs-value="us"
+                            role="option"
+                            aria-selected="false"
+                          >
+                            United States
+                          </button>
+                          <div class="combobox-no-results d-none">No country matches</div>
+                        </div>
+                      </div>
+                      <div class="form-field">
+                        <label class="form-label" for="comboRole">Role</label>
+                        <div class="combobox" data-bs-toggle="combobox" data-bs-name="role">
+                          <input
+                            class="form-control combobox-input"
+                            id="comboRole"
+                            placeholder="Choose a role"
+                          />
+                        </div>
+                        <div class="menu" aria-label="Roles">
+                          <button class="menu-item" type="button" data-bs-value="admin">
+                            <span class="menu-item-content">
+                              <span>Administrator</span>
+                              <small class="menu-item-description"
+                                >Everything, including billing</small
+                              >
+                            </span></button
+                          ><button class="menu-item" type="button" data-bs-value="editor">
+                            <span class="menu-item-content">
+                              <span>Editor</span>
+                              <small class="menu-item-description"
+                                >Can change and publish content</small
+                              >
+                            </span></button
+                          ><button class="menu-item" type="button" data-bs-value="viewer">
+                            <span class="menu-item-content">
+                              <span>Viewer</span>
+                              <small class="menu-item-description">Can read, cannot change</small>
+                            </span>
+                          </button>
+                        </div>
+                      </div>
+                      <div class="form-field">
+                        <label class="form-label" for="comboTags">Tags</label>
+                        <div
+                          class="combobox-control"
+                          data-bs-toggle="combobox"
+                          data-bs-name="tags"
+                          data-bs-multiple="true"
+                          data-bs-allow-custom="true"
+                        >
+                          <input
+                            class="form-ghost combobox-input"
+                            id="comboTags"
+                            placeholder="Type a tag and press Enter"
+                            aria-describedby="comboTagsHelp"
+                          />
+                        </div>
+                        <small class="form-text" id="comboTagsHelp"
+                          >Any text is accepted. Each tag becomes a chip.</small
+                        >
+                      </div>
+                    </form>
+                  </div>
+                  <div class="card-footer fs-sm fg-3">
+                    <code>data-bs-search="true"</code> adds a filter to a button combobox.
+                    <code>data-bs-allow-custom="true"</code> accepts values that are not in a list.
+                  </div>
+                </div>
+                <!--end::Combobox-->
+              </div>
+              <!--end::Col-->
+              <!--begin::Col-->
+              <div class="col-12 xl:col-6">
+                <!--begin::One-time code-->
+                <div class="card card-fill">
+                  <div class="card-header">
+                    <h2 class="card-title">One-time code</h2>
+                  </div>
+                  <div class="card-body">
+                    <form class="vstack gap-5">
+                      <div class="vstack gap-2 align-items-start">
+                        <label class="form-label mb-0" for="otpCode">Verification code</label>
+                        <div class="otp" data-bs-otp>
+                          <input
+                            type="text"
+                            class="otp-input"
+                            id="otpCode"
+                            name="code"
+                            pattern="[0-9]{6}"
+                            maxlength="6"
+                            inputmode="numeric"
+                            autocomplete="one-time-code"
+                            aria-describedby="otpCodeHelp"
+                          />
+                        </div>
+                        <div id="otpCodeHelp" class="form-text">
+                          One field for the whole code: paste it, or let the browser fill it in.
+                        </div>
+                      </div>
+                      <div class="vstack gap-2 align-items-start">
+                        <label class="form-label mb-0" for="otpGrouped">In two groups</label>
+                        <div class="otp otp-connected" data-bs-otp data-bs-groups="[3,3]">
+                          <input
+                            type="text"
+                            class="otp-input"
+                            id="otpGrouped"
+                            maxlength="6"
+                            inputmode="numeric"
+                            autocomplete="off"
+                            value="482"
+                          />
+                        </div>
+                      </div>
+                      <div class="vstack gap-2 align-items-start">
+                        <label class="form-label mb-0" for="otpPin">PIN, hidden as you type</label>
+                        <div class="otp otp-connected" data-bs-otp data-bs-mask="true">
+                          <input
+                            type="text"
+                            class="otp-input"
+                            id="otpPin"
+                            maxlength="4"
+                            inputmode="numeric"
+                            autocomplete="off"
+                            value="12"
+                          />
+                        </div>
+                      </div>
+                      <div class="vstack gap-2 align-items-start">
+                        <label class="form-label mb-0" for="otpRecovery"
+                          >Recovery code, letters and digits</label
+                        >
+                        <div
+                          class="otp otp-sm otp-connected"
+                          data-bs-otp
+                          data-bs-type="alphanumeric"
+                          data-bs-groups="[4,4]"
+                        >
+                          <input
+                            type="text"
+                            class="otp-input"
+                            id="otpRecovery"
+                            maxlength="8"
+                            autocomplete="off"
+                            value="K7QD"
+                          />
+                        </div>
+                      </div>
+                    </form>
+                  </div>
+                  <div class="card-footer fs-sm fg-3">
+                    <code>.otp</code> with <code>data-bs-otp</code> wraps one input; its
+                    <code>maxlength</code> sets the number of boxes. The
+                    <a href="../examples/two-step-verification.html">two-step verification</a>
+                    page uses it.
+                  </div>
+                </div>
+                <!--end::One-time code-->
+              </div>
+              <!--end::Col-->
+              <!--begin::Col-->
+              <div class="col-12 xl:col-6">
+                <!--begin::Password strength-->
+                <div class="card card-fill">
+                  <div class="card-header">
+                    <h2 class="card-title">Password strength</h2>
+                  </div>
+                  <div class="card-body">
+                    <form class="vstack gap-5">
+                      <div>
+                        <label for="strengthSegments" class="form-label">Password</label>
+                        <input
+                          type="password"
+                          class="form-control"
+                          id="strengthSegments"
+                          autocomplete="new-password"
+                          aria-describedby="strengthSegmentsText"
+                          value="Harbour-42"
+                        />
+                        <div class="strength" data-bs-strength>
+                          <div class="strength-segment"></div>
+                          <div class="strength-segment"></div>
+                          <div class="strength-segment"></div>
+                          <div class="strength-segment"></div>
+                        </div>
+                        <span
+                          class="strength-text"
+                          id="strengthSegmentsText"
+                          aria-live="polite"
+                        ></span>
+                      </div>
+                      <div>
+                        <label for="strengthBar" class="form-label">As one bar</label>
+                        <input
+                          type="password"
+                          class="form-control"
+                          id="strengthBar"
+                          autocomplete="new-password"
+                          value="harbour"
+                        />
+                        <div class="strength-bar" data-bs-strength></div>
+                      </div>
+                      <div class="row g-4">
+                        <div class="col-6 sm:col-3">
+                          <div class="fs-sm fg-3">Weak</div>
+                          <div class="strength" data-bs-strength="weak">
+                            <div class="strength-segment active"></div>
+                            <div class="strength-segment"></div>
+                            <div class="strength-segment"></div>
+                            <div class="strength-segment"></div>
+                          </div>
+                        </div>
+                        <div class="col-6 sm:col-3">
+                          <div class="fs-sm fg-3">Fair</div>
+                          <div class="strength" data-bs-strength="fair">
+                            <div class="strength-segment active"></div>
+                            <div class="strength-segment active"></div>
+                            <div class="strength-segment"></div>
+                            <div class="strength-segment"></div>
+                          </div>
+                        </div>
+                        <div class="col-6 sm:col-3">
+                          <div class="fs-sm fg-3">Good</div>
+                          <div class="strength" data-bs-strength="good">
+                            <div class="strength-segment active"></div>
+                            <div class="strength-segment active"></div>
+                            <div class="strength-segment active"></div>
+                            <div class="strength-segment"></div>
+                          </div>
+                        </div>
+                        <div class="col-6 sm:col-3">
+                          <div class="fs-sm fg-3">Strong</div>
+                          <div class="strength" data-bs-strength="strong">
+                            <div class="strength-segment active"></div>
+                            <div class="strength-segment active"></div>
+                            <div class="strength-segment active"></div>
+                            <div class="strength-segment active"></div>
+                          </div>
+                        </div>
+                      </div>
+                    </form>
+                  </div>
+                  <div class="card-footer fs-sm fg-3">
+                    <code>data-bs-strength</code> on the meter finds the password field beside it.
+                    The four levels can also be set by hand, with no script. The
+                    <a href="../examples/reset-password.html">reset password</a>
+                    page uses it.
+                  </div>
+                </div>
+                <!--end::Password strength-->
+              </div>
+              <!--end::Col-->
+            </div>
+          </div>
+          <!--end::Container-->
+        </div>
+        <!--end::App Content-->
+      </main>
+      <!--end::App Main-->
+      <!--begin::Footer-->
+      <footer class="app-footer">
+        <!--begin::To the end-->
+        <div class="float-end d-none sm:d-inline">Anything you want</div>
+        <!--end::To the end-->
+        <!--begin::Copyright-->
+        Copyright &copy; 2014-2026&nbsp;
+        <a href="https://adminlte.io">AdminLTE.io</a>. All rights reserved.
+        <!--end::Copyright-->
+      </footer>
+      <!--end::Footer-->
+    </div>
+    <!--end::App Wrapper-->
+    <!--begin::Script-->
+    <!--begin::Required Plugin(Bootstrap 6)-->
+    <!-- Bootstrap 6 ships as ES modules only. The bundle includes Floating UI and
+     wires up every data-bs-* attribute on its own; nothing is put on window. -->
+    <script
+      type="module"
+      src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"
+      crossorigin="anonymous"
+    ></script>
+    <!--end::Required Plugin(Bootstrap 6)-->
+    <!--begin::Required Plugin(AdminLTE)-->
+    <!-- AdminLTE 5 is an ES module too. It needs no Bootstrap JavaScript, and its
+     data-lte-* attributes are wired up as soon as it loads. -->
+    <script type="module" src="../js/adminlte.js"></script>
+    <!--end::Required Plugin(AdminLTE)-->
+
+    <script type="module">
+      import { Datepicker } from 'https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js';
+
+      const iso = (date) => {
+        const month = String(date.getMonth() + 1).padStart(2, '0');
+        const day = String(date.getDate()).padStart(2, '0');
+        return `${date.getFullYear()}-${month}-${day}`;
+      };
+
+      // Preset ranges, counted back from today in the visitor's time zone.
+      const reportPicker = Datepicker.getOrCreateInstance(
+        document.querySelector('#reportDatesButton'),
+      );
+
+      const applyPreset = (days) => {
+        const end = new Date();
+        const start = new Date(end);
+        start.setDate(end.getDate() - days + 1);
+        reportPicker.setSelectedDates(days === 1 ? [iso(end)] : [iso(start), iso(end)]);
+      };
+
+      for (const button of document.querySelectorAll('[data-report-preset]')) {
+        button.addEventListener('click', () => applyPreset(Number(button.dataset.reportPreset)));
+      }
+
+      applyPreset(7);
+
+      // The calendar in the page reports each change; show it as text.
+      const format = new Intl.DateTimeFormat('en-GB', {
+        day: 'numeric',
+        month: 'short',
+        year: 'numeric',
+      });
+      const booked = document.querySelector('#inlineCalendarValue');
+
+      document
+        .querySelector('#inlineCalendar')
+        .addEventListener('change.bs.datepicker', (event) => {
+          const dates = event.dates.map((date) => format.format(new Date(`${date}T00:00:00`)));
+          booked.textContent = dates.length > 0 ? dates.join(' to ') : 'nothing yet';
+        });
+    </script>
+    <!--end::Script-->
+  </body>
+  <!--end::Body-->
+</html>

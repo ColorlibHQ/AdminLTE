@@ -1114,5 +1114,10 @@
     min-width: 100%;
   }
 }
+@layer components {
+  .vc[data-vc-type=multiple] [data-vc=column] {
+    min-inline-size: 240px;
+  }
+}
 
 /*# sourceMappingURL=adminlte-extras.css.map */

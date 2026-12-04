@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+  <!--begin::Head-->
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <title>AdminLTE 5 | Two-step verification</title>
+
+    <!--begin::Theme Init (prevents flash of incorrect theme on load, #6043)-->
+    <script>
+      (() => {
+        'use strict';
+        const root = document.documentElement;
+
+        // Applications with their own theming opt out of AdminLTE's color mode
+        // entirely, here as well as in the bundle.
+        if (root.getAttribute('data-lte-color-mode') === 'off') {
+          return;
+        }
+
+        const STORAGE_KEY = 'lte-theme';
+        let stored = null;
+        try {
+          stored = localStorage.getItem(STORAGE_KEY);
+        } catch {
+          // localStorage may be unavailable (private mode, sandboxed iframe).
+        }
+        // Mirror the precedence in color-mode.ts: the visitor's stored choice
+        // wins, then a theme this page declared itself, then the OS preference.
+        const authored = root.getAttribute('data-bs-theme');
+        let resolved = 'light';
+        if (stored === 'dark' || stored === 'light') {
+          resolved = stored;
+        } else if (authored === 'dark' || authored === 'light') {
+          resolved = authored;
+        } else if (globalThis.matchMedia('(prefers-color-scheme: dark)').matches) {
+          resolved = 'dark';
+        }
+        root.setAttribute('data-bs-theme', resolved);
+        root.style.colorScheme = resolved;
+        // Flag values computed here, so the bundle does not mistake them for a
+        // theme the page declared and stop following the OS preference.
+        if (resolved !== authored) {
+          root.setAttribute('data-lte-theme-resolved', '');
+        }
+      })();
+    </script>
+    <!--end::Theme Init-->
+
+    <!--begin::Accessibility Meta Tags-->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#16181d" media="(prefers-color-scheme: dark)" />
+    <!--end::Accessibility Meta Tags-->
+
+    <!--begin::Primary Meta Tags-->
+    <meta name="title" content="AdminLTE 5 | Two-step verification" />
+    <meta name="author" content="ColorlibHQ" />
+    <meta
+      name="description"
+      content="AdminLTE is a free Bootstrap 6 admin dashboard template, built with vanilla JS and designed with accessibility in mind."
+    />
+    <meta
+      name="keywords"
+      content="bootstrap 6, bootstrap, bootstrap 6 admin dashboard, bootstrap 6 dashboard, bootstrap 6 admin template, vanilla js admin template, colorlibhq, colorlibhq dashboard, colorlibhq admin dashboard, accessible admin panel"
+    />
+    <!--end::Primary Meta Tags-->
+
+    <!--begin::Accessibility Features-->
+    <!-- Skip links will be dynamically added by accessibility.js -->
+    <meta name="supported-color-schemes" content="light dark" />
+    <link rel="preload" href="../css/adminlte.css" as="style" />
+    <!--end::Accessibility Features-->
+
+    <!--begin::Fonts-->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@fontsource-variable/source-sans-3@5.3.1/index.css"
+      integrity="sha256-xFoR/UzWc6ck+vYpOq9FttDuD1GEBjJhDK+PoqvBAlk="
+      crossorigin="anonymous"
+      media="print"
+      onload="this.media = 'all'"
+    />
+    <!--end::Fonts-->
+
+    <!--begin::Third Party Plugin(Bootstrap Icons)-->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css"
+      crossorigin="anonymous"
+    />
+    <!--end::Third Party Plugin(Bootstrap Icons)-->
+
+    <!--begin::Required Plugin(AdminLTE)-->
+    <link rel="stylesheet" href="../css/adminlte.css" />
+    <!--end::Required Plugin(AdminLTE)-->
+
+    <link rel="stylesheet" href="../css/adminlte-extras.css" />
+  </head>
+  <!--end::Head-->
+  <!--begin::Body-->
+  <body class="login-page">
+    <main class="login-box">
+      <h1 class="login-logo">
+        <a href="../index.html"><b>Admin</b>LTE</a>
+      </h1>
+      <!--begin::Card-->
+      <div class="card">
+        <div class="card-body login-card-body">
+          <p class="login-box-msg">
+            Enter the 6-digit code from your authenticator app to finish signing in.
+          </p>
+
+          <!--begin::Form-->
+          <form action="../index.html" method="post" class="vstack gap-5">
+            <div class="vstack gap-2 align-items-center">
+              <label class="form-label mb-0" for="verifyCode">Verification code</label>
+              <!--begin::One-time code-->
+              <div class="otp otp-connected" data-bs-otp data-bs-groups="[3,3]">
+                <input
+                  type="text"
+                  class="otp-input"
+                  id="verifyCode"
+                  name="code"
+                  pattern="[0-9]{6}"
+                  maxlength="6"
+                  inputmode="numeric"
+                  autocomplete="one-time-code"
+                  aria-describedby="verifyCodeHelp"
+                  required
+                />
+              </div>
+              <!--end::One-time code-->
+              <div id="verifyCodeHelp" class="form-text">You can paste the whole code.</div>
+            </div>
+            <div class="form-field">
+              <input type="checkbox" id="verifyTrust" class="check" />
+              <label for="verifyTrust">Trust this device for 30 days</label>
+            </div>
+            <button type="submit" class="btn-solid theme-primary w-100">Verify</button>
+          </form>
+          <!--end::Form-->
+
+          <div class="auth-divider">or</div>
+
+          <!--begin::Other ways in-->
+          <div class="social-auth-links">
+            <a href="#" class="btn-outline theme-secondary">
+              <i class="bi bi-chat-dots" aria-hidden="true"></i>
+              Text me a code
+            </a>
+            <a href="#" class="btn-outline theme-secondary">
+              <i class="bi bi-key" aria-hidden="true"></i>
+              Use a recovery code
+            </a>
+          </div>
+          <!--end::Other ways in-->
+        </div>
+      </div>
+      <!--end::Card-->
+      <p class="text-center fs-sm fg-3 mt-5 mb-0">
+        Not you? <a href="login.html">Sign in with another account</a>
+      </p>
+    </main>
+
+    <!--begin::Script-->
+    <!--begin::Required Plugin(Bootstrap 6)-->
+    <!-- Bootstrap 6 ships as ES modules only. The bundle includes Floating UI and
+     wires up every data-bs-* attribute on its own; nothing is put on window. -->
+    <script
+      type="module"
+      src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"
+      crossorigin="anonymous"
+    ></script>
+    <!--end::Required Plugin(Bootstrap 6)-->
+    <!--begin::Required Plugin(AdminLTE)-->
+    <!-- AdminLTE 5 is an ES module too. It needs no Bootstrap JavaScript, and its
+     data-lte-* attributes are wired up as soon as it loads. -->
+    <script type="module" src="../js/adminlte.js"></script>
+    <!--end::Required Plugin(AdminLTE)-->
+
+    <!--end::Script-->
+  </body>
+  <!--end::Body-->
+</html>
