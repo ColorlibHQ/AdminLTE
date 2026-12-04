@@ -1,6 +1,6 @@
 /**
- * Accessibility smoke check: runs axe-core against a set of built demo pages
- * served from dist/. Fails on serious/critical violations.
+ * Accessibility check: runs axe-core against every built page served from
+ * dist/. Fails on serious/critical violations.
  *
  * Requires a Playwright installation. Like scripts/social-preview.mjs, it is
  * resolved from PLAYWRIGHT_PATH when playwright is not a local dependency:
@@ -12,40 +12,22 @@
  * `npx playwright install chromium` before running this check.
  */
 
-import { readFile } from 'node:fs/promises'
+import { readFile, readdir } from 'node:fs/promises'
 import { createRequire } from 'node:module'
+import path from 'node:path'
 import process from 'node:process'
 
-import { serveDist } from './serve-dist.mjs'
+import { distRoot, serveDist } from './serve-dist.mjs'
 
 const require = createRequire(import.meta.url)
 
-const PAGES = [
-  '/index.html',
-  '/index2.html',
-  '/index3.html',
-  '/pages/calendar.html',
-  '/pages/kanban.html',
-  '/tables/data.html',
-  '/charts/chartjs.html',
-  '/starter.html',
-  '/users.html',
-  '/examples/login.html',
-  '/examples/forgot-password.html',
-  '/pages/settings.html',
-  '/tables/simple.html',
-  '/forms/advanced.html',
-  '/forms/editors.html',
-  '/layout/top-nav.html',
-  '/UI/general.html',
-  '/UI/ribbons.html',
-  '/UI/colors.html',
-  '/widgets/social.html',
-  '/pages/gallery.html',
-  '/pages/search-results.html',
-  '/docs/components/miscellaneous.html',
-  '/docs/colors.html'
-]
+// Every page in the build is checked: a page added to the demo cannot ship
+// without passing.
+const files = await readdir(distRoot, { recursive: true })
+const PAGES = files
+  .filter(filename => filename.endsWith('.html'))
+  .map(filename => '/' + filename.split(path.sep).join('/'))
+  .toSorted((a, b) => a.localeCompare(b))
 
 // Failures gate on impact, so new pages can't regress below this bar.
 const FAILING_IMPACTS = new Set(['serious', 'critical'])
