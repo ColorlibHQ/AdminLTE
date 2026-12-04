@@ -1,95 +1,184 @@
 ---
-import Head from "@components/_head.astro"
-import Footer from "@components/dashboard/_footer.astro"
-import Topbar from "@components/dashboard/_topbar.astro"
-import Sidenav from "@components/dashboard/_sidenav.astro"
-import Scripts from "@components/_scripts.astro"
+import Page from "@components/_page.astro"
 
-const title = "AdminLTE 4 | Icons"
-const path = "../../../dist"
-const mainPage = "ui-elements"
-const page = "icons";
+// The icons the demo pages use most.
+const icons = [
+  "speedometer2", "box-seam", "bag", "cart-check", "people", "person-plus",
+  "graph-up-arrow", "bar-chart", "envelope", "chat-dots", "bell", "calendar-event",
+  "gear", "search", "book", "life-preserver", "download", "upload",
+  "pencil-square", "trash", "check2-circle", "exclamation-triangle", "info-circle", "x-lg",
+  "chevron-right", "arrow-right", "layout-sidebar", "fullscreen", "sun", "moon-stars"
+]
+
+const sizes = [
+  { name: "fs-sm", label: "Small" },
+  { name: "fs-md", label: "Body" },
+  { name: "fs-xl", label: "Large" },
+  { name: "fs-3xl", label: "Display" }
+]
+
+const colors = ["primary", "success", "warning", "danger", "info", "accent"]
+
+const places = [
+  { name: ".nav-icon", where: "Before the label of a sidebar link" },
+  { name: ".small-box-icon", where: "The corner of a small box" },
+  { name: ".info-box-icon", where: "The tile at the start of an info box" },
+  { name: ".timeline-icon", where: "The marker of a timeline entry" },
+  { name: ".btn-icon", where: "A button that is only an icon, such as a card tool" }
+]
+
+const decorative = `<button type="button" class="btn-solid theme-primary">
+  <i class="bi bi-download" aria-hidden="true"></i>
+  Download
+</button>`
+
+const iconOnly = `<button type="button" class="btn-icon" aria-label="Download">
+  <i class="bi bi-download" aria-hidden="true"></i>
+</button>`
 ---
 
-<!DOCTYPE html>
-<html lang="en">
-  <!--begin::Head-->
-  <head>
-    <Head title={title} path={path} />
-  </head>
-  <!--end::Head-->
-  <!--begin::Body-->
-  <body class="layout-fixed sidebar-expand-lg bg-body-tertiary">
-    <!--begin::App Wrapper-->
-    <div class="app-wrapper">
-      <Topbar path={path} />
-      <Sidenav path={path} mainPage={mainPage} page={page} />
-      <!--begin::App Main-->
-      <main class="app-main">
-        <!--begin::App Content Header-->
-        <div class="app-content-header">
-          <!--begin::Container-->
-          <div class="container-fluid">
-            <!--begin::Row-->
-            <div class="row">
-              <div class="col-sm-6">
-                <h1 class="mb-0 fs-3">Icons</h1>
-              </div>
-              <div class="col-sm-6">
-                <nav aria-label="breadcrumb">
-                  <ol class="breadcrumb float-sm-end">
-                    <li class="breadcrumb-item"><a href="#">Home</a></li>
-                    <li class="breadcrumb-item active" aria-current="page">
-                      Icons
-                    </li>
-                  </ol>
-                </nav>
-              </div>
-            </div>
-            <!--end::Row-->
-          </div>
-          <!--end::Container-->
+<Page title="Icons" crumbs={["Home", "UI Elements"]}>
+  <div class="callout theme-info mb-7">
+    <p>
+      These pages use <a href="https://icons.getbootstrap.com/">Bootstrap Icons</a>,
+      loaded as a font from a CDN. AdminLTE's stylesheet neither includes nor
+      needs an icon set: Font Awesome, Tabler Icons, Lucide or your own SVG
+      work the same way.
+    </p>
+    <p>
+      An icon is an <code>&lt;i&gt;</code> or an <code>&lt;svg&gt;</code>
+      element. AdminLTE sizes and colours it by where it is, and never by the
+      icon set's own class.
+    </p>
+  </div>
+
+  <!--begin::Row-->
+  <div class="row g-5">
+    <!--begin::Col-->
+    <div class="col-12">
+      <!--begin::Icons-->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Icons in this demo</h2>
         </div>
-        <!--end::App Content Header-->
-        <!--begin::App Content-->
-        <div class="app-content">
-          <!--begin::Container-->
-          <div class="container-fluid">
-            <!-- Timelime example  -->
-            <div class="row">
-              <div class="col-12">
-                <!-- The icons -->
-                <div class="col-12">
-                  <div class="card card-primary card-outline">
-                    <div class="card-header">
-                      <h3 class="card-title">Icons</h3>
-                    </div>
-                    <div class="card-body">
-                      <p>You can use any font library you like with AdminLTE 4.</p>
-                      <strong>Recommendations</strong>
-                      <ul class="mt-1">
-                        <li><a href="https://fontawesome.com/" target="_blank">Font Awesome</a></li>
-                        <li><a href="https://useiconic.com/open/" target="_blank">Iconic Icons</a></li>
-                        <li><a href="https://ionicons.com/" target="_blank">Ion Icons</a></li>
-                      </ul>
-                    </div>
-                  </div>
+        <div class="card-body">
+          <ul class="row g-4 list-unstyled mb-0">
+            {icons.map(icon => (
+              <li class="col-6 sm:col-4 lg:col-3 xl:col-2">
+                <div class="d-flex align-items-center gap-3 p-3 border rounded-5 h-100">
+                  <i class:list={["bi fs-lg", `bi-${icon}`]} aria-hidden="true"></i>
+                  <code class="fs-xs text-truncate">bi-{icon}</code>
                 </div>
-              </div>
-              <!-- /.col -->
-            </div>
-            <!-- /.row -->
-          </div>
-          <!--end::Container-->
+              </li>
+            ))}
+          </ul>
         </div>
-        <!--end::App Content-->
-      </main>
-      <!--end::App Main-->
-      <Footer />
+        <div class="card-footer fs-sm fg-3">
+          <code>&lt;i class="bi bi-gear" aria-hidden="true"&gt;&lt;/i&gt;</code>.
+          The full set is at <a href="https://icons.getbootstrap.com/">icons.getbootstrap.com</a>.
+        </div>
+      </div>
+      <!--end::Icons-->
     </div>
-    <!--end::App Wrapper-->
-    <!--begin::Script-->
-    <Scripts path={path} />
-    <!--end::Script-->
-  </body><!--end::Body-->
-</html>
+    <!--end::Col-->
+    <!--begin::Col-->
+    <div class="col-12 xl:col-6">
+      <!--begin::Size and colour-->
+      <div class="card card-fill">
+        <div class="card-header">
+          <h2 class="card-title">Size and colour</h2>
+        </div>
+        <div class="card-body">
+          <p class="fs-sm fg-3">
+            A font icon is text. It takes the size and the colour of the text
+            around it, or of a utility class.
+          </p>
+          <div class="d-flex flex-wrap align-items-end gap-6 mb-6">
+            {sizes.map(size => (
+              <div class="text-center">
+                <i class:list={["bi bi-gear d-block mb-2", size.name]} aria-hidden="true"></i>
+                <code class="fs-xs">.{size.name}</code>
+              </div>
+            ))}
+          </div>
+          <div class="d-flex flex-wrap gap-6">
+            {colors.map(color => (
+              <div class="text-center">
+                <i class:list={["bi bi-circle-fill fs-xl d-block mb-2", `fg-${color}`]} aria-hidden="true"></i>
+                <code class="fs-xs">.fg-{color}</code>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+      <!--end::Size and colour-->
+    </div>
+    <!--end::Col-->
+    <!--begin::Col-->
+    <div class="col-12 xl:col-6">
+      <!--begin::Places-->
+      <div class="card card-fill">
+        <div class="card-header">
+          <h2 class="card-title">Where AdminLTE expects an icon</h2>
+        </div>
+        <div class="table-responsive">
+          <table class="table align-middle">
+            <thead>
+              <tr>
+                <th scope="col">Class</th>
+                <th scope="col">Where</th>
+              </tr>
+            </thead>
+            <tbody>
+              {places.map(place => (
+                <tr>
+                  <td class="text-nowrap"><code>{place.name}</code></td>
+                  <td>{place.where}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <div class="card-footer fs-sm fg-3">
+          In the header, a link that holds only an icon is drawn as a square
+          button. Wrap a text label in a <code>&lt;span&gt;</code> to keep a
+          link out of that.
+        </div>
+      </div>
+      <!--end::Places-->
+    </div>
+    <!--end::Col-->
+    <!--begin::Col-->
+    <div class="col-12">
+      <!--begin::Accessibility-->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Icons and screen readers</h2>
+        </div>
+        <div class="card-body">
+          <div class="row g-6">
+            <div class="col-12 lg:col-6">
+              <h3 class="fs-sm fw-semibold mb-2">Beside a label</h3>
+              <p class="fs-sm fg-3">
+                The text already says it. Hide the icon with
+                <code>aria-hidden="true"</code>.
+              </p>
+              <pre class="mb-0" tabindex="0"><code>{decorative}</code></pre>
+            </div>
+            <div class="col-12 lg:col-6">
+              <h3 class="fs-sm fw-semibold mb-2">On its own</h3>
+              <p class="fs-sm fg-3">
+                The button needs a name. Give it an
+                <code>aria-label</code> and still hide the icon.
+              </p>
+              <pre class="mb-0" tabindex="0"><code>{iconOnly}</code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!--end::Accessibility-->
+    </div>
+    <!--end::Col-->
+  </div>
+  <!--end::Row-->
+</Page>
