@@ -19,6 +19,16 @@ import Sidenav from "./dashboard/_sidenav.astro"
 import Topbar from "./dashboard/_topbar.astro"
 import { currentPage } from "../../utils/nav.js"
 
+interface Props {
+  title: string
+  heading?: string
+  crumbs?: string[]
+  bodyClass?: string
+  lang?: string
+  dir?: "ltr" | "rtl"
+  logoSwitch?: boolean
+}
+
 const {
   title,
   heading = title,

@@ -3,9 +3,28 @@
 // renders itself again for each submenu.
 import { holdsPage } from "../../../utils/nav.js"
 
+// One entry of the menu; `src/utils/nav.js` describes the fields.
+interface NavItem {
+  header?: string
+  label?: string
+  icon?: string
+  href?: string
+  url?: string
+  note?: string
+  count?: boolean
+  dot?: string
+  items?: NavItem[]
+}
+
+interface Props {
+  items: NavItem[]
+  current: string
+  htmlPath: string
+}
+
 const { items, current, htmlPath } = Astro.props
 
-const link = item => {
+const link = (item: NavItem) => {
   if (item.url) {
     return item.url
   }
@@ -34,7 +53,7 @@ const link = item => {
             {item.label}
             {item.note && <small>{item.note}</small>}
             {item.url && <i class="bi bi-box-arrow-up-right ms-1" aria-hidden="true"></i>}
-            {item.count && <span class="nav-badge badge">{item.items.length}</span>}
+            {item.count && item.items && <span class="nav-badge badge">{item.items.length}</span>}
             {item.items && <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>}
           </p>
         </a>
