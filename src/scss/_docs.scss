@@ -818,3 +818,53 @@
     justify-content: center;
   }
 }
+
+//
+// Live examples (_example.astro) and copy buttons on code blocks.
+//
+.docs-page .card > .card-body {
+  .docs-example {
+    margin-top: 1.25rem;
+    margin-bottom: 1.5rem;
+    border: 1px solid var(--#{$prefix}border-color);
+    @include border-radius($border-radius);
+
+    .docs-code > pre.astro-code {
+      margin: 0;
+      @include border-top-radius(0);
+    }
+  }
+
+  .docs-example-frame {
+    display: block;
+    width: 100%;
+    height: 6rem;
+    border: 0;
+    @include border-radius($border-radius $border-radius 0 0);
+  }
+
+  .docs-code {
+    position: relative;
+  }
+
+  .docs-copy {
+    position: absolute;
+    top: .5rem;
+    right: .5rem;
+    z-index: 1;
+    display: inline-flex;
+    gap: .35rem;
+    align-items: center;
+    padding: .2rem .55rem;
+    font-size: .75rem;
+    color: #d4d4d4;
+    background-color: #2d2d2d;
+    border: 1px solid #4a4a4a;
+
+    &:hover,
+    &:focus-visible {
+      color: #fff;
+      background-color: #3c3c3c;
+    }
+  }
+}

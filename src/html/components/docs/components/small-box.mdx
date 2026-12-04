@@ -1,0 +1,117 @@
+import Example from "@components/docs/_example.astro"
+
+The small box is AdminLTE's large stat tile: a figure, a label, an oversized watermark icon and a full-width footer link, on a solid theme colour. It is the row of four tiles at the top of the [first dashboard](../../index.html), and it is CSS only. For a compact row with an icon on the side, use the [info box](info-box.html) instead.
+
+##### Example
+
+export const basic = `
+<div class="row">
+  <div class="col-lg-3 col-6">
+    <div class="small-box text-bg-primary">
+      <div class="inner">
+        <h3>150</h3>
+        <p>New orders</p>
+      </div>
+      <i class="small-box-icon bi bi-bag-fill" aria-hidden="true"></i>
+      <a href="#" class="small-box-footer link-light link-underline-opacity-0">More info <i class="bi bi-arrow-right-circle" aria-hidden="true"></i></a>
+    </div>
+  </div>
+  <div class="col-lg-3 col-6">
+    <div class="small-box text-bg-success">
+      <div class="inner">
+        <h3>53<sup class="fs-5">%</sup></h3>
+        <p>Bounce rate</p>
+      </div>
+      <i class="small-box-icon bi bi-bar-chart-fill" aria-hidden="true"></i>
+      <a href="#" class="small-box-footer link-light link-underline-opacity-0">More info <i class="bi bi-arrow-right-circle" aria-hidden="true"></i></a>
+    </div>
+  </div>
+  <div class="col-lg-3 col-6">
+    <div class="small-box text-bg-warning">
+      <div class="inner">
+        <h3>44</h3>
+        <p>User registrations</p>
+      </div>
+      <i class="small-box-icon bi bi-person-plus-fill" aria-hidden="true"></i>
+      <a href="#" class="small-box-footer link-dark link-underline-opacity-0">More info <i class="bi bi-arrow-right-circle" aria-hidden="true"></i></a>
+    </div>
+  </div>
+  <div class="col-lg-3 col-6">
+    <div class="small-box text-bg-danger">
+      <div class="inner">
+        <h3>65</h3>
+        <p>Unique visitors</p>
+      </div>
+      <i class="small-box-icon bi bi-pie-chart-fill" aria-hidden="true"></i>
+      <a href="#" class="small-box-footer link-light link-underline-opacity-0">More info <i class="bi bi-arrow-right-circle" aria-hidden="true"></i></a>
+    </div>
+  </div>
+</div>
+`
+
+<Example title="Small boxes" code={basic} />
+
+The demo pages draw the watermark with an inline `<svg class="small-box-icon">`. An icon font element with the same class, as above, works the same way.
+
+##### Anatomy
+
+| Class | Description |
+|---|---|
+| `.small-box` | The tile: rounded, with the card shadow and a `1.25rem` bottom margin. Colour it with a `.text-bg-*` utility, which also sets a readable text colour. |
+| `.inner` | Padding around the figure (`h3`) and its label (`p`). |
+| `.small-box-icon` | The watermark: `70px`, anchored to the top trailing corner, at 15% black. It grows slightly when the tile is hovered. |
+| `.small-box-footer` | Full-width link along the bottom, on a slightly darker strip. Optional. |
+
+##### Colours and links
+
+Any `.text-bg-{color}` utility colours the tile, including the extended palette in [`adminlte-colors.css`](../colors.html). Match the footer link to the text colour: `.link-light` on dark backgrounds, `.link-dark` on light ones such as warning. The `.link-underline-opacity-0` utility removes the underline.
+
+A tile without a footer is fine; the `.inner` padding keeps it balanced:
+
+export const noFooter = `
+<div class="row">
+  <div class="col-sm-6">
+    <div class="small-box text-bg-dark">
+      <div class="inner">
+        <h3>$12,480</h3>
+        <p>Revenue this month</p>
+      </div>
+      <i class="small-box-icon bi bi-currency-dollar" aria-hidden="true"></i>
+    </div>
+  </div>
+  <div class="col-sm-6">
+    <div class="small-box text-bg-info">
+      <div class="inner">
+        <h3>98.9<sup class="fs-5">%</sup></h3>
+        <p>Uptime</p>
+      </div>
+      <i class="small-box-icon bi bi-activity" aria-hidden="true"></i>
+    </div>
+  </div>
+</div>
+`
+
+<Example title="Small boxes without footers" code={noFooter} />
+
+##### Responsive behaviour
+
+- Below the `sm` breakpoint the tile centres its text, hides the watermark icon and shrinks the label, so four tiles stay readable two to a row on a phone.
+- In narrow columns (`.col-md-2`, `.col-md-3`, `.col-lg-*` and `.col-xl-*` at the same sizes) the figure drops from `2.2rem` to `1.6rem` between the `lg` and `xl` breakpoints, so long numbers don't wrap.
+- The figure never wraps (`white-space: nowrap`). Keep it short, or abbreviate large numbers ("1.2k").
+
+##### Accessibility
+
+- The figure is an `<h3>`, so each tile appears in the page's heading list. To keep tiles out of it, use a `<p class="fs-2 fw-bold mb-2">` for the figure; the `.small-box h3` styles only apply to an `h3`.
+- Several "More info" links on one page all have the same text. Make each one specific with visually hidden text: `More info <span class="visually-hidden">about new orders</span>`.
+- Keep the watermark `aria-hidden="true"`; it repeats what the label says.
+
+##### Migrating from AdminLTE 3
+
+| | AdminLTE 3 | AdminLTE 4 |
+|---|---|---|
+| Colour | `.bg-info`, `.bg-success`… | `.text-bg-info`, `.text-bg-success`… |
+| Icon | `<div class="icon"><i class="ion ion-bag"></i></div>` | `<i class="small-box-icon …">` or `<svg class="small-box-icon">`, with no wrapper |
+| Icon set | Ionicons and Font Awesome | Any; the demos use inline SVG and Bootstrap Icons |
+| Footer link | `<a class="small-box-footer">` | The same, plus a `.link-*` utility for its colour |
+
+The `.icon` wrapper has no styles in v4, so an un-migrated icon shows up inline under the label. Replace the wrapper with the `.small-box-icon` class on the icon itself.

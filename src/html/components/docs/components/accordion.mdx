@@ -1,0 +1,198 @@
+import Example from "@components/docs/_example.astro"
+
+AdminLTE 4 uses Bootstrap 5's accordion unchanged: the markup, classes and `data-bs-*` attributes below are Bootstrap's, and AdminLTE's CSS and colour modes style it. This page covers the patterns an admin panel needs: a settings or FAQ accordion, the flush variant inside a card, panels that stay open, and plus and minus icons. Bootstrap's [accordion reference](https://getbootstrap.com/docs/5.3/components/accordion/) has the full option list.
+
+##### Example
+
+export const basic = `
+<div class="accordion" id="accordionExample">
+  <div class="accordion-item">
+    <h2 class="accordion-header">
+      <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+        Account settings
+      </button>
+    </h2>
+    <div id="collapseOne" class="accordion-collapse collapse show" data-bs-parent="#accordionExample">
+      <div class="accordion-body">Name, email address and time zone.</div>
+    </div>
+  </div>
+  <div class="accordion-item">
+    <h2 class="accordion-header">
+      <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+        Notifications
+      </button>
+    </h2>
+    <div id="collapseTwo" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
+      <div class="accordion-body">Choose which events send an email or a browser notification.</div>
+    </div>
+  </div>
+  <div class="accordion-item">
+    <h2 class="accordion-header">
+      <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+        Security
+      </button>
+    </h2>
+    <div id="collapseThree" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
+      <div class="accordion-body">Password, two-factor authentication and active sessions.</div>
+    </div>
+  </div>
+</div>
+`
+
+<Example title="Accordion" code={basic} js />
+
+`data-bs-parent` makes the panels exclusive: opening one closes the others. The toggle needs Bootstrap's JavaScript, which every AdminLTE page already loads.
+
+##### Panels that stay open
+
+Remove `data-bs-parent` from each `.accordion-collapse` and any number of panels can be open at once. This suits a long settings page, where a user compares two sections.
+
+export const alwaysOpen = `
+<div class="accordion">
+  <div class="accordion-item">
+    <h2 class="accordion-header">
+      <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#openOne" aria-expanded="true" aria-controls="openOne">
+        Billing address
+      </button>
+    </h2>
+    <div id="openOne" class="accordion-collapse collapse show">
+      <div class="accordion-body">Used on invoices and receipts.</div>
+    </div>
+  </div>
+  <div class="accordion-item">
+    <h2 class="accordion-header">
+      <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#openTwo" aria-expanded="true" aria-controls="openTwo">
+        Shipping address
+      </button>
+    </h2>
+    <div id="openTwo" class="accordion-collapse collapse show">
+      <div class="accordion-body">Where orders are delivered.</div>
+    </div>
+  </div>
+</div>
+`
+
+<Example title="Accordion with panels that stay open" code={alwaysOpen} js />
+
+##### Flush accordion in a card
+
+Add `.accordion-flush` to drop the outer border and rounded corners, so the accordion sits edge to edge in a [card](card.html). Put it in the card directly, with no `.card-body`, or the body's padding will frame it.
+
+export const flush = `
+<div class="card">
+  <div class="card-header">
+    <h3 class="card-title">Frequently asked questions</h3>
+  </div>
+  <div class="accordion accordion-flush" id="faqFlush">
+    <div class="accordion-item">
+      <h4 class="accordion-header">
+        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqOne" aria-expanded="false" aria-controls="faqOne">
+          Can I change my plan later?
+        </button>
+      </h4>
+      <div id="faqOne" class="accordion-collapse collapse" data-bs-parent="#faqFlush">
+        <div class="accordion-body">Yes. Changes take effect at the start of the next billing period.</div>
+      </div>
+    </div>
+    <div class="accordion-item">
+      <h4 class="accordion-header">
+        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqTwo" aria-expanded="false" aria-controls="faqTwo">
+          Do you offer refunds?
+        </button>
+      </h4>
+      <div id="faqTwo" class="accordion-collapse collapse" data-bs-parent="#faqFlush">
+        <div class="accordion-body">Within 14 days of purchase, no questions asked.</div>
+      </div>
+    </div>
+  </div>
+</div>
+`
+
+<Example title="Flush accordion in a card" code={flush} js />
+
+AdminLTE's [FAQ page](../../pages/faq.html) uses the same markup, with one accordion per topic.
+
+##### Plus and minus icons
+
+Bootstrap draws the chevron as a background image. To use a plus that turns into a minus, replace it with a mask, which takes the button's text colour and so works in dark mode:
+
+export const plusMinus = `
+<div class="accordion accordion-plus-minus" id="accordionPlus">
+  <div class="accordion-item">
+    <h2 class="accordion-header">
+      <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#plusOne" aria-expanded="true" aria-controls="plusOne">
+        What is included?
+      </button>
+    </h2>
+    <div id="plusOne" class="accordion-collapse collapse show" data-bs-parent="#accordionPlus">
+      <div class="accordion-body">Every page, component and plugin in the download.</div>
+    </div>
+  </div>
+  <div class="accordion-item">
+    <h2 class="accordion-header">
+      <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#plusTwo" aria-expanded="false" aria-controls="plusTwo">
+        Is it free for commercial use?
+      </button>
+    </h2>
+    <div id="plusTwo" class="accordion-collapse collapse" data-bs-parent="#accordionPlus">
+      <div class="accordion-body">Yes, under the MIT licence.</div>
+    </div>
+  </div>
+</div>
+<style>
+  .accordion-plus-minus .accordion-button::after {
+    --pm-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath d='M8 2a.75.75 0 0 1 .75.75v4.5h4.5a.75.75 0 0 1 0 1.5h-4.5v4.5a.75.75 0 0 1-1.5 0v-4.5h-4.5a.75.75 0 0 1 0-1.5h4.5v-4.5A.75.75 0 0 1 8 2z'/%3e%3c/svg%3e");
+    background-image: none;
+    background-color: currentcolor;
+    mask: var(--pm-icon) center / 1rem no-repeat;
+  }
+  .accordion-plus-minus .accordion-button:not(.collapsed)::after {
+    --pm-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath d='M2 8a.75.75 0 0 1 .75-.75h10.5a.75.75 0 0 1 0 1.5H2.75A.75.75 0 0 1 2 8z'/%3e%3c/svg%3e");
+    transform: none;
+  }
+</style>
+`
+
+<Example title="Accordion with plus and minus icons" code={plusMinus} js />
+
+##### Customising with CSS variables
+
+The accordion reads its colours and spacing from `--bs-accordion-*` custom properties, so a variant is a few lines of CSS on a modifier class rather than a Sass rebuild. For example, a primary-tinted open state:
+
+```css
+.accordion-primary {
+  --bs-accordion-active-bg: var(--bs-primary-bg-subtle);
+  --bs-accordion-active-color: var(--bs-primary-text-emphasis);
+  --bs-accordion-btn-focus-box-shadow: 0 0 0 .25rem rgba(var(--bs-primary-rgb), .25);
+}
+```
+
+The defaults already follow AdminLTE's colour mode, so the accordion switches with the rest of the page when `data-bs-theme="dark"` is set.
+
+##### Accessibility
+
+- Keep the `<button>` inside a heading element, and choose the heading level from the page outline: `h2` on a page of its own, `h4` inside a card titled with an `h3`, as in the flush example.
+- `aria-expanded` must match the initial state (`true` on the panel that has `.show`), and `aria-controls` must name the panel's `id`. Bootstrap updates both when panels open and close.
+- Each accordion on a page needs unique `id`s for its panels and for its `data-bs-parent` container.
+- Don't hide content a user must read to complete a task, such as a required field, inside a collapsed panel.
+
+##### Migrating from AdminLTE 3
+
+AdminLTE 3 was built on Bootstrap 4, which had no accordion component. Its demo built one from cards and the collapse plugin:
+
+```html
+<div id="accordion">
+  <div class="card card-primary">
+    <div class="card-header">
+      <h4 class="card-title w-100">
+        <a class="d-block w-100" data-toggle="collapse" href="#collapseOne">Item 1</a>
+      </h4>
+    </div>
+    <div id="collapseOne" class="collapse show" data-parent="#accordion">
+      <div class="card-body">…</div>
+    </div>
+  </div>
+</div>
+```
+
+To upgrade, either switch to the `.accordion` markup above, or keep the cards and rename the attributes: `data-toggle` becomes `data-bs-toggle` and `data-parent` becomes `data-bs-parent`. A link used as a toggle should become a `<button type="button">`, which also gives you keyboard support without extra attributes.

@@ -59,6 +59,8 @@
       name="description"
       content="AdminLTE is a free Bootstrap 5 admin dashboard template with almost 50 example pages, built with vanilla JS and designed with accessibility in mind."
     />
+    <link rel="canonical" href="https://adminlte.io/themes/v4/docs/rtl.html" />
+
     <meta
       name="keywords"
       content="bootstrap 5, bootstrap, bootstrap 5 admin dashboard, bootstrap 5 dashboard, bootstrap 5 charts, bootstrap 5 calendar, bootstrap 5 datepicker, bootstrap 5 tables, bootstrap 5 datatable, vanilla js datatable, colorlibhq, colorlibhq dashboard, colorlibhq admin dashboard, accessible admin panel"
@@ -595,6 +597,36 @@
                     </a>
                   </li>
                   <li class="nav-item">
+                    <a href="../docs/components/accordion.html" class="nav-link">
+                      <i class="nav-icon bi bi-circle"></i>
+                      <p>Accordion</p>
+                    </a>
+                  </li>
+                  <li class="nav-item">
+                    <a href="../docs/components/callout.html" class="nav-link">
+                      <i class="nav-icon bi bi-circle"></i>
+                      <p>Callout</p>
+                    </a>
+                  </li>
+                  <li class="nav-item">
+                    <a href="../docs/components/info-box.html" class="nav-link">
+                      <i class="nav-icon bi bi-circle"></i>
+                      <p>Info Box</p>
+                    </a>
+                  </li>
+                  <li class="nav-item">
+                    <a href="../docs/components/small-box.html" class="nav-link">
+                      <i class="nav-icon bi bi-circle"></i>
+                      <p>Small Box</p>
+                    </a>
+                  </li>
+                  <li class="nav-item">
+                    <a href="../docs/components/timeline.html" class="nav-link">
+                      <i class="nav-icon bi bi-circle"></i>
+                      <p>Timeline</p>
+                    </a>
+                  </li>
+                  <li class="nav-item">
                     <a href="../docs/components/miscellaneous.html" class="nav-link">
                       <i class="nav-icon bi bi-circle"></i>
                       <p>Miscellaneous</p>
@@ -1045,6 +1077,94 @@
      module (since 4.1) — no page script needed. Only the no-flash snippet
      in <head> stays inline, because it must run before first paint. -->
     <!--end::Color Mode Toggle-->
+
+    <script>
+      document.addEventListener('DOMContentLoaded', () => {
+        'use strict';
+        for (const pre of document.querySelectorAll('.docs-page pre.astro-code')) {
+          const wrapper = document.createElement('div');
+          wrapper.className = 'docs-code';
+          pre.before(wrapper);
+          wrapper.append(pre);
+
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'btn btn-sm docs-copy';
+          button.innerHTML =
+            '<i class="bi bi-clipboard" aria-hidden="true"></i> <span aria-live="polite">Copy</span>';
+          wrapper.prepend(button);
+        }
+
+        // Live examples (_example.astro): size each iframe to its content and
+        // keep its colour mode in step with the page.
+        const frames = [...document.querySelectorAll('.docs-example-frame')];
+        const syncFrame = (frame) => {
+          const root = frame.contentDocument?.querySelector('.docs-example-root');
+          if (!root) {
+            return;
+          }
+
+          frame.contentDocument.documentElement.setAttribute(
+            'data-bs-theme',
+            document.documentElement.getAttribute('data-bs-theme') || 'light',
+          );
+          frame.style.height = Math.ceil(root.getBoundingClientRect().height) + 'px';
+        };
+
+        const watchFrame = (frame) => {
+          syncFrame(frame);
+          const root = frame.contentDocument?.querySelector('.docs-example-root');
+          if (root) {
+            new ResizeObserver(() => syncFrame(frame)).observe(root);
+          }
+        };
+
+        for (const frame of frames) {
+          if (
+            frame.contentDocument?.readyState === 'complete' &&
+            frame.contentDocument.querySelector('.docs-example-root')
+          ) {
+            watchFrame(frame);
+          }
+
+          frame.addEventListener('load', () => watchFrame(frame));
+        }
+
+        new MutationObserver(() => {
+          for (const frame of frames) {
+            syncFrame(frame);
+          }
+        }).observe(document.documentElement, {
+          attributes: true,
+          attributeFilter: ['data-bs-theme'],
+        });
+
+        document.addEventListener('click', async (event) => {
+          const button = event.target.closest('.docs-copy');
+          if (!button) {
+            return;
+          }
+
+          const label = button.querySelector('span');
+          const code = button.parentElement.querySelector('pre').innerText.replace(/\n$/, '');
+          try {
+            await navigator.clipboard.writeText(code);
+            label.textContent = 'Copied';
+          } catch {
+            label.textContent = 'Press Ctrl+C';
+            const range = document.createRange();
+            range.selectNodeContents(button.parentElement.querySelector('pre'));
+            const selection = globalThis.getSelection();
+            selection.removeAllRanges();
+            selection.addRange(range);
+          }
+
+          setTimeout(() => {
+            label.textContent = 'Copy';
+          }, 2000);
+        });
+      });
+    </script>
 
     <!--email_on-->
   </body>

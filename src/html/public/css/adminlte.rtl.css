@@ -14244,8 +14244,8 @@ body:not(.app-loaded) .app-footer {
 .callout {
   padding: 1.25rem;
   color: var(--lte-callout-color, inherit);
-  background-color: var(--lte-callout-bg, var(--bs-gray-100));
-  border-right: 0.25rem solid var(--lte-callout-border, var(--bs-gray-300));
+  background-color: var(--lte-callout-bg, var(--bs-tertiary-bg));
+  border-right: 0.25rem solid var(--lte-callout-border, var(--bs-border-color));
 }
 .callout a {
   color: var(--lte-callout-link, var(--bs-link-color));
