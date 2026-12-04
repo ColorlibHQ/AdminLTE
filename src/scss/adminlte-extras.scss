@@ -28,3 +28,16 @@
 @use "bootstrap/scss/forms/datepicker";
 @use "bootstrap/scss/carousel";
 @use "bootstrap/scss/stepper";
+
+// A date picker popup with several months takes its width from its contents,
+// and the floor Bootstrap 6.0.0-alpha.2 gives a month there, `min(240px, 100%)`,
+// counts for nothing in that sum because of the percentage. In a narrow font
+// a month comes out under 240px, the popup is sized for two of those, and the
+// floor then pushes the second month onto a row of its own. A fixed floor is
+// counted, so the months stay side by side. (Below 576px Bootstrap shows one
+// month, and this does not apply.)
+@layer components {
+  .vc[data-vc-type="multiple"] [data-vc="column"] {
+    min-inline-size: 240px;
+  }
+}
