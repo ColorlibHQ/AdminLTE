@@ -24,6 +24,12 @@
     width: 32px;
   }
 
+  // Bootstrap 6.0.0-alpha.2 leaves the breadcrumb chevron pointing the same
+  // way in a right-to-left page. Turn it round.
+  .breadcrumb-divider:dir(rtl) {
+    scale: -1 1;
+  }
+
   // A change against the last period: an arrow and a figure, coloured by the
   // theme class it is given.
   //
