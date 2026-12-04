@@ -1,347 +1,345 @@
 ---
-import Head from "@components/_head.astro"
-import Footer from "@components/dashboard/_footer.astro"
-import Topbar from "@components/dashboard/_topbar.astro"
-import Sidenav from "@components/dashboard/_sidenav.astro"
-import Scripts from "@components/_scripts.astro"
+import Page from "@components/_page.astro"
 
-const title = "AdminLTE 4 | Form Elements"
-const path = "../../../dist"
-const mainPage = "forms"
-const page = "elements";
+const sizes = [
+  { id: "sizeSmall", label: "Small", modifier: "form-control-sm" },
+  { id: "sizeDefault", label: "Default", modifier: "" },
+  { id: "sizeLarge", label: "Large", modifier: "form-control-lg" }
+]
+
+const plans = [
+  { id: "planStarter", label: "Starter", checked: false },
+  { id: "planTeam", label: "Team", checked: true },
+  { id: "planBusiness", label: "Business", checked: false }
+]
+
+const languages = [
+  { value: "en", label: "English" },
+  { value: "es", label: "Spanish" },
+  { value: "fr", label: "French" },
+  { value: "de", label: "German" },
+  { value: "ja", label: "Japanese" }
+]
+
+const skills = ["Design", "Engineering", "Marketing", "Support", "Sales"]
 ---
 
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <Head title={title} path={path} />
-  </head>
-  <body class="layout-fixed sidebar-expand-lg bg-body-tertiary">
-    <div class="app-wrapper">
-      <Topbar path={path} />
-      <Sidenav path={path} mainPage={mainPage} page={page} />
-      <main class="app-main">
-        <div class="app-content-header">
-          <div class="container-fluid">
-            <div class="row">
-              <div class="col-sm-6">
-                <h1 class="mb-0 fs-3">Form Elements</h1>
-              </div>
-              <div class="col-sm-6">
-                <nav aria-label="breadcrumb">
-                  <ol class="breadcrumb float-sm-end">
-                    <li class="breadcrumb-item"><a href="#">Home</a></li>
-                    <li class="breadcrumb-item"><a href="#">Forms</a></li>
-                    <li class="breadcrumb-item active" aria-current="page">Elements</li>
-                  </ol>
-                </nav>
-              </div>
-            </div>
-          </div>
+<Page title="Form Elements" crumbs={["Home", "Forms"]}>
+  <!--begin::Row-->
+  <div class="row g-5">
+    <!--begin::Col-->
+    <div class="col-12 xl:col-6">
+      <!--begin::Text fields-->
+      <div class="card card-fill">
+        <div class="card-header">
+          <h2 class="card-title">Text fields</h2>
         </div>
-        <div class="app-content">
-          <div class="container-fluid">
-            <div class="row g-4">
-              <div class="col-12">
-                <div class="callout callout-info">
-                  For detailed documentation visit
-                  <a
-                    href="https://getbootstrap.com/docs/5.3/forms/overview/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="callout-link"
-                  >Bootstrap Forms</a>.
-                </div>
-              </div>
-
-              <!-- Quick Example -->
-              <div class="col-md-6">
-                <div class="card card-primary card-outline mb-4">
-                  <div class="card-header">
-                    <div class="card-title">Quick Example</div>
-                  </div>
-                  <form>
-                    <div class="card-body">
-                      <div class="mb-3">
-                        <label for="exampleInputEmail1" class="form-label">Email address</label>
-                        <input
-                          type="email"
-                          class="form-control"
-                          id="exampleInputEmail1"
-                          aria-describedby="emailHelp"
-                        />
-                        <div id="emailHelp" class="form-text">
-                          We'll never share your email with anyone else.
-                        </div>
-                      </div>
-                      <div class="mb-3">
-                        <label for="exampleInputPassword1" class="form-label">Password</label>
-                        <input
-                          type="password"
-                          class="form-control"
-                          id="exampleInputPassword1"
-                        />
-                      </div>
-                      <div class="input-group mb-3">
-                        <input
-                          type="file"
-                          class="form-control"
-                          id="inputGroupFile02"
-                        />
-                        <label class="input-group-text" for="inputGroupFile02">Upload</label>
-                      </div>
-                      <div class="mb-3 form-check">
-                        <input
-                          type="checkbox"
-                          class="form-check-input"
-                          id="exampleCheck1"
-                        />
-                        <label class="form-check-label" for="exampleCheck1">Check me out</label>
-                      </div>
-                    </div>
-                    <div class="card-footer">
-                      <button type="submit" class="btn btn-primary">Submit</button>
-                    </div>
-                  </form>
-                </div>
-              </div>
-
-              <!-- Input Group -->
-              <div class="col-md-6">
-                <div class="card card-success card-outline mb-4">
-                  <div class="card-header">
-                    <div class="card-title">Input Group</div>
-                  </div>
-                  <div class="card-body">
-                    <div class="input-group mb-3">
-                      <span class="input-group-text" id="basic-addon1">@</span>
-                      <input
-                        type="text"
-                        class="form-control"
-                        placeholder="Username"
-                        aria-label="Username"
-                        aria-describedby="basic-addon1"
-                      />
-                    </div>
-                    <div class="input-group mb-3">
-                      <input
-                        type="text"
-                        class="form-control"
-                        placeholder="Recipient's username"
-                        aria-label="Recipient's username"
-                        aria-describedby="basic-addon2"
-                      />
-                      <span class="input-group-text" id="basic-addon2">@example.com</span>
-                    </div>
-                    <div class="mb-3">
-                      <label for="basic-url" class="form-label">Your vanity URL</label>
-                      <div class="input-group">
-                        <span class="input-group-text" id="basic-addon3">https://example.com/users/</span>
-                        <input
-                          type="text"
-                          class="form-control"
-                          id="basic-url"
-                          aria-describedby="basic-addon3 basic-addon4"
-                        />
-                      </div>
-                      <div class="form-text" id="basic-addon4">
-                        Example help text goes outside the input group.
-                      </div>
-                    </div>
-                    <div class="input-group mb-3">
-                      <span class="input-group-text">$</span>
-                      <input
-                        type="text"
-                        class="form-control"
-                        aria-label="Amount (to the nearest dollar)"
-                      />
-                      <span class="input-group-text">.00</span>
-                    </div>
-                    <div class="input-group mb-3">
-                      <input
-                        type="text"
-                        class="form-control"
-                        placeholder="Username"
-                        aria-label="Username"
-                      />
-                      <span class="input-group-text">@</span>
-                      <input
-                        type="text"
-                        class="form-control"
-                        placeholder="Server"
-                        aria-label="Server"
-                      />
-                    </div>
-                    <div class="input-group">
-                      <span class="input-group-text">With textarea</span>
-                      <textarea class="form-control" aria-label="With textarea"></textarea>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Checks & Radios -->
-              <div class="col-md-6">
-                <div class="card card-info card-outline mb-4">
-                  <div class="card-header">
-                    <div class="card-title">Checks &amp; Radios</div>
-                  </div>
-                  <div class="card-body">
-                    <h6 class="text-secondary small text-uppercase mb-2">Checkboxes</h6>
-                    <div class="form-check mb-3">
-                      <input class="form-check-input" type="checkbox" id="check-default" />
-                      <label class="form-check-label" for="check-default">Default</label>
-                    </div>
-                    <div class="form-check mb-3">
-                      <input class="form-check-input" type="checkbox" id="check-checked" checked />
-                      <label class="form-check-label" for="check-checked">Pre-checked</label>
-                    </div>
-                    <div class="form-check mb-3">
-                      <input class="form-check-input" type="checkbox" id="check-disabled" disabled />
-                      <label class="form-check-label" for="check-disabled">Disabled</label>
-                    </div>
-
-                    <h6 class="text-secondary small text-uppercase mb-2 mt-3">Radios</h6>
-                    <div class="form-check mb-2">
-                      <input class="form-check-input" type="radio" name="radioGroup" id="radio-1" checked />
-                      <label class="form-check-label" for="radio-1">Option one</label>
-                    </div>
-                    <div class="form-check mb-3">
-                      <input class="form-check-input" type="radio" name="radioGroup" id="radio-2" />
-                      <label class="form-check-label" for="radio-2">Option two</label>
-                    </div>
-
-                    <h6 class="text-secondary small text-uppercase mb-2 mt-3">Switches</h6>
-                    <div class="form-check form-switch mb-2">
-                      <input class="form-check-input" type="checkbox" role="switch" id="switch-1" />
-                      <label class="form-check-label" for="switch-1">Notifications</label>
-                    </div>
-                    <div class="form-check form-switch">
-                      <input class="form-check-input" type="checkbox" role="switch" id="switch-2" checked />
-                      <label class="form-check-label" for="switch-2">Auto-save</label>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Select / Range / File -->
-              <div class="col-md-6">
-                <div class="card card-warning card-outline mb-4">
-                  <div class="card-header">
-                    <div class="card-title">Selects, Ranges &amp; File</div>
-                  </div>
-                  <div class="card-body">
-                    <div class="mb-3">
-                      <label class="form-label" for="select-default">Select</label>
-                      <select class="form-select" id="select-default">
-                        <option selected>Open this select menu</option>
-                        <option>One</option>
-                        <option>Two</option>
-                        <option>Three</option>
-                      </select>
-                    </div>
-                    <div class="mb-3">
-                      <label class="form-label" for="select-multiple">Multi-select</label>
-                      <select class="form-select" id="select-multiple" multiple size="3">
-                        <option>Apple</option>
-                        <option selected>Orange</option>
-                        <option>Pear</option>
-                        <option>Mango</option>
-                      </select>
-                    </div>
-                    <div class="mb-3">
-                      <label class="form-label" for="range-1">Range</label>
-                      <input type="range" class="form-range" id="range-1" min="0" max="100" value="35" />
-                    </div>
-                    <div class="mb-3">
-                      <label class="form-label" for="form-file-multi">Multiple files</label>
-                      <input class="form-control" type="file" id="form-file-multi" multiple />
-                    </div>
-                    <div>
-                      <label class="form-label" for="form-color">Color</label>
-                      <input
-                        type="color"
-                        class="form-control form-control-color"
-                        id="form-color"
-                        value="#0d6efd"
-                        title="Choose your color"
-                      />
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Floating labels -->
-              <div class="col-md-6">
-                <div class="card card-secondary card-outline mb-4">
-                  <div class="card-header">
-                    <div class="card-title">Floating Labels</div>
-                  </div>
-                  <div class="card-body">
-                    <div class="form-floating mb-3">
-                      <input
-                        type="email"
-                        class="form-control"
-                        id="floatingEmail"
-                        placeholder="name@example.com"
-                      />
-                      <label for="floatingEmail">Email address</label>
-                    </div>
-                    <div class="form-floating mb-3">
-                      <input
-                        type="password"
-                        class="form-control"
-                        id="floatingPwd"
-                        placeholder="Password"
-                      />
-                      <label for="floatingPwd">Password</label>
-                    </div>
-                    <div class="form-floating">
-                      <textarea
-                        class="form-control"
-                        id="floatingTextarea"
-                        placeholder="Leave a comment here"
-                        style="height: 6rem;"></textarea>
-                      <label for="floatingTextarea">Comments</label>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Disabled / Readonly -->
-              <div class="col-md-6">
-                <div class="card card-danger card-outline mb-4">
-                  <div class="card-header">
-                    <div class="card-title">Disabled &amp; Readonly</div>
-                  </div>
-                  <div class="card-body">
-                    <div class="mb-3">
-                      <label class="form-label" for="dis-text">Disabled text</label>
-                      <input type="text" class="form-control" id="dis-text" value="Can't touch this" disabled />
-                    </div>
-                    <div class="mb-3">
-                      <label class="form-label" for="ro-text">Readonly text</label>
-                      <input type="text" class="form-control" id="ro-text" value="Read me, but don't write me" readonly />
-                    </div>
-                    <div class="mb-3">
-                      <label class="form-label" for="dis-select">Disabled select</label>
-                      <select id="dis-select" class="form-select" disabled>
-                        <option>Locked option</option>
-                      </select>
-                    </div>
-                    <div class="form-check">
-                      <input class="form-check-input" type="checkbox" id="dis-check" disabled />
-                      <label class="form-check-label" for="dis-check">Can't check this</label>
-                    </div>
-                  </div>
-                </div>
-              </div>
+        <div class="card-body">
+          <form class="vstack gap-5">
+            <div class="form-field">
+              <label for="fieldEmail" class="form-label">Email address</label>
+              <input
+                type="email"
+                class="form-control"
+                id="fieldEmail"
+                placeholder="name@example.com"
+                autocomplete="email"
+                aria-describedby="fieldEmailHelp"
+              />
+              <div id="fieldEmailHelp" class="form-text">We only use it to send receipts.</div>
             </div>
-          </div>
+            <div class="form-field">
+              <label for="fieldRole" class="form-label">Role</label>
+              <select class="form-control" id="fieldRole">
+                <option>Choose one…</option>
+                <option value="admin">Administrator</option>
+                <option value="editor">Editor</option>
+                <option value="viewer">Viewer</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="fieldNotes" class="form-label">Notes</label>
+              <textarea class="form-control" id="fieldNotes" rows="3"></textarea>
+            </div>
+            <div class="form-field">
+              <label for="fieldDisabled" class="form-label">Disabled</label>
+              <input type="text" class="form-control" id="fieldDisabled" value="Cannot be changed" disabled />
+            </div>
+            <div class="form-field">
+              <label for="fieldReadonly" class="form-label">Read only</label>
+              <input type="text" class="form-control" id="fieldReadonly" value="Can be copied, not edited" readonly />
+            </div>
+          </form>
         </div>
-      </main>
-      <Footer />
+        <div class="card-footer fs-sm fg-3">
+          <code>.form-field</code> stacks a label, a control and its help
+          text. <code>.form-control</code> styles inputs, selects and
+          textareas alike.
+        </div>
+      </div>
+      <!--end::Text fields-->
     </div>
-    <Scripts path={path} />
-  </body>
-</html>
+    <!--end::Col-->
+    <!--begin::Col-->
+    <div class="col-12 xl:col-6">
+      <!--begin::Choices-->
+      <div class="card card-fill">
+        <div class="card-header">
+          <h2 class="card-title">Checkboxes, radios and switches</h2>
+        </div>
+        <div class="card-body">
+          <form class="vstack gap-6">
+            <div class="form-group" role="group" aria-labelledby="notifyLabel">
+              <span class="form-label" id="notifyLabel">Notify me about</span>
+              <div class="form-field">
+                <input type="checkbox" id="notifyOrders" class="check" checked />
+                <label for="notifyOrders">New orders</label>
+              </div>
+              <div class="form-field">
+                <input type="checkbox" id="notifyRefunds" class="check" />
+                <label for="notifyRefunds">Refunds</label>
+              </div>
+              <div class="form-field">
+                <input type="checkbox" id="notifyDigest" class="check" disabled />
+                <label for="notifyDigest">Weekly digest (not on this plan)</label>
+              </div>
+            </div>
+            <div class="form-group" role="radiogroup" aria-labelledby="planLabel">
+              <span class="form-label" id="planLabel">Plan</span>
+              {plans.map(plan => (
+                <div class="form-field">
+                  <input type="radio" id={plan.id} class="radio" name="plan" checked={plan.checked} />
+                  <label for={plan.id}>{plan.label}</label>
+                </div>
+              ))}
+              <small class="form-text">You can change plans at any time.</small>
+            </div>
+            <div class="form-group" role="group" aria-labelledby="securityLabel">
+              <span class="form-label" id="securityLabel">Security</span>
+              <div class="form-field">
+                <div class="switch">
+                  <input type="checkbox" id="switchTwoFactor" role="switch" switch checked />
+                </div>
+                <label for="switchTwoFactor">Two-factor sign-in</label>
+              </div>
+              <div class="form-field">
+                <div class="switch theme-success">
+                  <input type="checkbox" id="switchAlerts" role="switch" switch checked />
+                </div>
+                <label for="switchAlerts">Email me about new devices</label>
+              </div>
+              <div class="form-field">
+                <div class="switch">
+                  <input type="checkbox" id="switchApi" role="switch" switch disabled />
+                </div>
+                <label for="switchApi">API access (ask an administrator)</label>
+              </div>
+            </div>
+          </form>
+        </div>
+        <div class="card-footer fs-sm fg-3">
+          <code>.check</code> and <code>.radio</code> go on the input itself;
+          <code>.switch</code> wraps its input. Each sits in a
+          <code>.form-field</code> beside its label.
+        </div>
+      </div>
+      <!--end::Choices-->
+    </div>
+    <!--end::Col-->
+    <!--begin::Col-->
+    <div class="col-12 xl:col-6">
+      <!--begin::Adornments-->
+      <div class="card card-fill">
+        <div class="card-header">
+          <h2 class="card-title">Icons, units and add-ons</h2>
+        </div>
+        <div class="card-body">
+          <form class="vstack gap-5">
+            <div class="form-field">
+              <label for="adornSearch" class="form-label">Search</label>
+              <label class="form-control form-adorn">
+                <div class="form-adorn-icon" aria-hidden="true">
+                  <i class="bi bi-search"></i>
+                </div>
+                <input type="search" class="form-ghost" id="adornSearch" placeholder="Orders, customers, products" />
+              </label>
+            </div>
+            <div class="form-field">
+              <label for="adornPrice" class="form-label">Price</label>
+              <label class="form-control form-adorn">
+                <span class="form-adorn-text" aria-hidden="true">$</span>
+                <input type="text" inputmode="decimal" class="form-ghost" id="adornPrice" value="49.00" />
+              </label>
+            </div>
+            <div class="form-field">
+              <label for="adornWeight" class="form-label">Weight</label>
+              <label class="form-control form-adorn form-adorn-end">
+                <span class="form-adorn-text" aria-hidden="true">kg</span>
+                <input type="text" inputmode="decimal" class="form-ghost" id="adornWeight" value="1.2" />
+              </label>
+            </div>
+            <div class="form-field">
+              <label for="groupUrl" class="form-label">Store address</label>
+              <div class="input-group">
+                <span class="input-group-text">https://</span>
+                <input type="text" class="form-control" id="groupUrl" placeholder="your-store" aria-describedby="groupUrlHelp" />
+                <span class="input-group-text">.example.com</span>
+              </div>
+              <small id="groupUrlHelp" class="form-text">Letters, numbers and hyphens.</small>
+            </div>
+            <div class="form-field">
+              <label for="groupCoupon" class="form-label">Coupon</label>
+              <div class="input-group">
+                <input type="text" class="form-control" id="groupCoupon" placeholder="SPRING-25" />
+                <button class="btn-outline theme-secondary input-group-btn" type="button">Apply</button>
+              </div>
+            </div>
+          </form>
+        </div>
+        <div class="card-footer fs-sm fg-3">
+          <code>.form-adorn</code> puts an icon or a unit inside the field;
+          <code>.input-group</code> joins a field to text or a button.
+        </div>
+      </div>
+      <!--end::Adornments-->
+    </div>
+    <!--end::Col-->
+    <!--begin::Col-->
+    <div class="col-12 xl:col-6">
+      <!--begin::Pickers-->
+      <div class="card card-fill">
+        <div class="card-header">
+          <h2 class="card-title">Pick from a list</h2>
+        </div>
+        <div class="card-body">
+          <form class="vstack gap-5">
+            <div class="form-field">
+              <label class="form-label" for="comboLanguage">Language</label>
+              <div class="combobox" data-bs-toggle="combobox" data-bs-name="language">
+                <input class="form-control combobox-input" id="comboLanguage" placeholder="Type to filter" />
+              </div>
+              <div class="menu" aria-label="Languages">
+                {languages.map(language => (
+                  <button class="menu-item" type="button" data-bs-value={language.value}>{language.label}</button>
+                ))}
+              </div>
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="comboTeams">Teams</label>
+              <div
+                class="combobox-control"
+                data-bs-toggle="combobox"
+                data-bs-name="teams"
+                data-bs-multiple="true"
+              >
+                <input class="form-ghost combobox-input" id="comboTeams" placeholder="Add a team" />
+              </div>
+              <div class="menu" aria-label="Teams">
+                {skills.map(skill => (
+                  <button class="menu-item" type="button" data-bs-value={skill.toLowerCase()}>{skill}</button>
+                ))}
+              </div>
+              <small class="form-text">Pick as many as apply. Each becomes a chip.</small>
+            </div>
+            <div class="row g-5">
+              <div class="col-12 sm:col-6">
+                <div class="form-field">
+                  <label for="typeDate" class="form-label">Date</label>
+                  <input type="date" class="form-control" id="typeDate" value="2026-12-04" />
+                </div>
+              </div>
+              <div class="col-12 sm:col-6">
+                <div class="form-field">
+                  <label for="typeTime" class="form-label">Time</label>
+                  <input type="time" class="form-control" id="typeTime" value="09:30" />
+                </div>
+              </div>
+            </div>
+            <div class="form-field">
+              <label for="typeFile" class="form-label">Attachment</label>
+              <input type="file" class="form-control" id="typeFile" />
+            </div>
+            <div class="form-field">
+              <label for="rangeDiscount" class="form-label">Discount</label>
+              <div class="form-range" data-bs-bubble>
+                <input type="range" class="form-range-input" min="0" max="50" step="5" value="15" id="rangeDiscount" />
+              </div>
+            </div>
+          </form>
+        </div>
+        <div class="card-footer fs-sm fg-3">
+          The combobox and the range are Bootstrap 6 components that set
+          themselves up from <code>data-bs-*</code> attributes. The date,
+          time and file inputs are the browser's own.
+        </div>
+      </div>
+      <!--end::Pickers-->
+    </div>
+    <!--end::Col-->
+    <!--begin::Col-->
+    <div class="col-12 xl:col-6">
+      <!--begin::Sizes-->
+      <div class="card card-fill">
+        <div class="card-header">
+          <h2 class="card-title">Sizes</h2>
+        </div>
+        <div class="card-body">
+          <form class="vstack gap-5">
+            {sizes.map(size => (
+              <div class="form-field">
+                <label for={size.id} class="form-label">{size.label}</label>
+                <input
+                  type="text"
+                  class:list={["form-control", size.modifier]}
+                  id={size.id}
+                  placeholder={size.modifier ? `.${size.modifier}` : ".form-control"}
+                />
+              </div>
+            ))}
+          </form>
+        </div>
+      </div>
+      <!--end::Sizes-->
+    </div>
+    <!--end::Col-->
+    <!--begin::Col-->
+    <div class="col-12 xl:col-6">
+      <!--begin::Floating labels-->
+      <div class="card card-fill">
+        <div class="card-header">
+          <h2 class="card-title">Floating labels</h2>
+        </div>
+        <div class="card-body">
+          <form class="vstack gap-5">
+            <div class="form-floating">
+              <label for="floatingName">Full name</label>
+              <input type="text" class="form-control" id="floatingName" placeholder="Full name" autocomplete="name" />
+            </div>
+            <div class="form-floating">
+              <label for="floatingEmail">Email address</label>
+              <input
+                type="email"
+                class="form-control"
+                id="floatingEmail"
+                placeholder="name@example.com"
+                value="lena@example.com"
+                autocomplete="email"
+              />
+            </div>
+            <div class="form-floating">
+              <label for="floatingMessage">Message</label>
+              <textarea class="form-control" id="floatingMessage" placeholder="Message" style="height: 6rem;"></textarea>
+            </div>
+          </form>
+        </div>
+        <div class="card-footer fs-sm fg-3">
+          In <code>.form-floating</code> the label comes before the control,
+          and the control needs a <code>placeholder</code>.
+        </div>
+      </div>
+      <!--end::Floating labels-->
+    </div>
+    <!--end::Col-->
+  </div>
+  <!--end::Row-->
+</Page>
