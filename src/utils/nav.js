@@ -217,7 +217,7 @@ const docsNav = prune([
   { label: 'Getting Started', icon: 'bi-rocket-takeoff', href: 'docs/getting-started' },
   { label: 'Migration from v4', icon: 'bi-arrow-up-right-square', href: 'docs/migration' },
   { header: 'Foundations' },
-  { label: 'Layout Classes', icon: 'bi-grip-horizontal', href: 'docs/layout' },
+  { label: 'Layout', icon: 'bi-grip-horizontal', href: 'docs/layout' },
   { label: 'Layout Blueprint', icon: 'bi-diagram-3', href: 'docs/layout-blueprint' },
   { label: 'Customization', icon: 'bi-palette', href: 'docs/customization' },
   { label: 'Color Mode', icon: 'bi-star-half', href: 'docs/color-mode' },

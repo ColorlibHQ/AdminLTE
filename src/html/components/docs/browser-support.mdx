@@ -1,23 +1,54 @@
-AdminLTE comes with the same browser support as Bootstrap 5.
+AdminLTE 5 supports the browsers Bootstrap 6 supports, and no others.
 
-> ##### Excerpt from Bootstrap's official Documentation!
->
-> Bootstrap supports the **latest, stable releases** of all major browsers and platforms.
->
-> For more details [look here](https://getbootstrap.com/docs/5.0/getting-started/browsers-devices/#supported-browsers).
+| Browser | Minimum version |
+|---|---|
+| Chrome | 138 |
+| Edge | 138 |
+| Firefox | 147 |
+| Safari (macOS) | 26 |
+| Safari (iOS and iPadOS) | 26 |
 
-You can find our supported range of browsers and their versions in [our .browserslistrc file](https://github.com/ColorlibHQ/AdminLTE/blob/master/.browserslistrc):
+Browsers built on the same engines, such as Brave, Opera and Vivaldi, work at the equivalent engine version.
 
-```
-# https://github.com/browserslist/browserslist#readme
+## Why the floor is this high
 
->= 0.5%
+Bootstrap 6 is built on features that older browsers do not have, and it ships no fallbacks for them. AdminLTE 5 uses the same features.
+
+| Feature | Used for |
+|---|---|
+| `light-dark()` | Every colour, in both colour modes. This sets the floor: below it, colours do not resolve. |
+| `oklch()` and `color-mix()` | The colour ramps and the theme variants. |
+| Cascade layers (`@layer`) | The order in which Bootstrap, AdminLTE and your own CSS apply. |
+| Container queries | Components that respond to their own width. AdminLTE's small box is one. |
+| `:has()` | Forms and other styling that depends on what an element contains. |
+| The native `<dialog>` element | Dialogs and drawers. |
+| `<details name="…">` | Accordions in which one item closes the others. |
+| Logical properties and `:dir()` | Right-to-left support from one stylesheet. |
+
+In a browser below the floor the page does not degrade gracefully: colours are missing and the layout breaks. If you have to support older browsers, use AdminLTE 4, which is built on Bootstrap 5 and stays maintained for as long as Bootstrap 5 is.
+
+## The browserslist query
+
+The range is in `.browserslistrc` at the root of the repository, and it is Bootstrap 6's own:
+
+```text
 last 2 major versions
 not dead
-Chrome >= 60
-Firefox >= 60
-Firefox ESR
-iOS >= 12
-Safari >= 12
-not Explorer <= 11
+
+Chrome >= 138
+Edge >= 138
+Firefox >= 147
+iOS >= 26
+Safari >= 26
+
+not and_uc > 0
+not and_qq > 0
+not kaios > 0
+not op_mini all
 ```
+
+Browserslist joins these lines with OR. The `>=` lines do not narrow "last 2 major versions"; they add every version above each floor, and those floors are the real minimums.
+
+## JavaScript
+
+`adminlte.js` is an ES module compiled to ES2022, with no polyfills. Every browser in the table above runs it as it is.

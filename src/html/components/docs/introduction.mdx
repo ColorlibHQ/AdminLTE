@@ -1,113 +1,116 @@
-## What is AdminLTE?
+AdminLTE 5 is an admin dashboard template built on Bootstrap 6. It is one stylesheet, one ES module, and a set of HTML pages to copy from. The stylesheet already contains Bootstrap's CSS, so there is nothing else to load before it.
 
-AdminLTE is a free, MIT-licensed admin dashboard template built on **Bootstrap 5.3.9** with vanilla TypeScript (no jQuery). It ships responsive layouts, a sidebar navigation system, light/dark/auto color mode, RTL support, and a growing catalog of demo pages — calendar, kanban, chat, file manager, invoice, profile, settings, and more.
+<div class="callout theme-warning">
 
-It's a *template*, not a component library. You drop the markup into your own project (or framework templates) and customize the parts you need. Bootstrap 5 handles the components; AdminLTE provides the application shell.
+**AdminLTE 5 is an alpha, built on an alpha.** It is pinned to exactly `bootstrap@6.0.0-alpha.2`, and Bootstrap 6 is still changing. Class names, tokens and markup can change in any release before 5.0.0. Use it to try the new version and to plan a migration. For production, stay on AdminLTE 4.
 
-If you've never used AdminLTE before, start with [Getting Started](getting-started.html) — it walks through a working dashboard in ten minutes.
+</div>
 
-## Installation paths
+## Which version
 
-Pick the path that matches how you'll actually use AdminLTE:
-
-| Path | Best for | Setup time |
+| Version | AdminLTE 5 | AdminLTE 4 |
 |---|---|---|
-| **CDN** | Prototyping, demos, simple sites | 1 minute |
-| **npm + bundler** | Production apps, framework projects (Laravel, Symfony, Rails) | 5 minutes |
-| **Build from source** | You need to customize SCSS variables, sidebar width, breakpoints | 10 minutes |
-| **Composer** | PHP projects that prefer Packagist over npm | 2 minutes |
+| Bootstrap | 6.0.0-alpha.2, pinned exactly | 5.3 |
+| Status | Alpha | Stable. Maintained for as long as Bootstrap 5 is. |
+| npm tag | `next` | `latest` |
+| Branch | `v5-dev` | `master` |
 
-### CDN — fastest path
+Coming from 4.x? Read [Migration from v4](migration.html) first. Most of the work is Bootstrap's own move from 5 to 6.
 
-Drop these four CSS tags into `<head>` and four script tags before `</body>`. No install, no build step:
+## CDN
+
+Nothing to install. Put the stylesheet in `<head>` and the two scripts before `</body>`:
 
 ```html
-<!-- In <head> -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css" />
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/overlayscrollbars@2.17.1/styles/overlayscrollbars.min.css" />
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/admin-lte@4.10.4/dist/css/adminlte.min.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/admin-lte@5.0.0-alpha.1/dist/css/adminlte.min.css" />
 
-<!-- Before </body> -->
-<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/overlayscrollbars@2.17.1/browser/overlayscrollbars.browser.es6.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/admin-lte@4.10.4/dist/js/adminlte.min.js"></script>
+<script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"></script>
+<script type="module" src="https://cdn.jsdelivr.net/npm/admin-lte@5.0.0-alpha.1/dist/js/adminlte.min.js"></script>
 ```
 
-Then copy any [demo page](https://github.com/ColorlibHQ/AdminLTE/tree/master/dist) HTML into your own file. See [Getting Started](getting-started.html) for the minimum-viable layout.
+- `adminlte.min.css` includes Bootstrap 6. Do not load `bootstrap.css` as well.
+- Both scripts are ES modules, so `type="module"` is required. Neither puts anything on `window`.
+- AdminLTE's script does not need Bootstrap's. Load Bootstrap's for its own components: menus, dialogs, drawers, tooltips, toasts.
 
-### npm + bundler
+The demo pages also load [Bootstrap Icons](https://icons.getbootstrap.com/) and the Source Sans 3 font. Both are optional: any icon set works, and the font stack falls back to the system font.
 
-Requires Node.js 20+ and a bundler (Vite, Webpack, Rollup, esbuild, etc.).
+```html
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/source-sans-3@5.3.1/index.css" />
+```
+
+[Getting Started](getting-started.html) builds a complete page from these tags.
+
+## npm
 
 ```bash
-npm install admin-lte@4.10.4
+npm install admin-lte@next bootstrap@6.0.0-alpha.2
 ```
 
-Then import the CSS and JS in your app entry point:
+Bootstrap is a peer dependency, and the version has to match exactly. Bootstrap brings two peers of its own, `@floating-ui/dom` and `vanilla-calendar-pro`; npm 7 and later installs them for you.
+
+With a bundler:
 
 ```js
-// CSS
-import "admin-lte/dist/css/adminlte.min.css"
-// Plus Bootstrap and dependency CSS
-import "bootstrap-icons/font/bootstrap-icons.css"
-import "overlayscrollbars/styles/overlayscrollbars.css"
-
-// JS
-import "bootstrap"
-import "admin-lte"
+import "admin-lte/dist/css/adminlte.css"
+import "bootstrap" // Bootstrap's components and its data-bs-* attributes
+import "admin-lte" // AdminLTE's data-lte-* attributes
 ```
 
-Yarn and pnpm work the same way — substitute `yarn add` or `pnpm add` for the install.
+Import a component by name when you want to drive it from your own code:
 
-The npm package contains the compiled CSS and JS (`dist/css`, `dist/js`), the images in `dist/assets`, and the Sass and TypeScript sources. It does not include the demo HTML pages. To copy a page such as the dashboard, login or invoice, take it from the [repository's `dist/` folder](https://github.com/ColorlibHQ/AdminLTE/tree/master/dist) or from the zip attached to each [GitHub release](https://github.com/ColorlibHQ/AdminLTE/releases).
+```js
+import { PushMenu } from "admin-lte"
 
-### Build from source
+PushMenu.getOrCreateInstance(document.querySelector(".app-sidebar")).collapse()
+```
 
-If you want to customize SCSS variables (sidebar width, breakpoints, brand colours), clone the repo and build locally:
+To build the CSS from Sass and change it on the way, see [Customization](customization.html).
+
+## What is in the package
+
+| Path | What it is |
+|---|---|
+| `dist/css/adminlte.css`, `adminlte.min.css` | Bootstrap 6 (a curated set of its parts) and AdminLTE, in one file. |
+| `dist/css/adminlte-extras.css`, `adminlte-extras.min.css` | Five Bootstrap components that are left out of the main file. See below. |
+| `dist/js/adminlte.js`, `adminlte.min.js` | AdminLTE's JavaScript, as an ES module. |
+| `dist/js/types/` | TypeScript declarations. |
+| `dist/assets/` | The images the demo pages use. |
+| `src/scss/` | The Sass source, for your own build. |
+| `src/ts/` | The TypeScript source. |
+
+Every CSS and JavaScript file has a source map beside it. There is no separate RTL stylesheet and no UMD build: one stylesheet serves both directions (see [RTL Support](rtl.html)), and the script is an ES module only.
+
+The demo pages are in the repository, not in the npm package.
+
+### The extras stylesheet
+
+`adminlte.css` leaves out five Bootstrap components that a dashboard seldom needs: the password strength meter, the one-time-code input, the date picker, the carousel and the stepper. They are in `adminlte-extras.css`. Load it after `adminlte.css` on the pages that use one of them:
+
+```html
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/admin-lte@5.0.0-alpha.1/dist/css/adminlte.min.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/admin-lte@5.0.0-alpha.1/dist/css/adminlte-extras.min.css" />
+```
+
+The JavaScript for these components is Bootstrap's and is already in `bootstrap.bundle.min.js`.
+
+## Build from source
+
+You need Node.js 22.22.3 or later (or 24.16.0 or later, or 26.3.0 or later) and npm 10 or later.
 
 ```bash
 git clone https://github.com/ColorlibHQ/AdminLTE.git
 cd AdminLTE
-npm install
-npm run dev          # dev server with hot-reload at localhost:3000
-npm run production   # one-off production build (clean + lint + compile)
+git switch v5-dev
+npm ci
+npm run build
 ```
 
-The compiled output lands in `dist/`. Edit `src/scss/_variables.scss` or `src/scss/_bootstrap-overrides.scss`, then rerun the build. See [Customization &amp; Theming](customization.html) for which variables matter.
-
-### Composer
-
-For PHP projects:
-
-```bash
-composer require "almasaeed2010/adminlte=4.0.0"
-```
-
-The package is published from the same source tree — you get the `dist/` folder ready to serve.
-
-## Prerequisites
-
-| | Minimum | Recommended |
-|---|---|---|
-| Bootstrap | 5.3.0 | 5.3.9 (pinned in `package.json`) |
-| Node.js | 18 LTS | 22 LTS (used by CI) |
-| Browser | Modern evergreen | Latest stable Chrome/Firefox/Safari/Edge |
-
-AdminLTE 4 does **not** support Internet Explorer. If you need IE11, stay on [AdminLTE 3](https://github.com/ColorlibHQ/AdminLTE/releases/tag/v3.2.0) or earlier.
+`npm run build` writes the CSS, the JavaScript and every demo and documentation page to `dist/`. While you work on the source, `npm start` watches the files and serves the pages at `http://localhost:3000`.
 
 ## Where to next
 
-- **[Getting Started](getting-started.html)** — a working dashboard in 10 minutes
-- **[Layout](layout.html)** — the app-wrapper structure and responsive options
-- **[Customization](customization.html)** — change colours, sidebar width, spacing
-- **[Migration from v3](migration.html)** — upgrading an existing AdminLTE 3 project
-
-## Releases and changelog
-
-Always grab the latest from the [GitHub releases page](https://github.com/ColorlibHQ/AdminLTE/releases) — that's where the changelog lives.
-
-Legacy releases:
-[AdminLTE 3.2](https://github.com/ColorlibHQ/AdminLTE/releases/tag/v3.2.0) ·
-[AdminLTE 2](https://github.com/ColorlibHQ/AdminLTE/releases/tag/v2.4.18) ·
-[AdminLTE 1](https://github.com/ColorlibHQ/AdminLTE/releases/tag/1.3.1)
+- [Getting Started](getting-started.html): a working page in a few minutes.
+- [Layout](layout.html): the shell and the classes that change it.
+- [JavaScript plugins](javascript/plugins-overview.html): what each one does and how to drive it.
+- [Browser Support](browser-support.html): the browsers Bootstrap 6 needs.

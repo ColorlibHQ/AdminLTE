@@ -1,98 +1,91 @@
-The PushMenu plugin toggles the sidebar between expanded and collapsed states. It handles responsive behavior, optional localStorage persistence, and overlay management on mobile.
-
-##### Usage
-
-This plugin is activated via data attributes on the sidebar element and toggle buttons.
-
-**Data API**
-
-Add `data-lte-toggle="sidebar"` to any button or link to toggle the sidebar.
+PushMenu collapses and expands the sidebar. On a wide screen the sidebar is part of the page and collapsing it gives the room back. Below the breakpoint the sidebar is closed until asked for, and opens over the page.
 
 ```html
-<a href="#" data-lte-toggle="sidebar">Toggle Sidebar</a>
+<button type="button" class="nav-link" data-lte-toggle="sidebar" aria-label="Toggle sidebar">
+  <i class="bi bi-layout-sidebar" aria-hidden="true"></i>
+</button>
 ```
 
-##### Configuration
+Any element with `data-lte-toggle="sidebar"` toggles the sidebar, wherever it is on the page. The page needs an `.app-sidebar` inside an `.app-wrapper`; see [Layout](../layout.html).
 
-Configure the sidebar via data attributes on the `.app-sidebar` element:
+## How it works
 
-| Attribute | Default | Description |
-|-----------|---------|-------------|
-| `data-sidebar-breakpoint` | `991.98` | Screen width (px) below which the sidebar is considered mobile. |
-| `data-enable-persistence` | `false` | Save sidebar state to localStorage across page loads. |
+PushMenu sets two classes on `<body>`. The stylesheet does the rest.
+
+| Class | Meaning |
+|---|---|
+| `sidebar-collapse` | The sidebar is collapsed: out of view, or the icon rail if `<body>` has `sidebar-mini`. |
+| `sidebar-open` | Below the breakpoint only: the sidebar is open over the page. |
+
+- **The breakpoint** is read from the stylesheet, so it always matches the `sidebar-expand` class on `<body>`: with `lg:sidebar-expand`, the sidebar is an overlay below 1024px.
+- **When the page loads**, the sidebar is open above the breakpoint and closed below it. A page that has `sidebar-collapse` on `<body>` already is left collapsed.
+- **When the window crosses the breakpoint**, the state is set again: closed going down, open going up. With `sidebar-mini`, a collapsed sidebar stays collapsed going up. Resizing that does not cross the breakpoint changes nothing.
+- **Below the breakpoint**, a `.sidebar-overlay` covers the page while the sidebar is open. PushMenu adds that element to `.app-wrapper` itself. A click or a tap on it closes the sidebar.
+
+## Options
+
+Set these as attributes on `.app-sidebar`:
+
+| Attribute | Default | Effect |
+|---|---|---|
+| `data-enable-persistence="true"` | Off | Remember the state between visits. |
+| `data-sidebar-breakpoint="1280"` | `1023.98` | The width, in pixels, at or below which the sidebar is an overlay. Used only when `<body>` has no `sidebar-expand` class; with one, the value from the stylesheet replaces it. |
 
 ```html
-<aside class="app-sidebar" data-enable-persistence="true" data-sidebar-breakpoint="768">
-  <!-- sidebar content -->
-</aside>
+<aside class="app-sidebar" data-enable-persistence="true">…</aside>
 ```
 
-##### Responsive Behavior
+### Remembering the state
 
-- **Desktop** (above breakpoint): Sidebar is expanded by default. Collapse is remembered if persistence is enabled.
-- **Mobile** (at or below breakpoint): Sidebar is collapsed by default. An overlay appears when the sidebar is open, clicking it collapses the sidebar.
+With persistence on, each toggle stores the result in `localStorage` under `lte.sidebar.state`. On the next load above the breakpoint, the stored state is applied. Below the breakpoint the sidebar always starts closed.
 
-##### CSS Classes
+- Only a toggle is stored. A state set by `expand()`, by `collapse()` or by resizing is not.
+- With persistence off, the stored value is removed when the page loads.
+- The stored state is applied by the script, after the page is first drawn. To avoid a sidebar that is drawn open and then collapses, render `sidebar-collapse` on `<body>` from the server as well.
 
-| Class | Applied to | Description |
-|-------|-----------|-------------|
-| `sidebar-collapse` | `<body>` | Sidebar is collapsed. |
-| `sidebar-open` | `<body>` | Sidebar is explicitly open on mobile. |
-| `sidebar-mini` | `<body>` | Enables mini sidebar mode (icons only when collapsed). |
-| `sidebar-without-hover` | `<body>` | Prevents collapsed sidebar from expanding on hover. |
-| `sidebar-expand-{breakpoint}` | `<body>` | Sets the responsive breakpoint (`sm`, `md`, `lg`, `xl`, `xxl`). |
+## Methods
 
-##### Events
-
-| Event | Description |
-|-------|-------------|
-| `open.lte.push-menu` | Fired when the sidebar is expanded. |
-| `collapse.lte.push-menu` | Fired when the sidebar is collapsed. |
-
-Both events bubble. Listen on `document` for a global hook:
-
-```js
-document.addEventListener("open.lte.push-menu", () => {
-  console.log("Sidebar opened")
-})
-```
-
-##### Programmatic API
-
-Import the class and instantiate it on any element (typically the sidebar toggle button or `document.body`):
+The instance belongs to `.app-sidebar`.
 
 ```js
 import { PushMenu } from "admin-lte"
 
-const sidebar = new PushMenu(document.querySelector('[data-lte-toggle="sidebar"]'), {
-  sidebarBreakpoint: 991.98,
-  enablePersistence: false
+const pushMenu = PushMenu.getOrCreateInstance(document.querySelector(".app-sidebar"))
+
+pushMenu.collapse()
+```
+
+| Method | Effect |
+|---|---|
+| `expand()` | Opens the sidebar. |
+| `collapse()` | Collapses the sidebar. |
+| `toggle()` | Switches between the two, and stores the result if persistence is on. |
+| `isCollapsed()` | `true` if `<body>` has `sidebar-collapse`. |
+| `isExplicitlyOpen()` | `true` if `<body>` has `sidebar-open`. |
+| `isMiniMode()` | `true` if `<body>` has `sidebar-mini`. |
+| `isMobileSize()` | `true` if the window is at or below the breakpoint. |
+| `saveSidebarState(state)` | Stores `"sidebar-collapse"` or `"sidebar-open"`. |
+| `loadSidebarState()` | Applies the stored state, or the default for the window's width if nothing is stored. |
+| `clearSidebarState()` | Removes the stored state. |
+| `init()` | Reads the breakpoint and sets the starting state. Called for you when the page loads. |
+
+`PushMenu.getOrCreateInstance(element, config)` accepts `sidebarBreakpoint` and `enablePersistence`, but the instance already exists by the time your code runs, so set the options with the attributes above.
+
+## Events
+
+Fired on `.app-sidebar`.
+
+| Event | When | Can be cancelled |
+|---|---|---|
+| `open.lte.push-menu` | The sidebar is about to open. | Yes |
+| `opened.lte.push-menu` | The sidebar has opened. | No |
+| `collapse.lte.push-menu` | The sidebar is about to collapse. | Yes |
+| `collapsed.lte.push-menu` | The sidebar has collapsed. | No |
+
+```js
+document.addEventListener("collapsed.lte.push-menu", () => {
+  // redraw a chart that depends on the page's width
 })
 ```
 
-###### Methods
-
-| Method | Returns | Description |
-|---|---|---|
-| `toggle()` | `void` | Expands or collapses the sidebar based on current state. Persists state if `enablePersistence` is `true`. |
-| `expand()` | `void` | Expands the sidebar. Fires `open.lte.push-menu`. |
-| `collapse()` | `void` | Collapses the sidebar. Fires `collapse.lte.push-menu`. |
-| `isCollapsed()` | `boolean` | `true` if `<body>` has `sidebar-collapse` class. |
-| `isExplicitlyOpen()` | `boolean` | `true` if `<body>` has `sidebar-open` (mobile, user opened it). |
-| `isMiniMode()` | `boolean` | `true` if `<body>` has `sidebar-mini`. |
-| `isMobileSize()` | `boolean` | `true` if `window.innerWidth ≤ sidebarBreakpoint`. |
-| `saveSidebarState(state)` | `void` | Manually save state to localStorage (`"sidebar-open"` or `"sidebar-collapse"`). |
-| `loadSidebarState()` | `void` | Read state from localStorage and apply it. |
-| `clearSidebarState()` | `void` | Remove saved state from localStorage. |
-| `updateStateByResponsiveLogic()` | `void` | Recompute correct state based on viewport size (collapse on mobile, expand on desktop unless mini). Called automatically on resize. |
-
-###### Storage key
-
-When `enablePersistence` is enabled, the plugin reads/writes `localStorage.getItem("lte.sidebar.state")`. The stored value is one of:
-
-- `"sidebar-open"` — user wants the sidebar expanded
-- `"sidebar-collapse"` — user wants it collapsed
-
-##### Example
-
-<a href="#" data-lte-toggle="sidebar">Toggle Sidebar</a>
+The events report every change of state, not only clicks: they also fire when the plugin sets the state at load and when the window crosses the breakpoint. `opened` and `collapsed` fire as soon as the class changes, before the sidebar has finished moving.

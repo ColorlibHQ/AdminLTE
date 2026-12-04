@@ -1,168 +1,104 @@
-AdminLTE ships eight JavaScript plugins, plus an accessibility module, as a single bundle (`adminlte.js`). Each one is exported from the package root, can be triggered via `data-lte-*` attributes for declarative use, and exposes a programmatic API for code-driven control.
-
-##### At a glance
-
-| Plugin | Data API | Programmatic | Documentation |
-|---|---|---|---|
-| **PushMenu** | `data-lte-toggle="sidebar"` | `.toggle()` / `.expand()` / `.collapse()` | [Reference](pushmenu.html) |
-| **Treeview** | `data-lte-toggle="treeview"` on parent menu | `.toggle()` / `.open()` / `.close()` | [Reference](treeview.html) |
-| **CardWidget** | `data-lte-toggle="card-collapse"`, `card-remove`, `card-maximize` | `.toggle()` / `.collapse()` / `.expand()` / `.remove()` / `.maximize()` / `.minimize()` / `.toggleMaximize()` | [Reference](card-widget.html) |
-| **DirectChat** | `data-lte-toggle="chat-pane"` | `.toggle()` | [Reference](direct-chat.html) |
-| **FullScreen** | `data-lte-toggle="fullscreen"` | `.toggleFullScreen()` / `.inFullScreen()` / `.outFullscreen()` | [Reference](fullscreen.html) |
-| **SidebarSearch** | `data-lte-toggle="sidebar-search"` on an input | `.search(term)` / `.clear()` | [Reference](sidebar-search.html) |
-| **Layout** | (auto-applied to `<body>`) | `.holdTransition(time)` | [Reference](layout.html) |
-| **ColorMode** | `data-bs-theme-value="light"`, `dark`, `auto` on toggle buttons | `.setTheme(mode)` / `.getPreferredTheme()` | [Reference](../color-mode.html) |
-| **AccessibilityManager** | (helper function: `initAccessibility()`) | `.announce()` / `.focusElement()` / `.trapFocus()` / `.addLandmarks()` | [Reference](accessibility.html) |
-
-##### Two ways to use them
-
-###### 1. Data API (declarative)
-
-For most pages, the data API is enough — no JavaScript code required. Drop the right `data-lte-*` attribute on the trigger element and the bundle wires it up on page load:
+AdminLTE's script is one ES module, `dist/js/adminlte.js`. Loading it wires up every `data-lte-*` attribute on the page. You write JavaScript only to drive a part yourself or to listen for its events.
 
 ```html
-<!-- Sidebar toggle -->
-<button data-lte-toggle="sidebar">☰</button>
-
-<!-- Card collapse / remove / maximize -->
-<div class="card">
-  <div class="card-header">
-    <h3 class="card-title">Title</h3>
-    <div class="card-tools">
-      <button class="btn btn-tool" data-lte-toggle="card-collapse" aria-label="Collapse card">
-        <i data-lte-icon="expand" class="bi bi-dash-lg"></i>
-        <i data-lte-icon="collapse" class="bi bi-plus-lg"></i>
-      </button>
-    </div>
-  </div>
-  <div class="card-body">…</div>
-</div>
+<script type="module" src="js/adminlte.min.js"></script>
 ```
 
-The bundle attaches all data-API listeners on `DOMContentLoaded`. Dynamically-injected elements still work for the [PushMenu](pushmenu.html), [CardWidget](card-widget.html), [Treeview](treeview.html), and [SidebarSearch](sidebar-search.html) plugins, which use event delegation.
+`type="module"` is required. The file has no dependencies: it does not need Bootstrap's script, and nothing is put on `window`.
 
-###### 2. Programmatic (imperative)
+## The plugins
 
-When you need to control a plugin from your own code — eg. open the sidebar after a successful login, or expand a card on a route change — retrieve the instance the data API already created, or create one on demand (since 4.1):
+| Plugin | Attribute | What it does |
+|---|---|---|
+| [PushMenu](pushmenu.html) | `data-lte-toggle="sidebar"` | Collapses and expands the sidebar, and opens it over the page on a small screen. |
+| [Treeview](treeview.html) | `data-lte-toggle="treeview"` | Opens and closes the submenus of the sidebar menu. |
+| [Sidebar Search](sidebar-search.html) | `data-lte-toggle="sidebar-search"` | Filters the sidebar menu as you type. |
+| [Card Widget](card-widget.html) | `data-lte-toggle="card-collapse"`, `card-remove`, `card-maximize` | Collapses, removes and maximizes a card. |
+| [Direct Chat](direct-chat.html) | `data-lte-toggle="chat-pane"` | Shows and hides the contacts pane of a chat card. |
+| [Fullscreen](fullscreen.html) | `data-lte-toggle="fullscreen"` | Puts the page in the browser's full-screen mode. |
+| [Color Mode](../color-mode.html) | `data-bs-theme-value` | Light, dark or automatic, remembered between visits. |
+| [Layout](layout.html) | None | Holds the shell's transitions while the page loads or the window is resized. |
+| [Accessibility](accessibility.html) | None | Skip links, a live region, keyboard handling and reduced motion. |
 
-```js
-// ESM (bundler import)
-import { PushMenu, CardWidget } from "admin-lte"
+Clicks are handled by one listener on `document` for each plugin, so a button added to the page later works without any setup.
 
-// Sidebar: the data API creates the instance on load — just fetch it
-const sidebar = document.querySelector(".app-sidebar")
-PushMenu.getInstance(sidebar)?.expand()
+## Using a plugin from your code
 
-// Card maximize: reuses the existing instance, or creates one
-const card = document.querySelector("#chart-card")
-CardWidget.getOrCreateInstance(card).maximize()
-```
-
-Or use the globals (UMD bundle, no build step):
+Import the class, then get the instance for an element.
 
 ```html
-<script>
-  // The bundle assigns to window.adminlte
-  adminlte.PushMenu.getInstance(document.querySelector(".app-sidebar"))?.expand()
+<script type="module">
+  import { PushMenu } from "./js/adminlte.min.js"
+
+  const sidebar = document.querySelector(".app-sidebar")
+  PushMenu.getOrCreateInstance(sidebar).collapse()
 </script>
 ```
 
-###### Component lifecycle
-
-Every component follows the same Bootstrap-style contract:
-
-- `Component.getInstance(element)` — the instance created for that element, or `null`.
-- `Component.getOrCreateInstance(element, config?)` — reuse or create (config only applies on creation).
-- `instance.dispose()` — unregister the instance; `getInstance()` returns `null` afterwards.
-
-One instance is kept per element in a registry backed by a `WeakMap`, so instances are garbage-collected together with their elements (nothing to clean up on Hotwired Turbo navigations). The data API listens with **delegated document-level handlers**, which means toggles inside content inserted after page load — AJAX partials, Turbo Frames — work without any re-initialisation.
-
-##### Listening to plugin events
-
-Every plugin fires bubbling `CustomEvent`s on its root element (the card, the nav item, the sidebar) — listen on `document` for global hooks or on the element itself for scoped ones. Actions with a "before" event are cancelable: call `preventDefault()` to veto them.
+With a bundler, import from the package:
 
 ```js
-document.addEventListener("expanded.lte.card-widget", (e) => {
-  console.log("Card expanded:", e.target)
-})
+import { PushMenu } from "admin-lte"
+```
 
-// Veto card removal until the user confirmed
-document.addEventListener("remove.lte.card-widget", (e) => {
+The examples on the plugin pages use the package name. In a page without a bundler, write the address of the file in its place, as in the first example. Importing the module, from a page or from a bundle, is also what wires up the attributes.
+
+The package exports `PushMenu`, `Treeview`, `SidebarSearch`, `CardWidget`, `DirectChat`, `FullScreen`, `ColorMode`, `Layout`, `initAccessibility`, `initialize` and `teardown`. TypeScript declarations are included.
+
+## Instances
+
+PushMenu, Treeview, Sidebar Search, Card Widget, Direct Chat and Fullscreen keep one instance per element, in the way Bootstrap's components do.
+
+| Call | Returns |
+|---|---|
+| `Plugin.getInstance(element)` | The instance attached to the element, or `null`. |
+| `Plugin.getOrCreateInstance(element, config)` | The instance, created if there is none. `config` is used only when one is created. |
+| `instance.dispose()` | Forgets the instance, so `getInstance()` returns `null` again. |
+
+Each plugin page names the element its instance belongs to. Instances are held weakly: when the element is removed from the page and nothing else refers to it, its instance goes with it.
+
+## Events
+
+Every plugin reports what it does with a custom event named `<event>.lte.<plugin>`, fired on the element it acts on.
+
+```js
+document.addEventListener("collapsed.lte.push-menu", () => {
+  // the sidebar has just collapsed
+})
+```
+
+- Events bubble, so one listener on `document` hears every instance. `event.target` is the element.
+- Where a plugin has a pair, such as `collapse` and `collapsed`, the first fires before the change and can be cancelled with `event.preventDefault()`; the second fires after it. Each plugin page lists which events can be cancelled.
+
+```js
+document.addEventListener("remove.lte.card-widget", event => {
   if (!confirm("Remove this card?")) {
-    e.preventDefault()
+    event.preventDefault()
   }
 })
 ```
 
-###### Event name reference
+## Pages that render after load
 
-| Plugin | Before (cancelable) | After | Fired for |
-|---|---|---|---|
-| PushMenu | `open.lte.push-menu` | `opened.lte.push-menu` | Sidebar expanding |
-| PushMenu | `collapse.lte.push-menu` | `collapsed.lte.push-menu` | Sidebar collapsing |
-| Treeview | `expand.lte.treeview` | `expanded.lte.treeview` | Submenu opening (after fires post-animation) |
-| Treeview | `collapse.lte.treeview` | `collapsed.lte.treeview` | Submenu closing (after fires post-animation) |
-| Treeview | — | `load.lte.treeview` | Pre-opened submenu detected on page load |
-| CardWidget | `expand.lte.card-widget` | `expanded.lte.card-widget` | Card expanding (after fires post-animation) |
-| CardWidget | `collapse.lte.card-widget` | `collapsed.lte.card-widget` | Card collapsing (after fires post-animation) |
-| CardWidget | `remove.lte.card-widget` | `removed.lte.card-widget` | Card removal (the card leaves the DOM after `removed`) |
-| CardWidget | — | `maximized.lte.card-widget` | Card maximized |
-| CardWidget | — | `minimized.lte.card-widget` | Card minimized |
-| DirectChat | — | `expanded.lte.direct-chat` | Contacts pane opened |
-| DirectChat | — | `collapsed.lte.direct-chat` | Contacts pane closed |
-| FullScreen | — | `maximized.lte.fullscreen` | Entered fullscreen |
-| FullScreen | — | `minimized.lte.fullscreen` | Exited fullscreen |
-| SidebarSearch | — | `filtered.lte.sidebar-search` | Menu filtered (`detail: { query, matches }`; `matches` is `-1` on clear) |
-| ColorMode | — | `changed.lte.color-mode` | Theme changed (`detail: { theme, resolved }`, fired on `document`) |
+The plugins set themselves up when the document has loaded. Two cases need more.
 
-All events bubble (since 4.1). The "after" events of animated actions fire when the animation completes, not when it starts.
+**Hotwired Turbo.** Nothing to do. The script listens for `turbo:before-render` and `turbo:load`, and sets the plugins up again for each new page.
 
-##### Configuring via data attributes
+**A framework that builds the layout itself.** If the sidebar is not in the document when it loads, PushMenu, Treeview and Color Mode find nothing to set up. Call `initialize()` once the layout is in place:
 
-Some plugins read config from `data-*` attributes on their target element:
+```js
+import { initialize, teardown } from "admin-lte"
 
-```html
-<!-- Treeview — non-accordion (multiple submenus can be open at once) -->
-<ul class="nav sidebar-menu" data-lte-toggle="treeview" data-accordion="false">…</ul>
+// after the app shell has been rendered
+initialize()
 
-<!-- Treeview — custom animation speed -->
-<ul class="nav sidebar-menu" data-lte-toggle="treeview" data-animation-speed="500">…</ul>
-
-<!-- Sidebar — opt into localStorage persistence (default: off) -->
-<aside class="app-sidebar" data-enable-persistence="true">…</aside>
-
-<!-- Sidebar — override the mobile breakpoint -->
-<aside class="app-sidebar" data-sidebar-breakpoint="768">…</aside>
+// before the app shell is removed
+teardown()
 ```
 
-Each plugin's reference page documents which attributes it supports.
+| Function | Effect |
+|---|---|
+| `initialize()` | Removes the listeners the last setup added to `window` and `document`, then sets every plugin up again against the page as it is now. Safe to call more than once. |
+| `teardown()` | Removes those listeners and sets nothing up. |
 
-##### CSS classes the plugins manage
-
-The plugins toggle a small set of CSS classes that you can also style or react to:
-
-| Class | Set by | Where | Meaning |
-|---|---|---|---|
-| `sidebar-collapse` | PushMenu | `<body>` | Sidebar collapsed (desktop mini state, or mobile-closed) |
-| `sidebar-open` | PushMenu | `<body>` | Mobile sidebar explicitly opened by user |
-| `sidebar-mini` | PushMenu | `<body>` | Mini-sidebar mode active |
-| `menu-open` | Treeview | `.nav-item` | Submenu is currently expanded |
-| `collapsed-card` | CardWidget | `.card` | Card body/footer are collapsed |
-| `maximized-card` | CardWidget | `<html>` and `.card` | Card is in fullscreen mode |
-| `direct-chat-contacts-open` | DirectChat | `.direct-chat` | Contacts pane visible |
-| `hold-transition` | Layout | `<body>` | Transitions disabled briefly (during resize, etc.) |
-| `app-loaded` | Layout | `<body>` | Initial page-load animation finished |
-| `reduce-motion` | AccessibilityManager | `<body>` | OS `prefers-reduced-motion` detected |
-| `menu-open` | SidebarSearch | `.nav-item` | Submenu expanded to reveal a match (restored on clear) |
-
-##### Production vs source
-
-The plugins live in [`src/ts/`](https://github.com/ColorlibHQ/AdminLTE/tree/master/src/ts) as TypeScript modules. The published `dist/js/adminlte.js` is a Rollup bundle of all of them, exporting them under a single `adminlte` namespace (UMD) or named imports (ESM).
-
-If you only need one or two plugins and care about bundle size, importing individual modules from `node_modules/admin-lte/src/ts/` will tree-shake — but you'll need TypeScript in your toolchain.
-
-##### Where to next
-
-- Detailed reference for each plugin (links in the table above)
-- [Layout Blueprint](../layout-blueprint.html) — the structural classes the plugins operate on
-- [Accessibility](accessibility.html) — keyboard navigation, focus trapping, ARIA helpers
+The click handling for `data-lte-*` attributes does not depend on either call.

@@ -1,94 +1,47 @@
-AdminLTE ships an RTL (right-to-left) stylesheet alongside the standard LTR one, generated from the same source via [`rtlcss`](https://rtlcss.com/). Use it for Arabic, Hebrew, Persian, Urdu, and any other right-to-left scripts.
-
-##### The pre-built RTL stylesheet
-
-Every release publishes RTL variants of every CSS file:
-
-```text
-dist/css/adminlte.css           ← LTR (default)
-dist/css/adminlte.rtl.css       ← RTL
-dist/css/adminlte.min.css
-dist/css/adminlte.rtl.min.css
-```
-
-Optional stylesheets get the same treatment — the [Select2 compatibility theme](integrations.html#select2-compatibility-theme), for instance, ships as `adminlte-select2.rtl.css` / `.rtl.min.css` alongside its LTR build.
-
-To switch a page to RTL, swap the stylesheet and set `dir="rtl"` on the `<html>` element:
+AdminLTE 5 supports right-to-left languages with the same stylesheet it uses for left-to-right. Set the direction on `<html>` and the layout mirrors.
 
 ```html
 <html lang="ar" dir="rtl">
-  <head>
-    <link rel="stylesheet" href="dist/css/adminlte.rtl.min.css" />
-  </head>
-  <body class="layout-fixed sidebar-expand-lg bg-body-tertiary">
-    <!-- ...same markup as LTR -->
-  </body>
-</html>
 ```
 
-That's it — the sidebar now docks to the right, scroll bars flip, padding/margin utilities mirror, and Bootstrap Icons stay LTR-safe (most icons aren't directional). For a live example, see [`layout/layout-rtl.html`](../layout/layout-rtl.html).
+There is no `adminlte.rtl.css` any more, and nothing else to load. The [RTL demo](../layout/layout-rtl.html) is the default layout with that one attribute.
 
-##### Bootstrap's `dir="rtl"` attribute
+## Why one stylesheet is enough
 
-Setting `dir="rtl"` triggers Bootstrap 5.3's logical property pathway as well — `.ms-*` becomes right-margin instead of left, `.float-start` floats right, etc. You don't need separate Bootstrap classes for RTL; the same utility names work in both directions.
+Bootstrap 6 and AdminLTE 5 are written with CSS logical properties. A rule says `margin-inline-start`, not `margin-left`, and the browser decides which side "start" is from the element's direction. The sidebar sits at the inline start of the page, so it is on the left in English and on the right in Arabic, from the same rule.
 
-##### When you have a mixed-language UI
+The parts that are not a matter of sides are handled as well: the arrow of a sidebar submenu points along the reading direction, a ribbon moves to the other top corner, and a direct chat's contacts pane slides in from the other side.
 
-If your app shows RTL content on an otherwise-LTR page (eg. an Arabic text block inside an English admin panel), you can scope `dir="rtl"` to a single element:
+## Both directions on one page
+
+Direction is inherited, so `dir` on any element changes it for that element and what is inside it:
 
 ```html
-<body>
-  <!-- LTR app shell -->
-  <main dir="rtl" lang="ar">
-    <!-- this block only is RTL -->
-  </main>
-</body>
+<div class="card" dir="rtl" lang="ar">…</div>
 ```
 
-Bootstrap and AdminLTE handle nested direction switches correctly — the inner element's direction is what counts.
+## In your own markup and CSS
 
-##### Building RTL yourself
+Bootstrap's utilities are logical too. Use the `start` and `end` names and they follow the direction:
 
-If you're building AdminLTE from source and you've modified the SCSS, regenerate the RTL CSS:
+| Use | Not |
+|---|---|
+| `ms-3`, `me-3`, `ps-3`, `pe-3` | A fixed `margin-left` or `padding-right` in a `style` attribute |
+| `text-start`, `text-end` | `text-align: left` |
+| `float-start`, `float-end` | `float: left` |
+| `border-start`, `border-end` | `border-left` |
 
-```bash
-npm run css-compile     # builds LTR
-npm run css-prefix      # adds autoprefixer
-npm run css-rtl         # generates *.rtl.css from the LTR output
-npm run css-minify
-```
+In a stylesheet, write the logical property: `margin-inline-start`, `padding-inline-end`, `inset-inline-start`, `border-inline-end`, `text-align: start`. For the rare rule that needs to know the direction, use the `:dir()` selector:
 
-The full pipeline is wired into `npm run css`, so most of the time you just run that.
-
-The conversion is handled by [`postcss`](https://postcss.org/) running [`rtlcss`](https://rtlcss.com/) — both are already in devDependencies. If you need to opt-out a specific rule from the LTR-to-RTL flip, use rtlcss control directives in your SCSS:
-
-```scss
-.brand-link {
-  /*rtl:ignore*/
-  margin-left: .5rem;   // stays left-margin in both LTR and RTL
+```css
+.back-link .bi:dir(rtl) {
+  scale: -1 1;
 }
 ```
 
-##### What flips automatically
+## What you have to check yourself
 
-| Direction-aware property | Behaviour in RTL |
-|---|---|
-| `margin-left` / `padding-left` | Swapped to right |
-| `left`, `right` positioning | Swapped |
-| `text-align: left` / `right` | Swapped |
-| Bootstrap `.ms-*`, `.me-*`, `.float-start`, `.float-end` | Mirror via Bootstrap's logical properties |
-| `transform: translateX()` | Sign inverted |
-| Sidebar position | Docks to the right |
-| Dropdown menu open direction | Flips automatically (Bootstrap handles this) |
-
-##### What doesn't flip
-
-- Bootstrap Icons (SVG glyphs) — most icons are direction-neutral; arrows that *do* indicate direction (`bi-arrow-right`, `bi-chevron-right`, etc.) need to be manually swapped to their `-left` siblings.
-- Inline images, charts, and third-party widgets — their internal layout doesn't react to `dir`. Check each integration (Chart.js, FullCalendar, Tabulator) for an RTL option. The demo's Chart.js preset sets `rtl: true` on legends and tooltips when `<html dir="rtl">`.
-- Numbers — digits stay LTR even in RTL contexts (this is standard Unicode bidi behaviour, not a bug).
-
-##### Common gotchas
-
-- **The `.min.css` minified RTL build is `.rtl.min.css`, not `.min.rtl.css`.** Filename order matters; the build script emits the former.
-- **Don't mix LTR and RTL stylesheets on the same page** — pick one. If you need a mixed-direction app, use `dir="rtl"` on the relevant subtree, not a separate stylesheet.
-- **Icon mirroring**: when you swap an icon for RTL, also update its `aria-label` if it indicates direction (eg. "Next page" should still say "Next page" — only the glyph rotates).
+- **Icons that point.** An arrow or a chevron in your content does not turn round by itself. Swap it, or mirror it as above. Icons that do not point (a bell, a gear) stay as they are.
+- **Charts and maps.** They draw on a canvas or in SVG and keep their own direction. Most chart libraries have an option for it.
+- **Numbers, code and addresses.** Phone numbers, code samples and URLs read left to right in every language. Set `dir="ltr"` on them when they are on a line of their own.
+- **Third-party widgets.** A date picker or an editor needs its own RTL setting.

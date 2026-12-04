@@ -1,148 +1,176 @@
-AdminLTE is an HTML template — there's no build step required to use it. This page gets you to a working dashboard in about ten minutes, without npm, without a build pipeline, without learning Astro.
+AdminLTE is plain HTML. There is no build step and nothing to install: this page takes you from an empty file to a working dashboard shell, using files from a CDN.
 
-If you're integrating AdminLTE into a real project, the [Installation](introduction.html) page covers npm, Composer, and source-build workflows.
+For npm, a bundler or a Sass build, see [Installation](introduction.html).
 
-##### 1. Grab the CDN snippets
+## 1. Start with this file
 
-Copy these tags into the `<head>` of a new HTML file. They pull AdminLTE, Bootstrap 5.3, Popper, OverlayScrollbars, and Bootstrap Icons from jsDelivr — no install needed.
-
-```html
-<!-- AdminLTE 4 + Bootstrap 5.3 (CSS) -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css" />
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/overlayscrollbars@2.17.1/styles/overlayscrollbars.min.css" />
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/admin-lte@4.10.4/dist/css/adminlte.min.css" />
-```
-
-And these just before `</body>`:
+Save it as `index.html` and open it in a browser.
 
 ```html
-<!-- Bootstrap + Popper + AdminLTE (JS) -->
-<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/overlayscrollbars@2.17.1/browser/overlayscrollbars.browser.es6.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/admin-lte@4.10.4/dist/js/adminlte.min.js"></script>
-```
-
-##### 2. The minimum viable layout
-
-This is the smallest AdminLTE page that still feels like AdminLTE — a header, a collapsible sidebar, and a main content area. Drop it between the CSS and JS tags above:
-
-```html
-<body class="layout-fixed sidebar-expand-lg bg-body-tertiary">
-  <div class="app-wrapper">
-
-    <!-- Header -->
-    <nav class="app-header navbar navbar-expand bg-body">
-      <div class="container-fluid">
-        <ul class="navbar-nav">
-          <li class="nav-item">
-            <a class="nav-link" data-lte-toggle="sidebar" href="#" role="button">
-              <i class="bi bi-list"></i>
-            </a>
-          </li>
-        </ul>
-      </div>
-    </nav>
-
-    <!-- Sidebar -->
-    <aside class="app-sidebar bg-body-secondary shadow" data-bs-theme="dark">
-      <div class="sidebar-brand">
-        <a href="#" class="brand-link">
-          <span class="brand-text fw-light">My Dashboard</span>
-        </a>
-      </div>
-      <div class="sidebar-wrapper">
-        <nav class="mt-2" aria-label="Main navigation">
-          <ul class="nav sidebar-menu flex-column" data-lte-toggle="treeview">
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>My dashboard</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/admin-lte@5.0.0-alpha.1/dist/css/adminlte.min.css" />
+  </head>
+  <body class="layout-fixed fixed-header lg:sidebar-expand">
+    <div class="app-wrapper">
+      <!-- Header -->
+      <nav class="app-header navbar navbar-expand" aria-label="Top bar">
+        <div class="container-fluid">
+          <ul class="nav navbar-nav">
             <li class="nav-item">
-              <a href="#" class="nav-link active">
-                <i class="nav-icon bi bi-speedometer"></i>
-                <p>Dashboard</p>
-              </a>
-            </li>
-            <li class="nav-item">
-              <a href="#" class="nav-link">
-                <i class="nav-icon bi bi-bar-chart"></i>
-                <p>Reports</p>
-              </a>
+              <button type="button" class="nav-link" data-lte-toggle="sidebar" aria-label="Toggle sidebar">
+                <i class="bi bi-layout-sidebar" aria-hidden="true"></i>
+              </button>
             </li>
           </ul>
-        </nav>
-      </div>
-    </aside>
-
-    <!-- Main content -->
-    <main class="app-main">
-      <div class="app-content-header">
-        <div class="container-fluid">
-          <h3 class="mb-0">Hello, AdminLTE</h3>
         </div>
-      </div>
-      <div class="app-content">
-        <div class="container-fluid">
-          <div class="card">
-            <div class="card-header"><h5 class="card-title">Welcome</h5></div>
-            <div class="card-body">
-              Edit this file to start building your dashboard.
+      </nav>
+
+      <!-- Sidebar -->
+      <aside class="app-sidebar">
+        <div class="sidebar-brand">
+          <a href="#" class="brand-link">
+            <span class="brand-text">My dashboard</span>
+          </a>
+        </div>
+        <div class="sidebar-wrapper">
+          <nav aria-label="Main navigation">
+            <ul class="nav sidebar-menu flex-column" data-lte-toggle="treeview" id="navigation">
+              <li class="nav-item">
+                <a href="#" class="nav-link active" aria-current="page">
+                  <i class="nav-icon bi bi-speedometer2" aria-hidden="true"></i>
+                  <p>Dashboard</p>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a href="#" class="nav-link">
+                  <i class="nav-icon bi bi-bar-chart" aria-hidden="true"></i>
+                  <p>
+                    Reports
+                    <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
+                  </p>
+                </a>
+                <ul class="nav nav-treeview">
+                  <li class="nav-item">
+                    <a href="#" class="nav-link"><p>Sales</p></a>
+                  </li>
+                  <li class="nav-item">
+                    <a href="#" class="nav-link"><p>Traffic</p></a>
+                  </li>
+                </ul>
+              </li>
+            </ul>
+          </nav>
+        </div>
+      </aside>
+
+      <!-- Main -->
+      <main class="app-main">
+        <div class="app-content-header">
+          <div class="container-fluid">
+            <h1 class="app-content-title">Dashboard</h1>
+          </div>
+        </div>
+        <div class="app-content">
+          <div class="container-fluid">
+            <div class="card">
+              <div class="card-header">
+                <h2 class="card-title">Welcome</h2>
+              </div>
+              <div class="card-body">Edit this file to start building your dashboard.</div>
             </div>
           </div>
         </div>
-      </div>
-    </main>
+      </main>
 
-  </div>
-</body>
+      <!-- Footer -->
+      <footer class="app-footer">My company</footer>
+    </div>
+
+    <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script type="module" src="https://cdn.jsdelivr.net/npm/admin-lte@5.0.0-alpha.1/dist/js/adminlte.min.js"></script>
+  </body>
+</html>
 ```
 
-Open it in a browser. The hamburger button at the top-left collapses the sidebar — that's AdminLTE's [PushMenu](javascript/pushmenu.html) plugin working out of the box, wired by `data-lte-toggle="sidebar"`.
+You now have a header, a sidebar with a submenu, a content area and a footer. The button in the header collapses the sidebar; on a narrow screen it opens the sidebar over the page instead.
 
-##### 3. What's actually happening
+## 2. What each part does
 
-The four classes that do the heavy lifting:
-
-| Class | What it does |
+| Element | Role |
 |---|---|
-| `app-wrapper` | The CSS grid root — defines header / sidebar / main / footer regions |
-| `app-header` | Stuck to the top of the viewport when `layout-fixed` is on the body |
-| `app-sidebar` | Collapsible side rail. Add `sidebar-expand-lg` to body to control breakpoint |
-| `app-main` | Scrollable content region — everything else lives here |
+| `.app-wrapper` | The grid that places the four parts below. Everything goes inside it. |
+| `.app-header` | The top bar. It is a Bootstrap `.navbar`. |
+| `.app-sidebar` | The navigation column. |
+| `.app-main` | The page: a header with the title, then the content. |
+| `.app-footer` | The footer. Optional. |
 
-The [Layout](layout.html) page covers the full wrapper structure and the responsive options.
+The classes on `<body>` choose how the shell behaves:
 
-##### 4. Add a working JavaScript widget
+| Class | Effect |
+|---|---|
+| `lg:sidebar-expand` | The sidebar is part of the page from the `lg` breakpoint (1024px) up. Below it, the sidebar is an overlay. |
+| `layout-fixed` | The sidebar stays in view while the page scrolls. |
+| `fixed-header` | The header stays in view while the page scrolls. |
 
-AdminLTE ships eight JavaScript plugins, plus an accessibility module. They are wired via `data-*` attributes, so no JavaScript code is needed. Bootstrap's own tooltips and popovers are the exception: they are opt-in, and AdminLTE does not initialise them for you (see [Tooltips and popovers](recipes.html#tooltips-and-popovers)).
+[Layout](layout.html) lists every option.
 
-Drop this in the content area to see the card-widget plugin in action (try the buttons in the card header):
+## 3. What the scripts do
+
+Two attributes in the file are wired up by `adminlte.js` as soon as it loads. You write no JavaScript for them.
+
+- `data-lte-toggle="sidebar"` on the header button collapses and expands the sidebar. That is [PushMenu](javascript/pushmenu.html).
+- `data-lte-toggle="treeview"` on the menu opens and closes the "Reports" submenu. That is [Treeview](javascript/treeview.html).
+
+Bootstrap's script is there for Bootstrap's own components. This page does not use one yet; a menu in the header would.
+
+## 4. Add a card that collapses
+
+Replace the card's header with this one. The three buttons are wired up by [Card Widget](javascript/card-widget.html).
 
 ```html
-<div class="card">
-  <div class="card-header">
-    <h5 class="card-title">Collapsible card</h5>
-    <div class="card-tools">
-      <button type="button" class="btn btn-sm btn-tool" data-lte-toggle="card-collapse" aria-label="Collapse card">
-        <i data-lte-icon="expand" class="bi bi-dash-lg"></i>
-        <i data-lte-icon="collapse" class="bi bi-plus-lg"></i>
-      </button>
-      <button type="button" class="btn btn-sm btn-tool" data-lte-toggle="card-remove" aria-label="Remove card">
-        <i class="bi bi-x-lg"></i>
-      </button>
-    </div>
-  </div>
-  <div class="card-body">
-    Click the minus icon to collapse; the X to remove.
+<div class="card-header">
+  <h2 class="card-title">Welcome</h2>
+  <div class="card-tools">
+    <button type="button" class="btn-icon btn-sm btn-tool" data-lte-toggle="card-collapse" aria-label="Collapse card">
+      <i data-lte-icon="collapse" class="bi bi-chevron-up" aria-hidden="true"></i>
+      <i data-lte-icon="expand" class="bi bi-chevron-down" aria-hidden="true"></i>
+    </button>
+    <button type="button" class="btn-icon btn-sm btn-tool" data-lte-toggle="card-maximize" aria-label="Maximize card">
+      <i data-lte-icon="maximize" class="bi bi-arrows-angle-expand" aria-hidden="true"></i>
+      <i data-lte-icon="minimize" class="bi bi-arrows-angle-contract" aria-hidden="true"></i>
+    </button>
+    <button type="button" class="btn-icon btn-sm btn-tool" data-lte-toggle="card-remove" aria-label="Remove card">
+      <i class="bi bi-x-lg" aria-hidden="true"></i>
+    </button>
   </div>
 </div>
 ```
 
-##### 5. Where to go next
+Each button holds two icons, and the stylesheet shows the one that matches the card's state.
 
-You now have a working AdminLTE page. From here:
+## 5. Give things a colour
 
-- **Make it pretty** → [Customization & Theming](customization.html) — change colors, fonts, and spacing via SCSS variables or CSS custom properties.
-- **Make it functional** → [JavaScript Plugins](javascript/layout.html) — full reference for every plugin.
-- **Make it dark** → [Color Mode](color-mode.html) — light/dark/auto toggle.
-- **Make it international** → [RTL Support](rtl.html) — right-to-left layouts for Arabic, Hebrew, Persian, etc.
-- **Add real widgets** → [Recommended Integrations](integrations.html) — date pickers, multi-selects, charts, rich text editors. AdminLTE keeps its dep tree lean; this page tells you which third-party libraries to drop in.
+Bootstrap 6 colours an element with a theme class on the element itself. AdminLTE's components read the same classes:
 
-If you're upgrading an existing AdminLTE 3 project, see the [Migration from v3](migration.html) guide for breaking changes.
+```html
+<button type="button" class="btn-solid theme-primary">Save</button>
+<span class="badge theme-danger">3</span>
+<div class="callout theme-info">Backups run every night at 02:00.</div>
+<div class="small-box theme-success">…</div>
+```
+
+The themes are `primary`, `secondary`, `success`, `danger`, `warning`, `info`, `accent` and `inverse`.
+
+## Where to next
+
+- [Layout](layout.html): fixed and collapsed sidebars, a page without a sidebar, compact mode.
+- [Main Header](components/main-header.html) and [Main Sidebar](components/main-sidebar.html): menus, search, badges, a logo.
+- [Color Mode](color-mode.html): light, dark, and following the system.
+- [Customization](customization.html): change sizes and colours, with or without Sass.
+- The [starter page](../starter.html) is this shell with the demo's header and sidebar in place.

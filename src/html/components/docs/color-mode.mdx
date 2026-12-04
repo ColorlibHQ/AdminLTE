@@ -1,101 +1,95 @@
-AdminLTE supports Bootstrap 5.3 color modes (light, dark, and auto) out of the box. Since 4.1 the switcher ships in `adminlte.js` as the **ColorMode** module — you no longer need to copy a script into your pages.
+AdminLTE has a light and a dark mode, and can follow the operating system. The switcher is the **ColorMode** module in `adminlte.js`: add buttons with one attribute and it does the rest.
 
-##### How it works
+## How it works
 
-- The chosen mode is persisted in `localStorage` under the key `lte-theme`.
-- `auto` follows the operating system's `prefers-color-scheme` and updates live when the OS preference changes.
-- The resolved mode is applied as `data-bs-theme="light|dark"` on `<html>`, so every Bootstrap and AdminLTE component adapts automatically.
+Bootstrap 6 defines each colour once, with the CSS `light-dark()` function, so a token holds its light and its dark value together. `data-bs-theme="light"` or `data-bs-theme="dark"` on an element sets its `color-scheme`, and every token inside it resolves to that mode. There is no second set of rules to load.
 
-The mode is resolved from three sources, in this order:
+ColorMode decides which value goes on `<html>`:
 
-1. **The visitor's stored choice** — `localStorage.lte-theme`, written when they click a toggle. It is their own click on this device, so it wins.
-2. **The theme your page declared** — `data-bs-theme` on `<html>` as it was served. Use this to render a per-user preference from a cookie or a user record; it survives OS preference changes.
-3. **The OS preference** — `prefers-color-scheme`, followed live while neither of the above expressed a choice.
+1. **The visitor's stored choice.** Clicking a toggle saves `light`, `dark` or `auto` in `localStorage` under `lte-theme`. It is their own click on this device, so it comes first.
+2. **The theme the page declared.** `data-bs-theme` on `<html>` as the server sent it. Use this to render a preference from a cookie or a user record.
+3. **The operating system.** `prefers-color-scheme`, followed live while neither of the above has made a choice, or while the choice is `auto`.
 
-Only `light`, `dark` and `auto` are understood. A custom Bootstrap theme name in `data-bs-theme` is not a mode ColorMode can resolve, so it is ignored — see *Opting out* below.
+The result is written to `<html>` as `data-bs-theme="light"` or `data-bs-theme="dark"`. Only `light`, `dark` and `auto` are understood; for anything else see [Opting out](#opting-out).
 
-##### Markup
+## The switcher
 
-Add toggle buttons anywhere with `data-bs-theme-value` — the module binds them automatically. Optional `data-lte-theme-icon` elements act as an indicator for the current choice (the demo uses them in the topbar trigger):
+Any element with `data-bs-theme-value` is a toggle. This is the menu the demo has in its header:
 
 ```html
-<li class="nav-item dropdown">
-  <a
+<li class="nav-item">
+  <button
+    type="button"
     class="nav-link"
-    href="#"
-    id="bd-theme"
-    aria-label="Toggle color scheme"
-    data-bs-toggle="dropdown"
+    data-bs-toggle="menu"
+    data-bs-placement="bottom-end"
     aria-expanded="false"
+    aria-label="Toggle color scheme"
   >
-    <i class="bi bi-sun-fill" data-lte-theme-icon="light"></i>
-    <i class="bi bi-moon-fill d-none" data-lte-theme-icon="dark"></i>
-    <i class="bi bi-circle-half d-none" data-lte-theme-icon="auto"></i>
-  </a>
-  <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="bd-theme">
-    <li>
-      <button type="button" class="dropdown-item d-flex align-items-center" data-bs-theme-value="light" aria-pressed="false">
-        <i class="bi bi-sun-fill me-2"></i>
-        Light
-        <i class="bi bi-check-lg ms-auto d-none"></i>
-      </button>
-    </li>
-    <li>
-      <button type="button" class="dropdown-item d-flex align-items-center" data-bs-theme-value="dark" aria-pressed="false">
-        <i class="bi bi-moon-fill me-2"></i>
-        Dark
-        <i class="bi bi-check-lg ms-auto d-none"></i>
-      </button>
-    </li>
-    <li>
-      <button type="button" class="dropdown-item d-flex align-items-center active" data-bs-theme-value="auto" aria-pressed="true">
-        <i class="bi bi-circle-half me-2"></i>
-        Auto
-        <i class="bi bi-check-lg ms-auto d-none"></i>
-      </button>
-    </li>
-  </ul>
+    <i class="bi bi-sun" data-lte-theme-icon="light" aria-hidden="true"></i>
+    <i class="bi bi-moon-stars d-none" data-lte-theme-icon="dark" aria-hidden="true"></i>
+    <i class="bi bi-circle-half d-none" data-lte-theme-icon="auto" aria-hidden="true"></i>
+  </button>
+  <div class="menu">
+    <button type="button" class="menu-item" data-bs-theme-value="light" aria-pressed="false">
+      <i class="bi bi-sun menu-item-icon" aria-hidden="true"></i>
+      Light
+      <i class="bi bi-check2 menu-item-check" aria-hidden="true"></i>
+    </button>
+    <button type="button" class="menu-item" data-bs-theme-value="dark" aria-pressed="false">
+      <i class="bi bi-moon-stars menu-item-icon" aria-hidden="true"></i>
+      Dark
+      <i class="bi bi-check2 menu-item-check" aria-hidden="true"></i>
+    </button>
+    <button type="button" class="menu-item selected" data-bs-theme-value="auto" aria-pressed="true">
+      <i class="bi bi-circle-half menu-item-icon" aria-hidden="true"></i>
+      Auto
+      <i class="bi bi-check2 menu-item-check" aria-hidden="true"></i>
+    </button>
+  </div>
 </li>
 ```
 
-The module keeps the `active` class, `aria-pressed` state, and the `.bi-check-lg` check marks in sync on every `[data-bs-theme-value]` button.
+On every change ColorMode updates each toggle on the page:
 
-##### JavaScript API
+| On | It sets |
+|---|---|
+| A toggle with the class `menu-item` | `.selected` on the current choice. Bootstrap shows the `.menu-item-check` tick for it. |
+| Any other toggle | `.active` on the current choice. |
+| Every toggle | `aria-pressed`. |
+| An element with `data-lte-theme-icon` | `.d-none` unless its value is the current choice. Use these to show the current mode on the button that opens the menu. |
 
-```js
-import { ColorMode } from "admin-lte"
+A switcher does not have to be a menu. Three buttons work the same way:
 
-const colorMode = new ColorMode()
-
-colorMode.getPreferredTheme() // "light" | "dark" | "auto" — the effective choice
-colorMode.getStoredTheme()    // what the visitor picked, or null
-colorMode.getMarkupTheme()    // what the page declared on <html>, or null
-colorMode.setTheme("dark")    // apply + persist + sync toggles
-
-// React to changes (fired on document)
-document.addEventListener("changed.lte.color-mode", (event) => {
-  console.log(event.detail.theme)    // what the user chose: "light" | "dark" | "auto"
-  console.log(event.detail.resolved) // what got applied:    "light" | "dark"
-})
+```html
+<div class="btn-group" role="group" aria-label="Color mode">
+  <button type="button" class="btn-outline theme-secondary" data-bs-theme-value="light">Light</button>
+  <button type="button" class="btn-outline theme-secondary" data-bs-theme-value="dark">Dark</button>
+  <button type="button" class="btn-outline theme-secondary" data-bs-theme-value="auto">Auto</button>
+</div>
 ```
 
-##### Preventing the flash of wrong theme
+## Avoiding a flash
 
-The module runs after the DOM is ready, so pages should also apply the stored theme *before first paint* with a tiny inline snippet in `<head>` (this is the one piece that must stay inline — see `#6043`):
+`adminlte.js` is a module, and modules run after the page has been parsed. A visitor who chose dark mode would see a light page first. To prevent that, put this small script in `<head>`, before the stylesheet. It has to be inline.
 
 ```html
 <script>
-  (() => {
-    "use strict"
+  ;(() => {
     const root = document.documentElement
     if (root.getAttribute("data-lte-color-mode") === "off") return
+
     let stored = null
-    try { stored = localStorage.getItem("lte-theme") } catch {}
+    try {
+      stored = localStorage.getItem("lte-theme")
+    } catch {}
+
     const authored = root.getAttribute("data-bs-theme")
     let resolved = "light"
     if (stored === "dark" || stored === "light") resolved = stored
     else if (authored === "dark" || authored === "light") resolved = authored
     else if (matchMedia("(prefers-color-scheme: dark)").matches) resolved = "dark"
+
     root.setAttribute("data-bs-theme", resolved)
     root.style.colorScheme = resolved
     if (resolved !== authored) root.setAttribute("data-lte-theme-resolved", "")
@@ -103,32 +97,68 @@ The module runs after the DOM is ready, so pages should also apply the stored th
 </script>
 ```
 
-It follows the same precedence as the module, so a theme you rendered server-side is not overwritten before paint. The last line matters: it flags a value the snippet worked out itself, so the module doesn't mistake it for a theme your page declared and stop following the OS preference.
+It follows the same order as the module. The last line marks a value the script worked out itself, so the module does not mistake it for a theme your page declared and stop following the operating system.
 
-##### Server-rendered themes
+## A theme from the server
 
-If you store a per-user preference server-side, render it on `<html>` and the module will keep it — on load, and across OS preference changes:
+If you keep the preference on the server, render it on `<html>`:
 
 ```html
 <html lang="en" data-bs-theme="dark">
 ```
 
-It remains a default: the moment a visitor clicks a toggle, their choice is persisted and takes precedence on that device from then on. Clear `lte-theme` from `localStorage` when you want the server's value to take over again.
+ColorMode keeps it, on load and when the operating system's preference changes. It stays a default: once a visitor clicks a toggle, their choice is stored and wins on that device. Remove `lte-theme` from `localStorage` when the server's value should take over again.
 
-##### Opting out
+## JavaScript
 
-Applications with their own theming — a custom Bootstrap theme, or a switcher of your own — turn the module off entirely:
+```js
+import { ColorMode } from "admin-lte"
+
+const colorMode = new ColorMode()
+
+colorMode.getPreferredTheme() // "light" | "dark" | "auto": the choice in effect
+colorMode.getStoredTheme() // what the visitor picked, or null
+colorMode.getMarkupTheme() // what the page declared on <html>, or null
+colorMode.resolveTheme("auto") // "light" | "dark": what "auto" means right now
+colorMode.setTheme("dark") // apply, store, and update the toggles
+```
+
+`setTheme()` dispatches `changed.lte.color-mode` on `document`:
+
+```js
+document.addEventListener("changed.lte.color-mode", event => {
+  event.detail.theme // the choice: "light" | "dark" | "auto"
+  event.detail.resolved // what was applied: "light" | "dark"
+})
+```
+
+The event is not dispatched when the page loads, nor when the operating system's preference changes while the choice is `auto`.
+
+## Opting out
+
+An application with its own theming, or a custom Bootstrap colour mode, turns the module off:
 
 ```html
 <html lang="en" data-lte-color-mode="off">
 ```
 
-ColorMode then never writes `data-bs-theme`: not on load, not when a `[data-bs-theme-value]` toggle is clicked, and not when the OS preference changes. The inline snippet above honours it too, so nothing touches your theme before first paint either. Your own code stays in full control of `<html data-bs-theme>`.
+ColorMode then never writes `data-bs-theme`: not on load, not when a toggle is clicked, and not when the operating system's preference changes. The inline script above respects the attribute too.
 
-##### Per-region color modes
+## One region in another mode
 
-`data-bs-theme` also works on any element, not just `<html>` — for example a permanently dark sidebar in an otherwise light layout:
+`data-bs-theme` works on any element. A sidebar that is dark in both modes:
 
 ```html
-<aside class="app-sidebar" data-bs-theme="dark">...</aside>
+<aside class="app-sidebar" data-bs-theme="dark">…</aside>
+```
+
+## In your own CSS
+
+Use Bootstrap's tokens and your component follows the mode with no extra rules. For a colour of your own, write both values at once:
+
+```css
+.badge-beta {
+  color: light-dark(#7a2e00, #ffd9b8);
+  background-color: light-dark(#ffe8d6, #4a2000);
+}
 ```

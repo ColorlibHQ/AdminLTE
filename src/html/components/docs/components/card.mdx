@@ -1,108 +1,109 @@
-Cards are the main content container in AdminLTE. They are [Bootstrap cards](https://getbootstrap.com/docs/5.3/components/card/) with an added shadow, a colour-variant system, a header toolbar, and hooks for the [CardWidget plugin](../javascript/card-widget.html) that collapses, removes and maximises them.
-
-##### Anatomy
+A card is the main container for content. It is Bootstrap 6's card; AdminLTE adds a title and a toolbar for the header, an accent-line variant, and the collapsed and maximized states that [Card Widget](../javascript/card-widget.html) switches.
 
 ```html
-<div class="card card-primary card-outline">
+<div class="card">
   <div class="card-header">
-    <div class="card-title">Title</div>
+    <h2 class="card-title">Orders</h2>
     <div class="card-tools">
-      <button type="button" class="btn btn-tool" data-lte-toggle="card-collapse" aria-label="Collapse card">
-        <i data-lte-icon="expand" class="bi bi-plus-lg"></i>
-        <i data-lte-icon="collapse" class="bi bi-dash-lg"></i>
+      <button type="button" class="btn-icon btn-sm btn-tool" data-lte-toggle="card-collapse" aria-label="Collapse card">
+        <i data-lte-icon="collapse" class="bi bi-chevron-up" aria-hidden="true"></i>
+        <i data-lte-icon="expand" class="bi bi-chevron-down" aria-hidden="true"></i>
       </button>
     </div>
   </div>
-  <div class="card-body">Body</div>
-  <div class="card-footer">Footer</div>
+  <div class="card-body">…</div>
+  <div class="card-footer">…</div>
 </div>
 ```
 
-| Class | Description |
+| Class | Role |
 |---|---|
-| `.card` | The container. Adds AdminLTE's shadow on top of the Bootstrap card. |
-| `.card-header` | Header strip. Positioned relative, so `.card-tools` can float inside it. |
-| `.card-title` | Header text. Floats left at `1.1rem`; it is a style, not a heading — use whatever element the document outline calls for. |
-| `.card-tools` | Right-aligned toolbar inside the header. Absorbs the header's horizontal padding so buttons sit flush. |
-| `.btn-tool` | Muted, borderless icon button for use inside `.card-tools`. Add `.btn-tool-custom` to keep your own colours. |
-| `.card-body` | Content area. |
-| `.card-footer` | Footer strip. |
+| `.card`, `.card-header`, `.card-body`, `.card-footer` | Bootstrap's. The header is a row: the title at the start, the tools at the end. |
+| `.card-title` | The title. It is a style, so use the heading level the page's outline calls for. |
+| `.card-tools` | The toolbar at the end of the header. |
+| `.btn-tool` | A quiet icon button for the toolbar. Use it with `.btn-icon` and a size: `btn-icon btn-sm btn-tool`. |
 
-##### Colour variants
+## Colour
 
-Every entry in `$theme-colors` produces a `.card-*` class. The variant sets two custom properties — `--lte-card-variant-bg` and `--lte-card-variant-color` — which the header then consumes, so `.bg-primary` and `.text-bg-primary` colour a card the same way `.card-primary` does.
+A theme class on the card fills its header and footer. That is Bootstrap's behaviour. AdminLTE adds `.card-outline`, which draws the colour as a line along the top edge and nowhere else.
 
 ```html
-<div class="card card-primary">…</div>
-<div class="card card-success">…</div>
-<div class="card card-danger">…</div>
+<div class="card theme-primary">…</div>
+<div class="card card-subtle theme-primary">…</div>
+<div class="card card-outline theme-primary">…</div>
 ```
 
-Add `.card-outline` to move the colour to a 3px top border and leave the header plain:
+| Classes | Result |
+|---|---|
+| `card theme-primary` | Header and footer filled with the colour. |
+| `card card-subtle theme-primary` | Header and footer tinted. Bootstrap's. |
+| `card card-outline theme-primary` | A 3px line of the colour along the top. Without a theme class the line is the primary colour. |
+
+Because a theme class on a card fills its header, do not put one there to colour something inside the card. Put it on that thing.
+
+## Tools
+
+The toolbar's buttons are wired up by [Card Widget](../javascript/card-widget.html). Each holds the icons for both of its states; the stylesheet shows the right one.
 
 ```html
-<div class="card card-primary card-outline">…</div>
+<div class="card-tools">
+  <button type="button" class="btn-icon btn-sm btn-tool" data-lte-toggle="card-maximize" aria-label="Maximize card">
+    <i data-lte-icon="maximize" class="bi bi-arrows-angle-expand" aria-hidden="true"></i>
+    <i data-lte-icon="minimize" class="bi bi-arrows-angle-contract" aria-hidden="true"></i>
+  </button>
+  <button type="button" class="btn-icon btn-sm btn-tool" data-lte-toggle="card-collapse" aria-label="Collapse card">
+    <i data-lte-icon="collapse" class="bi bi-chevron-up" aria-hidden="true"></i>
+    <i data-lte-icon="expand" class="bi bi-chevron-down" aria-hidden="true"></i>
+  </button>
+  <button type="button" class="btn-icon btn-sm btn-tool" data-lte-toggle="card-remove" aria-label="Remove card">
+    <i class="bi bi-x-lg" aria-hidden="true"></i>
+  </button>
+</div>
 ```
 
-##### States
+Anything can go in `.card-tools`: a badge, a small button, a menu.
 
-These classes are the resting state that [CardWidget](../javascript/card-widget.html) toggles. Setting one in your markup is how you render a card that starts out collapsed.
+## States
 
-| Class | Description |
+| Class | Meaning |
 |---|---|
-| `.collapsed-card` | Hides the body and footer, and swaps the collapse icon for the expand icon. |
-| `.maximized-card` | Fixes the card to the viewport at full size. AdminLTE also sets it on `<html>` to lock page scrolling. |
-| `.was-collapsed` | Set by CardWidget on a card that was collapsed when it got maximised, so restoring returns it to collapsed. |
-| `.expanding-card` | Present for the duration of the expand animation. |
+| `.collapsed-card` | Only the header shows. Put it in the markup for a card that starts collapsed. |
+| `.maximized-card` | The card fills the window. It is also set on `<html>`, to stop the page behind from scrolling. |
+| `.was-collapsed` | Set on a card that was collapsed when it was maximized. Its body shows while it fills the window. |
+| `.collapsing-card`, `.expanding-card` | Present while the animation runs. |
 
-Icon visibility follows the state automatically: `[data-lte-icon="expand"]` is hidden unless the card is collapsed, and `[data-lte-icon="minimize"]` is hidden unless it is maximised. Ship both icons and let the CSS choose.
+## Layout helpers
 
-##### Cards with tabs
+| Class | Use |
+|---|---|
+| `.card-fill` | The card fills its grid column, so the cards in a row end level. Unlike `.h-100`, a collapsed card can still shrink. |
+| `.height-control` | With `.card`: the body is at most 300px tall and scrolls. |
 
-`.card-tabs` puts a `.nav-tabs` in the header and squares off the seam between the tabs and the body. With a colour class (`card-primary`) the header takes the colour and the inactive tabs use its text colour; add `card-outline` instead to keep the header plain and put the accent along the top of the card:
+## A table in a card
+
+A `.table` that is a direct child of the card, or of a `.table-responsive` in the card, runs edge to edge. Its first and last columns line up with the header's padding, and its column headings are set smaller and quieter.
 
 ```html
-<div class="card card-primary card-tabs">
-  <div class="card-header p-0 pt-1">
-    <ul class="nav nav-tabs" role="tablist">
-      <li class="nav-item" role="presentation">
-        <button class="nav-link active" id="tab-1-tab" data-bs-toggle="tab" data-bs-target="#tab-1" type="button" role="tab" aria-controls="tab-1" aria-selected="true">Tab 1</button>
-      </li>
-      <li class="nav-item" role="presentation">
-        <button class="nav-link" id="tab-2-tab" data-bs-toggle="tab" data-bs-target="#tab-2" type="button" role="tab" aria-controls="tab-2" aria-selected="false">Tab 2</button>
-      </li>
-    </ul>
+<div class="card">
+  <div class="card-header">
+    <h2 class="card-title">Latest orders</h2>
   </div>
-  <div class="card-body">
-    <div class="tab-content">
-      <div class="tab-pane fade show active" id="tab-1" role="tabpanel" aria-labelledby="tab-1-tab" tabindex="0">…</div>
-      <div class="tab-pane fade" id="tab-2" role="tabpanel" aria-labelledby="tab-2-tab" tabindex="0">…</div>
-    </div>
+  <div class="table-responsive">
+    <table class="table">…</table>
   </div>
 </div>
 ```
 
-Give each tab an `id` and `aria-controls`, and each pane `aria-labelledby`. Bootstrap sets `role`, `aria-selected` and `tabindex` when the page loads, but it never adds `aria-controls`, and it links a pane back to its tab only when the tab has an `id`.
+## Properties
 
-`.card-outline-tabs` keeps the header plain and moves the accent onto the active tab as a 3px top border, in the card's colour (`card card-success card-outline-tabs`). Without a colour class the accent is the primary colour.
+Set these on `.card`:
 
-##### Utilities
-
-| Class | Description |
-|---|---|
-| `.height-control` | Caps the body at `300px` and scrolls it. |
-| `.card .nav.flex-column` | A vertical nav inside a card gets dividers between items and none after the last. Used by the [user widgets](miscellaneous.html#social-and-post-widgets). |
-
-##### Sass variables
-
-| Variable | Default | Description |
+| Property | Default | Sets |
 |---|---|---|
-| `$lte-card-shadow` | two-layer shadow from `--bs-body-color-rgb` | The shadow applied to every `.card`. |
-| `$lte-card-title-font-size` | `1.1rem` | `.card-title` size. |
-| `$lte-card-title-font-weight` | `$font-weight-normal` | `.card-title` weight. |
+| `--lte-card-title-font-size` | `var(--bs-font-size-md)` | The title. |
+| `--lte-card-title-font-weight` | `var(--bs-font-weight-semibold)` | The title's weight. |
+| `--lte-card-accent-width` | `3px` | The line of `.card-outline`. |
+| `--lte-card-tool-color` | `var(--bs-fg-3)` | A tool button at rest. |
+| `--lte-card-tool-hover-color`, `--lte-card-tool-hover-bg` | `var(--bs-fg-body)`, `var(--bs-bg-2)` | A tool button under the pointer. |
 
-##### Notes
-
-- `.card-title` floats, so a `.card-header` containing only a title and tools has no height of its own — the clearfix mixin on the header restores it. Adding your own floated element to a header is safe for the same reason.
-- Nested cards are scoped correctly: the collapse and expand rules use `> .card-header` and `> .card-body`, so collapsing an outer card doesn't rewrite the icons of a card inside it.
-- For a card that toggles from a button elsewhere on the page, use CardWidget's [programmatic API](../javascript/card-widget.html#programmatic-api) rather than adding and removing the state classes by hand — it fires the matching events.
+AdminLTE also changes three of Bootstrap's card properties: the header's background is transparent, and its padding matches the body's so titles and content share an edge. The rest of the card (border, radius, spacing) is Bootstrap's `--bs-card-*` properties.

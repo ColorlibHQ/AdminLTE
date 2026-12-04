@@ -1,53 +1,55 @@
-The FullScreen plugin toggles the browser's native fullscreen mode.
-
-##### Usage
-
-This plugin is activated via data attributes.
-
-**Data API**
-
-Add `data-lte-toggle="fullscreen"` to a button element. Use `data-lte-icon="maximize"` and `data-lte-icon="minimize"` on child icon elements to toggle their visibility.
+Fullscreen puts the whole page in the browser's full-screen mode, and takes it out again.
 
 ```html
-<button type="button" class="btn" data-lte-toggle="fullscreen">
-  <i data-lte-icon="maximize" class="bi bi-arrows-fullscreen"></i>
-  <i data-lte-icon="minimize" class="bi bi-fullscreen-exit d-none"></i>
+<button type="button" class="nav-link" data-lte-toggle="fullscreen" aria-label="Toggle fullscreen">
+  <i data-lte-icon="maximize" class="bi bi-arrows-fullscreen" aria-hidden="true"></i>
+  <i data-lte-icon="minimize" class="bi bi-fullscreen-exit d-none" aria-hidden="true"></i>
 </button>
 ```
 
-##### Events
+- A click on `data-lte-toggle="fullscreen"` asks the browser for full screen, or leaves it.
+- The two icons are optional. The script shows the `maximize` icon while the page is windowed and the `minimize` icon while it is full screen, by switching `d-none` on them. Put `d-none` on the `minimize` icon in the markup so it starts hidden.
 
-| Event | Description |
-|-------|-------------|
-| `maximized.lte.fullscreen` | Fired when entering fullscreen mode. |
-| `minimized.lte.fullscreen` | Fired when exiting fullscreen mode. |
+## How it behaves
 
-##### Programmatic API
+- The plugin follows the browser, not the button. Leaving full screen with <kbd>Esc</kbd> updates the icons and fires the event like a click does.
+- It is the whole page that goes full screen, not one element.
+- Where full screen is not available, a click does nothing. That includes a page in an `<iframe>` without `allowfullscreen`. The browser can also turn a request down; the page then stays as it is.
+- Browsers only allow a page to enter full screen in answer to something the visitor did, such as a click or a key press.
+
+## Methods
+
+The instance belongs to the button.
 
 ```js
 import { FullScreen } from "admin-lte"
 
-const btn = document.querySelector('[data-lte-toggle="fullscreen"]')
-const fs = new FullScreen(btn)
+const button = document.querySelector('[data-lte-toggle="fullscreen"]')
 
-fs.toggleFullScreen()  // enter or exit based on current state
-fs.inFullScreen()      // request fullscreen
-fs.outFullscreen()     // exit fullscreen
+FullScreen.getOrCreateInstance(button).toggleFullScreen()
 ```
 
-###### Methods
+| Method | Effect |
+|---|---|
+| `toggleFullScreen()` | Enters full screen, or leaves it. Does nothing where full screen is not available. |
+| `inFullScreen()` | Enters full screen. |
+| `outFullscreen()` | Leaves full screen. |
 
-| Method | Returns | Description |
-|---|---|---|
-| `toggleFullScreen()` | `void` | Calls `inFullScreen()` if not in fullscreen, otherwise `outFullscreen()`. Checks `document.fullscreenEnabled` first. |
-| `inFullScreen()` | `void` | Calls `document.documentElement.requestFullscreen()`. The icon `.d-none` toggle and `maximized.lte.fullscreen` event are driven by the resulting `fullscreenchange` event, so a denied request leaves the UI untouched. |
-| `outFullscreen()` | `void` | Calls `document.exitFullscreen()`. The icon `.d-none` toggle and `minimized.lte.fullscreen` event are driven by the resulting `fullscreenchange` event. |
+The class is exported as `FullScreen`, with a capital S.
 
-The constructor takes no config — pass only the trigger element.
+## Events
 
-##### Notes
+Fired on every `data-lte-toggle="fullscreen"` button on the page, each time the page enters or leaves full screen. Neither can be cancelled.
 
-- Requires browser support for the [Fullscreen API](https://developer.mozilla.org/docs/Web/API/Fullscreen_API). Check `document.fullscreenEnabled` before invoking.
-- Icon state and events are synced from the native `fullscreenchange` event, so they stay correct when the user exits fullscreen with <kbd>ESC</kbd> or <kbd>F11</kbd>, and a request denied by the browser leaves the icons unchanged.
-- The maximize icon is hidden via the `d-none` Bootstrap utility class (not inline `display`) so it doesn't override the icon library's natural display value — this works correctly with FontAwesome, Lucide, Tabler Icons, etc.
-- Fullscreen on `document.documentElement` (i.e. `<html>`) means the entire page goes fullscreen. To fullscreen just a card, use the [CardWidget `maximize()` method](card-widget.html#programmatic-api) instead.
+| Event | When |
+|---|---|
+| `maximized.lte.fullscreen` | The page has entered full screen. |
+| `minimized.lte.fullscreen` | The page has left full screen. |
+
+```js
+document.addEventListener("maximized.lte.fullscreen", () => {
+  // the page is full screen
+})
+```
+
+A page with two buttons fires the event twice, once on each. A page with no button fires none; listen for the browser's own `fullscreenchange` event on `document` there.

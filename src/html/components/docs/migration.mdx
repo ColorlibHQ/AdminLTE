@@ -1,188 +1,351 @@
-AdminLTE 4 is a ground-up rewrite. It targets Bootstrap 5.3, drops jQuery, ships as TypeScript-authored vanilla JS, and reorganises the CSS class structure. If you're upgrading an AdminLTE 3 project, the changes below are the ones most likely to bite.
+AdminLTE 5 moves from Bootstrap 5 to Bootstrap 6. AdminLTE's own parts changed little: the shell has the same structure, the JavaScript has the same attributes, events and methods. Almost all of the work is Bootstrap's, and it is markup work: class names, a few components with new HTML, and scripts that are now modules.
 
-##### The high-level summary
+<div class="callout theme-warning">
 
-| | AdminLTE 3 | AdminLTE 4 |
+**Do not migrate a production app yet.** AdminLTE 5 is an alpha on `bootstrap@6.0.0-alpha.2`, and both can still rename things. AdminLTE 4 stays maintained for as long as Bootstrap 5 is. Use this page to see what an upgrade involves and to try it on a branch.
+
+</div>
+
+Bootstrap's own [migration guide](https://getbootstrap.com/docs/6.0/guides/migration/) is the full reference for its changes. This page covers what touches an AdminLTE page.
+
+## What changes
+
+| Area | AdminLTE 4 | AdminLTE 5 |
 |---|---|---|
-| CSS framework | Bootstrap 4.6 | **Bootstrap 5.3** |
-| JavaScript | jQuery + vanilla | **Vanilla TypeScript only** |
-| Dark mode | Manual `.dark-mode` class | **`data-bs-theme` attribute (Bootstrap-native)** |
-| RTL | Separate `rtl.css` build | **Generated automatically via rtlcss** |
-| Browser support | IE 11 forks available | Modern evergreen browsers only |
-| Build tooling | Gulp | **Rollup + Sass + PostCSS** |
-| Icon library | FontAwesome | **Bootstrap Icons** (Lucide / Tabler Icons documented as alternatives) |
-| Form widgets | ~25 jQuery plugins bundled in `plugins/` | **None bundled** — vanilla-JS equivalents [documented](#third-party-plugin-replacements) instead |
+| Bootstrap | 5.3 | 6.0.0-alpha.2, pinned exactly |
+| Install | `npm install admin-lte` | `npm install admin-lte@next` |
+| Scripts | Classic scripts; Popper and OverlayScrollbars as well | ES modules only; neither library is needed |
+| Stylesheets | `adminlte.css`, plus `adminlte.rtl.css` for right to left | One `adminlte.css` for both directions, and the opt-in `adminlte-extras.css` |
+| Colour | A class per component and colour: `card-primary`, `callout-info`, `text-bg-*` | One theme class on the element: `theme-primary` |
+| Responsive classes | Infix: `col-md-6`, `sidebar-expand-lg` | Prefix: `md:col-6`, `lg:sidebar-expand` |
+| Colour mode | Two sets of values, switched by `data-bs-theme` | One set of `light-dark()` values; `data-bs-theme` sets `color-scheme` |
+| Sass | `@import`, and `$lte-*` variables | `@use … with ()`, and token maps |
+| Browsers | Bootstrap 5's range | Chrome and Edge 138, Firefox 147, Safari 26 or later |
 
-If your project relies on jQuery or IE 11, stay on AdminLTE 3 — those constraints are not reversible in v4.
+## 1. Stylesheets and scripts
 
-##### Class renames
+```html
+<!-- AdminLTE 4 -->
+<link rel="stylesheet" href="…/overlayscrollbars.min.css" />
+<link rel="stylesheet" href="…/adminlte.min.css" />
 
-The most common find-and-replace work:
-
-| AdminLTE 3 | AdminLTE 4 |
-|---|---|
-| `.wrapper` | `.app-wrapper` |
-| `.main-header` | `.app-header` |
-| `.main-sidebar` | `.app-sidebar` |
-| `.content-wrapper` | `.app-main` |
-| `.main-footer` | `.app-footer` |
-| `.content-header` | `.app-content-header` |
-| `.content` | `.app-content` |
-| `.brand-link` (inside `.main-sidebar`) | `.sidebar-brand > .brand-link` |
-| `data-widget="pushmenu"` | `data-lte-toggle="sidebar"` |
-| `data-widget="treeview"` | `data-lte-toggle="treeview"` (on the parent menu) |
-| `data-widget="card-widget"` | `data-lte-toggle="card-collapse"`, `card-remove`, `card-maximize` |
-| `data-widget="fullscreen"` | `data-lte-toggle="fullscreen"` |
-| `data-widget="control-sidebar"` | (removed — Bootstrap offcanvas replaces this) |
-| `data-widget="navbar-search"` | (removed — use a normal search form with the `.navbar-search` class; see [Main Header](components/main-header.html)) |
-| `data-widget="sidebar-search"` | `data-lte-toggle="sidebar-search"` (on an input; see [SidebarSearch](javascript/sidebar-search.html)) |
-| `.dark-mode` (on `<body>`) | `data-bs-theme="dark"` (on any element) |
-
-##### Bootstrap 4 → 5 utility renames
-
-These come from Bootstrap itself, not AdminLTE, but they affect every page:
-
-| Bootstrap 4 | Bootstrap 5 |
-|---|---|
-| `data-toggle` | `data-bs-toggle` |
-| `data-target` | `data-bs-target` |
-| `data-dismiss` | `data-bs-dismiss` |
-| `data-parent` | `data-bs-parent` |
-| `data-spy` | `data-bs-spy` |
-| `data-ride` | `data-bs-ride` |
-| `.ml-*`, `.mr-*` | `.ms-*`, `.me-*` |
-| `.pl-*`, `.pr-*` | `.ps-*`, `.pe-*` |
-| `.float-left`, `.float-right` | `.float-start`, `.float-end` |
-| `.text-left`, `.text-right` | `.text-start`, `.text-end` |
-| `.border-left`, `.border-right` | `.border-start`, `.border-end` |
-| `.rounded-left`, `.rounded-right` | `.rounded-start`, `.rounded-end` |
-| `.font-weight-*` | `.fw-*` |
-| `.font-italic` | `.fst-italic` |
-| `.text-monospace` | `.font-monospace` |
-
-A regex find-replace handles most of this in a few minutes. The migration tool [`bootstrap-5-migration`](https://github.com/dbtek/bootstrap-5-migration) automates the bulk.
-
-##### jQuery removal
-
-If your app code calls AdminLTE 3 plugins via jQuery (`$('.sidebar').PushMenu()`, etc.), those calls no longer work. Replacements:
-
-```js
-// AdminLTE 3
-$('.sidebar-toggle').on('click', function () {
-  $('body').toggleClass('sidebar-collapse')
-})
+<script src="…/popper.min.js"></script>
+<script src="…/bootstrap.min.js"></script>
+<script src="…/overlayscrollbars.browser.es6.min.js"></script>
+<script src="…/adminlte.min.js"></script>
 ```
 
-```js
-// AdminLTE 4 — the data-API does this for you
-// <a href="#" data-lte-toggle="sidebar">...</a>
+```html
+<!-- AdminLTE 5 -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/admin-lte@5.0.0-alpha.1/dist/css/adminlte.min.css" />
+
+<script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"></script>
+<script type="module" src="https://cdn.jsdelivr.net/npm/admin-lte@5.0.0-alpha.1/dist/js/adminlte.min.js"></script>
 ```
 
-If you need programmatic control, import the plugin class directly:
+- Both scripts need `type="module"`. Neither creates a global, so inline code that used `bootstrap.Modal` or the `adminlte` global has to `import` what it needs instead.
+- Bootstrap's bundle includes Floating UI, which replaces Popper. Remove the Popper tag.
+- The sidebar scrolls natively. Remove OverlayScrollbars and the script that started it.
+- Remove `adminlte.rtl.css`. A right-to-left page loads the same stylesheet and sets `dir="rtl"`; see [RTL Support](rtl.html).
+- If a page uses Bootstrap's carousel, stepper, date picker, one-time-code input or password strength meter, add `adminlte-extras.css` after `adminlte.css`.
 
-```js
-import { PushMenu } from "admin-lte"
+## 2. The shell
 
-new PushMenu(document.querySelector(".sidebar-toggle")).toggle()
-```
+The structure is the same: `.app-wrapper` holding `.app-header`, `.app-sidebar`, `.app-main` and `.app-footer`. The utility classes that coloured it are gone, because each part now has its own surface.
 
-All eight JS plugins (`Layout`, `CardWidget`, `Treeview`, `DirectChat`, `FullScreen`, `PushMenu`, `ColorMode`, `SidebarSearch`), plus `initAccessibility`, are exported from `admin-lte`.
-
-##### Third-party plugin replacements
-
-AdminLTE 3 bundled a `plugins/` folder full of jQuery widgets. AdminLTE 4 ships none of them — it stays framework-only and documents best-in-class vanilla-JS equivalents instead. Every replacement below is MIT-licensed, actively maintained, and needs no jQuery:
-
-| AdminLTE 3 plugin (jQuery) | AdminLTE 4 replacement | Notes |
+| Where | AdminLTE 4 | AdminLTE 5 |
 |---|---|---|
-| [Select2](https://select2.org/) | **[Tom Select](https://tom-select.js.org/)** | Search, multi-select, tagging, remote data, virtual scrolling. See the [API mapping](../forms/advanced.html#select2) and the [Select2 compatibility theme](integrations.html#coming-from-select2) if you must keep Select2. |
-| [Bootstrap4 Duallistbox](https://www.virtuosoft.eu/code/bootstrap-duallistbox/) | **[Tom Select](https://tom-select.js.org/)** | A `multiple` Tom Select covers the same job with less UI. |
-| [DataTables](https://datatables.net/) | **[Tabulator](https://tabulator.info/)** | Sorting, filtering, pagination, inline edit, export. Used in `tables/data.html`. |
-| [bootstrap-datepicker](https://github.com/uxsolutions/bootstrap-datepicker) | **[Flatpickr](https://flatpickr.js.org/)** | One library replaces all four v3 date/time plugins. |
-| [daterangepicker](https://www.daterangepicker.com/) | **[Flatpickr](https://flatpickr.js.org/)** (`mode: "range"`) | |
-| [Bootstrap Timepicker](https://github.com/jdewit/bootstrap-timepicker) | **[Flatpickr](https://flatpickr.js.org/)** (`noCalendar: true`) | |
-| [tempusdominus](https://getdatepicker.com/) | **[Flatpickr](https://flatpickr.js.org/)** | |
-| [Summernote](https://summernote.org/) | **[Quill](https://quilljs.com/)** | Snow + bubble themes demoed in `forms/editors.html`. |
-| [bootstrap4-wysihtml5](https://github.com/bootstrap-wysiwyg/bootstrap3-wysihtml5-bower) | **[Quill](https://quilljs.com/)** | |
-| [SimpleMDE](https://simplemde.com/) | **[EasyMDE](https://github.com/Ionaru/easy-markdown-editor)** | EasyMDE *is* the maintained SimpleMDE fork — same API. |
-| [bootstrap-slider](https://github.com/seiyria/bootstrap-slider) | **[noUiSlider](https://refreshless.com/nouislider/)** | |
-| [iCheck / icheck-bootstrap](https://github.com/bantikyan/icheck-bootstrap) | **Native `.form-check`** | Bootstrap 5.3's own checkboxes and switches need no plugin. |
-| [bootstrap-colorpicker](https://itsjavi.com/bootstrap-colorpicker/) | **[Pickr](https://github.com/Simonwep/pickr)** | Or the native `<input type="color" class="form-control form-control-color">`. |
-| [jQuery InputMask](https://github.com/RobinHerbots/Inputmask) | **[IMask](https://imask.js.org/)** | |
-| [jQuery Knob](https://github.com/aterrien/jQuery-Knob) | **[Chart.js 4](https://www.chartjs.org/)** doughnut | A doughnut with `circumference`/`cutout` and a centre label — see the radial bar on `charts/chartjs.html`. |
-| [jQuery Mapael](https://www.vincentbroute.fr/mapael/) | **[jsVectorMap](https://github.com/themustafaomar/jsvectormap)** | |
-| [jQuery UI sortable](https://jqueryui.com/sortable/) | **[SortableJS](https://sortablejs.github.io/Sortable/)** | Powers the kanban demo. |
-| [fullCalendar](https://fullcalendar.io/) (jQuery build) | **[FullCalendar 7](https://fullcalendar.io/)** | Same project — v5+ dropped jQuery. Used in `pages/calendar.html`. |
-| [Chart.js 2](https://www.chartjs.org/) | **[Chart.js 4](https://www.chartjs.org/)** | Chart.js was never jQuery-based; just a major bump. Used in the dashboards and `charts/chartjs.html`. |
-| [dropzone](https://www.dropzone.dev/) | **[Dropzone 6](https://www.dropzone.dev/)** or **[FilePond](https://pqina.nl/filepond/)** | v6 is a plain-JS rewrite. |
-| [Ekko Lightbox](https://github.com/ashleydw/lightbox) | **[GLightbox](https://biati-digital.github.io/glightbox/)** | |
-| [jQuery Overlay Scrollbars](https://kingsora.github.io/OverlayScrollbars/) | **Native `scrollbar-*` CSS** | AdminLTE 4 styles the sidebar scrollbar in CSS. |
-| [toastr](https://github.com/CodeSeven/toastr) / [SweetAlert2](https://sweetalert2.github.io/) | **Bootstrap [toasts](https://getbootstrap.com/docs/5.3/components/toasts/)** / **[SweetAlert2](https://sweetalert2.github.io/)** | SweetAlert2 has been jQuery-free since v7. |
-| [jsGrid](https://js-grid.com/) | **[Tabulator](https://tabulator.info/)** | |
+| `<body>` | `layout-fixed sidebar-expand-lg bg-body-tertiary` | `layout-fixed lg:sidebar-expand` |
+| Header | `app-header navbar navbar-expand bg-body` | `app-header navbar navbar-expand` |
+| Header lists | `navbar-nav` | `nav navbar-nav` |
+| Sidebar | `app-sidebar bg-body-secondary shadow` with `data-bs-theme="dark"` | `app-sidebar` |
+| Page title | `<h3 class="mb-0">` | `<h1 class="app-content-title">` |
 
-Install snippets and wiring code for each replacement live on the [Recommended Integrations](integrations.html) page.
+- `sidebar-expand-lg` still works, so this rename can wait. `lg` is now 1024px (it was 992px), and `xxl` is now `2xl`.
+- The sidebar follows the page's colour mode. For the dark sidebar AdminLTE 4 had by default, keep `data-bs-theme="dark"` on the `<aside>`.
+- `layout-fixed`, `fixed-header`, `fixed-footer`, `sidebar-mini`, `sidebar-collapse`, `sidebar-without-hover` and `compact-mode` are unchanged.
+- Header menus are Bootstrap menus now. Their markup changed; see step 4 and [Main Header](components/main-header.html).
 
-##### Dark mode
+## 3. Colour: theme classes
 
-AdminLTE 3 used a `.dark-mode` class toggled on the `<body>`. AdminLTE 4 uses Bootstrap 5.3's native `data-bs-theme="dark"` attribute, which can be applied at any level — `<html>`, `<body>`, or a single component.
+Bootstrap 6 has no `btn-primary`, `alert-danger` or `text-bg-success`. A component is coloured by adding a theme class to it: `theme-primary`, `theme-secondary`, `theme-success`, `theme-danger`, `theme-warning`, `theme-info`, `theme-accent` or `theme-inverse`. AdminLTE's components follow the same rule, and their per-colour classes are gone.
+
+| Component | AdminLTE 4 | AdminLTE 5 |
+|---|---|---|
+| Card with a filled header | `card card-primary` | `card theme-primary` |
+| Card with an accent line | `card card-primary card-outline` | `card card-outline theme-primary` |
+| Card tool button | `btn btn-tool` | `btn-icon btn-sm btn-tool` |
+| Small box | `small-box text-bg-primary` | `small-box theme-primary`, or `small-box small-box-solid theme-primary` for the filled tile |
+| Info box | `text-bg-info` on `.info-box-icon` | `info-box theme-info` on the box; add `info-box-solid` to fill it |
+| Callout | `callout callout-info` | `callout theme-info` |
+| Ribbon | `ribbon text-bg-primary` | `ribbon theme-primary` |
+| Timeline marker | `timeline-icon bi bi-envelope text-bg-primary` on one `<i>` | `<span class="timeline-icon theme-primary">` around the icon |
+| Direct chat | `direct-chat direct-chat-primary` | `direct-chat`; a theme class on `.direct-chat-messages` changes the bubbles |
+| Profile banner | `widget-user-header text-bg-primary` | `widget-user-header theme-primary` |
+| Toast | `toast toast-success` | `toast theme-success` |
+| Badge | `badge text-bg-danger` | `badge theme-danger` |
+
+The theme class goes on the element that shows the colour. On a wrapper it does nothing for most components, and on a card it fills the header, which is rarely what a wrapper was for.
+
+A small box changed more than its colour. The default is now a quiet card with a tinted icon; the filled tile is opt-in:
 
 ```html
-<!-- AdminLTE 3 -->
-<body class="dark-mode">
-
 <!-- AdminLTE 4 -->
-<html data-bs-theme="dark">
+<div class="small-box text-bg-primary">
+  <div class="inner">
+    <h3>150</h3>
+    <p>New orders</p>
+  </div>
+  <svg class="small-box-icon" aria-hidden="true">…</svg>
+  <a href="#" class="small-box-footer link-light">More info</a>
+</div>
 ```
-
-The included [Color Mode](color-mode.html) widget reads/writes this attribute and persists the user's choice in `localStorage`. See the [Color Mode](color-mode.html) docs page for the toggle implementation.
-
-##### Extra colours moved to an opt-in stylesheet
-
-AdminLTE 3 shipped a lot of one-off colour classes (`.bg-navy`, `.bg-purple`, `.bg-fuchsia`, `.bg-gradient-*`, the sidebar/navbar skins) inside its main CSS. In v4 the core stylesheet only knows Bootstrap's theme colours; the extended palette is a separate, opt-in file, `dist/css/adminlte-colors.css`, with a redesigned set of fourteen colours (every one takes white text at ≥ 4.5:1) and the same class families for each — `.bg-*`, `.text-bg-*`, `.bg-gradient-*`, `.card-*`, `.callout-*`, ….
 
 ```html
-<!-- AdminLTE 3 -->
-<div class="card bg-navy">…</div>
-<aside class="main-sidebar sidebar-dark-primary">…</aside>
-
-<!-- AdminLTE 4 — load css/adminlte-colors.css after adminlte.css -->
-<div class="card text-bg-navy">…</div>
-<aside class="app-sidebar text-bg-navy shadow" data-bs-theme="dark">…</aside>
+<!-- AdminLTE 5 -->
+<div class="small-box small-box-solid theme-primary">
+  <div class="inner">
+    <p class="small-box-label">New orders</p>
+    <div class="small-box-value">150</div>
+  </div>
+  <span class="small-box-icon" aria-hidden="true"><i class="bi bi-bag"></i></span>
+  <a href="#" class="small-box-footer">More info</a>
+</div>
 ```
 
-`lightblue` became `sky` and `maroon` became `pink`; `$lte-palette-aliases` restores the old names if your markup depends on them. Everything else — the palette, skins, adding your brand colours — is on the [Colors](colors.html) page. For retheming Bootstrap's own colours, override `--bs-primary` etc. on `:root`; see [Customization](customization.html).
+The old `<h3>` and `<p>` inside `.inner` still work.
 
-##### Icons
+## 4. Bootstrap 6 markup
 
-AdminLTE 3 demos used FontAwesome 6 free. AdminLTE 4 standardises on [Bootstrap Icons](https://icons.getbootstrap.com/) — they're SVG, lighter, MIT-licensed, and ship with Bootstrap's ecosystem.
+These are the Bootstrap changes that appear on nearly every dashboard page.
+
+| Bootstrap 5 | Bootstrap 6 |
+|---|---|
+| `col-md-6`, `d-none d-lg-block`, `g-md-3` | `md:col-6`, `d-none lg:d-block`, `md:g-3` |
+| `btn btn-primary` | `btn-solid theme-primary` |
+| `btn btn-outline-secondary btn-sm` | `btn-outline theme-secondary btn-sm` |
+| `alert alert-warning` | `alert theme-warning` |
+| `text-primary`, `text-danger` | `fg-primary`, `fg-danger` |
+| `text-muted`, `text-secondary` | `fg-secondary`, or one of the neutral steps `fg-1` to `fg-4` |
+| `text-bg-primary` on a plain element | `bg-primary fg-contrast-primary` |
+| `bg-body-secondary`, `bg-body-tertiary` | The neutral surfaces `bg-1` to `bg-4` |
+| `fs-1` … `fs-6` | `fs-4xl`, `fs-3xl`, `fs-2xl`, `fs-xl`, `fs-lg`, `fs-md` |
+| `form-select` | `form-control` on the `<select>` |
+| `dropdown-menu`, `dropdown-item`, `data-bs-toggle="dropdown"` | `menu`, `menu-item`, `data-bs-toggle="menu"` |
+| `modal`, `data-bs-toggle="modal"` | `dialog`, `data-bs-toggle="dialog"` |
+| `offcanvas`, `data-bs-toggle="offcanvas"` | `drawer`, `data-bs-toggle="drawer"` |
+
+The `.btn` base class is no longer needed beside a variant: `btn-solid`, `btn-outline`, `btn-subtle`, `btn-text`, `btn-link` and `btn-icon` each carry the base styles themselves. `.btn` alone is still there, for a button without a variant.
+
+### Spacing
+
+The spacing scale has more, smaller steps, so the same number is a smaller space:
+
+| Bootstrap 5 | Size | Bootstrap 6 |
+|---|---|---|
+| `p-2` | 0.5rem | `p-3` |
+| `p-3` | 1rem | `p-5` |
+| `p-4` | 1.5rem | `p-7` |
+| `p-5` | 3rem | `p-12` |
+
+The same applies to margins and to gutters (`g-3` becomes `g-5`).
+
+### Menus
+
+A dropdown is now a menu. The `.dropdown` wrapper and `.dropdown-toggle` are gone, the list is a plain `<div>`, and the toggle and the menu are siblings:
 
 ```html
-<!-- AdminLTE 3 -->
-<i class="fas fa-home"></i>
-
-<!-- AdminLTE 4 -->
-<i class="bi bi-house"></i>
+<!-- Bootstrap 5 -->
+<li class="nav-item dropdown">
+  <a class="nav-link" data-bs-toggle="dropdown" href="#">Account</a>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><a class="dropdown-item" href="#">Profile</a></li>
+    <li><hr class="dropdown-divider" /></li>
+    <li><a class="dropdown-item" href="#">Sign out</a></li>
+  </ul>
+</li>
 ```
 
-If you'd rather stick with FontAwesome (or use Lucide, Tabler Icons, Material Symbols, etc.), nothing in AdminLTE 4 forces Bootstrap Icons — load whichever icon font you prefer and replace the `<i>` classes. See [Recommended Integrations](integrations.html#icon-libraries) for the comparison table.
+```html
+<!-- Bootstrap 6 -->
+<li class="nav-item">
+  <button type="button" class="nav-link" data-bs-toggle="menu" data-bs-placement="bottom-end" aria-expanded="false">
+    Account
+  </button>
+  <div class="menu">
+    <a class="menu-item" href="#">Profile</a>
+    <hr class="menu-divider" />
+    <a class="menu-item" href="#">Sign out</a>
+  </div>
+</li>
+```
 
-##### Pages we haven't ported yet
+### Forms
 
-The v3 demo includes pages that haven't all been recreated for v4. The v4 release notes cover the current page catalog. If you depend on a specific v3 page that hasn't been ported, please [open an issue](https://github.com/ColorlibHQ/AdminLTE/issues) — community contributions for missing pages are very welcome.
+A checkbox or radio takes its class directly, inside a `.form-field` that lays out the control and its label. A switch keeps a wrapper.
 
-##### Suggested migration order
+```html
+<!-- Bootstrap 5 -->
+<div class="form-check">
+  <input class="form-check-input" type="checkbox" id="remember" />
+  <label class="form-check-label" for="remember">Remember me</label>
+</div>
+```
 
-For an existing AdminLTE 3 project:
+```html
+<!-- Bootstrap 6 -->
+<div class="form-field">
+  <input type="checkbox" id="remember" class="check" />
+  <label for="remember">Remember me</label>
+</div>
 
-1. **Branch first.** This is not a small change — keep `master` on v3 until v4 is stable.
-2. **Update CSS class names** with a find-replace pass using the table above. Most layouts compile but look broken until step 3.
-3. **Update `data-toggle` → `data-bs-toggle`** etc. across all your templates.
-4. **Replace `.dark-mode` toggle code** with `data-bs-theme` attribute writes.
-5. **Audit jQuery calls.** Either remove them (use the data API) or import plugin classes directly.
-6. **Swap the third-party plugins** using the [replacement table](#third-party-plugin-replacements) above. Do this one widget at a time — it's the longest step, and each swap is independently testable.
-7. **Test responsive breakpoints** — Bootstrap 5 added `xxl`. If you use breakpoint-specific utilities, double-check the new scale.
-8. **Re-test print views** — as in v3, printing leaves out the header, sidebar and footer and gives the content the full sheet; `data-lte-print="plain"` drops the printed link targets and button outlines for pages that print as documents, and `data-lte-print="app"` prints the whole layout instead. If you had custom print CSS, verify it still works.
+<div class="form-field">
+  <div class="switch">
+    <input type="checkbox" id="alerts" role="switch" switch />
+  </div>
+  <label for="alerts">Email alerts</label>
+</div>
+```
 
-##### Help and discussion
+In a floating label the `<label>` now comes before the input.
 
-- Migration questions: [GitHub Discussions](https://github.com/ColorlibHQ/AdminLTE/discussions)
-- Found something we missed? [Open an issue](https://github.com/ColorlibHQ/AdminLTE/issues) tagged `migration`.
+### Dialogs and accordions
+
+Both use native elements. A modal is one `<dialog>`, without the `.modal-dialog` and `.modal-content` wrappers:
+
+```html
+<button type="button" class="btn-solid theme-primary" data-bs-toggle="dialog" data-bs-target="#confirm">Delete</button>
+
+<dialog class="dialog" id="confirm">
+  <div class="dialog-header">
+    <h2 class="dialog-title">Delete this order?</h2>
+    <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
+  </div>
+  <div class="dialog-body">This cannot be undone.</div>
+  <div class="dialog-footer">
+    <button type="button" class="btn-outline theme-secondary" data-bs-dismiss="dialog">Cancel</button>
+    <button type="button" class="btn-solid theme-danger">Delete</button>
+  </div>
+</dialog>
+```
+
+An accordion item is a `<details>` element, and items that share a `name` close each other:
+
+```html
+<div class="accordion">
+  <details class="accordion-item" name="faq" open>
+    <summary class="accordion-header">
+      How do I reset my password?
+      <svg class="accordion-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m2 5 6 6 6-6" /></svg>
+    </summary>
+    <div class="accordion-body">Use the link on the sign-in page.</div>
+  </details>
+</div>
+```
+
+An off-canvas panel is a `<dialog class="drawer">` in the same way.
+
+### Breadcrumbs
+
+Links take `.breadcrumb-link`, and the separators are elements of their own:
+
+```html
+<ol class="breadcrumb">
+  <li class="breadcrumb-item"><a class="breadcrumb-link" href="#">Home</a></li>
+  <li class="breadcrumb-divider"></li>
+  <li class="breadcrumb-item" aria-current="page"><a class="breadcrumb-link active" href="#">Orders</a></li>
+</ol>
+```
+
+### Utilities are no longer `!important`
+
+Bootstrap 6 puts its CSS in cascade layers, and utilities are the last layer. They still beat every component, but they no longer beat everything: a rule in your own stylesheet, outside any layer, now wins over a utility class. See [Customization](customization.html#cascade-layers).
+
+## 5. JavaScript
+
+The plugins kept their names, their `data-lte-*` attributes, their events and their methods. What changed is how the file is loaded.
+
+| Use | AdminLTE 4 | AdminLTE 5 |
+|---|---|---|
+| Files | `adminlte.js` (classic script) and `adminlte.esm.js` | `adminlte.js`, an ES module |
+| From a page | `<script src>`, then the `adminlte` global | `<script type="module">`, then `import` |
+| From a bundler | `import { PushMenu } from "admin-lte"` | The same |
+
+```html
+<script type="module">
+  import { PushMenu } from "https://cdn.jsdelivr.net/npm/admin-lte@5.0.0-alpha.1/dist/js/adminlte.min.js"
+
+  PushMenu.getOrCreateInstance(document.querySelector(".app-sidebar")).collapse()
+</script>
+```
+
+Two details changed with Bootstrap:
+
+- The accessibility module manages focus for Bootstrap's menus (`data-bs-toggle="menu"`), where it used to look for dropdowns.
+- A colour mode switcher built from menu items is marked with `.selected` on the current choice. Other toggles still get `.active`. See [Color Mode](color-mode.html).
+
+The stored preferences keep their keys (`lte-theme` and `lte.sidebar.state`), so a visitor's colour mode and sidebar state carry over.
+
+## 6. Sass
+
+Bootstrap 6 is written for Sass modules, and so is AdminLTE 5. `@import` no longer works, and most `$lte-*` variables became custom properties, set through a map for each part.
+
+```scss
+// AdminLTE 4
+$lte-sidebar-width: 280px;
+@import "admin-lte/src/scss/adminlte";
+```
+
+```scss
+// AdminLTE 5
+@use "admin-lte/src/scss/adminlte" with (
+  $lte-root-tokens: (
+    --lte-sidebar-width: 17.5rem,
+  )
+);
+```
+
+| AdminLTE 4 variable | AdminLTE 5 token | Map |
+|---|---|---|
+| `$lte-sidebar-width` | `--lte-sidebar-width` | `$lte-root-tokens` |
+| `$lte-app-header-height` | `--lte-header-height` | `$lte-root-tokens` |
+| `$lte-content-padding-x` | `--lte-content-padding-x` | `$lte-root-tokens` |
+| `$lte-transition-speed`, `$lte-transition-fn` | `--lte-transition-duration`, `--lte-transition-timing` | `$lte-root-tokens` |
+| `$lte-sidebar-padding-x`, `$lte-sidebar-padding-y` | `--lte-sidebar-padding-x`, `--lte-sidebar-padding-y` | `$lte-sidebar-tokens` |
+| `$lte-sidebar-color`, `$lte-sidebar-hover-bg` | `--lte-sidebar-link-color`, `--lte-sidebar-link-hover-bg` | `$lte-sidebar-tokens` |
+| `$lte-sidebar-menu-active-bg`, `$lte-sidebar-menu-active-color` | `--lte-sidebar-link-active-bg`, `--lte-sidebar-link-active-color` | `$lte-sidebar-tokens` |
+| `$lte-search-field-width` | `--lte-search-width` | `$lte-search-tokens` |
+| `$lte-sidebar-breakpoint` | None. The breakpoint is the class on `<body>`: `lg:sidebar-expand`. | |
+
+Because they are custom properties, most of them no longer need a Sass build at all: set them in a stylesheet. [Customization](customization.html) has the full list and the rules for overriding.
+
+## Not in the alpha
+
+These parts of AdminLTE 4 have no equivalent in 5.0.0-alpha.1. Some will return in a later alpha; some were replaced by Bootstrap 6.
+
+| AdminLTE 4 | In AdminLTE 5 |
+|---|---|
+| `adminlte-colors.css`, `adminlte-colors-v3.css` and `data-lte-primary` | Not ported yet. Bootstrap 6 ships full colour ramps and an `accent` theme in the main stylesheet. |
+| `adminlte-select2.css` | Not ported yet. |
+| `adminlte.rtl.css` and the other `.rtl.css` files | Gone. One stylesheet serves both directions. |
+| `adminlte.esm.js`, and the classic-script build | Gone. `adminlte.js` is the ES module. |
+| `toast-{color}` | Use `toast theme-{color}`. |
+| `callout-{color}`, `card-{color}`, `direct-chat-{color}` | Use a theme class. |
+| `dropdown-menu-lg`, `dropdown-menu-xl` | `menu-lg`, `menu-xl` |
+| `dropdown-hover`, `dropdown-submenu`, `user-menu` | Gone. The account menu is built from `.menu-profile` and menu items. |
+| `nav-indent`, `nav-compact` on the sidebar menu | Gone. Nested levels are always indented; for a tighter menu use `compact-mode`. |
+| `btn-tool-custom`, `info-box-more`, `.progress.vertical` | Gone. |
+| Bootstrap's print utilities (`d-print-none`) | Bootstrap 6.0.0-alpha.2 does not generate their replacements. Use an `@media print` rule. |
+| Demo and documentation pages | 35 pages are not converted yet: 28 demo pages, among them the mailbox, the calendar, the charts, the data tables, the form wizard and the extra dashboards, and 7 documentation pages. |
+
+## A working order
+
+1. Create a branch and install `admin-lte@next` with `bootstrap@6.0.0-alpha.2`.
+2. Change the stylesheets and scripts (step 1). The page will load, unstyled in places.
+3. Fix the shell: body classes, header, sidebar (step 2). Compare with the [starter page](../starter.html).
+4. Search the templates for `btn btn-`, `text-bg-`, `dropdown`, `modal`, `form-check`, `form-select` and the responsive infixes (`-sm-`, `-md-`, `-lg-`, `-xl-`, `-xxl-`), and convert them (steps 3 and 4).
+5. Check the spacing utilities. This is the change that is easiest to miss, because the old classes still exist and only look tighter.
+6. Port the Sass overrides, if there are any (step 6).
+7. Test in both colour modes and, if you support it, right to left.
+
+Questions and reports are welcome in the [GitHub discussions](https://github.com/ColorlibHQ/AdminLTE/discussions).

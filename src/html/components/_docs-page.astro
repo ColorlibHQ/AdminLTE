@@ -1,0 +1,89 @@
+---
+// A documentation page: the app shell from _page.astro, and the content in
+// one card set with Bootstrap 6's `.prose`.
+//
+//   <DocsPage title="Layout">
+//     <Content />
+//   </DocsPage>
+//
+// `crumbs` lists the breadcrumb's parents; pages in a subfolder pass
+// ["Docs", "Components"] or ["Docs", "JavaScript"].
+import Page from "./_page.astro"
+
+interface Props {
+  title: string
+  crumbs?: string[]
+}
+
+const { title, crumbs = ["Docs"] } = Astro.props
+---
+
+<Page title={title} crumbs={crumbs}>
+  <div class="card">
+    <div class="card-body prose lte-docs">
+      <slot />
+    </div>
+  </div>
+</Page>
+
+<style is:global>
+  /* Documentation pages only. `.prose` sets the rhythm; this adds a reading
+     measure, headings sized for a page that already has a title, and frames
+     for code and tables. Bootstrap's tokens carry their built `--bs-` prefix
+     here: this block is not run through the PostCSS step that adds it. */
+  .lte-docs {
+    max-width: none;
+    padding: var(--bs-spacer-7);
+    margin-inline: 0;
+  }
+
+  /* Text keeps to a readable measure. Code and tables use the card's width. */
+  .lte-docs > :where(p, ul, ol, dl, h2, h3, h4, blockquote, .callout) {
+    max-width: 48rem;
+  }
+
+  /* Un-layered rules beat every layered one, so headings that carry a class
+     of their own (a callout title, say) are left to that class. */
+  .lte-docs :where(h2, h3, h4):not([class]) {
+    font-weight: var(--bs-font-weight-semibold);
+    letter-spacing: -.01em;
+  }
+
+  .lte-docs :where(h2):not([class]) {
+    font-size: 1.25rem;
+  }
+
+  .lte-docs :where(h3):not([class]) {
+    font-size: 1.0625rem;
+  }
+
+  .lte-docs :where(h4):not([class]) {
+    font-size: var(--bs-font-size-md);
+  }
+
+  .lte-docs :where(:not(pre) > code) {
+    padding: .125em .375em;
+    color: var(--bs-fg-body);
+    background-color: var(--bs-bg-2);
+    border-radius: var(--bs-radius-3);
+  }
+
+  /* Shiki colours the block itself; it is dark in both colour modes. */
+  .lte-docs :where(pre) {
+    padding: var(--bs-spacer-5);
+    font-size: var(--bs-font-size-sm);
+    line-height: 1.6;
+    border: var(--bs-border-width) solid var(--bs-border-color);
+    border-radius: var(--bs-radius-5);
+  }
+
+  .lte-docs :where(table) {
+    font-size: var(--bs-font-size-sm);
+  }
+
+  .lte-docs :where(th) {
+    font-weight: var(--bs-font-weight-semibold);
+    white-space: nowrap;
+    background-color: var(--bs-bg-1);
+  }
+</style>

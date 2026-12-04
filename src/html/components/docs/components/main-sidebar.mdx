@@ -1,173 +1,185 @@
-The sidebar used in this page to the left provides an example of what your sidebar would look like. Construction of a sidebar:
+The sidebar is the navigation column: a brand, an optional filter field, a menu that scrolls, and an optional footer. On a wide screen it is part of the page; below the breakpoint chosen on `<body>` it opens over the page.
 
 ```html
-<!--begin::Sidebar-->
-<aside class="app-sidebar bg-body-secondary shadow" data-bs-theme="dark">
-  <!--begin::Sidebar Brand-->
+<aside class="app-sidebar">
   <div class="sidebar-brand">
-    <!--begin::Brand Link-->
-    <a href="./index.html" class="brand-link">
-      <!--begin::Brand Image-->
-      <img
-        src="./assets/img/AdminLTELogo.png"
-        alt="AdminLTE Logo"
-        class="brand-image opacity-75 shadow"
-      />
-      <!--end::Brand Image-->
-      <!--begin::Brand Text-->
-      <span class="brand-text fw-light">AdminLTE 4</span>
-      <!--end::Brand Text-->
+    <a href="/" class="brand-link">
+      <img src="logo.png" alt="" class="brand-image" />
+      <span class="brand-text">AdminLTE 5</span>
     </a>
-    <!--end::Brand Link-->
   </div>
-  <!--end::Sidebar Brand-->
-  <!--begin::Sidebar Wrapper-->
+
   <div class="sidebar-wrapper">
-    <nav class="mt-2" aria-label="Main navigation">
-      <!--begin::Sidebar Menu-->
-      <ul
-        class="nav sidebar-menu flex-column"
-        data-lte-toggle="treeview"
-        data-accordion="false"
-      >
-        <li class="nav-header">Nav Header</li>
+    <nav aria-label="Main navigation">
+      <ul class="nav sidebar-menu flex-column" data-lte-toggle="treeview" id="navigation">
+        <li class="nav-header">Manage</li>
         <li class="nav-item">
-          <a href="./index.html" class="nav-link">
-            <i class="nav-icon bi bi-circle-fill"></i>
-            <p>Level 1</p>
+          <a href="orders.html" class="nav-link active" aria-current="page">
+            <i class="nav-icon bi bi-bag" aria-hidden="true"></i>
+            <p>Orders</p>
           </a>
         </li>
         <li class="nav-item">
           <a href="#" class="nav-link">
-            <i class="nav-icon bi bi-circle-fill"></i>
+            <i class="nav-icon bi bi-bar-chart" aria-hidden="true"></i>
             <p>
-              Treeview
-              <i class="nav-arrow bi bi-chevron-right"></i>
+              Reports
+              <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
             </p>
           </a>
           <ul class="nav nav-treeview">
             <li class="nav-item">
-              <a href="./index.html" class="nav-link">
-                <i class="nav-icon bi bi-circle"></i>
-                <p>
-                  Level 2 (Badge)
-                  <span
-                    class="nav-badge badge text-bg-secondary me-3"
-                  >
-                    6
-                  </span>
-                </p>
-              </a>
+              <a href="sales.html" class="nav-link"><p>Sales</p></a>
             </li>
             <li class="nav-item">
-              <a href="./index.html" class="nav-link">
-                <i class="nav-icon bi bi-circle"></i>
-                <p>Level 2</p>
-              </a>
-            </li>
-          </ul>
-        </li>
-        <li class="nav-item">
-          <a href="./index.html" class="nav-link active">
-            <i class="nav-icon bi bi-circle-fill"></i>
-            <p>Level 1 Active</p>
-          </a>
-        </li>
-
-        <li class="nav-item menu-open">
-          <a href="#" class="nav-link active">
-            <i class="nav-icon bi bi-circle-fill"></i>
-            <p>
-              Treeview Menu Open
-              <i class="nav-arrow bi bi-chevron-right"></i>
-            </p>
-          </a>
-          <ul class="nav nav-treeview">
-            <li class="nav-item">
-              <a href="./index.html" class="nav-link active">
-                <i class="nav-icon bi bi-circle"></i>
-                <p>Level 2 Active</p>
-              </a>
-            </li>
-            <li class="nav-item">
-              <a href="./index.html" class="nav-link">
-                <i class="nav-icon bi bi-circle"></i>
-                <p>Level 2</p>
-              </a>
+              <a href="traffic.html" class="nav-link"><p>Traffic</p></a>
             </li>
           </ul>
         </li>
       </ul>
-      <!--end::Sidebar Menu-->
     </nav>
   </div>
-  <!--end::Sidebar Wrapper-->
 </aside>
-<!--end::Sidebar-->
 ```
 
-## Marking the current page
+| Class | Role |
+|---|---|
+| `.sidebar-brand` | The top of the sidebar, as tall as the header beside it. |
+| `.brand-link`, `.brand-image`, `.brand-text` | The link, a small logo and the name. On the icon rail only the image remains. |
+| `.sidebar-wrapper` | The part that scrolls. |
+| `.sidebar-menu` | The menu. It is a Bootstrap `.nav`. |
+| `.nav-header` | A heading for a group of items. |
+| `.nav-item`, `.nav-link` | An entry. The label goes in a `<p>`, so it can be hidden on the icon rail. |
+| `.nav-icon` | The icon before the label, in a box of fixed width so labels line up. |
+| `.nav-arrow` | The chevron of an item that has a submenu. It turns when the submenu opens. |
+| `.nav-treeview` | A submenu. It can hold further submenus. |
 
-AdminLTE's JavaScript never looks at the URL, so it never marks the current page. In the demo every `.active` and `.menu-open` class is written into the HTML when the pages are built, and your app has to do the same. Give the current link `.active` and `aria-current="page"`, and give each parent `.nav-item` `.menu-open` plus `.active` on its own link, so the open trail stays visible:
+`data-lte-toggle="treeview"` on the menu makes the submenus open and close; see [Treeview](../javascript/treeview.html). The class on `<body>` decides where the sidebar becomes an overlay, whether it stays in view, and what collapsing does; see [Layout](../layout.html).
+
+## The current page
+
+Put `.active` on the link of the current page, with `aria-current="page"`. When that link is inside a submenu, also put `.menu-open` on each `.nav-item` above it, and `.active` on their links:
 
 ```html
 <li class="nav-item menu-open">
   <a href="#" class="nav-link active">
-    <i class="nav-icon bi bi-bar-chart"></i>
-    <p>Reports <i class="nav-arrow bi bi-chevron-right"></i></p>
+    <i class="nav-icon bi bi-bar-chart" aria-hidden="true"></i>
+    <p>
+      Reports
+      <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
+    </p>
   </a>
   <ul class="nav nav-treeview">
     <li class="nav-item">
-      <a href="/reports/revenue" class="nav-link active" aria-current="page">
-        <i class="nav-icon bi bi-circle"></i>
-        <p>Revenue</p>
-      </a>
+      <a href="sales.html" class="nav-link active" aria-current="page"><p>Sales</p></a>
     </li>
   </ul>
 </li>
 ```
 
-Rendering these classes on the server is best, because the menu is right on the first paint. On a static site you can mark the link in the browser instead. Run this before AdminLTE's `DOMContentLoaded` handlers, for example in a script placed right after the sidebar, so Treeview opens the marked submenus without animating them:
+- `.menu-open` shows the submenu when the page loads.
+- A parent marked `.active` does not take the accent colour while its submenu is visible; the link inside it does. On the icon rail, where submenus are hidden, the parent carries the accent instead.
 
-```js
-const path = window.location.pathname
-const links = [...document.querySelectorAll(".sidebar-menu a.nav-link[href]:not([href='#'])")]
-// The longest matching path wins, so /orders/pending beats /orders.
-const current = links
-  .filter((link) => path === link.pathname || path.startsWith(link.pathname.replace(/\/$/, "") + "/"))
-  .sort((a, b) => b.pathname.length - a.pathname.length)[0]
+AdminLTE does not work out the current page for you. Set these classes where you render the menu.
 
-if (current) {
-  current.classList.add("active")
-  current.setAttribute("aria-current", "page")
-  let item = current.closest(".nav-treeview")?.closest(".nav-item")
-  while (item) {
-    item.classList.add("menu-open")
-    item.querySelector(":scope > .nav-link")?.classList.add("active")
-    item = item.parentElement.closest(".nav-treeview")?.closest(".nav-item")
-  }
-}
-```
-
-Use a plain `<nav>` and list for the sidebar, as above, not `role="menu"`. The `menu` role is for application menus, such as a dropdown of commands. On a list of navigation links it is invalid without `menuitem` children, and it tells screen readers to expect arrow-key menu behaviour that a sidebar does not have.
-
-## Alternate Logo
-
-You can use two logo images instead of logo with text, you only need to change the markup to this:
+## Badges and notes
 
 ```html
-<div class="sidebar-brand">
-  <a href="./index.html" class="brand-link logo-switch">
-    <img
-      src="./assets/img/AdminLTELogo.png"
-      alt="AdminLTE Logo Small"
-      class="brand-image-xl logo-xs opacity-75 shadow"
-    />
-    <img
-      src="./assets/img/AdminLTEFullLogo.png"
-      alt="AdminLTE Logo Large"
-      class="brand-image-xs logo-xl opacity-75"
-    />
-  </a>
+<a href="inbox.html" class="nav-link">
+  <i class="nav-icon bi bi-inbox" aria-hidden="true"></i>
+  <p>
+    Inbox
+    <span class="nav-badge badge theme-danger">4</span>
+  </p>
+</a>
+```
+
+`.nav-badge` places a badge at the end of the link. A link can have a badge and an arrow; the badge moves over to make room.
+
+## Filter field
+
+```html
+<div class="sidebar-search" role="search" aria-label="Menu">
+  <label for="sidebar-search-input" class="visually-hidden">Filter menu</label>
+  <input
+    type="search"
+    id="sidebar-search-input"
+    class="form-control form-control-sm"
+    placeholder="Filter menu…"
+    autocomplete="off"
+    data-lte-toggle="sidebar-search"
+  />
+  <p class="fs-xs fg-3 mt-3 mb-0" data-lte-search-empty role="status" hidden>No matching pages.</p>
 </div>
+```
+
+Place it between `.sidebar-brand` and `.sidebar-wrapper`, so it stays put while the menu scrolls. [Sidebar Search](../javascript/sidebar-search.html) does the filtering.
+
+## Footer
+
+```html
+<div class="sidebar-footer">
+  <a href="docs.html" class="btn-outline theme-secondary btn-sm w-100">Documentation</a>
+</div>
+```
+
+`.sidebar-footer` goes after `.sidebar-wrapper` and stays at the bottom. Use it for a user block, a notice or a version number.
+
+The filter field, the footer, the group headings, the arrows and the badges are all hidden on the icon rail.
+
+## Two logos
+
+To show a full logo while the sidebar is open and a mark on the icon rail, put both images in the brand link:
+
+```html
+<a href="/" class="brand-link">
+  <img src="mark.png" alt="" class="brand-image logo-xs" />
+  <img src="logo.png" alt="AdminLTE" class="brand-image logo-xl" />
+</a>
+```
+
+`.logo-xl` is shown while the sidebar is open, `.logo-xs` on the rail. The [logo switch demo](../../layout/logo-switch.html) shows it.
+
+## Colour
+
+The sidebar follows the page's colour mode. For a sidebar that is dark in both modes:
+
+```html
+<aside class="app-sidebar" data-bs-theme="dark">…</aside>
+```
+
+For other colours, set the properties below.
+
+## Properties
+
+Set these on `.app-sidebar`:
+
+| Property | Default | Sets |
+|---|---|---|
+| `--lte-sidebar-bg` | `var(--bs-bg-body)` | Background. |
+| `--lte-sidebar-color` | `var(--bs-fg-2)` | Text that is not a link. |
+| `--lte-sidebar-border-color` | `var(--bs-border-color)` | The line at the sidebar's edge and under the brand. |
+| `--lte-sidebar-padding-x`, `--lte-sidebar-padding-y` | `var(--bs-spacer-3)` | Padding round the menu. |
+| `--lte-sidebar-box-shadow` | `var(--bs-box-shadow-lg)` | The shadow while the sidebar is over the page. |
+| `--lte-sidebar-link-padding-x`, `--lte-sidebar-link-padding-y` | `var(--bs-spacer-4)`, `var(--bs-spacer-2)` | Padding of a link. |
+| `--lte-sidebar-link-gap` | `var(--bs-spacer-4)` | Space between icon and label. |
+| `--lte-sidebar-link-font-size` | `var(--bs-font-size-sm)` | Link text. |
+| `--lte-sidebar-link-color` | `var(--bs-fg-2)` | A link at rest. |
+| `--lte-sidebar-link-hover-color`, `--lte-sidebar-link-hover-bg` | `var(--bs-fg-body)`, `var(--bs-bg-2)` | A link under the pointer. |
+| `--lte-sidebar-link-active-color`, `--lte-sidebar-link-active-bg` | `var(--bs-primary-fg-emphasis)`, `var(--bs-primary-bg-subtle)` | The current page. |
+| `--lte-sidebar-link-active-font-weight` | `var(--bs-font-weight-medium)` | The current page's weight. |
+| `--lte-sidebar-icon-box`, `--lte-sidebar-icon-size` | `1.5rem`, `1.125rem` | The icon's box and the glyph in it. |
+| `--lte-sidebar-icon-color` | `var(--bs-fg-3)` | Icons and arrows. |
+| `--lte-sidebar-header-color`, `--lte-sidebar-header-font-size` | `var(--bs-fg-3)`, `var(--bs-font-size-xs)` | Group headings. |
+| `--lte-sidebar-guide-color` | `var(--bs-border-color)` | The line beside a submenu. |
+| `--lte-sidebar-mini-width` | Worked out from the padding and the icon box | The icon rail. |
+
+The sidebar's width is `--lte-sidebar-width`, on `:root`.
+
+```css
+/* A sidebar in the accent colour */
+.app-sidebar {
+  --lte-sidebar-link-active-color: var(--bs-accent-fg-emphasis);
+  --lte-sidebar-link-active-bg: var(--bs-accent-bg-subtle);
+}
 ```

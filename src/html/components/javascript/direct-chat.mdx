@@ -1,62 +1,55 @@
-The DirectChat plugin toggles the contacts pane in a direct chat widget.
-
-##### Usage
-
-This plugin is activated via data attributes.
-
-**Data API**
-
-Add `data-lte-toggle="chat-pane"` to a button inside a `.direct-chat` container to toggle the contacts list.
+Direct Chat shows and hides the contacts pane of a chat card.
 
 ```html
 <div class="card direct-chat">
   <div class="card-header">
-    <h3 class="card-title">Direct Chat</h3>
+    <h2 class="card-title">Direct chat</h2>
     <div class="card-tools">
-      <button type="button" class="btn btn-tool" data-lte-toggle="chat-pane" title="Toggle Contacts">
-        <i class="bi bi-people-fill"></i>
+      <button type="button" class="btn-icon btn-sm btn-tool" data-lte-toggle="chat-pane" aria-label="Show or hide contacts">
+        <i class="bi bi-people" aria-hidden="true"></i>
       </button>
     </div>
   </div>
   <div class="card-body">
-    <div class="direct-chat-messages">
-      <!-- Chat messages go here -->
-    </div>
-    <div class="direct-chat-contacts">
-      <!-- Contacts list goes here -->
-    </div>
+    <div class="direct-chat-messages">…</div>
+    <div class="direct-chat-contacts">…</div>
   </div>
 </div>
 ```
 
-##### Events
+A click on `data-lte-toggle="chat-pane"` adds `direct-chat-contacts-open` to the nearest `.direct-chat` above the button, or removes it. With the class set, the stylesheet slides `.direct-chat-contacts` over the messages.
 
-| Event | Description |
-|-------|-------------|
-| `expanded.lte.direct-chat` | Fired when the contacts pane is opened. |
-| `collapsed.lte.direct-chat` | Fired when the contacts pane is closed. |
+The plugin does nothing else. It does not send, load or store messages. [Miscellaneous](../components/miscellaneous.html) has the markup of the messages and the contacts.
 
-##### CSS Classes
+To start with the contacts showing, put `direct-chat-contacts-open` in the markup.
 
-| Class | Description |
-|-------|-------------|
-| `direct-chat-contacts-open` | Applied to the `.direct-chat` container when the contacts pane is visible. |
+## Methods
 
-##### Programmatic API
+The instance belongs to the `.direct-chat` element.
 
 ```js
 import { DirectChat } from "admin-lte"
 
 const chat = document.querySelector(".direct-chat")
-const dc = new DirectChat(chat)
 
-dc.toggle()  // show or hide the contacts pane
+DirectChat.getOrCreateInstance(chat).toggle()
 ```
 
-###### Methods
+| Method | Effect |
+|---|---|
+| `toggle()` | Shows the contacts pane if it is hidden, hides it if it is showing. |
 
-| Method | Returns | Description |
-|---|---|---|
-| `toggle()` | `void` | Toggles the `direct-chat-contacts-open` class on the `.direct-chat` container. Fires `expanded.lte.direct-chat` or `collapsed.lte.direct-chat`. |
+## Events
 
-The constructor takes no config object — pass only the `.direct-chat` element.
+Fired on the `.direct-chat` element. Neither can be cancelled.
+
+| Event | When |
+|---|---|
+| `expanded.lte.direct-chat` | The contacts pane has been shown. |
+| `collapsed.lte.direct-chat` | The contacts pane has been hidden. |
+
+```js
+document.addEventListener("expanded.lte.direct-chat", event => {
+  event.target.querySelector(".contacts-list a")?.focus()
+})
+```

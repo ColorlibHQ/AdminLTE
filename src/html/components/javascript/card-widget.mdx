@@ -1,112 +1,126 @@
-The CardWidget plugin provides collapse, expand, remove, and maximize functionality for card components.
-
-##### Usage
-
-This plugin is activated via data attributes on buttons inside a `.card` element.
-
-**Data API**
-
-Add `data-lte-toggle="card-collapse"` to toggle card body visibility, `data-lte-toggle="card-remove"` to remove the card, or `data-lte-toggle="card-maximize"` to maximize it.
+Card Widget collapses, removes and maximizes a card from buttons in its header.
 
 ```html
 <div class="card">
   <div class="card-header">
-    <h3 class="card-title">Card Title</h3>
+    <h2 class="card-title">Orders</h2>
     <div class="card-tools">
-      <button type="button" class="btn btn-tool" data-lte-toggle="card-collapse" title="Collapse">
-        <i data-lte-icon="expand" class="bi bi-plus-lg"></i>
-        <i data-lte-icon="collapse" class="bi bi-dash-lg"></i>
-      </button>
-      <button type="button" class="btn btn-tool" data-lte-toggle="card-maximize" title="Maximize">
-        <i class="bi bi-fullscreen"></i>
-      </button>
-      <button type="button" class="btn btn-tool" data-lte-toggle="card-remove" title="Remove">
-        <i class="bi bi-x-lg"></i>
+      <button type="button" class="btn-icon btn-sm btn-tool" data-lte-toggle="card-collapse" aria-label="Collapse card">
+        <i data-lte-icon="collapse" class="bi bi-chevron-up" aria-hidden="true"></i>
+        <i data-lte-icon="expand" class="bi bi-chevron-down" aria-hidden="true"></i>
       </button>
     </div>
   </div>
-  <div class="card-body">Card content here.</div>
-  <div class="card-footer">Card footer</div>
+  <div class="card-body">…</div>
 </div>
 ```
 
-##### Events
+The button can be anywhere inside the `.card`. It acts on the nearest card above it.
 
-The plugin dispatches these events on the **card** (the `.card` element, not the button that was clicked). They bubble, so you can listen on the card or on any ancestor, such as `document`. The three "before" events are cancelable: call `event.preventDefault()` to stop the action.
+## The three buttons
 
-| Event | Cancelable | Description |
-|-------|-----------|-------------|
-| `collapse.lte.card-widget` | Yes | Fired before the card body collapses. |
-| `collapsed.lte.card-widget` | No | Fired when the card body is collapsed. |
-| `expand.lte.card-widget` | Yes | Fired before the card body expands. |
-| `expanded.lte.card-widget` | No | Fired when the card body is expanded. |
-| `remove.lte.card-widget` | Yes | Fired before the card is removed, so a listener can ask for confirmation. |
-| `removed.lte.card-widget` | No | Fired when the remove animation ends, just before the card is detached from the DOM. |
-| `maximized.lte.card-widget` | No | Fired when the card is maximized. |
-| `minimized.lte.card-widget` | No | Fired when the card is minimized (restored from maximized). |
+| Attribute | Action |
+|---|---|
+| `data-lte-toggle="card-collapse"` | Slides everything but the header out of view, and back. |
+| `data-lte-toggle="card-maximize"` | Makes the card fill the window, and puts it back. |
+| `data-lte-toggle="card-remove"` | Slides the card shut, then removes it from the page. |
+
+```html
+<button type="button" class="btn-icon btn-sm btn-tool" data-lte-toggle="card-maximize" aria-label="Maximize card">
+  <i data-lte-icon="maximize" class="bi bi-arrows-angle-expand" aria-hidden="true"></i>
+  <i data-lte-icon="minimize" class="bi bi-arrows-angle-contract" aria-hidden="true"></i>
+</button>
+
+<button type="button" class="btn-icon btn-sm btn-tool" data-lte-toggle="card-remove" aria-label="Remove card">
+  <i class="bi bi-x-lg" aria-hidden="true"></i>
+</button>
+```
+
+### Icons
+
+A button that switches between two states holds an icon for each, marked with `data-lte-icon`. The stylesheet shows the one that matches the card's state, so the script never touches the icons and any icon set works.
+
+| Attribute | Shown while the card is |
+|---|---|
+| `data-lte-icon="collapse"` | Open |
+| `data-lte-icon="expand"` | Collapsed |
+| `data-lte-icon="maximize"` | Its normal size |
+| `data-lte-icon="minimize"` | Maximized |
+
+## A card that starts collapsed
+
+Add `collapsed-card` to the card:
+
+```html
+<div class="card collapsed-card">…</div>
+```
+
+## State
+
+| Class on the card | Meaning |
+|---|---|
+| `collapsed-card` | Collapsed. |
+| `collapsing-card`, `expanding-card` | The slide is running. |
+| `maximized-card` | Fills the window. The class is also set on `<html>`. |
+| `was-collapsed` | The card was collapsed when it was maximized. |
+
+While a card is maximized its collapse button is hidden, and a card that was collapsed shows its body.
+
+## Methods
+
+The instance belongs to the `.card`.
 
 ```js
-// Ask before removing any card on the page
-document.addEventListener("remove.lte.card-widget", (event) => {
+import { CardWidget } from "admin-lte"
+
+const card = document.querySelector("#orders-card")
+
+CardWidget.getOrCreateInstance(card).collapse()
+```
+
+| Method | Effect |
+|---|---|
+| `collapse()` | Collapses the card. |
+| `expand()` | Opens it. |
+| `toggle()` | Switches between the two. |
+| `maximize()` | Makes the card fill the window. |
+| `minimize()` | Puts it back. |
+| `toggleMaximize()` | Switches between the two. |
+| `remove()` | Removes the card from the page. |
+
+### Animation speed
+
+The slide takes 500 ms. To change it for a card, create its instance yourself, before the card's buttons are first used:
+
+```js
+CardWidget.getOrCreateInstance(card, { animationSpeed: 200 })
+```
+
+There is no attribute for it.
+
+## Events
+
+Fired on the `.card`.
+
+| Event | When | Can be cancelled |
+|---|---|---|
+| `collapse.lte.card-widget` | The card is about to collapse. | Yes |
+| `collapsed.lte.card-widget` | The card has collapsed and the slide has ended. | No |
+| `expand.lte.card-widget` | The card is about to open. | Yes |
+| `expanded.lte.card-widget` | The card has opened and the slide has ended. | No |
+| `remove.lte.card-widget` | The card is about to be removed. | Yes |
+| `removed.lte.card-widget` | The slide has ended. The card leaves the page straight after the listeners have run. | No |
+| `maximized.lte.card-widget` | The card fills the window. | No |
+| `minimized.lte.card-widget` | The card is back in place. | No |
+
+```js
+document.addEventListener("remove.lte.card-widget", event => {
   if (!confirm("Remove this card?")) {
     event.preventDefault()
   }
 })
 
-// Clean up after a card is gone, e.g. destroy a chart it contained
-document.addEventListener("removed.lte.card-widget", (event) => {
-  event.target.querySelectorAll("canvas").forEach((canvas) => Chart.getChart(canvas)?.destroy())
+document.addEventListener("maximized.lte.card-widget", event => {
+  // a chart in event.target can be redrawn at its new size
 })
 ```
-
-##### CSS Classes
-
-| Class | Description |
-|-------|-------------|
-| `collapsed-card` | Applied to the card when collapsed. |
-| `maximized-card` | Applied to the card when maximized. |
-
-##### Configuration
-
-The plugin reads no `data-*` configuration attributes. To customize behaviour, instantiate it programmatically and pass a config:
-
-| Option | Default | Description |
-|---|---|---|
-| `animationSpeed` | `500` | Slide animation duration in milliseconds. |
-| `collapseTrigger` | `[data-lte-toggle="card-collapse"]` | CSS selector for collapse buttons. |
-| `removeTrigger` | `[data-lte-toggle="card-remove"]` | CSS selector for remove buttons. |
-| `maximizeTrigger` | `[data-lte-toggle="card-maximize"]` | CSS selector for maximize buttons. |
-
-##### Programmatic API
-
-```js
-import { CardWidget } from "admin-lte"
-
-const card = document.querySelector("#chart-card")
-const widget = new CardWidget(card, { animationSpeed: 250 })
-
-widget.maximize()     // expand to fullscreen
-widget.collapse()     // hide body and footer
-widget.expand()       // restore from collapsed
-widget.remove()       // animate out and remove from DOM
-widget.toggle()       // expand / collapse based on current state
-widget.toggleMaximize()  // maximize / minimize based on current state
-```
-
-###### Methods
-
-| Method | Returns | Description |
-|---|---|---|
-| `collapse()` | `void` | Slides up body and footer, adds `collapsed-card`. Fires `collapsed.lte.card-widget`. |
-| `expand()` | `void` | Slides down body and footer, removes `collapsed-card`. Fires `expanded.lte.card-widget`. |
-| `toggle()` | `void` | Calls `collapse()` or `expand()` based on the `collapsed-card` class. |
-| `maximize()` | `void` | Sets the card to fixed fullscreen positioning, adds `maximized-card`. Fires `maximized.lte.card-widget`. |
-| `minimize()` | `void` | Restores original size, removes `maximized-card`. Fires `minimized.lte.card-widget`. |
-| `toggleMaximize()` | `void` | Calls `maximize()` or `minimize()` based on the `maximized-card` class. |
-| `remove()` | `void` | Animates the card out and removes it from the DOM. Fires `remove.lte.card-widget`. |
-
-##### Notes
-
-- Nested cards are handled correctly: collapsing a parent card does not affect child cards.
-- Maximizing a card also adds `maximized-card` to `<html>` so global styles can react.
-- A card that's collapsed when you maximize it remembers that — the `was-collapsed` class tracks this state.

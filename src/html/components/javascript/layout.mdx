@@ -1,56 +1,33 @@
-The Layout plugin manages CSS transitions during layout changes and signals when the app has finished loading.
+The Layout plugin stops the shell from animating at two moments when movement would be a distraction: while the page loads, and while the window is resized. It needs no markup and has no options.
 
-##### Behavior
+## What it does
 
-The Layout plugin performs two key tasks automatically:
+| When | Effect |
+|---|---|
+| 400 ms after the page loads | Adds `app-loaded` to `<body>`. Until then the header, the sidebar, the page and the footer do not animate, so a sidebar that starts collapsed is drawn collapsed and does not slide shut. |
+| While the window is resized | Adds `hold-transition` to `<body>`, and removes it 200 ms after the last resize. The shell follows the window without easing. |
 
-1. **Hold Transitions** - During window resize, CSS transitions on the sidebar, navbar, and content area are temporarily disabled to prevent visual glitches. The `hold-transition` class is added to `<body>` for the duration.
+Both classes are set for you. Leave them out of your markup: a page that ships `app-loaded` animates from the first frame.
 
-2. **App Loaded Signal** - After a 400ms delay on DOMContentLoaded, the `app-loaded` class is added to `<body>`. Use this class in CSS to defer animations until the app is ready, preventing flicker on initial page load.
+## Holding transitions yourself
 
-##### CSS Classes
-
-| Class | Description |
-|-------|-------------|
-| `hold-transition` | Temporarily disables CSS transitions on layout elements. Applied during window resize. |
-| `app-loaded` | Added to `<body>` after the initial layout is ready. Use for entrance animations. |
-
-##### Usage in CSS
-
-```css
-/* Hide sidebar transitions until the app is loaded */
-body:not(.app-loaded) .app-sidebar {
-  transition: none !important;
-}
-
-/* Only animate after app is loaded */
-body.app-loaded .app-sidebar {
-  transition: width 0.3s ease;
-}
-```
-
-##### Programmatic API
-
-The Layout plugin self-initializes on `DOMContentLoaded` — there's nothing to wire up manually. The only public method is exposed for advanced cases where you want to suppress transitions around your own DOM mutations:
+To make a change to the shell without animation, hold its transitions for as long as the change takes:
 
 ```js
 import { Layout } from "admin-lte"
 
 const layout = new Layout(document.body)
-layout.holdTransition(200)   // disable transitions for 200ms
 
-// ... do something that would otherwise animate awkwardly
-document.body.classList.toggle("sidebar-mini")
+layout.holdTransition(300)
+document.body.classList.add("sidebar-collapse")
 ```
 
-###### Methods
+| Method | Effect |
+|---|---|
+| `holdTransition(time)` | Adds `hold-transition` to `<body>` and removes it after `time` milliseconds. The default is 100. Calling it again restarts the wait. |
 
-| Method | Returns | Description |
-|---|---|---|
-| `holdTransition(time?)` | `void` | Adds `hold-transition` to `<body>`, removes it after `time` milliseconds (default `100`). Use to suppress CSS transitions during programmatic layout changes. |
+Layout is a plain class: it has no `getInstance()`, no events and nothing to dispose of.
 
-##### Notes
+## What it does not do
 
-- The `hold-transition` class is automatically removed after the timeout. You don't need to clean up.
-- No data attributes — the plugin reads no config and initialises with the body element on page load.
-- If you need to detect when the initial page-load animations are done, watch for the `app-loaded` class on `<body>` or listen for the standard `load` event.
+The shell itself is CSS. The classes on `<body>` that fix the header, the sidebar or the footer work without this plugin; see [Layout](../layout.html).

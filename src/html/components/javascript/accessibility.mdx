@@ -1,98 +1,142 @@
-The Accessibility module provides WCAG 2.1 AA compliance features that are automatically initialized when AdminLTE loads.
+Loading AdminLTE's script adds a set of accessibility helpers to the page: skip links, a live region for announcements, some keyboard handling, and a few repairs to tables and forms. There is nothing to add to your markup.
 
-##### Features
+Bootstrap 6 supplies the focus rings, the `.visually-hidden` class and its own handling of reduced motion and forced colours. These helpers are what AdminLTE adds on top. They do not make a page accessible on their own: labels, headings, text alternatives and contrast are still the page's job.
 
-| Feature | WCAG Criterion | Description |
-|---------|---------------|-------------|
-| Skip Links | 2.4.1 Bypass Blocks | Adds "Skip to main content" and "Skip to navigation" links. |
-| Focus Management | 2.4.3 & 2.4.7 | Modal focus restoration to the triggering element, Escape handling, and focus on the first item of a dropdown opened with Enter or Space. |
-| Keyboard Navigation | 2.1.1 Keyboard | Arrow key navigation in menus, Enter/Space for custom buttons. |
-| Reduced Motion | 2.3.3 Animation | Respects `prefers-reduced-motion` by disabling animations. |
-| Live Announcements | 4.1.3 Status Messages | Announces errors and success messages to screen readers. |
-| Error Identification | 3.3.1 & 3.3.2 | Auto-labels unlabelled inputs, announces form validation errors. |
-| Table Accessibility | 1.3.1 Info & Relationships | Adds `scope` attributes to table headers automatically. |
+## What happens when the page loads
 
-##### Configuration
+### Skip links
 
-The module is initialized in `adminlte.ts` with all features enabled by default:
+Two links are added as the first thing in `<body>`. They are out of view until one takes focus, so they are the first stop for someone using <kbd>Tab</kbd>.
 
-```js
-initAccessibility({
-  announcements: true,
-  skipLinks: true,
-  focusManagement: true,
-  keyboardNavigation: true,
-  reducedMotion: true
-})
-```
+| Link | Goes to |
+|---|---|
+| Skip to main content | The element with `id="main"`, or failing that the first `<main>` or `[role="main"]`. |
+| Skip to navigation | The element with `id="navigation"`, or failing that the first `<nav>` or `[role="navigation"]`. |
 
-Set any option to `false` to disable that feature.
-
-##### Public API
-
-```js
-import { initAccessibility } from 'admin-lte'
-
-const a11y = initAccessibility()
-
-// Announce a message to screen readers
-a11y.announce('Item saved successfully', 'polite')
-a11y.announce('Form has errors', 'assertive')
-
-// Focus a specific element
-a11y.focusElement('#my-input')
-
-// Trap focus inside a container (useful for custom modals/dialogs)
-a11y.trapFocus(document.querySelector('.my-dialog'))
-
-// Add semantic landmarks to the page
-a11y.addLandmarks()
-```
-
-##### Utility Functions
-
-```js
-import { accessibilityUtils } from 'admin-lte'
-
-// Check color contrast ratio (WCAG 1.4.3)
-const result = accessibilityUtils.checkColorContrast('rgb(0,0,0)', 'rgb(255,255,255)')
-// { ratio: 21, passes: true }
-
-// Check if an element is focusable
-accessibilityUtils.isFocusable(element)
-
-// Generate a unique ID for ARIA attributes
-accessibilityUtils.generateId('modal') // "modal-x7k2m9p4q"
-```
-
-##### Form validation messages
-
-When a field with HTML5 validation attributes (`required`, `type="email"`, `pattern`…) fails, the browser fires an `invalid` event. The module responds to it:
-
-- It adds `.is-invalid` to the field and announces the error to screen readers.
-- If the page already has its own message for the field, the module uses that message. It looks for a `.invalid-feedback` or `.invalid-tooltip` next to the field, next to its `.input-group` or `.form-check`, or referenced by the field's `aria-describedby`. The module adds nothing in that case.
-- Otherwise it appends a `.invalid-feedback` with the browser's `validationMessage`, and links it to the field with `aria-describedby`.
-- When the value becomes valid again (on `input` or `change`), the module removes the `.is-invalid` it added and clears its generated message. An `.is-invalid` your own code set, such as a server-side error, stays until your code removes it.
-
-To handle a field's validation yourself, add the `disable-adminlte-validations` class to it:
+- A target without an `id` is given one, and a target without `tabindex` gets `tabindex="-1"` so it can take focus.
+- A link is left out when its target is not on the page.
+- If the page already has an element with the class `skip-links`, none are added. Write your own that way:
 
 ```html
-<input type="email" class="form-control disable-adminlte-validations" required>
+<body>
+  <div class="skip-links">
+    <a class="skip-link" href="#content">Skip to content</a>
+  </div>
+  …
+</body>
 ```
 
-##### CSS Classes
+### Landmarks
 
-| Class | Description |
-|-------|-------------|
-| `skip-links` | Container for skip navigation links. |
-| `skip-link` | Individual skip link, visible only on focus. |
-| `reduce-motion` | Added to `<body>` when user prefers reduced motion. |
-| `sr-only` | Screen reader only content (visually hidden). |
-| `live-region` | ARIA live region for dynamic announcements. |
-| `disable-adminlte-validations` | Put on an input to opt it out of the form validation handling above. |
+- If the page has no `<main>`, `.app-main` is given `role="main"`, and `id="main"` if it has no `id`.
+- A `.nav` or `.navbar-nav` that is not a list gets `role="navigation"` and a label, unless it has them.
+- `.navbar-search` gets `role="search"`, unless it has a role.
 
-##### Notes
+Use the right elements in your markup, as the demo pages do, and none of this is needed.
 
-- The module integrates with Bootstrap's modal and dropdown events for focus management.
-- Modal Escape key handling is deferred to Bootstrap to respect `keyboard: false` and stacked modals.
-- Form validation announcements work automatically for any input with HTML5 validation attributes.
+### Live region
+
+An element with `id="live-region"` is added at the end of `<body>`: a visually hidden `role="status"` region that screen readers read out when its text changes. If the page already has an element with that `id`, it is used.
+
+The following are announced through it:
+
+| When | How |
+|---|---|
+| A danger alert (`alert theme-danger`), or an element with the class `invalid-feedback` or `error`, is added to the page | Read at once (`assertive`). |
+| A success alert (`alert theme-success`), or an element with the class `success`, is added to the page | Read when the screen reader is idle (`polite`). |
+| A form field fails the browser's validation | Read at once; see Forms below. |
+
+Alerts of the other colours are not announced. Give one `role="alert"` or `role="status"` if it has to be.
+
+### Keyboard
+
+| Keys | Where | Effect |
+|---|---|---|
+| Arrow keys, <kbd>Home</kbd>, <kbd>End</kbd> | On a link or a button in a `.nav` or `.navbar-nav`, such as the header or the sidebar menu | Moves focus to the next, previous, first or last visible link or button in that nav. Wraps at the ends. |
+| <kbd>Enter</kbd>, <kbd>Space</kbd> | On an element with `role="button"` that is not a `<button>` | Clicks it. |
+| <kbd>Esc</kbd> | Anywhere outside an open Bootstrap menu | Closes the menu. Not while a `<dialog>` is open. |
+| <kbd>Enter</kbd>, <kbd>Space</kbd> | On a `data-bs-toggle="menu"` button | After the menu opens, focus moves to its first item. A menu opened with the pointer leaves focus where it was. |
+
+The arrow keys are left alone inside form fields and inside Bootstrap's menus, which handle them already.
+
+### Reduced motion
+
+If the visitor's system asks for reduced motion, `reduce-motion` is added to `<body>` and every animation and transition on the page is cut to almost nothing, including ones in your own CSS and in third-party components. It is read once, when the page loads.
+
+### Tables
+
+For each `<table>` on the page when it loads:
+
+- a `<th>` without `scope` gets `scope="col"` inside `<thead>`, or `scope="row"` if it is the first cell of a row elsewhere;
+- a `title` attribute on the table becomes a `<caption>`, if the table has none;
+- `role="table"` is added if the table has no role.
+
+### Forms
+
+For each `<input>`, `<select>` and `<textarea>` on the page when it loads:
+
+- a field with no label, no `aria-label` and no `aria-labelledby` gets its `placeholder` as `aria-label`;
+- the label of a `required` field gets a visually hidden " (required)";
+- when the browser reports the field invalid, the field gets `is-invalid` and the error is announced. If the field has its own `.invalid-feedback` or `.invalid-tooltip`, beside it, in its `.form-field` or named in `aria-describedby`, that text is announced. If it has none, one is created with the browser's message and linked with `aria-describedby`. It goes after the field, or after the wrapper of a field that has one (an input group, a switch, a floating label, an adorned control);
+- when the field becomes valid again, the class and the created message are cleared.
+
+To leave a field's validation alone, give it the class `disable-adminlte-validations`:
+
+```html
+<input type="email" class="form-control disable-adminlte-validations" required />
+```
+
+The label and placeholder repairs are a safety net. A placeholder is a poor label; write a `<label>`.
+
+<div class="callout theme-info">
+
+Tables and fields are looked at once, when the page loads. Ones added later are not repaired. Announcements and the keyboard handling work for content added at any time.
+
+</div>
+
+## Announcing from your code
+
+`initAccessibility()` returns a manager with these methods:
+
+| Method | Effect |
+|---|---|
+| `announce(message, priority)` | Puts `message` in the live region. `priority` is `"polite"` (the default) or `"assertive"`. The region is emptied again after a second. |
+| `focusElement(selector)` | Moves focus to the first match and scrolls it to the middle of the window. |
+| `trapFocus(container)` | Keeps <kbd>Tab</kbd> inside `container`, cycling from its last focusable element to its first. The elements are read once, when it is called. |
+| `addLandmarks()` | Runs the landmark repairs again. |
+
+The manager the script creates for itself is not exported, so create one for your own use, with the parts that are already running turned off:
+
+```js
+import { initAccessibility } from "admin-lte"
+
+const a11y = initAccessibility({
+  announcements: false,
+  skipLinks: false,
+  focusManagement: false,
+  keyboardNavigation: false,
+  reducedMotion: false
+})
+
+a11y.announce("3 orders updated")
+a11y.announce("The upload failed", "assertive")
+```
+
+| Option | Default | Turns on |
+|---|---|---|
+| `announcements` | `true` | Creating the live region at once. With `false` it is found, or created, on the first `announce()`. |
+| `skipLinks` | `true` | The skip links. |
+| `focusManagement` | `true` | <kbd>Esc</kbd> for menus, and focus on the first item of a menu opened by keyboard. |
+| `keyboardNavigation` | `true` | The arrow keys, and <kbd>Enter</kbd> and <kbd>Space</kbd> on `role="button"`. |
+| `reducedMotion` | `true` | The reduced-motion check. |
+
+The options apply to the manager you create. The one the script creates always has all five on. Whatever the options, a new manager also runs the table and form passes again and watches for added messages; on a page where they have run once, that changes nothing.
+
+## Classes
+
+| Class | Use |
+|---|---|
+| `.skip-links`, `.skip-link` | The container and the links. A `.skip-link` is clipped out of view until it has focus. |
+| `.live-region` | Visually hidden. Add `.live-region-visible` to show it, to see what is being announced. |
+| `.sr-only` | The same as Bootstrap's `.visually-hidden`. The script uses it; use Bootstrap's in your markup. |
+| `.reduce-motion` | Set on `<body>` by the reduced-motion check. |

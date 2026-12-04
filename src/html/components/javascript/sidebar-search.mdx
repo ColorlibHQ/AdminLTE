@@ -1,17 +1,7 @@
-SidebarSearch filters the sidebar menu as you type. Matching entries stay, everything else is hidden, and any submenu holding a match is expanded so the result is actually visible. Clearing the field puts the menu back exactly as it was — including which submenus were open.
-
-The search box in this page's sidebar is a live example.
-
-##### Usage
-
-This plugin is activated via data attributes.
-
-**Data API**
-
-Put `data-lte-toggle="sidebar-search"` on a text input. Place it outside `.sidebar-wrapper` so it stays put while the menu scrolls under it.
+Sidebar Search filters the sidebar menu as you type. It works on the links already in the page; nothing is sent to a server.
 
 ```html
-<div class="sidebar-search" role="search">
+<div class="sidebar-search" role="search" aria-label="Menu">
   <label for="sidebar-search-input" class="visually-hidden">Filter menu</label>
   <input
     type="search"
@@ -20,42 +10,35 @@ Put `data-lte-toggle="sidebar-search"` on a text input. Place it outside `.sideb
     placeholder="Filter menu…"
     autocomplete="off"
     data-lte-toggle="sidebar-search"
-    data-lte-target="#navigation"
-  >
-  <p class="fs-7 text-secondary mt-2 mb-0" data-lte-search-empty role="status" hidden>
-    No matching pages.
-  </p>
+  />
+  <p class="fs-xs fg-3 mt-3 mb-0" data-lte-search-empty role="status" hidden>No matching pages.</p>
 </div>
 ```
 
-| Attribute | Description |
-|---|---|
-| `data-lte-toggle="sidebar-search"` | Marks the input as a menu filter. |
-| `data-lte-target` | Selector for the menu to filter. Optional — without it, the `.sidebar-menu` inside the input's own `.app-sidebar` is used. |
-| `data-lte-search-empty` | Optional element shown only while a query matches nothing. Give it `role="status"` so the result is announced. |
+Put it in the sidebar, between `.sidebar-brand` and `.sidebar-wrapper`. The input filters the `.sidebar-menu` of the `.app-sidebar` it is in.
 
-`type="search"` is worth using: the browser's built-in clear button fires `input`, so it restores the menu for free. <kbd>ESC</kbd> in the field does the same.
+## How it filters
 
-##### Matching rules
+- An item matches when the text of its link contains what was typed. Case is ignored, and so is space at either end.
+- An item that matches stays, with everything under it.
+- An item that does not match stays only if something under it matches. Its submenu is opened so the match can be seen.
+- Group headings (`.nav-header`) are hidden while a filter is on.
+- <kbd>Esc</kbd> in the field empties it.
+- Emptying the field brings every item back, and each submenu returns to the state it was in before the filter: open ones open, closed ones closed.
+- A field that already has text when the page loads, because the browser restored it, is applied straight away.
 
-- Matching is case-insensitive and matches anywhere in a `.nav-link`'s text, not just at the start.
-- A parent survives if any descendant matches, and is expanded to reveal it.
-- A parent whose own name matches keeps its entire subtree, so expanding it is never a dead end.
-- `.nav-header` section labels are hidden while filtering, because the groups they label are no longer intact.
+Items are hidden with the `hidden` attribute.
 
-##### Events
+## Options
 
-| Event | Description |
-|-------|-------------|
-| `filtered.lte.sidebar-search` | Fired on the input after each filter pass. `event.detail` is `{ query, matches }`; `matches` is `-1` when the filter was cleared. |
+| Attribute | On | Effect |
+|---|---|---|
+| `data-lte-target="#navigation"` | The input | A selector for the menu to filter. Use it when the input is not inside the sidebar, or when the sidebar has more than one menu. |
+| `data-lte-search-empty` | Any element | A message for when nothing matches. Give it `hidden` in the markup; the plugin shows it when a filter leaves no items and hides it otherwise. It is looked for inside the input's `.app-sidebar`, or in the whole page if the input is not in one. |
 
-```js
-document.addEventListener("filtered.lte.sidebar-search", event => {
-  console.log(event.detail.query, event.detail.matches)
-})
-```
+## Methods
 
-##### Programmatic API
+The instance belongs to the input.
 
 ```js
 import { SidebarSearch } from "admin-lte"
@@ -63,27 +46,32 @@ import { SidebarSearch } from "admin-lte"
 const input = document.querySelector('[data-lte-toggle="sidebar-search"]')
 const search = SidebarSearch.getOrCreateInstance(input)
 
-search.search("layout")  // filter the menu
-search.clear()           // restore it
-search.dispose()         // restore, then drop the instance
+search.search("orders")
 ```
 
-###### Methods
+| Method | Effect |
+|---|---|
+| `search(term)` | Filters the menu. An empty term clears the filter. It does not change the text in the field. |
+| `clear()` | Shows every item again and restores the submenus. |
+| `dispose()` | Clears the filter and forgets the instance. |
 
-| Method | Returns | Description |
+## Events
+
+Fired on the input. It cannot be cancelled.
+
+| Event | When | `event.detail` |
 |---|---|---|
-| `search(term)` | `void` | Filters the menu to entries matching `term`. An empty or whitespace-only term calls `clear()`. |
-| `clear()` | `void` | Un-hides every entry and restores each submenu's pre-search open state. |
-| `dispose()` | `void` | Clears the filter, then removes the instance from the registry. |
-| `SidebarSearch.getInstance(el)` | `SidebarSearch \| null` | The existing instance for an element, if any. |
-| `SidebarSearch.getOrCreateInstance(el)` | `SidebarSearch` | The existing instance, or a new one. |
+| `filtered.lte.sidebar-search` | After a filter has been applied. | `query`: the term, trimmed and in lower case. `matches`: the number of items left showing. |
+| | After the filter has been cleared. | `query` is `""` and `matches` is `-1`. |
 
-The constructor takes no config — the target menu comes from `data-lte-target`.
+```js
+document.addEventListener("filtered.lte.sidebar-search", event => {
+  const { query, matches } = event.detail
 
-##### Notes
+  if (matches === 0) {
+    console.log(`Nothing in the menu matches "${query}"`)
+  }
+})
+```
 
-- Entries are hidden with the `hidden` attribute, not a class, so they leave the accessibility tree as well as the layout. Nothing in your CSS has to know about the filter.
-- The plugin snapshots each submenu's open state *and* its inline `display` before the first keystroke. Both matter: [Treeview](treeview.html) writes an inline `display` while sliding a menu open or shut, and that would otherwise outrank `.menu-open > .nav-treeview` after a search.
-- Because a search rewrites `.menu-open`, don't drive the same submenus from your own code while a filter is active — clear it first.
-- In the mini sidebar the field is hidden, since a text input can't render usefully in the rail. It returns on hover along with the labels it filters.
-- Both listeners are delegated on `document`, so a sidebar rendered after page load — a Turbo Frame, a client-side router — needs no re-initialisation.
+`matches` counts every item left showing: the ones that matched, the parents kept above them and the items under a parent that matched.

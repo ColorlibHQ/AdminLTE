@@ -1,191 +1,282 @@
-The components on this page are the ones AdminLTE adds on top of Bootstrap that aren't the header, the sidebar or the [card](card.html). Each is CSS-only unless noted.
+The smaller parts AdminLTE adds to Bootstrap 6: figures, notes, feeds and a few helpers. All of them are in `adminlte.css`. Each takes its colour from one of Bootstrap's theme classes (`theme-primary`, `theme-success`, `theme-danger` and the rest) on the element itself, and is neutral without one.
 
-##### Callouts
+## Small box
 
-A bordered note block, tinted per theme colour. Used throughout these docs.
+One figure and what it measures.
 
 ```html
-<div class="callout callout-info">
-  <h5 class="fw-bold">Heads up</h5>
-  <p>Body text. <a href="#" class="callout-link">A link</a>.</p>
+<div class="small-box theme-success">
+  <div class="inner">
+    <p class="small-box-label">New orders</p>
+    <div class="small-box-value">150</div>
+  </div>
+  <span class="small-box-icon" aria-hidden="true">
+    <i class="bi bi-bag"></i>
+  </span>
+  <a href="orders.html" class="small-box-footer">
+    More info
+    <i class="bi bi-arrow-right" aria-hidden="true"></i>
+  </a>
 </div>
 ```
 
-| Class | Description |
+| Class | Role |
 |---|---|
-| `.callout` | Base block: padding and a `.25rem` left border. |
-| `.callout-{color}` | One per `$theme-colors` entry. Sets the background, border and text-emphasis colours together. |
-| `.callout-link` | Bolds a link inside a callout. Plain links and `<code>` are already tinted to the variant's emphasis colour, so they stay legible on the subtle background. |
+| `.small-box` | The box. The theme class colours the icon and nothing else. |
+| `.small-box-solid` | Add it to fill the whole box with the theme colour. Without a theme class it is primary. |
+| `.inner` | The label, the figure and an optional line under them. |
+| `.small-box-label`, `.small-box-value` | What is measured, and the figure. A `<sup>` in the value is set small, for a unit. |
+| `.small-box-meta` | A line under the figure, for a change against the last period. |
+| `.small-box-icon` | The icon, in the top corner. |
+| `.small-box-footer` | An optional link along the bottom. |
 
-Consecutive callouts collapse the gap between them, so a stack reads as one block.
+A box fills the height of its column, so the boxes in a row end level. It also watches its own width: under 14rem the figure and the icon step down a size. See the [small box demo](../../widgets/small-box.html).
 
-##### Ribbons
+## Info box
 
-A diagonal banner pinned to the top corner of a positioned ancestor. See the [ribbons demo](../../UI/ribbons.html).
+An icon beside a label and a figure, with an optional progress line.
+
+```html
+<div class="info-box theme-info">
+  <span class="info-box-icon" aria-hidden="true">
+    <i class="bi bi-download"></i>
+  </span>
+  <div class="info-box-content">
+    <span class="info-box-text">Downloads</span>
+    <span class="info-box-number">114,381</span>
+    <div class="progress" role="progressbar" aria-label="Downloads" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100">
+      <div class="progress-bar" style="width: 70%"></div>
+    </div>
+    <span class="progress-description">70% of the monthly goal</span>
+  </div>
+</div>
+```
+
+The theme class tints the icon and the bar. Add `.info-box-solid` to fill the whole box. The `.progress` and `.progress-description` are optional. See the [info box demo](../../widgets/info-box.html).
+
+## Trend and status dot
+
+```html
+<span class="trend theme-success">
+  <i class="bi bi-arrow-up-short" aria-hidden="true"></i>
+  <span class="visually-hidden">Up</span>
+  12.5%
+</span>
+
+<span class="status-dot theme-success"></span> Online
+```
+
+- `.trend` is a figure with an arrow, in the theme colour. The arrow is decoration, so say the direction in hidden text.
+- `.status-dot` is a small dot of the theme colour, for a status or a chart legend. It carries no meaning on its own: put the word beside it.
+
+## Callout
+
+A note set apart from the text around it. An alert reports something that just happened; a callout is part of the page.
+
+```html
+<div class="callout theme-warning">
+  <h2 class="callout-title">Check the address</h2>
+  <p>Orders placed after 14:00 ship the next working day. <a href="#" class="callout-link">Shipping times</a></p>
+</div>
+```
+
+`.callout-title` is the heading and `.callout-link` a link that keeps the callout's own text colour. Set `--lte-callout-accent-width` or `--lte-callout-padding-x` and `-y` on a callout to resize it.
+
+## Progress
+
+Bootstrap supplies the bar. AdminLTE adds three thinner sizes and a labelled row.
+
+```html
+<div class="progress-group">
+  <div class="progress-group-header">
+    <span>Direct</span>
+    <span class="progress-group-value">$18,350</span>
+  </div>
+  <div class="progress progress-xs" role="progressbar" aria-label="Direct" aria-valuenow="62" aria-valuemin="0" aria-valuemax="100">
+    <div class="progress-bar" style="width: 62%"></div>
+  </div>
+</div>
+```
+
+| Class | Height |
+|---|---|
+| `.progress-sm` | 0.625rem |
+| `.progress-xs` | 0.375rem |
+| `.progress-xxs` | 0.1875rem |
+
+Stack several `.progress-group` for a list of meters whose bars line up.
+
+## Timeline
+
+Events in order down a rail.
+
+```html
+<div class="timeline">
+  <div class="time-label"><span>10 Feb 2026</span></div>
+  <div>
+    <span class="timeline-icon theme-primary"><i class="bi bi-envelope" aria-hidden="true"></i></span>
+    <div class="timeline-item">
+      <span class="time">12:05</span>
+      <h3 class="timeline-header"><a href="#">Support Team</a> sent you an email</h3>
+      <div class="timeline-body">…</div>
+      <div class="timeline-footer">…</div>
+    </div>
+  </div>
+</div>
+```
+
+- Each direct child of `.timeline` is one entry: a marker on the rail and the item beside it.
+- A `.time-label` between entries starts a new day.
+- The marker takes its colour from a theme class.
+- Inside a card, or on any surface that is the body colour, add `.timeline-inverse` to the timeline.
+
+See the [timeline demo](../../UI/timeline.html).
+
+## Ribbon
+
+A diagonal band across the top corner of its nearest positioned ancestor.
 
 ```html
 <div class="card">
   <div class="ribbon-wrapper">
-    <div class="ribbon text-bg-primary">New</div>
+    <div class="ribbon theme-primary">New</div>
   </div>
   <div class="card-body">…</div>
 </div>
 ```
 
-| Class | Description |
-|---|---|
-| `.ribbon-wrapper` | The square that clips the banner. Must sit inside something positioned — `.card` already is; anything else needs `.position-relative`. |
-| `.ribbon` | The banner itself. Colour comes from a `.text-bg-*` utility. |
-| `.ribbon-wrapper.ribbon-lg` | Larger corner, `1rem` text. |
-| `.ribbon-wrapper.ribbon-xl` | Largest corner, `1.25rem` text. |
+- A card is positioned already. On anything else, add `.position-relative` to the parent.
+- The band is clipped to the corner, so keep the label to a few characters, or use a larger wrapper: `.ribbon-lg` (7rem) or `.ribbon-xl` (9rem). The default is 4.5rem.
+- The ribbon can hold a link.
 
-The banner's width is derived from `--lte-ribbon-size`, so overriding that one property rescales the whole thing:
+See the [ribbons demo](../../UI/ribbons.html).
 
-```css
-.ribbon-wrapper.ribbon-custom {
-  --lte-ribbon-size: 90px;
-  --lte-ribbon-width: 130px;
-}
-```
+## Direct chat
 
-Keep labels short. The banner is clipped to the corner square, so only about `64px` of it is readable at the default size — roughly six characters. `.ribbon-lg` and `.ribbon-xl` give you more room. In RTL the corner and the rotation both mirror, with no extra markup.
-
-##### Small box
-
-A large stat tile with a background colour, a watermark icon and a footer link.
+A conversation inside a card.
 
 ```html
-<div class="small-box text-bg-primary">
-  <div class="inner">
-    <h3>150</h3>
-    <p>New Orders</p>
-  </div>
-  <svg class="small-box-icon" aria-hidden="true">…</svg>
-  <a href="#" class="small-box-footer link-light">More info <i class="bi bi-link-45deg"></i></a>
-</div>
-```
-
-| Class | Description |
-|---|---|
-| `.small-box` | The tile. Pair with a `.text-bg-*` utility for colour. |
-| `.inner` | Holds the figure and its label. |
-| `.small-box-icon` | Oversized watermark icon, anchored to the trailing edge. Mark it `aria-hidden="true"`. |
-| `.small-box-footer` | Full-width footer link. |
-
-##### Info box
-
-A compact stat row: icon, label, figure and an optional progress bar.
-
-```html
-<div class="info-box">
-  <span class="info-box-icon text-bg-primary shadow-sm">
-    <i class="bi bi-gear-fill"></i>
-  </span>
-  <div class="info-box-content">
-    <span class="info-box-text">CPU Traffic</span>
-    <span class="info-box-number">10 <small>%</small></span>
-    <div class="progress">
-      <div class="progress-bar" style="width: 70%"></div>
-    </div>
-    <span class="progress-description">70% increase in 30 days</span>
-  </div>
-</div>
-```
-
-| Class | Description |
-|---|---|
-| `.info-box` | The row. |
-| `.info-box-icon` | Square icon area. Colour it with `.text-bg-*`. |
-| `.info-box-content` | Text column. |
-| `.info-box-text` | Label. Truncates rather than wrapping. |
-| `.info-box-number` | The figure. |
-| `.info-box-more` | Optional trailing link. |
-| `.progress-description` | Caption under an embedded progress bar. |
-
-##### Timeline
-
-A vertical, dated activity list.
-
-```html
-<div class="timeline">
-  <div class="time-label"><span class="text-bg-danger">10 Feb. 2026</span></div>
-  <div>
-    <i class="timeline-icon bi bi-envelope text-bg-primary"></i>
-    <div class="timeline-item">
-      <span class="time"><i class="bi bi-clock-fill"></i> 12:05</span>
-      <h3 class="timeline-header"><a href="#">Support Team</a> sent you an email</h3>
-      <div class="timeline-body">…</div>
-      <div class="timeline-footer"><a class="btn btn-primary btn-sm">Read more</a></div>
+<div class="card direct-chat">
+  <div class="card-header">
+    <h2 class="card-title">Direct chat</h2>
+    <div class="card-tools">
+      <button type="button" class="btn-icon btn-sm btn-tool" data-lte-toggle="chat-pane" aria-label="Show or hide contacts">
+        <i class="bi bi-people" aria-hidden="true"></i>
+      </button>
     </div>
   </div>
+  <div class="card-body">
+    <div class="direct-chat-messages" tabindex="0" role="log" aria-label="Messages">
+      <div class="direct-chat-msg">
+        <div class="direct-chat-infos">
+          <span class="direct-chat-name">Alexander Pierce</span>
+          <span class="direct-chat-timestamp">2:00 pm</span>
+        </div>
+        <img class="direct-chat-img" src="user1.jpg" alt="" />
+        <div class="direct-chat-text">Is the report ready?</div>
+      </div>
+      <div class="direct-chat-msg end">
+        <div class="direct-chat-infos">
+          <span class="direct-chat-name">Sarah Bullock</span>
+          <span class="direct-chat-timestamp">2:05 pm</span>
+        </div>
+        <img class="direct-chat-img" src="user3.jpg" alt="" />
+        <div class="direct-chat-text">I'll send it within the hour.</div>
+      </div>
+    </div>
+    <div class="direct-chat-contacts">
+      <ul class="contacts-list">
+        <li>
+          <a href="#">
+            <img class="contacts-list-img" src="user1.jpg" alt="" />
+            <div class="contacts-list-info">
+              <span class="contacts-list-name">
+                Count Dracula
+                <small class="contacts-list-date">28 Feb</small>
+              </span>
+              <span class="contacts-list-msg">How have you been?</span>
+            </div>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+  <div class="card-footer">…</div>
 </div>
 ```
 
-| Class | Description |
-|---|---|
-| `.timeline` | The container, drawing the vertical rule. |
-| `.time-label` | A date marker interrupting the rule. |
-| `.timeline-icon` | The dot on the rule. Colour it with `.text-bg-*`. |
-| `.timeline-item` | The entry's panel. |
-| `.time` | Trailing timestamp inside the panel. |
-| `.timeline-header` / `.timeline-body` / `.timeline-footer` | The panel's three sections. Body and footer are optional. |
-| `.timeline-inverse` | Flat variant: no shadow, a plain border instead. |
+- A message is at the start; add `.end` for your own, which are set at the end in the primary colour.
+- For own messages in another colour, put a theme class on `.direct-chat-messages`.
+- The message list scrolls, so give it `tabindex="0"` and a label, as above, to make it reachable by keyboard.
+- The contacts pane slides over the messages. The button that opens it is wired up by [Direct Chat](../javascript/direct-chat.html).
+- The list is 18rem tall. Set `--lte-direct-chat-height` on the card to change it.
 
-Each entry is a bare `<div>` wrapping the icon and the item — the wrapper carries no class.
-
-##### Social and post widgets
-
-Profile cards and activity-feed blocks. See the [social widgets demo](../../widgets/social.html). These keep their v3 class names so migrating markup works unchanged, but they are laid out with grid and flex rather than floats, and take their colours from Bootstrap utilities.
+## People and posts
 
 ```html
 <div class="user-block">
-  <img class="rounded-circle" src="user.jpg" alt="">
+  <img src="user1.jpg" alt="" />
   <span class="username"><a href="#">Jonathan Burke Jr.</a></span>
   <span class="description">Shared publicly · 7:30 PM today</span>
 </div>
 ```
 
-| Class | Description |
+| Class | Use |
 |---|---|
-| `.user-block` | Avatar, name and meta line from flat markup — the avatar spans both text rows, so no wrapper element is needed. An optional `.comment` lands on a third row. |
-| `.user-block.user-block-sm` | Smaller avatar and type, for comment threads. |
-| `.post` | One entry in a feed. Divided from the next; the last entry drops its divider and trailing space. |
-| `.description-block` | A centred figure with an uppercase caption — `.description-header` and `.description-text`. Repeat across a card footer's columns. |
-| `.widget-user` | Profile card with a banner header and an avatar straddling the header/footer seam. Needs `.widget-user-header`, `.widget-user-image`, `.widget-user-username`, `.widget-user-desc`. |
-| `.widget-user-2` | Shorter variant with the avatar inline in the header, so long names can wrap. |
+| `.user-block` | An avatar beside a name and a line under it, from flat markup. Add a `.comment` after `.description` for text under them. |
+| `.user-block-sm` | A smaller avatar and name, for comments. |
+| `.post` | One entry in a feed. A line is drawn between entries. |
+| `.description-block` | A figure (`.description-header`) over its label (`.description-text`), centred. Usually repeated across the columns of a card footer. |
+| `.widget-user` | With `.card`: a profile card with a banner (`.widget-user-header`, which takes a theme class or a background image) and the avatar (`.widget-user-image`) across the seam under it. |
+| `.widget-user-2` | The same, with the avatar inside the banner beside the name. |
 
-For `.widget-user`, the header's height and the avatar's size are Sass variables (`$lte-widget-user-header-height`, `$lte-widget-user-image-size`); the footer's top padding is derived from them, so changing one value keeps the overlap correct.
+The [social widgets demo](../../widgets/social.html) has the full markup of each.
 
-##### Progress bars
-
-Extra sizes on top of Bootstrap's `.progress`.
-
-| Class | Height |
-|---|---|
-| `.progress-sm` | `10px` |
-| `.progress-xs` | `7px` |
-| `.progress-xxs` | `3px` |
-
-`.progress.vertical` turns a bar on its side, and `.progress-group` pairs a bar with a label row.
-
-##### Toasts
-
-`.toast-{color}` themes a Bootstrap toast per `$theme-colors`: coloured header, subtle body, matching border. The close button flips to its white variant on dark headers automatically, in both colour modes.
+## Tables
 
 ```html
-<div class="toast toast-success" role="alert" aria-live="assertive" aria-atomic="true">
-  <div class="toast-header">
-    <strong class="me-auto">Saved</strong>
-    <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
-  </div>
-  <div class="toast-body">Your changes have been saved.</div>
+<div class="table-responsive" style="max-height: 20rem;">
+  <table class="table table-head-fixed">…</table>
 </div>
 ```
 
-##### Image sizes
+`.table-head-fixed` keeps the header row in view while a tall table scrolls inside its container. For a table in a card, see [Card](card.html).
 
-`.img-size-32`, `.img-size-50` and `.img-size-64` set a width in pixels and leave the height automatic. They exist for avatars in dropdowns and lists, where a Bootstrap sizing utility would need two classes.
+## Images
 
-##### Direct chat
+`.img-size-32`, `.img-size-50` and `.img-size-64` set an image to that width in pixels.
 
-The chat panel has its own page — see the [DirectChat plugin](../javascript/direct-chat.html) for its markup and the contacts-pane toggle.
+## Sign-in pages
+
+A page with one centred column: a logo, then a card with the form. It does not use the app shell.
+
+```html
+<body class="login-page">
+  <main class="login-box">
+    <h1 class="login-logo"><a href="/"><b>Admin</b>LTE</a></h1>
+    <div class="card">
+      <div class="card-body login-card-body">
+        <p class="login-box-msg">Sign in to start your session</p>
+        <form>…</form>
+      </div>
+    </div>
+  </main>
+</body>
+```
+
+`register-page`, `register-box`, `register-logo`, `register-card-body` and `register-box-msg` are the same styles under names for a registration page. The lock screen has its own parts; see the [lock screen demo](../../examples/lockscreen.html), and the [sign-in demo](../../examples/login.html) for a complete form.
+
+The column is 25rem wide. Set `--lte-auth-width` on `<body>` to change it.
+
+## Changing a part
+
+Each part declares its own custom properties on its root element: `--lte-small-box-*` on `.small-box`, `--lte-info-box-*` on `.info-box`, `--lte-callout-*`, `--lte-timeline-*`, `--lte-ribbon-*` (on `.ribbon-wrapper`), `--lte-direct-chat-*`, and `--lte-auth-*` on the page's `<body>`. Set one on the element, or on a class of your own, to change it there:
+
+```css
+.small-box {
+  --lte-small-box-border-radius: var(--bs-radius-5);
+  --lte-small-box-value-font-size: var(--bs-font-size-xl);
+}
+```
+
+The full list for a part is the map at the top of its file in `src/scss/`. [Customization](../customization.html) covers setting them from Sass.

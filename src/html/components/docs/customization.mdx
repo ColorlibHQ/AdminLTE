@@ -1,181 +1,214 @@
-AdminLTE inherits Bootstrap 5.3's CSS-custom-properties theming model and adds its own layer of SCSS variables on top. You can customize the look two ways:
+Almost every size and colour in AdminLTE 5 is a CSS custom property. You can change them in a stylesheet of your own, with no build, or set them when you compile the Sass. This page covers both, and the one rule that decides which of two competing declarations wins.
 
-1. **CSS custom properties** — quick, no build step, works on prebuilt CSS.
-2. **SCSS variables** — slower (requires a build), but lets you change anything including grid breakpoints and sidebar width.
+## Without a build
 
-##### Quick wins with CSS variables
+Load a stylesheet of your own after `adminlte.css` and set the properties there.
 
-Bootstrap and AdminLTE expose dozens of CSS custom properties on `:root`. Override them in your own stylesheet to retheme without rebuilding:
+```html
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/admin-lte@5.0.0-alpha.1/dist/css/adminlte.min.css" />
+<link rel="stylesheet" href="app.css" />
+```
 
 ```css
-:root,
-[data-bs-theme="light"] {
-  --bs-primary: #6610f2;        /* swap Bootstrap's blue for purple */
-  --bs-primary-rgb: 102, 16, 242;
-  --bs-body-bg: #f3f4f6;
+/* app.css */
+:root {
+  --lte-sidebar-width: 18rem;
+  --lte-header-height: 4rem;
 }
 
-[data-bs-theme="dark"] {
-  --bs-body-bg: #14171c;        /* darker than Bootstrap's default */
-  --bs-body-color: #e9ecef;
+.app-sidebar {
+  --lte-sidebar-link-active-bg: var(--bs-accent-bg-subtle);
+  --lte-sidebar-link-active-color: var(--bs-accent-fg-emphasis);
 }
 ```
 
-Components built on `var(--bs-primary)` (most of AdminLTE's chrome) pick this up automatically.
+Two prefixes are in play:
 
-###### Common variables worth knowing
+- `--lte-*` properties are AdminLTE's.
+- `--bs-*` properties are Bootstrap's. Bootstrap's own documentation writes them the same way.
 
-| Variable | Default | What it controls |
+### Where a property is set matters
+
+A property is declared on the element it belongs to. Set it on that element, or on something inside it. A value set higher up is overwritten by the component's own declaration and has no effect.
+
+| Properties | Declared on | Set them on |
 |---|---|---|
-| `--bs-primary` | `#0d6efd` | Brand colour, used in active sidebar items, primary buttons |
-| `--bs-body-bg` | `#fff` (light) / `#212529` (dark) | Page background |
-| `--bs-body-color` | `#212529` | Default text colour |
-| `--bs-border-color` | `#dee2e6` | All hairline borders |
-| `--bs-border-radius` | `.375rem` | Default radius for cards, buttons, inputs |
-| `--bs-border-radius-lg` | `.5rem` | Larger radius, used for modals |
-| `--bs-font-sans-serif` | `system-ui, ...` | Default font stack |
+| The shell's sizes: `--lte-header-height`, `--lte-sidebar-width`, `--lte-content-padding-x`, `--lte-content-padding-y`, `--lte-app-bg`, `--lte-transition-*`, `--lte-z-*` | `:root` | `:root`, or any element to change one region |
+| `--lte-header-*` | `.app-header` | `.app-header` |
+| `--lte-search-*` | `.navbar-search` | `.navbar-search` |
+| `--lte-sidebar-*` | `.app-sidebar` | `.app-sidebar` |
+| `--lte-content-header-*`, `--lte-content-title-*`, `--lte-content-area-*` | `.app-main` | `.app-main` |
+| `--lte-footer-*` | `.app-footer` | `.app-footer` |
+| `--lte-card-*` | `.card` | `.card` |
+| `--lte-small-box-*`, `--lte-info-box-*`, `--lte-callout-*`, `--lte-timeline-*`, `--lte-direct-chat-*` | The component | The component's class |
+| Bootstrap's global tokens: `--bs-body-font-family`, `--bs-border-color`, `--bs-primary-bg` and the rest | `:root` | `:root` |
 
-For the full list, see [Bootstrap CSS variables](https://getbootstrap.com/docs/5.3/customize/css-variables/).
+Each component page lists its properties: [Main Header](components/main-header.html), [Main Sidebar](components/main-sidebar.html), [Card](components/card.html), [Miscellaneous](components/miscellaneous.html). The shell's sizes are on the [Layout](layout.html#sizes) page.
 
-Need more than Bootstrap's eight theme colours — a navy sidebar, a teal widget row, your brand's blue as a first-class `.text-bg-brand`? That is what the opt-in [extended palette](colors.html) is for: twelve designed colours plus a one-line Sass hook (`$lte-palette-custom`) for your own, in a separate stylesheet so it costs nothing unless you load it.
+### Change the primary colour
 
-##### SCSS variables
+A theme colour is nine properties, and components read them through the theme class. To make `primary` indigo, point them at Bootstrap's indigo ramp:
 
-If you're building from source (cloned the repo or installed via npm + your own bundler), edit [`src/scss/_variables.scss`](https://github.com/ColorlibHQ/AdminLTE/blob/master/src/scss/_variables.scss) and recompile.
-
-The most-overridden variables, with their defaults:
-
-```scss
-// Sidebar
-$lte-sidebar-width:          250px;       // collapse to mini at ~70px
-$lte-sidebar-breakpoint:     lg;          // breakpoint at which sidebar starts off-canvas
-$lte-sidebar-padding-x:      .5rem;
-$lte-sidebar-padding-y:      .5rem;
-
-// Sidebar colours (light theme)
-$lte-sidebar-color:          $gray-800;
-$lte-sidebar-hover-bg:       rgba($black, .1);
-$lte-sidebar-active-color:   $black;
-$lte-sidebar-menu-active-bg: rgba($black, .1);
-
-// Header
-$lte-app-header-height:      $nav-link-height + ($lte-app-header-link-padding-y * 2);
-$lte-app-header-bottom-border-color: var(--#{$prefix}border-color);
-
-// Transitions
-$lte-transition-speed:       .3s;
-$lte-transition-fn:          ease-in-out;
+```css
+:root {
+  --bs-primary-base: var(--bs-indigo-500);
+  --bs-primary-fg: light-dark(var(--bs-indigo-700), var(--bs-indigo-400));
+  --bs-primary-fg-emphasis: light-dark(var(--bs-indigo-800), var(--bs-indigo-200));
+  --bs-primary-bg: var(--bs-indigo-600);
+  --bs-primary-bg-subtle: light-dark(var(--bs-indigo-100), var(--bs-indigo-900));
+  --bs-primary-bg-muted: light-dark(var(--bs-indigo-200), var(--bs-indigo-800));
+  --bs-primary-border: light-dark(var(--bs-indigo-300), var(--bs-indigo-600));
+  --bs-primary-focus-ring: light-dark(
+    color-mix(in oklch, var(--bs-indigo-500) 50%, var(--bs-bg-body)),
+    color-mix(in oklch, var(--bs-indigo-500) 75%, var(--bs-bg-body))
+  );
+  --bs-primary-contrast: var(--bs-white);
+  --bs-link-color: light-dark(var(--bs-indigo-600), var(--bs-indigo-400));
+}
 ```
 
-AdminLTE changes about ten Bootstrap defaults in [`src/scss/_bootstrap-overrides.scss`](https://github.com/ColorlibHQ/AdminLTE/blob/master/src/scss/_bootstrap-overrides.scss); every other Bootstrap variable (button colours, spacing scale, breakpoints) keeps its stock default. All values use `!default`, so override them in your own SCSS file *before* the import:
+`light-dark(a, b)` gives `a` in light mode and `b` in dark mode, so one declaration covers both. Check the contrast of the pairs you choose: `contrast` is the text on `bg`, and `fg` is coloured text on the page and on `bg-subtle`. AdminLTE moves Bootstrap's defaults for primary, success, danger, warning and info along their ramps so that each pair reaches 4.5:1.
 
-```scss
-// my-theme.scss
+### A sidebar that is always dark
 
-// 1. Your overrides FIRST
-$primary:                #6610f2;
-$lte-sidebar-width:      280px;
-$border-radius:          .25rem;
+The sidebar follows the page's colour mode. Force a mode on it with Bootstrap's attribute:
 
-// 2. Then import AdminLTE (which imports Bootstrap)
-@import "node_modules/admin-lte/src/scss/adminlte";
+```html
+<aside class="app-sidebar" data-bs-theme="dark">…</aside>
 ```
 
-> **Note:** compiling the Sass source requires `bootstrap` to be installed —
-> it is a peer dependency of `admin-lte` since 4.1 (npm installs it
-> automatically alongside). Make sure your Sass compiler can resolve bare
-> `bootstrap/...` imports by adding `node_modules` to its load paths, e.g.
-> `sass --load-path=node_modules` or, in Vite,
-> `css: { preprocessorOptions: { scss: { loadPaths: ["node_modules"] } } }`.
+### Compact mode
 
-##### Recompiling SCSS
+`compact-mode` on `<body>` shortens the header, tightens the menu and reduces the padding round the content. It only changes properties, so each one can still be set by hand.
 
-If you cloned the repo, the build pipeline is already wired:
+## Cascade layers
+
+Bootstrap 6 puts all of its CSS in cascade layers, and AdminLTE puts its own in the same ones. The order is:
+
+```css
+@layer colors, config, root, reboot, layout, content, forms, components, custom, helpers, utilities;
+```
+
+AdminLTE's shell and components are in `components`; its `:root` properties are in `root`.
+
+The rule that follows from this: **CSS outside any layer beats CSS inside a layer, whatever the selectors are.** That makes overriding simple, and it has one consequence to know about. (The exception is a declaration marked `!important` inside a layer. AdminLTE has a few, for printing and for a maximized card.)
+
+- A rule in your own stylesheet wins over AdminLTE and Bootstrap without `!important` and without a longer selector. `.card { border-radius: 0 }` is enough.
+- It also wins over utility classes. Utilities are no longer `!important`; they win because `utilities` is the last layer. If you write `.stat { padding: 2rem }` outside a layer, `class="stat p-3"` keeps the 2rem.
+
+When you want your component styles to stay below the utilities, as Bootstrap's are, put them in the layer Bootstrap reserves for that:
+
+```css
+@layer custom {
+  .stat {
+    padding: 2rem;
+  }
+}
+```
+
+## With Sass
+
+AdminLTE 5 is written for Sass modules. Load it with `@use`, and pass your changes in `with ()`:
+
+```scss
+@use "admin-lte/src/scss/adminlte" with (
+  $lte-root-tokens: (
+    --lte-sidebar-width: 18rem,
+    --lte-header-height: 4rem,
+  ),
+  $lte-sidebar-tokens: (
+    --lte-sidebar-link-active-bg: var(--accent-bg-subtle),
+  )
+);
+```
 
 ```bash
-npm install
-npm run css           # one-off build → dist/css/
-npm run watch-css-main  # rebuild on save during development
+npm install admin-lte@next bootstrap@6.0.0-alpha.2 sass
+npx sass --load-path=node_modules app.scss app.css
 ```
 
-For a project that uses AdminLTE as a dependency, point your bundler at `node_modules/admin-lte/src/scss/adminlte.scss`. Examples:
+`@import` does not work with Bootstrap 6. Dart Sass is required.
+
+### Token maps
+
+Each part of AdminLTE has one map. You pass only the keys you want to change; the rest keep their defaults.
+
+| Map | Part |
+|---|---|
+| `$lte-root-tokens` | The shell's sizes, transitions and z-index |
+| `$lte-header-tokens`, `$lte-search-tokens` | The header and its search field |
+| `$lte-sidebar-tokens` | The sidebar and its menu |
+| `$lte-main-tokens` | The page header and the content areas |
+| `$lte-footer-tokens` | The footer |
+| `$lte-card-tokens` | Card title, tools and accent line |
+| `$lte-small-box-tokens`, `$lte-info-box-tokens` | The two stat boxes |
+| `$lte-callout-tokens`, `$lte-timeline-tokens`, `$lte-ribbon-tokens` | Callout, timeline, ribbon |
+| `$lte-direct-chat-tokens`, `$lte-widget-tokens` | Direct chat, the profile and post widgets |
+| `$lte-auth-tokens` | The sign-in pages |
+
+### Bootstrap's configuration
+
+AdminLTE forwards Bootstrap, so Bootstrap's own variables and maps go in the same `with ()`: `$radius`, `$spacer`, `$root-tokens`, `$theme-colors`, each component's `$*-tokens` map, and the rest.
+
+```scss
+@use "admin-lte/src/scss/adminlte" with (
+  $radius: .375rem,
+  $root-tokens: (
+    --body-font-family: "Inter, system-ui, sans-serif",
+    --link-color: light-dark(var(--blue-600), var(--blue-400)),
+  )
+);
+```
+
+AdminLTE sets three of Bootstrap's maps itself, and passing your own replaces what AdminLTE set:
+
+| Map | What AdminLTE sets | If you pass it |
+|---|---|---|
+| `$root-tokens` | The body font (Source Sans 3) and `--link-color` | List `--link-color` again, as above, to keep the link colour that passes contrast. |
+| `$theme-colors` | Primary, success, danger, warning and info, adjusted to reach 4.5:1 | You get Bootstrap's defaults for every theme you do not list. Bootstrap merges this map one level deep, so a theme you do list needs all nine keys. |
+| `$card-tokens` | A transparent card header with the body's inline padding | List the three `--card-cap-*` keys again to keep it. |
+
+The values AdminLTE passes are in `src/scss/_bootstrap.scss`; copy from there.
+
+### The `--bs-` prefix
+
+In Sass, Bootstrap's properties are written without a prefix: `--body-font-family`, `var(--spacer-5)`. Bootstrap adds `--bs-` afterwards, in a PostCSS step, and AdminLTE's build does the same. Sass alone does not.
+
+So if you compile the Sass yourself, do one of two things:
+
+- Run the same step. Your CSS then matches the prebuilt files, Bootstrap's documentation and any snippet you copy.
+- Skip it, and write the names without the prefix everywhere in your own CSS.
 
 ```js
-// Vite / Rollup / Webpack
-import "admin-lte/src/scss/adminlte.scss"
-```
+// postcss.config.mjs
+import postcssPrefixCustomProperties from "postcss-prefix-custom-properties"
 
-##### Custom sidebar branding
-
-The `.sidebar-brand` element accepts text, an image, or both. Markup:
-
-```html
-<div class="sidebar-brand">
-  <a href="/" class="brand-link">
-    <img src="/assets/logo.svg" alt="Logo" class="brand-image opacity-75 shadow" />
-    <span class="brand-text fw-light">My Dashboard</span>
-  </a>
-</div>
-```
-
-To swap the logo when the sidebar collapses to its mini state, AdminLTE provides a built-in pattern — see the [Logo Switch layout demo](../layout/logo-switch.html) for the markup.
-
-##### Dark mode customization
-
-AdminLTE follows Bootstrap 5.3's `data-bs-theme` attribute system. To customize dark-mode colours, scope your variables under `[data-bs-theme="dark"]`:
-
-```css
-[data-bs-theme="dark"] {
-  --bs-primary: #4dabf7;          /* lighter primary for dark backgrounds */
-  --lte-sidebar-color: #e9ecef;
-  --lte-sidebar-active-color: #fff;
+export default {
+  plugins: [
+    postcssPrefixCustomProperties({
+      prefix: "bs-",
+      ignore: [/^--bs-/, /^--lte-/]
+    })
+  ]
 }
 ```
 
-The [Color Mode](color-mode.html) page covers the toggle markup and JavaScript that switches the attribute.
+AdminLTE's own properties are written `--lte-*` in the source and are left alone.
 
-##### Custom sidebar colour scheme
+### The extras
 
-AdminLTE ships its sidebar styled for light mode, but the demos apply `data-bs-theme="dark"` on `.app-sidebar` to get the dark sidebar variant against a light page. You can mix and match:
+`adminlte-extras.scss` holds the five Bootstrap components that the main file leaves out. Compile it as a second file, or load a single one of them from Bootstrap in your own entry point:
 
-```html
-<!-- Light page, dark sidebar (the demo pattern) -->
-<body class="bg-body-tertiary">
-  <aside class="app-sidebar bg-body-secondary shadow" data-bs-theme="dark">
-    ...
-  </aside>
-</body>
+```scss
+@use "admin-lte/src/scss/adminlte";
+@use "bootstrap/scss/carousel";
 ```
 
-```html
-<!-- Light page, light sidebar -->
-<body class="bg-body-tertiary">
-  <aside class="app-sidebar bg-body shadow border-end">
-    ...
-  </aside>
-</body>
-```
+## Which to use
 
-##### Compact mode
-
-Add `.compact-mode` to `.app-wrapper` (or anywhere up the tree) to reduce padding throughout the layout — handy for data-dense dashboards. The dimensions for compact mode come from the `*-compact` variables in `_variables.scss`.
-
-```html
-<div class="app-wrapper compact-mode">
-  <!-- header, sidebar, main content with tighter spacing -->
-</div>
-```
-
-##### When to recompile vs. override at runtime
-
-| Customization | CSS variables | SCSS rebuild |
-|---|---|---|
-| Brand colours | ✅ | ✅ |
-| Body / text colours | ✅ | ✅ |
-| Border radius | ✅ | ✅ |
-| Sidebar width | ❌ (not a CSS var) | ✅ |
-| Breakpoint changes | ❌ | ✅ |
-| Spacing scale | ❌ | ✅ |
-| Font sizes | partial | ✅ (full control) |
-
-Use CSS variables for everything you can — it survives AdminLTE upgrades without merge conflicts. Reserve SCSS overrides for structural changes (sidebar width, breakpoints) that CSS variables don't cover.
+| You want to | Use |
+|---|---|
+| Change a size, a colour or a font | A stylesheet of your own. No build. |
+| Change one region only | The same, on that region's selector. |
+| Change Bootstrap's breakpoints, grid, spacing scale or which utilities exist | Sass. |
+| Ship less CSS by leaving parts out | Sass, with your own entry point modelled on `src/scss/adminlte.scss` and `_bootstrap.scss`. |

@@ -1,0 +1,147 @@
+Every AdminLTE page is the same shell: a grid that holds a header, a sidebar, the page and a footer. Classes on `<body>` decide what stays in view and how the sidebar behaves.
+
+## The shell
+
+```html
+<body class="layout-fixed fixed-header lg:sidebar-expand">
+  <div class="app-wrapper">
+    <nav class="app-header navbar navbar-expand">…</nav>
+    <aside class="app-sidebar">…</aside>
+    <main class="app-main">
+      <div class="app-content-header">…</div>
+      <div class="app-content">…</div>
+    </main>
+    <footer class="app-footer">…</footer>
+  </div>
+</body>
+```
+
+| Element | Role |
+|---|---|
+| `.app-wrapper` | A two-column grid, at least as tall as the window. The sidebar spans every row; the header, the page and the footer stack in the second column. |
+| `.app-header` | The top bar: a Bootstrap `.navbar`. See [Main Header](components/main-header.html). |
+| `.app-sidebar` | The navigation column. See [Main Sidebar](components/main-sidebar.html). |
+| `.app-main` | The page. |
+| `.app-footer` | The footer. Leave it out if you do not want one. |
+
+The four parts are placed by grid area, so their order in the markup does not change where they appear. [Getting Started](getting-started.html) has a complete page.
+
+## Body classes
+
+| Class | Effect |
+|---|---|
+| `sm:sidebar-expand`, `md:`, `lg:`, `xl:`, `2xl:` | The breakpoint from which the sidebar is part of the page. Below it the sidebar is an overlay that [PushMenu](javascript/pushmenu.html) opens over the page. Use one. |
+| `layout-fixed` | The sidebar stays in view while the page scrolls, and its menu scrolls on its own. |
+| `fixed-header` | The header stays at the top while the page scrolls. It also keeps the sidebar in view, so the brand does not scroll away under it. |
+| `fixed-footer` | The footer stays at the bottom of the window. |
+| `sidebar-mini` | Collapsing the sidebar leaves a rail of icons. Without it, a collapsed sidebar slides out of view. |
+| `sidebar-collapse` | The sidebar is collapsed. PushMenu adds and removes this class; put it in the markup to load the page collapsed. |
+| `sidebar-without-hover` | With `sidebar-mini`: the rail does not open when the pointer is over it. |
+| `compact-mode` | A shorter header, closer menu links and less padding. |
+
+Two more classes are set by the JavaScript and are not meant for your markup: `sidebar-open` while the overlay sidebar is open, and `app-loaded` once the page has loaded (see [Layout plugin](javascript/layout.html)).
+
+The breakpoints are Bootstrap 6's: `sm` 576px, `md` 768px, `lg` 1024px, `xl` 1280px, `2xl` 1536px. The AdminLTE 4 spelling, `sidebar-expand-lg`, is still accepted.
+
+### Common combinations
+
+| You want | Body classes | Demo |
+|---|---|---|
+| Sidebar and header in view | `layout-fixed fixed-header lg:sidebar-expand` | [Fixed complete](../layout/fixed-complete.html) |
+| Everything scrolls with the page | `lg:sidebar-expand` | [Default sidebar](../layout/unfixed-sidebar.html) |
+| An icon rail when collapsed | `layout-fixed lg:sidebar-expand sidebar-mini` | [Sidebar mini](../layout/sidebar-mini.html) |
+| Load with the rail showing | `layout-fixed lg:sidebar-expand sidebar-mini sidebar-collapse` | [Collapsed sidebar](../layout/collapsed-sidebar.html) |
+| A rail that stays a rail | add `sidebar-without-hover` | [Without hover](../layout/collapsed-sidebar-without-hover.html) |
+
+## A page without a sidebar
+
+Leave out the `<aside>` and the `sidebar-expand` class. The sidebar's grid column closes and the header, the page and the footer take the full width. Put the navigation in the header instead.
+
+```html
+<body class="fixed-header">
+  <div class="app-wrapper">
+    <nav class="app-header navbar navbar-expand">…</nav>
+    <main class="app-main">…</main>
+    <footer class="app-footer">…</footer>
+  </div>
+</body>
+```
+
+## Inside the page
+
+```html
+<main class="app-main">
+  <div class="app-content-header">
+    <div class="container-fluid">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a class="breadcrumb-link" href="#">Home</a></li>
+          <li class="breadcrumb-divider"></li>
+          <li class="breadcrumb-item" aria-current="page">
+            <a class="breadcrumb-link active" href="#">Orders</a>
+          </li>
+        </ol>
+      </nav>
+      <h1 class="app-content-title">Orders</h1>
+    </div>
+  </div>
+  <div class="app-content">
+    <div class="container-fluid">…</div>
+  </div>
+</main>
+```
+
+| Class | Role |
+|---|---|
+| `.app-content-header` | The page's title, breadcrumb and page-level actions. |
+| `.app-content-title` | The title. Use it on the page's `<h1>`. |
+| `.app-content` | The content. Add a `.container-fluid` (or `.container`) inside it for Bootstrap's gutters. |
+| `.app-content-top-area` | A full-width band between the header and the content, for a notice or a filter bar. |
+| `.app-content-bottom-area` | A full-width band under the content, flush against the footer. |
+
+Both bands are direct children of `.app-main`. The [custom area demo](../layout/layout-custom-area.html) shows them.
+
+## Sizes
+
+The shell's measurements are custom properties on `:root`, so one declaration changes them everywhere:
+
+```css
+:root {
+  --lte-sidebar-width: 18rem;
+  --lte-header-height: 4rem;
+}
+```
+
+| Token | Default | Sets |
+|---|---|---|
+| `--lte-header-height` | `3.5rem` | The header's height, and the height of the sidebar's brand beside it. |
+| `--lte-sidebar-width` | `16rem` | The open sidebar. |
+| `--lte-content-padding-x` | `var(--bs-spacer-3)` | Inline padding of the page header and the content. |
+| `--lte-content-padding-y` | `var(--bs-spacer-5)` | Space under the content. |
+| `--lte-app-bg` | `var(--bs-bg-1)` | The page behind the cards. |
+| `--lte-transition-duration`, `--lte-transition-timing` | `.2s`, `cubic-bezier(.4, 0, .2, 1)` | Every movement of the shell. |
+
+The width of the icon rail is worked out from the sidebar's own padding and icon size, so it follows them. [Customization](customization.html) covers the tokens of each part.
+
+## Right to left
+
+Add `dir="rtl"` to `<html>`. The same stylesheet serves both directions; see [RTL Support](rtl.html).
+
+## Printing
+
+A printed page leaves out the header, the sidebar and the footer, and prints the content on a light background whatever the colour mode on screen. Two values of `data-lte-print`, on `<html>` or `<body>`, change that:
+
+| Attribute | Effect |
+|---|---|
+| `data-lte-print="app"` | Print the shell as well. |
+| `data-lte-print="plain"` | Do not print the address after each link. For pages that print as a document, such as an invoice. Works on any container too. |
+
+To bring back one part only, show it again in your own stylesheet:
+
+```css
+@media print {
+  .app-footer {
+    display: block;
+  }
+}
+```
