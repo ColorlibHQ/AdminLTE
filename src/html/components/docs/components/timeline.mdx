@@ -1,0 +1,169 @@
+import Example from "@components/docs/_example.astro"
+
+The timeline is a vertical activity feed: a rule down the left, date markers that interrupt it, and an icon and a panel for each event. Bootstrap 5 has no timeline component, so AdminLTE 4 provides one in plain CSS. It needs no JavaScript and follows dark mode. The [timeline demo page](../../UI/timeline.html) shows it at full width.
+
+##### Example
+
+export const basic = `
+<div class="timeline">
+  <div class="time-label">
+    <span class="text-bg-danger">10 Feb</span>
+  </div>
+  <div>
+    <i class="timeline-icon bi bi-envelope text-bg-primary" aria-hidden="true"></i>
+    <div class="timeline-item">
+      <span class="time"><i class="bi bi-clock-fill" aria-hidden="true"></i> 12:05</span>
+      <h3 class="timeline-header"><a href="#">Support Team</a> sent you an email</h3>
+      <div class="timeline-body">
+        Your ticket has been assigned. We usually reply within one working day.
+      </div>
+      <div class="timeline-footer">
+        <a class="btn btn-primary btn-sm" href="#">Read more</a>
+      </div>
+    </div>
+  </div>
+  <div>
+    <i class="timeline-icon bi bi-person-fill text-bg-success" aria-hidden="true"></i>
+    <div class="timeline-item">
+      <span class="time"><i class="bi bi-clock-fill" aria-hidden="true"></i> 5 mins ago</span>
+      <h3 class="timeline-header border-0"><a href="#">Sarah Young</a> accepted your friend request</h3>
+    </div>
+  </div>
+  <div>
+    <i class="timeline-icon bi bi-clock-fill text-bg-secondary" aria-hidden="true"></i>
+  </div>
+</div>
+`
+
+<Example title="Timeline" code={basic} />
+
+##### Anatomy
+
+Each event is a bare `<div>` directly inside `.timeline`, holding the icon and the panel. The wrapper takes no class; the timeline styles its direct children. A `<div>` with only an icon, like the last one above, ends the rule with a marker.
+
+| Class | Description |
+|---|---|
+| `.timeline` | The container. Draws the vertical rule with `::before`. |
+| `.time-label` | A date marker on the rule. Put the text in a `<span>` and colour it with a `.text-bg-*` utility. |
+| `.timeline-icon` | The round marker on the rule. Works with an icon font (`<i class="bi …">`) or an inline `<svg>`. Colour it with `.text-bg-*`. |
+| `.timeline-item` | The event's panel, with the card shadow. |
+| `.time` | Timestamp, floated to the panel's trailing edge. |
+| `.timeline-header` | Panel header with a bottom border. Add `.border-0` when there is no body. |
+| `.timeline-body` | Panel content. Optional. |
+| `.timeline-footer` | Panel actions. Optional. |
+| `.timeline-inverse` | Modifier on `.timeline`: flat panels with a border instead of a shadow. |
+
+##### Flat variant
+
+Add `.timeline-inverse` when the timeline sits inside a card, where shadowed panels would look doubled. This is the variant the profile page's activity tab uses.
+
+export const inverse = `
+<div class="timeline timeline-inverse">
+  <div class="time-label">
+    <span class="text-bg-success">3 Jan</span>
+  </div>
+  <div>
+    <i class="timeline-icon bi bi-camera-fill text-bg-warning" aria-hidden="true"></i>
+    <div class="timeline-item">
+      <span class="time"><i class="bi bi-clock-fill" aria-hidden="true"></i> 2 days ago</span>
+      <h3 class="timeline-header"><a href="#">Mina Lee</a> uploaded new photos</h3>
+      <div class="timeline-body d-flex flex-wrap gap-2">
+        <img src="../../assets/img/photo1.png" alt="Narrow city street at dusk" width="150" height="100" class="rounded object-fit-cover" />
+        <img src="../../assets/img/photo2.png" alt="Dining room with a wooden table" width="150" height="100" class="rounded object-fit-cover" />
+      </div>
+    </div>
+  </div>
+  <div>
+    <i class="timeline-icon bi bi-chat-text-fill text-bg-info" aria-hidden="true"></i>
+    <div class="timeline-item">
+      <span class="time"><i class="bi bi-clock-fill" aria-hidden="true"></i> 3 days ago</span>
+      <h3 class="timeline-header"><a href="#">Jay White</a> commented on your post</h3>
+      <div class="timeline-body">Looks great. Can we ship it on Monday?</div>
+    </div>
+  </div>
+</div>
+`
+
+<Example title="Flat timeline" code={inverse} />
+
+##### Building it from data
+
+A timeline is usually rendered from an activity log. Group events by day, emit a `.time-label` when the day changes, and one event `<div>` per entry:
+
+```js
+const events = [
+  { day: "10 Feb", time: "12:05", icon: "bi-envelope", color: "primary", title: "Support Team sent you an email" },
+  { day: "10 Feb", time: "09:40", icon: "bi-person-fill", color: "success", title: "Sarah Young accepted your request" }
+]
+
+let html = '<div class="timeline">'
+let lastDay = null
+for (const event of events) {
+  if (event.day !== lastDay) {
+    html += `<div class="time-label"><span class="text-bg-secondary">${event.day}</span></div>`
+    lastDay = event.day
+  }
+  html += `<div>
+    <i class="timeline-icon bi ${event.icon} text-bg-${event.color}" aria-hidden="true"></i>
+    <div class="timeline-item">
+      <span class="time">${event.time}</span>
+      <h3 class="timeline-header border-0">${event.title}</h3>
+    </div>
+  </div>`
+}
+html += "</div>"
+```
+
+Escape any user-supplied text before inserting it, as with any HTML built from strings.
+
+##### Accessibility
+
+- Mark decorative icons `aria-hidden="true"`; the header text carries the meaning.
+- The `<h3>` in `.timeline-header` is a real heading. Use a level that fits the page outline, or a `<p class="timeline-header">` if the events should not appear in the heading list.
+- For a long feed, add `role="list"` to `.timeline` and `role="listitem"` to each event `<div>`, so screen readers announce the number of entries. Give timestamps a `<time datetime="…">` element.
+
+##### Using it without AdminLTE
+
+A trimmed copy of the component for any Bootstrap 5.3 page. It uses Bootstrap's own tokens, so it follows dark mode:
+
+```css
+.timeline { position: relative; margin: 0 0 2.8rem; }
+.timeline::before {
+  position: absolute; top: 0; bottom: 0; left: 31px; width: 4px;
+  content: ""; background-color: var(--bs-border-color); border-radius: var(--bs-border-radius);
+}
+.timeline > div { position: relative; margin-right: 10px; margin-bottom: 15px; }
+.timeline > div::after { display: table; clear: both; content: ""; }
+.timeline > div > .timeline-item {
+  position: relative; margin-left: 60px; margin-right: 15px;
+  color: var(--bs-body-color); background-color: var(--bs-body-bg);
+  border-radius: var(--bs-border-radius); box-shadow: var(--bs-box-shadow-sm);
+}
+.timeline > div > .timeline-item > .time { float: right; padding: 10px; font-size: 12px; color: var(--bs-secondary-color); }
+.timeline > div > .timeline-item > .timeline-header {
+  margin: 0; padding: 10px; font-size: 16px; line-height: 1.1;
+  color: var(--bs-secondary-color); border-bottom: 1px solid var(--bs-border-color);
+}
+.timeline > div > .timeline-item > .timeline-header > a { font-weight: 600; text-decoration: none; }
+.timeline > div > .timeline-item > .timeline-body,
+.timeline > div > .timeline-item > .timeline-footer { padding: 10px; }
+.timeline > div > .timeline-icon {
+  position: absolute; top: 0; left: 18px; width: 30px; height: 30px;
+  font-size: 16px; line-height: 30px; text-align: center; border-radius: 50%;
+  background-color: var(--bs-secondary-bg);
+}
+.timeline > .time-label > span { display: inline-block; padding: 5px; font-weight: 600; border-radius: 4px; }
+```
+
+##### Migrating from AdminLTE 3
+
+The structure is the same; two things change in the markup:
+
+| | AdminLTE 3 | AdminLTE 4 |
+|---|---|---|
+| Icon | Any Font Awesome or Ionicons element directly in the event, e.g. `<i class="fas fa-envelope bg-blue">` | Needs the `.timeline-icon` class: `<i class="timeline-icon bi bi-envelope text-bg-primary">` |
+| Colours | `.bg-blue`, `.bg-green`, `.bg-red` and the other named backgrounds | `.text-bg-{color}`, which also sets a readable text colour |
+| Date marker | `<span class="bg-red">` on a white label | `<span class="text-bg-danger">` |
+| Dark mode | `.dark-mode` overrides | Automatic with `data-bs-theme="dark"` |
+
+An icon without `.timeline-icon` renders inline in v4 instead of sitting on the rule, so that is the change to search for when upgrading.

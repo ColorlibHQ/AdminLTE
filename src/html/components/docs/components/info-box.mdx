@@ -1,0 +1,101 @@
+import Example from "@components/docs/_example.astro"
+
+The info box is a compact stat row: a square icon, a label, a figure and an optional progress bar. It packs more numbers into less space than the [small box](small-box.html), and it is CSS only. The [info box demo page](../../widgets/info-box.html) shows every variant.
+
+##### Example
+
+export const basic = `
+<div class="row">
+  <div class="col-md-6">
+    <div class="info-box">
+      <span class="info-box-icon text-bg-primary shadow-sm"><i class="bi bi-gear-fill" aria-hidden="true"></i></span>
+      <div class="info-box-content">
+        <span class="info-box-text">CPU traffic</span>
+        <span class="info-box-number">10 <small>%</small></span>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="info-box">
+      <span class="info-box-icon text-bg-success shadow-sm"><i class="bi bi-cart-fill" aria-hidden="true"></i></span>
+      <div class="info-box-content">
+        <span class="info-box-text">Sales</span>
+        <span class="info-box-number">760</span>
+      </div>
+    </div>
+  </div>
+</div>
+`
+
+<Example title="Info boxes" code={basic} />
+
+##### Coloured box with progress
+
+Put the colour on the whole box instead of the icon, and add a progress bar and a caption. The bar and its track take the box's text colour automatically.
+
+export const progress = `
+<div class="row">
+  <div class="col-md-6">
+    <div class="info-box text-bg-primary">
+      <span class="info-box-icon"><i class="bi bi-bookmark-fill" aria-hidden="true"></i></span>
+      <div class="info-box-content">
+        <span class="info-box-text">Bookmarks</span>
+        <span class="info-box-number">41,410</span>
+        <div class="progress" role="progressbar" aria-label="Bookmarks growth" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100">
+          <div class="progress-bar" style="width: 70%"></div>
+        </div>
+        <span class="progress-description">70% increase in 30 days</span>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="info-box text-bg-danger">
+      <span class="info-box-icon"><i class="bi bi-chat-text-fill" aria-hidden="true"></i></span>
+      <div class="info-box-content">
+        <span class="info-box-text">Comments</span>
+        <span class="info-box-number">41,410</span>
+        <div class="progress" role="progressbar" aria-label="Comments growth" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100">
+          <div class="progress-bar" style="width: 40%"></div>
+        </div>
+        <span class="progress-description">40% increase in 30 days</span>
+      </div>
+    </div>
+  </div>
+</div>
+`
+
+<Example title="Info boxes with progress" code={progress} />
+
+##### Anatomy
+
+| Class | Description |
+|---|---|
+| `.info-box` | The row: flex, `80px` minimum height, on the body background with the card shadow. Add a `.text-bg-*` utility to colour the whole box. |
+| `.info-box-icon` | Square icon area, `70px` wide. Colour it with `.text-bg-*` when the box itself is plain. Holds an icon or an `<img>`. |
+| `.info-box-content` | The text column. |
+| `.info-box-text` | The label. Truncates with an ellipsis instead of wrapping. |
+| `.info-box-number` | The figure, in bold. |
+| `.progress` | A `2px` bar inside the content column. |
+| `.progress-description` | Caption under the bar. Also truncates. |
+| `.info-box-more` | Optional trailing link. |
+
+##### Responsive behaviour
+
+In narrow columns (`.col-md-2`, `.col-md-3` and the matching `lg`/`xl` sizes) the progress caption is hidden between the `md` and `lg` breakpoints, shown at `.75rem` from `lg` and at `1rem` from `xl`. Labels and captions never wrap, so a long label is cut short rather than pushing the box taller; keep labels to two or three words.
+
+##### Accessibility
+
+- Mark icons `aria-hidden="true"`; the label says what the number is.
+- Give each progress bar `role="progressbar"`, the `aria-value*` attributes and an `aria-label`, as in the example. Without them the bar is invisible to screen readers.
+- Because labels truncate, put the full wording in a `title` attribute if it may be cut short.
+
+##### Migrating from AdminLTE 3
+
+| | AdminLTE 3 | AdminLTE 4 |
+|---|---|---|
+| Icon colour | `.info-box-icon.bg-info` | `.info-box-icon.text-bg-info` |
+| Box colour | `.info-box.bg-info` | `.info-box.text-bg-info` |
+| Shadow | `.elevation-1` on the icon | `.shadow-sm` |
+| Icons | Font Awesome (`far fa-envelope`) | Any; the demos use Bootstrap Icons |
+
+The structure and the other class names are unchanged.

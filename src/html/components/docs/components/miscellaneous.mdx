@@ -1,23 +1,6 @@
 The components on this page are the ones AdminLTE adds on top of Bootstrap that aren't the header, the sidebar or the [card](card.html). Each is CSS-only unless noted.
 
-##### Callouts
-
-A bordered note block, tinted per theme colour. Used throughout these docs.
-
-```html
-<div class="callout callout-info">
-  <h5 class="fw-bold">Heads up</h5>
-  <p>Body text. <a href="#" class="callout-link">A link</a>.</p>
-</div>
-```
-
-| Class | Description |
-|---|---|
-| `.callout` | Base block: padding and a `.25rem` left border. |
-| `.callout-{color}` | One per `$theme-colors` entry. Sets the background, border and text-emphasis colours together. |
-| `.callout-link` | Bolds a link inside a callout. Plain links and `<code>` are already tinted to the variant's emphasis colour, so they stay legible on the subtle background. |
-
-Consecutive callouts collapse the gap between them, so a stack reads as one block.
+The [callout](callout.html), [info box](info-box.html), [small box](small-box.html) and [timeline](timeline.html) have pages of their own, with live examples.
 
 ##### Ribbons
 
@@ -49,89 +32,6 @@ The banner's width is derived from `--lte-ribbon-size`, so overriding that one p
 ```
 
 Keep labels short. The banner is clipped to the corner square, so only about `64px` of it is readable at the default size — roughly six characters. `.ribbon-lg` and `.ribbon-xl` give you more room. In RTL the corner and the rotation both mirror, with no extra markup.
-
-##### Small box
-
-A large stat tile with a background colour, a watermark icon and a footer link.
-
-```html
-<div class="small-box text-bg-primary">
-  <div class="inner">
-    <h3>150</h3>
-    <p>New Orders</p>
-  </div>
-  <svg class="small-box-icon" aria-hidden="true">…</svg>
-  <a href="#" class="small-box-footer link-light">More info <i class="bi bi-link-45deg"></i></a>
-</div>
-```
-
-| Class | Description |
-|---|---|
-| `.small-box` | The tile. Pair with a `.text-bg-*` utility for colour. |
-| `.inner` | Holds the figure and its label. |
-| `.small-box-icon` | Oversized watermark icon, anchored to the trailing edge. Mark it `aria-hidden="true"`. |
-| `.small-box-footer` | Full-width footer link. |
-
-##### Info box
-
-A compact stat row: icon, label, figure and an optional progress bar.
-
-```html
-<div class="info-box">
-  <span class="info-box-icon text-bg-primary shadow-sm">
-    <i class="bi bi-gear-fill"></i>
-  </span>
-  <div class="info-box-content">
-    <span class="info-box-text">CPU Traffic</span>
-    <span class="info-box-number">10 <small>%</small></span>
-    <div class="progress">
-      <div class="progress-bar" style="width: 70%"></div>
-    </div>
-    <span class="progress-description">70% increase in 30 days</span>
-  </div>
-</div>
-```
-
-| Class | Description |
-|---|---|
-| `.info-box` | The row. |
-| `.info-box-icon` | Square icon area. Colour it with `.text-bg-*`. |
-| `.info-box-content` | Text column. |
-| `.info-box-text` | Label. Truncates rather than wrapping. |
-| `.info-box-number` | The figure. |
-| `.info-box-more` | Optional trailing link. |
-| `.progress-description` | Caption under an embedded progress bar. |
-
-##### Timeline
-
-A vertical, dated activity list.
-
-```html
-<div class="timeline">
-  <div class="time-label"><span class="text-bg-danger">10 Feb. 2026</span></div>
-  <div>
-    <i class="timeline-icon bi bi-envelope text-bg-primary"></i>
-    <div class="timeline-item">
-      <span class="time"><i class="bi bi-clock-fill"></i> 12:05</span>
-      <h3 class="timeline-header"><a href="#">Support Team</a> sent you an email</h3>
-      <div class="timeline-body">…</div>
-      <div class="timeline-footer"><a class="btn btn-primary btn-sm">Read more</a></div>
-    </div>
-  </div>
-</div>
-```
-
-| Class | Description |
-|---|---|
-| `.timeline` | The container, drawing the vertical rule. |
-| `.time-label` | A date marker interrupting the rule. |
-| `.timeline-icon` | The dot on the rule. Colour it with `.text-bg-*`. |
-| `.timeline-item` | The entry's panel. |
-| `.time` | Trailing timestamp inside the panel. |
-| `.timeline-header` / `.timeline-body` / `.timeline-footer` | The panel's three sections. Body and footer are optional. |
-| `.timeline-inverse` | Flat variant: no shadow, a plain border instead. |
-
-Each entry is a bare `<div>` wrapping the icon and the item — the wrapper carries no class.
 
 ##### Social and post widgets
 

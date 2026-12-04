@@ -7,8 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **Component pages in the docs, with live examples.** Accordion, Callout, Info box, Small box and Timeline each have a page under `docs/components/`, with rendered examples, class and custom-property tables, accessibility notes, a CSS-only version for plain Bootstrap 5.3 projects where it applies, and what changed since AdminLTE 3. The Miscellaneous page links to them instead of repeating them.
+- **Copy buttons on every docs code block**, and docs pages can now set their own meta description. Docs pages also carry a canonical URL on adminlte.io.
+
 ### Fixed
 
+- **A callout without a colour variant is readable in dark mode.** `.callout` fell back to `--bs-gray-100` and `--bs-gray-300`, which stay light in dark mode, so a plain callout showed light text on a light background. It now falls back to `--bs-tertiary-bg` and `--bs-border-color`, which have the same values in light mode.
 - **Dashboard demo: both columns are sortable.** `index.html` only made the first `.connectedSortable` column sortable, so the right column's header showed a move cursor but its card could not be dragged, and a card dropped into the right column snapped back. Every column is now sortable, and cards move both ways.
 - **Dashboard demo: the world map follows its card's width.** jsVectorMap does not watch its container, so the map kept its first size after a window resize, a sidebar toggle or a move to the other column. A `ResizeObserver` now calls `updateSize()`.
 - **Every Source Sans 3 weight now loads.** The pages loaded `@fontsource/source-sans-3/index.css`, which holds only weight 400. The CSS also uses 300, 500, 600 and 700, so browsers drew those with the 400 file: light and medium text looked regular, and semibold and bold were synthesized. The pages now load the variable font, `@fontsource-variable/source-sans-3`, which covers weights 200 to 900. `$font-family-sans-serif` now starts with `"Source Sans 3 Variable"`, still followed by `"Source Sans 3"`, so pages that self-host the static font keep working.

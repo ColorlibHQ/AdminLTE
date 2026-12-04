@@ -44,6 +44,11 @@ const PAGES = [
   '/pages/gallery.html',
   '/pages/search-results.html',
   '/docs/components/miscellaneous.html',
+  '/docs/components/accordion.html',
+  '/docs/components/callout.html',
+  '/docs/components/info-box.html',
+  '/docs/components/small-box.html',
+  '/docs/components/timeline.html',
   '/docs/colors.html'
 ]
 

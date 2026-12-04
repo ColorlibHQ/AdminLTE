@@ -1,0 +1,141 @@
+import Example from "@components/docs/_example.astro"
+
+A callout is a tinted note block with a coloured left border, used to pull a tip, warning or side note out of the surrounding text. Bootstrap 5 does not ship one: its own documentation styles callouts with `.bd-callout`, but that class lives in the docs site's CSS, not in `bootstrap.css`. AdminLTE 4 ships the same design as a real component, `.callout`, with a variant for every theme colour and dark mode built in.
+
+##### Example
+
+export const basic = `
+<div class="callout callout-info">
+  <h5 class="fw-bold">Heads up</h5>
+  <p>Callouts pick up the variant colour for text, links and <code>code</code>. <a href="#" class="callout-link">Read the guide</a>.</p>
+</div>
+`
+
+<Example title="Info callout" code={basic} />
+
+##### Colour variants
+
+Add `.callout-{color}` for any entry in `$theme-colors`. Each variant uses Bootstrap's subtle background, subtle border and emphasis text tokens for that colour, so it stays readable in both light and dark mode without extra classes.
+
+export const variants = `
+<div class="callout callout-primary mb-3">Primary: a neutral pointer to related reading.</div>
+<div class="callout callout-success mb-3">Success: the step worked, here is what changed.</div>
+<div class="callout callout-info mb-3">Info: background a reader may need.</div>
+<div class="callout callout-warning mb-3">Warning: this will overwrite existing data.</div>
+<div class="callout callout-danger mb-3">Danger: this cannot be undone.</div>
+<div class="callout callout-secondary">Secondary: an aside that can be skipped.</div>
+`
+
+<Example title="Callout colour variants" code={variants} />
+
+The extended palette in [`adminlte-colors.css`](../colors.html) (sky, teal, indigo, maroon and the rest) generates `.callout-*` classes too, once that stylesheet is loaded.
+
+##### Spacing and stacking
+
+`.callout` has no outer margin, so add a margin utility such as `.mb-3` when callouts sit in running content. Two callouts placed directly after one another are pulled together by `.25rem` (`.callout + .callout`), which makes a stack read as one block. Give each callout a margin when you want separate notes, as the colour example above does.
+
+##### Links and code
+
+Plain links and inline `<code>` inside a variant callout take the variant's emphasis colour, so they stay legible on the tinted background. Add `.callout-link` to make a link bold. The last child's bottom margin is removed, so a callout that ends in a paragraph or a list has even padding.
+
+export const withList = `
+<div class="callout callout-warning">
+  <h5 class="fw-bold">Before you upgrade</h5>
+  <ul>
+    <li>Back up <code>config/app.php</code>.</li>
+    <li>Read the <a href="#">migration notes</a>.</li>
+  </ul>
+</div>
+`
+
+<Example title="Callout with a list" code={withList} />
+
+##### Class reference
+
+| Class | Description |
+|---|---|
+| `.callout` | The block: `1.25rem` padding and a `.25rem` left border. Without a variant it is a neutral grey note. |
+| `.callout-{color}` | Sets the text, background, border, link and code colours from one theme colour. |
+| `.callout-link` | Bold link inside a callout, in the variant's emphasis colour. |
+
+##### Custom colours
+
+The variant classes only set custom properties, so a one-off callout needs no new Sass. Set the properties on your own class:
+
+export const customColours = `
+<div class="callout callout-brand">
+  <h5 class="fw-bold">Custom colour</h5>
+  <p>Set the callout's custom properties on your own class.</p>
+</div>
+<style>
+  .callout-brand {
+    --lte-callout-color: #0f5132;
+    --lte-callout-bg: #e8f5ee;
+    --lte-callout-border: #198754;
+  }
+  [data-bs-theme="dark"] .callout-brand {
+    --lte-callout-color: #a3cfbb;
+    --lte-callout-bg: #0d2a1d;
+  }
+</style>
+`
+
+<Example title="Custom callout colours" code={customColours} />
+
+| Property | Sets |
+|---|---|
+| `--lte-callout-color` | Text colour. Defaults to the inherited colour. |
+| `--lte-callout-bg` | Background. Defaults to `--bs-tertiary-bg`. |
+| `--lte-callout-border` | Left border colour. Defaults to `--bs-border-color`. |
+| `--lte-callout-link` | Colour of plain links. |
+| `--lte-callout-code-color` | Colour of inline `<code>`. |
+
+##### Accessibility
+
+- A callout is presentational. Use the heading level that fits your page outline; the `h5` in these examples is only for size.
+- Don't rely on colour alone to say "warning" or "danger". Start the callout with the word, as the examples do, or add an icon with visually hidden text.
+- For content that appears in response to an action, such as a validation error, use a [Bootstrap alert](https://getbootstrap.com/docs/5.3/components/alerts/) with `role="alert"` instead, so screen readers announce it.
+
+##### Callout or alert?
+
+Use a callout for static notes that are part of the page: tips in documentation, a warning above a settings form, a summary at the top of a report. Use an alert for messages about something that just happened, especially ones the user can dismiss.
+
+##### Using it without AdminLTE
+
+The component is small enough to copy into any Bootstrap 5.3 project. It uses only Bootstrap's own colour tokens, so it follows dark mode too:
+
+```css
+.callout {
+  padding: 1.25rem;
+  color: var(--callout-color, inherit);
+  background-color: var(--callout-bg, var(--bs-tertiary-bg));
+  border-left: .25rem solid var(--callout-border, var(--bs-border-color));
+}
+.callout a { color: var(--callout-link, var(--bs-link-color)); }
+.callout code { color: var(--callout-link, var(--bs-code-color)); }
+.callout > :last-child { margin-bottom: 0; }
+.callout + .callout { margin-top: -.25rem; }
+
+.callout-primary { --callout-color: var(--bs-primary-text-emphasis); --callout-bg: var(--bs-primary-bg-subtle); --callout-border: var(--bs-primary-border-subtle); --callout-link: var(--bs-primary-text-emphasis); }
+.callout-success { --callout-color: var(--bs-success-text-emphasis); --callout-bg: var(--bs-success-bg-subtle); --callout-border: var(--bs-success-border-subtle); --callout-link: var(--bs-success-text-emphasis); }
+.callout-info { --callout-color: var(--bs-info-text-emphasis); --callout-bg: var(--bs-info-bg-subtle); --callout-border: var(--bs-info-border-subtle); --callout-link: var(--bs-info-text-emphasis); }
+.callout-warning { --callout-color: var(--bs-warning-text-emphasis); --callout-bg: var(--bs-warning-bg-subtle); --callout-border: var(--bs-warning-border-subtle); --callout-link: var(--bs-warning-text-emphasis); }
+.callout-danger { --callout-color: var(--bs-danger-text-emphasis); --callout-bg: var(--bs-danger-bg-subtle); --callout-border: var(--bs-danger-border-subtle); --callout-link: var(--bs-danger-text-emphasis); }
+```
+
+For RTL pages, swap `border-left` for `border-inline-start`.
+
+##### Migrating from AdminLTE 3
+
+The class names are the same, so v3 markup renders without changes. The look is different:
+
+| | AdminLTE 3 | AdminLTE 4 |
+|---|---|---|
+| Background | White, with a shadow | Tinted with the variant's subtle colour, no shadow |
+| Left border | `5px`, a darkened theme colour | `.25rem`, the variant's subtle border colour |
+| Variants | `info`, `success`, `warning`, `danger` | Every theme colour, plus the extended palette |
+| Text and links | Body colour; links underlined grey | Variant emphasis colour for text, links and code |
+| Dark mode | `.dark-mode` overrides | Automatic with `data-bs-theme="dark"` |
+| Outer margin | `margin-bottom: 1rem` | None; add a margin utility |
+
+The last row is the one to check after upgrading: callouts that relied on v3's bottom margin will touch the next element until you add `.mb-3`.
