@@ -1,402 +1,292 @@
 ---
-import Head from "@components/_head.astro"
-import Footer from "@components/dashboard/_footer.astro"
-import Topbar from "@components/dashboard/_topbar.astro"
-import Sidenav from "@components/dashboard/_sidenav.astro"
-import Scripts from "@components/_scripts.astro"
-
-const title = "AdminLTE 4 | Widgets - Social & Post"
-const path = "../../../dist"
-const mainPage = "widgets"
-const page = "social"
-const pageTitle = "Social & Post Widgets"
+import Page from "@components/_page.astro"
 
 // Smart path resolution: calculate relative path based on directory depth
 const pathname = Astro.url.pathname
 const pathSegments = pathname.split("/").filter(segment => segment !== "")
 const depth = pathSegments.length > 0 ? pathSegments.length - 1 : 0
 const deploymentPath = depth === 0 ? "./" : "../".repeat(depth)
+const img = (file: string) => deploymentPath + "assets/img/" + file
+
+const figures = [
+  { value: "3,200", label: "Sales" },
+  { value: "13,000", label: "Followers" },
+  { value: "35", label: "Products" }
+]
+
+const counts = [
+  { label: "Projects", value: "31", theme: "primary" },
+  { label: "Open tasks", value: "5", theme: "info" },
+  { label: "Completed projects", value: "12", theme: "success" },
+  { label: "Followers", value: "842", theme: "secondary" }
+]
+
+const comments = [
+  { name: "Maria Gonzales", image: "user4-128x128.jpg", when: "5 minutes ago", text: "The light on the left wall is lovely. Was this before or after the rain?" },
+  { name: "Nora Havisham", image: "user5-128x128.jpg", when: "27 minutes ago", text: "Saving this one for the office wall." }
+]
+
+const posts = [
+  { name: "Jonathan Burke Jr.", image: "user1-128x128.jpg", when: "Shared publicly · 7:30 PM today", text: "We moved the weekly report to Mondays. The numbers are final by then, and nobody has to rework a slide on Friday night.", likes: 12, replies: 5 },
+  { name: "Sarah Ross", image: "user7-128x128.jpg", when: "Sent you a message · 3 days ago", text: "The design review is booked for Thursday at ten. Bring the two dashboard options and the notes from support.", likes: 3, replies: 1 },
+  { name: "Adam Jones", image: "user6-128x128.jpg", when: "Posted 5 photos · 5 days ago", text: "Photos from the warehouse visit are in the shared folder.", likes: 21, replies: 2 }
+]
+
+const messages = [
+  { name: "Alexander Pierce", image: "user1-128x128.jpg", time: "2:00 pm", text: "Is this template really free? That's hard to believe." },
+  { name: "Sarah Bullock", image: "user3-128x128.jpg", time: "2:05 pm", text: "It is. MIT licensed, so you can ship it in a paid product too.", own: true },
+  { name: "Alexander Pierce", image: "user1-128x128.jpg", time: "5:37 pm", text: "Then I'm switching the admin over this week." },
+  { name: "Sarah Bullock", image: "user3-128x128.jpg", time: "5:41 pm", text: "Send me the repo when it's up and I'll take a look.", own: true }
+]
+
+const contacts = [
+  { name: "Count Dracula", image: "user1-128x128.jpg", date: "28 Feb", text: "How have you been? I was thinking about…" },
+  { name: "Sarah Doe", image: "user7-128x128.jpg", date: "23 Feb", text: "I will be waiting for the files." },
+  { name: "Nadia Jolie", image: "user3-128x128.jpg", date: "20 Feb", text: "I'll call you back at 3pm." },
+  { name: "Nora S. Vans", image: "user5-128x128.jpg", date: "10 Feb", text: "Where is your new office?" },
+  { name: "John K.", image: "user6-128x128.jpg", date: "27 Jan", text: "Can I take a look at the draft?" }
+]
 ---
 
-<!doctype html>
-<html lang="en">
-  <!--begin::Head-->
-  <head>
-    <Head title={title} path={path} />
-  </head>
-  <!--end::Head-->
-  <!--begin::Body-->
-  <body class="layout-fixed sidebar-expand-lg bg-body-tertiary">
-    <!--begin::App Wrapper-->
-    <div class="app-wrapper">
-      <Topbar path={path} />
-      <Sidenav path={path} mainPage={mainPage} page={page} />
-      <!--begin::App Main-->
-      <main class="app-main">
-        <!--begin::App Content Header-->
-        <div class="app-content-header">
-          <!--begin::Container-->
-          <div class="container-fluid">
-            <!--begin::Row-->
-            <div class="row">
-              <div class="col-sm-6">
-                <h1 class="mb-0 fs-3">{pageTitle}</h1>
-              </div>
-              <div class="col-sm-6">
-                <nav aria-label="breadcrumb">
-                  <ol class="breadcrumb float-sm-end">
-                    <li class="breadcrumb-item"><a href="#">Home</a></li>
-                    <li class="breadcrumb-item active" aria-current="page">
-                      {pageTitle}
-                    </li>
-                  </ol>
-                </nav>
-              </div>
-            </div>
-            <!--end::Row-->
-          </div>
-          <!--end::Container-->
+<Page title="Social & Post Widgets" crumbs={["Home", "Widgets"]}>
+  <!--begin::Profile cards-->
+  <h2 class="fs-md fw-semibold mb-4">Profile cards</h2>
+  <!--begin::Row-->
+  <div class="row g-5 mb-7">
+    <!--begin::Col-->
+    <div class="col-12 lg:col-6">
+      <!--begin::Widget User-->
+      <div class="card card-fill widget-user">
+        <div class="widget-user-header theme-primary">
+          <h3 class="widget-user-username">Elizabeth Pierce</h3>
+          <p class="widget-user-desc">Web Designer</p>
         </div>
-        <!--end::App Content Header-->
-        <!--begin::App Content-->
-        <div class="app-content">
-          <!--begin::Container-->
-          <div class="container-fluid">
-            <!--begin::User Widgets-->
-            <h5 class="mb-3">User widgets</h5>
-            <!--begin::Row-->
-            <div class="row g-4">
-              <!--begin::Col-->
-              <div class="col-lg-6">
-                <!--begin::Widget User-->
-                <div class="card widget-user mb-0">
-                  <!--begin::Widget User Header-->
-                  <div class="widget-user-header text-bg-primary">
-                    <h3 class="widget-user-username">Elizabeth Pierce</h3>
-                    <h5 class="widget-user-desc">Web Designer</h5>
-                  </div>
-                  <!--end::Widget User Header-->
-                  <div class="widget-user-image">
-                    <img
-                      class="rounded-circle shadow"
-                      src={deploymentPath + "assets/img/user3-128x128.jpg"}
-                      alt=""
-                    />
-                  </div>
-                  <!--begin::Card Footer-->
-                  <div class="card-footer">
-                    <!--begin::Row-->
-                    <div class="row">
-                      <div class="col-sm-4 border-end">
-                        <div class="description-block">
-                          <p class="description-header">3,200</p>
-                          <span class="description-text">Sales</span>
-                        </div>
-                      </div>
-                      <div class="col-sm-4 border-end">
-                        <div class="description-block">
-                          <p class="description-header">13,000</p>
-                          <span class="description-text">Followers</span>
-                        </div>
-                      </div>
-                      <div class="col-sm-4">
-                        <div class="description-block">
-                          <p class="description-header">35</p>
-                          <span class="description-text">Products</span>
-                        </div>
-                      </div>
-                    </div>
-                    <!--end::Row-->
-                  </div>
-                  <!--end::Card Footer-->
-                </div>
-                <!--end::Widget User-->
-              </div>
-              <!--end::Col-->
-              <!--begin::Col-->
-              <div class="col-lg-6">
-                <!--begin::Widget User 2-->
-                <div class="card widget-user-2 mb-0">
-                  <!--begin::Widget User Header-->
-                  <div class="widget-user-header text-bg-warning">
-                    <div class="widget-user-image">
-                      <img
-                        class="rounded-circle shadow"
-                        src={deploymentPath + "assets/img/user7-128x128.jpg"}
-                        alt=""
-                      />
-                    </div>
-                    <div>
-                      <h3 class="widget-user-username">Nadia Carmichael</h3>
-                      <h5 class="widget-user-desc">Lead Developer</h5>
-                    </div>
-                  </div>
-                  <!--end::Widget User Header-->
-                  <!--begin::Card Footer-->
-                  <div class="card-footer p-0">
-                    <ul class="nav flex-column">
-                      <li class="nav-item">
-                        <a href="#" class="nav-link link-body-emphasis">
-                          Projects
-                          <span class="float-end badge text-bg-primary">31</span>
-                        </a>
-                      </li>
-                      <li class="nav-item">
-                        <a href="#" class="nav-link link-body-emphasis">
-                          Tasks
-                          <span class="float-end badge text-bg-info">5</span>
-                        </a>
-                      </li>
-                      <li class="nav-item">
-                        <a href="#" class="nav-link link-body-emphasis">
-                          Completed Projects
-                          <span class="float-end badge text-bg-success">12</span>
-                        </a>
-                      </li>
-                      <li class="nav-item">
-                        <a href="#" class="nav-link link-body-emphasis">
-                          Followers
-                          <span class="float-end badge text-bg-danger">842</span>
-                        </a>
-                      </li>
-                    </ul>
-                  </div>
-                  <!--end::Card Footer-->
-                </div>
-                <!--end::Widget User 2-->
-              </div>
-              <!--end::Col-->
-            </div>
-            <!--end::Row-->
-            <!--end::User Widgets-->
-
-            <!--begin::Social & Post-->
-            <h5 class="mb-3 mt-4">Social feed</h5>
-            <!--begin::Row-->
-            <div class="row g-4">
-              <!--begin::Col-->
-              <div class="col-lg-6">
-                <!--begin::Social Widget-->
-                <div class="card mb-0">
-                  <!--begin::Card Header-->
-                  <div class="card-header">
-                    <div class="user-block">
-                      <img
-                        class="rounded-circle"
-                        src={deploymentPath + "assets/img/user1-128x128.jpg"}
-                        alt=""
-                      />
-                      <span class="username">
-                        <a href="#">Jonathan Burke Jr.</a>
-                      </span>
-                      <span class="description">Shared publicly &middot; 7:30 PM today</span>
-                    </div>
-                    <div class="card-tools">
-                      <button
-                        type="button"
-                        class="btn btn-tool"
-                        data-lte-toggle="card-collapse"
-                        aria-label="Collapse card"
-                      >
-                        <i data-lte-icon="expand" class="bi bi-plus-lg"></i>
-                        <i data-lte-icon="collapse" class="bi bi-dash-lg"></i>
-                      </button>
-                    </div>
-                  </div>
-                  <!--end::Card Header-->
-                  <!--begin::Card Body-->
-                  <div class="card-body">
-                    <img
-                      class="img-fluid rounded mb-3"
-                      src={deploymentPath + "assets/img/photo1.png"}
-                      alt=""
-                    />
-                    <p>
-                      I took this photo this morning. What do you guys think?
-                    </p>
-                    <button type="button" class="btn btn-sm btn-outline-secondary me-1">
-                      <i class="bi bi-share me-1" aria-hidden="true"></i> Share
-                    </button>
-                    <button type="button" class="btn btn-sm btn-outline-secondary">
-                      <i class="bi bi-hand-thumbs-up me-1" aria-hidden="true"></i> Like
-                    </button>
-                    <span class="float-end text-body-secondary">45 likes &middot; 2 comments</span>
-                  </div>
-                  <!--end::Card Body-->
-                  <!--begin::Card Footer-->
-                  <div class="card-footer">
-                    <div class="user-block user-block-sm mb-3">
-                      <img
-                        class="rounded-circle"
-                        src={deploymentPath + "assets/img/user4-128x128.jpg"}
-                        alt=""
-                      />
-                      <span class="username"><a href="#">Maria Gonzales</a></span>
-                      <span class="description">Posted 5 minutes ago</span>
-                      <span class="comment">
-                        It is a long established fact that a reader will be
-                        distracted by the readable content of a page.
-                      </span>
-                    </div>
-                    <div class="user-block user-block-sm">
-                      <img
-                        class="rounded-circle"
-                        src={deploymentPath + "assets/img/user5-128x128.jpg"}
-                        alt=""
-                      />
-                      <span class="username"><a href="#">Nora Havisham</a></span>
-                      <span class="description">Posted 27 minutes ago</span>
-                      <span class="comment">
-                        The point of using Lorem Ipsum is that it has a
-                        more-or-less normal distribution of letters.
-                      </span>
-                    </div>
-                    <!--begin::Comment Form-->
-                    <form class="mt-3">
-                      <label for="social-comment" class="visually-hidden">
-                        Write a comment
-                      </label>
-                      <input
-                        type="text"
-                        id="social-comment"
-                        class="form-control form-control-sm"
-                        placeholder="Type a comment"
-                      />
-                    </form>
-                    <!--end::Comment Form-->
-                  </div>
-                  <!--end::Card Footer-->
-                </div>
-                <!--end::Social Widget-->
-              </div>
-              <!--end::Col-->
-              <!--begin::Col-->
-              <div class="col-lg-6">
-                <!--begin::Post Widget-->
-                <div class="card mb-0">
-                  <!--begin::Card Header-->
-                  <div class="card-header">
-                    <div class="card-title">Latest activity</div>
-                  </div>
-                  <!--end::Card Header-->
-                  <!--begin::Card Body-->
-                  <div class="card-body">
-                    <!--begin::Post-->
-                    <div class="post">
-                      <div class="user-block">
-                        <img
-                          class="rounded-circle"
-                          src={deploymentPath + "assets/img/user1-128x128.jpg"}
-                          alt=""
-                        />
-                        <span class="username"><a href="#">Jonathan Burke Jr.</a></span>
-                        <span class="description">Shared publicly &middot; 7:30 PM today</span>
-                      </div>
-                      <p>
-                        Lorem ipsum represents a long-held tradition for
-                        designers, typographers and the like.
-                      </p>
-                      <p class="mb-0">
-                        <a href="#" class="link-body-emphasis me-2">
-                          <i class="bi bi-share me-1" aria-hidden="true"></i> Share
-                        </a>
-                        <a href="#" class="link-body-emphasis">
-                          <i class="bi bi-hand-thumbs-up me-1" aria-hidden="true"></i> Like
-                        </a>
-                      </p>
-                    </div>
-                    <!--end::Post-->
-                    <!--begin::Post-->
-                    <div class="post">
-                      <div class="user-block">
-                        <img
-                          class="rounded-circle"
-                          src={deploymentPath + "assets/img/user7-128x128.jpg"}
-                          alt=""
-                        />
-                        <span class="username"><a href="#">Sarah Ross</a></span>
-                        <span class="description">Sent you a message &middot; 3 days ago</span>
-                      </div>
-                      <p>
-                        Sed ut perspiciatis unde omnis iste natus error sit
-                        voluptatem accusantium doloremque laudantium.
-                      </p>
-                      <p class="mb-0">
-                        <a href="#" class="link-body-emphasis me-2">
-                          <i class="bi bi-share me-1" aria-hidden="true"></i> Share
-                        </a>
-                        <a href="#" class="link-body-emphasis">
-                          <i class="bi bi-hand-thumbs-up me-1" aria-hidden="true"></i> Like
-                        </a>
-                      </p>
-                    </div>
-                    <!--end::Post-->
-                    <!--begin::Post-->
-                    <div class="post">
-                      <div class="user-block">
-                        <img
-                          class="rounded-circle"
-                          src={deploymentPath + "assets/img/user6-128x128.jpg"}
-                          alt=""
-                        />
-                        <span class="username"><a href="#">Adam Jones</a></span>
-                        <span class="description">Posted 5 photos &middot; 1 week ago</span>
-                      </div>
-                      <!--begin::Row-->
-                      <div class="row g-2 mb-3">
-                        <div class="col-4">
-                          <img
-                            class="img-fluid rounded"
-                            src={deploymentPath + "assets/img/photo2.png"}
-                            alt=""
-                          />
-                        </div>
-                        <div class="col-4">
-                          <img
-                            class="img-fluid rounded"
-                            src={deploymentPath + "assets/img/photo3.jpg"}
-                            alt=""
-                          />
-                        </div>
-                        <div class="col-4">
-                          <img
-                            class="img-fluid rounded"
-                            src={deploymentPath + "assets/img/photo4.jpg"}
-                            alt=""
-                          />
-                        </div>
-                      </div>
-                      <!--end::Row-->
-                      <p class="mb-0">
-                        <a href="#" class="link-body-emphasis me-2">
-                          <i class="bi bi-share me-1" aria-hidden="true"></i> Share
-                        </a>
-                        <a href="#" class="link-body-emphasis">
-                          <i class="bi bi-hand-thumbs-up me-1" aria-hidden="true"></i> Like
-                        </a>
-                      </p>
-                    </div>
-                    <!--end::Post-->
-                  </div>
-                  <!--end::Card Body-->
-                </div>
-                <!--end::Post Widget-->
-              </div>
-              <!--end::Col-->
-            </div>
-            <!--end::Row-->
-            <!--end::Social & Post-->
-          </div>
-          <!--end::Container-->
+        <div class="widget-user-image">
+          <img src={img("user3-128x128.jpg")} alt="" />
         </div>
-        <!--end::App Content-->
-      </main>
-      <!--end::App Main-->
-      <Footer />
+        <div class="card-footer">
+          <div class="row">
+            {figures.map((figure, index) => (
+              <div class:list={["col-4", index > 0 && "border-start"]}>
+                <div class="description-block">
+                  <p class="description-header">{figure.value}</p>
+                  <span class="description-text">{figure.label}</span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+      <!--end::Widget User-->
     </div>
-    <!--end::App Wrapper-->
-    <!--begin::Script-->
-    <Scripts path={path} />
-    <!--end::Script-->
-  </body><!--end::Body-->
-</html>
+    <!--end::Col-->
+    <!--begin::Col-->
+    <div class="col-12 lg:col-6">
+      <!--begin::Widget User 2-->
+      <div class="card card-fill widget-user-2">
+        <div class="widget-user-header theme-warning">
+          <div class="widget-user-image">
+            <img src={img("user7-128x128.jpg")} alt="" />
+          </div>
+          <div>
+            <h3 class="widget-user-username">Nadia Carmichael</h3>
+            <p class="widget-user-desc">Lead Developer</p>
+          </div>
+        </div>
+        <ul class="list-group list-group-flush">
+          {counts.map(count => (
+            <li class="list-group-item d-flex align-items-center justify-content-between">
+              {count.label}
+              <span class:list={["badge badge-subtle", `theme-${count.theme}`]}>{count.value}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <!--end::Widget User 2-->
+    </div>
+    <!--end::Col-->
+  </div>
+  <!--end::Row-->
+  <!--end::Profile cards-->
+
+  <!--begin::Feed-->
+  <h2 class="fs-md fw-semibold mb-4">Posts and conversations</h2>
+  <!--begin::Row-->
+  <div class="row g-5">
+    <!--begin::Col-->
+    <div class="col-12 xl:col-4">
+      <!--begin::Social Widget-->
+      <div class="card">
+        <div class="card-header">
+          <div class="user-block">
+            <img src={img("user1-128x128.jpg")} alt="" />
+            <span class="username"><a href="#">Jonathan Burke Jr.</a></span>
+            <span class="description">Shared publicly &middot; 7:30 PM today</span>
+          </div>
+          <div class="card-tools">
+            <button
+              type="button"
+              class="btn-icon btn-sm btn-tool"
+              data-lte-toggle="card-collapse"
+              aria-label="Collapse card"
+            >
+              <i data-lte-icon="collapse" class="bi bi-chevron-up" aria-hidden="true"></i>
+              <i data-lte-icon="expand" class="bi bi-chevron-down" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+        <div class="card-body">
+          <img class="img-fluid rounded-5 mb-4" src={img("photo1.png")} alt="A narrow street between old houses at dusk" />
+          <p>I took this on the way to the office this morning. What do you think?</p>
+          <div class="d-flex flex-wrap align-items-center gap-3">
+            <button type="button" class="btn-outline theme-secondary btn-sm">
+              <i class="bi bi-share" aria-hidden="true"></i>
+              Share
+            </button>
+            <button type="button" class="btn-outline theme-secondary btn-sm">
+              <i class="bi bi-hand-thumbs-up" aria-hidden="true"></i>
+              Like
+            </button>
+            <span class="ms-auto fs-sm fg-3">45 likes &middot; 2 comments</span>
+          </div>
+        </div>
+        <div class="card-footer">
+          {comments.map(comment => (
+            <div class="user-block user-block-sm mb-4">
+              <img src={img(comment.image)} alt="" />
+              <span class="username"><a href="#">{comment.name}</a></span>
+              <span class="description">Posted {comment.when}</span>
+              <span class="comment fs-sm">{comment.text}</span>
+            </div>
+          ))}
+          <form>
+            <label for="social-comment" class="visually-hidden">Write a comment</label>
+            <input
+              type="text"
+              id="social-comment"
+              class="form-control form-control-sm"
+              placeholder="Write a comment…"
+            />
+          </form>
+        </div>
+      </div>
+      <!--end::Social Widget-->
+    </div>
+    <!--end::Col-->
+    <!--begin::Col-->
+    <div class="col-12 xl:col-4">
+      <!--begin::Post Widget-->
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">Latest activity</h3>
+        </div>
+        <div class="card-body">
+          {posts.map(post => (
+            <div class="post">
+              <div class="user-block">
+                <img src={img(post.image)} alt="" />
+                <span class="username"><a href="#">{post.name}</a></span>
+                <span class="description">{post.when}</span>
+              </div>
+              <p class="fs-sm">{post.text}</p>
+              <div class="d-flex flex-wrap gap-5 fs-sm">
+                <a href="#" class="fg-3 text-decoration-none">
+                  <i class="bi bi-hand-thumbs-up" aria-hidden="true"></i>
+                  Like ({post.likes})
+                </a>
+                <a href="#" class="fg-3 text-decoration-none">
+                  <i class="bi bi-chat" aria-hidden="true"></i>
+                  Comments ({post.replies})
+                </a>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+      <!--end::Post Widget-->
+    </div>
+    <!--end::Col-->
+    <!--begin::Col-->
+    <div class="col-12 xl:col-4">
+      <!--begin::Direct Chat-->
+      <div class="card direct-chat">
+        <div class="card-header">
+          <h3 class="card-title">Direct chat</h3>
+          <div class="card-tools">
+            <span class="badge badge-subtle theme-primary me-2" title="3 new messages">3</span>
+            <button
+              type="button"
+              class="btn-icon btn-sm btn-tool"
+              data-lte-toggle="chat-pane"
+              aria-label="Show or hide contacts"
+            >
+              <i class="bi bi-people" aria-hidden="true"></i>
+            </button>
+            <button
+              type="button"
+              class="btn-icon btn-sm btn-tool"
+              data-lte-toggle="card-collapse"
+              aria-label="Collapse card"
+            >
+              <i data-lte-icon="collapse" class="bi bi-chevron-up" aria-hidden="true"></i>
+              <i data-lte-icon="expand" class="bi bi-chevron-down" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+        <div class="card-body">
+          <!--begin::Messages-->
+          <div class="direct-chat-messages" tabindex="0" role="log" aria-label="Messages">
+            {messages.map(message => (
+              <div class:list={["direct-chat-msg", message.own && "end"]}>
+                <div class="direct-chat-infos">
+                  <span class="direct-chat-name">{message.name}</span>
+                  <span class="direct-chat-timestamp">{message.time}</span>
+                </div>
+                <img class="direct-chat-img" src={img(message.image)} alt="" />
+                <div class="direct-chat-text">{message.text}</div>
+              </div>
+            ))}
+          </div>
+          <!--end::Messages-->
+          <!--begin::Contacts-->
+          <div class="direct-chat-contacts">
+            <ul class="contacts-list">
+              {contacts.map(contact => (
+                <li>
+                  <a href="#">
+                    <img class="contacts-list-img" src={img(contact.image)} alt="" />
+                    <div class="contacts-list-info">
+                      <span class="contacts-list-name">
+                        {contact.name}
+                        <small class="contacts-list-date">{contact.date}</small>
+                      </span>
+                      <span class="contacts-list-msg">{contact.text}</span>
+                    </div>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <!--end::Contacts-->
+        </div>
+        <div class="card-footer">
+          <form class="d-flex gap-3">
+            <label for="chat-message" class="visually-hidden">Message</label>
+            <input
+              type="text"
+              id="chat-message"
+              class="form-control"
+              placeholder="Type a message…"
+              autocomplete="off"
+            />
+            <button type="submit" class="btn-solid theme-primary">Send</button>
+          </form>
+        </div>
+      </div>
+      <!--end::Direct Chat-->
+    </div>
+    <!--end::Col-->
+  </div>
+  <!--end::Row-->
+  <!--end::Feed-->
+</Page>

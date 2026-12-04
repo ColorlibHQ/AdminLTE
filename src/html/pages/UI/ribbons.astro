@@ -1,19 +1,9 @@
 ---
-import Head from "@components/_head.astro"
-import Footer from "@components/dashboard/_footer.astro"
-import Topbar from "@components/dashboard/_topbar.astro"
-import Sidenav from "@components/dashboard/_sidenav.astro"
-import Scripts from "@components/_scripts.astro"
+import Page from "@components/_page.astro"
 
-const title = "AdminLTE 4 | Ribbons"
-const path = "../../../dist"
-const mainPage = "ui-elements"
-const page = "ribbons"
-const pageTitle = "Ribbons"
-
-// The corner banner takes its colour from a Bootstrap `.text-bg-*` utility.
-// Labels are short on purpose: only about 64px of the band is visible at the
-// default size, so a long word is cut by the corner rather than ellipsised.
+// The band takes its colour from a Bootstrap theme class. Labels are short on
+// purpose: at the default size only about four characters' width of the band
+// is inside the corner, and a longer word is cut off by it.
 const variants = [
   { name: "primary", label: "New" },
   { name: "secondary", label: "Draft" },
@@ -21,201 +11,115 @@ const variants = [
   { name: "danger", label: "Hot" },
   { name: "warning", label: "Beta" },
   { name: "info", label: "Tip" },
-  { name: "dark", label: "Pro" }
+  { name: "accent", label: "Pick" },
+  { name: "inverse", label: "Pro" }
+]
+
+const sizes = [
+  { name: "Default", label: "New", theme: "primary", modifier: "" },
+  { name: "Large", label: "Popular", theme: "success", modifier: "ribbon-lg" },
+  { name: "Extra large", label: "Best value", theme: "danger", modifier: "ribbon-xl" }
 ]
 ---
 
-<!doctype html>
-<html lang="en">
-  <!--begin::Head-->
-  <head>
-    <Head title={title} path={path} />
-  </head>
-  <!--end::Head-->
-  <!--begin::Body-->
-  <body class="layout-fixed sidebar-expand-lg bg-body-tertiary">
-    <!--begin::App Wrapper-->
-    <div class="app-wrapper">
-      <Topbar path={path} />
-      <Sidenav path={path} mainPage={mainPage} page={page} />
-      <!--begin::App Main-->
-      <main class="app-main">
-        <!--begin::App Content Header-->
-        <div class="app-content-header">
-          <!--begin::Container-->
-          <div class="container-fluid">
-            <!--begin::Row-->
-            <div class="row">
-              <div class="col-sm-6">
-                <h1 class="mb-0 fs-3">{pageTitle}</h1>
-              </div>
-              <div class="col-sm-6">
-                <nav aria-label="breadcrumb">
-                  <ol class="breadcrumb float-sm-end">
-                    <li class="breadcrumb-item"><a href="#">Home</a></li>
-                    <li class="breadcrumb-item active" aria-current="page">
-                      {pageTitle}
-                    </li>
-                  </ol>
-                </nav>
-              </div>
-            </div>
-            <!--end::Row-->
+<Page title="Ribbons" crumbs={["Home", "UI Elements"]}>
+  <div class="callout theme-info mb-7">
+    <p>
+      A ribbon is pinned to the top corner of its nearest positioned ancestor.
+      Cards are positioned already, so <code>.ribbon-wrapper</code> works
+      inside one as it is. On any other element, add
+      <code>.position-relative</code> to the parent.
+    </p>
+    <p>
+      Keep the label short. The band is clipped to the corner, so only a few
+      characters of it show at the default size. Step up to
+      <code>.ribbon-lg</code> or <code>.ribbon-xl</code> for a longer word.
+    </p>
+  </div>
+
+  <!--begin::Colors-->
+  <h2 class="fs-md fw-semibold mb-4">Colors</h2>
+  <!--begin::Row-->
+  <div class="row g-5 mb-7">
+    {variants.map(variant => (
+      <div class="col-12 sm:col-6 xl:col-3">
+        <div class="card">
+          <div class="ribbon-wrapper">
+            <div class:list={["ribbon", `theme-${variant.name}`]}>{variant.label}</div>
           </div>
-          <!--end::Container-->
-        </div>
-        <!--end::App Content Header-->
-        <!--begin::App Content-->
-        <div class="app-content">
-          <!--begin::Container-->
-          <div class="container-fluid">
-            <div class="callout callout-info mb-4">
-              <p>
-                A ribbon is pinned to the top corner of its nearest positioned
-                ancestor. Cards are already positioned, so
-                <code>.ribbon-wrapper</code> works inside one as-is — on any
-                other element, add <code>.position-relative</code> to the
-                parent.
-              </p>
-              <p class="mb-0">
-                Keep labels short. The banner is clipped to the corner, so only
-                about <code>64px</code> of it is readable at the default size —
-                roughly six characters. Step up to
-                <code>.ribbon-lg</code> or <code>.ribbon-xl</code> for longer
-                words.
-              </p>
-            </div>
-
-            <!--begin::Colors-->
-            <h5 class="mb-3">Colors</h5>
-            <!--begin::Row-->
-            <div class="row g-4">
-              {
-                variants.map(variant => (
-                  <div class="col-md-4 col-sm-6">
-                    <div class="card mb-0">
-                      <div class="ribbon-wrapper">
-                        <div class={`ribbon text-bg-${variant.name}`}>
-                          {variant.label}
-                        </div>
-                      </div>
-                      <div class="card-body" style="min-height: 5rem;">
-                        <h6 class="card-title text-capitalize mb-0">
-                          {variant.name}
-                        </h6>
-                      </div>
-                      <div class="card-footer">
-                        <code class="text-body-emphasis">
-                          .ribbon.text-bg-{variant.name}
-                        </code>
-                      </div>
-                    </div>
-                  </div>
-                ))
-              }
-            </div>
-            <!--end::Row-->
-            <!--end::Colors-->
-
-            <!--begin::Sizes-->
-            <h5 class="mb-3 mt-4">Sizes</h5>
-            <!--begin::Row-->
-            <div class="row g-4">
-              <div class="col-lg-4">
-                <div class="card mb-0">
-                  <div class="ribbon-wrapper">
-                    <div class="ribbon text-bg-primary">Default</div>
-                  </div>
-                  <div class="card-body" style="min-height: 9rem;">
-                    <h6 class="card-title mb-0">Default</h6>
-                  </div>
-                  <div class="card-footer">
-                    <code class="text-body-emphasis">.ribbon-wrapper</code>
-                  </div>
-                </div>
-              </div>
-              <div class="col-lg-4">
-                <div class="card mb-0">
-                  <div class="ribbon-wrapper ribbon-lg">
-                    <div class="ribbon text-bg-success">Large</div>
-                  </div>
-                  <div class="card-body" style="min-height: 9rem;">
-                    <h6 class="card-title mb-0">Large</h6>
-                  </div>
-                  <div class="card-footer">
-                    <code class="text-body-emphasis">.ribbon-wrapper.ribbon-lg</code>
-                  </div>
-                </div>
-              </div>
-              <div class="col-lg-4">
-                <div class="card mb-0">
-                  <div class="ribbon-wrapper ribbon-xl">
-                    <div class="ribbon text-bg-danger">X-Large</div>
-                  </div>
-                  <div class="card-body" style="min-height: 9rem;">
-                    <h6 class="card-title mb-0">Extra large</h6>
-                  </div>
-                  <div class="card-footer">
-                    <code class="text-body-emphasis">.ribbon-wrapper.ribbon-xl</code>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <!--end::Row-->
-            <!--end::Sizes-->
-
-            <!--begin::Outside a card-->
-            <h5 class="mb-3 mt-4">Outside a card</h5>
-            <!--begin::Row-->
-            <div class="row g-4">
-              <div class="col-lg-6">
-                <div
-                  class="position-relative overflow-hidden rounded border bg-body p-4"
-                  style="min-height: 10rem;"
-                >
-                  <div class="ribbon-wrapper">
-                    <div class="ribbon text-bg-warning">New</div>
-                  </div>
-                  <h6>Any positioned element</h6>
-                  <p class="mb-0">
-                    The wrapper only needs an ancestor with
-                    <code>position: relative</code>. Add
-                    <code>.overflow-hidden</code> as well when the parent is
-                    rounded, so the banner is clipped to the corner radius.
-                  </p>
-                </div>
-              </div>
-              <div class="col-lg-6">
-                <div class="card mb-0">
-                  <div class="ribbon-wrapper ribbon-lg">
-                    <div class="ribbon text-bg-info">
-                      <a href="#">Linked</a>
-                    </div>
-                  </div>
-                  <div class="card-body" style="min-height: 10rem;">
-                    <h6>Interactive ribbon</h6>
-                    <p class="mb-0 pe-4">
-                      A ribbon can wrap a link. It inherits whatever contrast
-                      colour the utility picked, so the label stays readable in
-                      both colour modes.
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <!--end::Row-->
-            <!--end::Outside a card-->
+          <div class="card-body" style="min-height: 5rem;">
+            <h3 class="card-title text-capitalize">{variant.name}</h3>
           </div>
-          <!--end::Container-->
+          <div class="card-footer">
+            <code>.ribbon.theme-{variant.name}</code>
+          </div>
         </div>
-        <!--end::App Content-->
-      </main>
-      <!--end::App Main-->
-      <Footer />
+      </div>
+    ))}
+  </div>
+  <!--end::Row-->
+  <!--end::Colors-->
+
+  <!--begin::Sizes-->
+  <h2 class="fs-md fw-semibold mb-4">Sizes</h2>
+  <!--begin::Row-->
+  <div class="row g-5 mb-7">
+    {sizes.map(size => (
+      <div class="col-12 lg:col-4">
+        <div class="card">
+          <div class:list={["ribbon-wrapper", size.modifier]}>
+            <div class:list={["ribbon", `theme-${size.theme}`]}>{size.label}</div>
+          </div>
+          <div class="card-body" style="min-height: 9rem;">
+            <h3 class="card-title">{size.name}</h3>
+          </div>
+          <div class="card-footer">
+            <code>.ribbon-wrapper{size.modifier && `.${size.modifier}`}</code>
+          </div>
+        </div>
+      </div>
+    ))}
+  </div>
+  <!--end::Row-->
+  <!--end::Sizes-->
+
+  <!--begin::Placement-->
+  <h2 class="fs-md fw-semibold mb-4">Placement</h2>
+  <!--begin::Row-->
+  <div class="row g-5">
+    <div class="col-12 lg:col-6">
+      <div
+        class="position-relative overflow-hidden rounded-7 border bg-body p-6 h-100"
+        style="min-height: 10rem;"
+      >
+        <div class="ribbon-wrapper">
+          <div class="ribbon theme-warning">New</div>
+        </div>
+        <h3 class="fs-md fw-semibold">Any positioned element</h3>
+        <p class="mb-0 pe-9">
+          The wrapper needs an ancestor with <code>position: relative</code>.
+          It follows that ancestor's corner radius, so the band is cut to the
+          same curve.
+        </p>
+      </div>
     </div>
-    <!--end::App Wrapper-->
-    <!--begin::Script-->
-    <Scripts path={path} />
-    <!--end::Script-->
-  </body><!--end::Body-->
-</html>
+    <div class="col-12 lg:col-6">
+      <div class="card card-fill">
+        <div class="ribbon-wrapper ribbon-lg">
+          <div class="ribbon theme-info">
+            <a href="#">See offer</a>
+          </div>
+        </div>
+        <div class="card-body" style="min-height: 10rem;">
+          <h3 class="fs-md fw-semibold">A ribbon that is a link</h3>
+          <p class="mb-0 pe-11">
+            A ribbon can hold a link. The link takes the band's own text
+            colour, so it stays readable in both colour modes.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!--end::Row-->
+  <!--end::Placement-->
+</Page>

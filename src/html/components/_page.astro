@@ -1,0 +1,102 @@
+---
+// The app shell every demo and documentation page shares: head, header,
+// sidebar, page header, footer and scripts. A page supplies its content and,
+// if it needs them, these slots:
+//
+//   actions   buttons at the end of the page header
+//   lead      full-width content between the page header and the content
+//   head      extra tags for <head>
+//   scripts   scripts after AdminLTE's own
+//
+// It exists to keep the source short. What it builds is plain HTML: each page
+// in `dist/` is complete and can be copied as it is.
+import Head from "./_head.astro"
+import Scripts from "./_scripts.astro"
+import Footer from "./dashboard/_footer.astro"
+import Sidenav from "./dashboard/_sidenav.astro"
+import Topbar from "./dashboard/_topbar.astro"
+import { currentPage } from "../../utils/nav.js"
+
+const {
+  title,
+  heading = title,
+  // The breadcrumb's parents, outermost first. The page itself is added.
+  crumbs = ["Home"],
+  bodyClass = "layout-fixed fixed-header lg:sidebar-expand",
+  lang = "en",
+  dir
+} = Astro.props
+
+// "widgets/small-box" is one folder deep, so its assets are one level up.
+const page = currentPage(Astro.url.pathname)
+const depth = page.split("/").length - 1
+const path = "../../" + "../".repeat(depth) + "dist"
+const mainPage = page.startsWith("docs/") ? "docs" : undefined
+---
+
+<!doctype html>
+<html lang={lang} dir={dir}>
+  <!--begin::Head-->
+  <head>
+    <Head title={`AdminLTE 5 | ${title}`} path={path} />
+    <slot name="head" />
+  </head>
+  <!--end::Head-->
+  <!--begin::Body-->
+  <body class={bodyClass}>
+    <!--begin::App Wrapper-->
+    <div class="app-wrapper">
+      <Topbar path={path} />
+      <Sidenav path={path} mainPage={mainPage} />
+      <!--begin::App Main-->
+      <main class="app-main">
+        <!--begin::App Content Header-->
+        <div class="app-content-header">
+          <!--begin::Container-->
+          <div class="container-fluid">
+            <div class="d-flex flex-wrap align-items-end justify-content-between gap-4">
+              <div>
+                <nav aria-label="breadcrumb">
+                  <ol class="breadcrumb">
+                    {crumbs.map(crumb => (
+                      <>
+                        <li class="breadcrumb-item">
+                          <a class="breadcrumb-link" href="#">{crumb}</a>
+                        </li>
+                        <li class="breadcrumb-divider"></li>
+                      </>
+                    ))}
+                    <li class="breadcrumb-item" aria-current="page">
+                      <a class="breadcrumb-link active" href="#">{heading}</a>
+                    </li>
+                  </ol>
+                </nav>
+                <h1 class="app-content-title">{heading}</h1>
+              </div>
+              <slot name="actions" />
+            </div>
+          </div>
+          <!--end::Container-->
+        </div>
+        <!--end::App Content Header-->
+        <slot name="lead" />
+        <!--begin::App Content-->
+        <div class="app-content">
+          <!--begin::Container-->
+          <div class="container-fluid">
+            <slot />
+          </div>
+          <!--end::Container-->
+        </div>
+        <!--end::App Content-->
+      </main>
+      <!--end::App Main-->
+      <Footer />
+    </div>
+    <!--end::App Wrapper-->
+    <!--begin::Script-->
+    <Scripts path={path} />
+    <slot name="scripts" />
+    <!--end::Script-->
+  </body><!--end::Body-->
+</html>
