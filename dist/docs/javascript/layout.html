@@ -3,7 +3,7 @@
   <!--begin::Head-->
   <head>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-    <title>Layout Plugin | AdminLTE 4</title>
+    <title>AdminLTE 5 | Layout</title>
 
     <!--begin::Theme Init (prevents flash of incorrect theme on load, #6043)-->
     <script>
@@ -54,7 +54,7 @@
     <!--end::Accessibility Meta Tags-->
 
     <!--begin::Primary Meta Tags-->
-    <meta name="title" content="Layout Plugin | AdminLTE 4" />
+    <meta name="title" content="AdminLTE 5 | Layout" />
     <meta name="author" content="ColorlibHQ" />
     <meta
       name="description"
@@ -96,10 +96,55 @@
     <!--end::Required Plugin(AdminLTE)-->
 
     <!--email_off-->
+
+    <style>
+      .lte-docs {
+        max-width: none;
+        padding: var(--bs-spacer-7);
+        margin-inline: 0;
+      }
+      .lte-docs > :where(p, ul, ol, dl, h2, h3, h4, blockquote, .callout) {
+        max-width: 48rem;
+      }
+      .lte-docs :where(h2, h3, h4):not([class]) {
+        font-weight: var(--bs-font-weight-semibold);
+        letter-spacing: -0.01em;
+      }
+      .lte-docs :where(h2):not([class]) {
+        font-size: 1.25rem;
+      }
+      .lte-docs :where(h3):not([class]) {
+        font-size: 1.0625rem;
+      }
+      .lte-docs :where(h4):not([class]) {
+        font-size: var(--bs-font-size-md);
+      }
+      .lte-docs :where(:not(pre) > code) {
+        color: var(--bs-fg-body);
+        background-color: var(--bs-bg-2);
+        border-radius: var(--bs-radius-3);
+        padding: 0.125em 0.375em;
+      }
+      .lte-docs :where(pre) {
+        padding: var(--bs-spacer-5);
+        font-size: var(--bs-font-size-sm);
+        border: var(--bs-border-width) solid var(--bs-border-color);
+        border-radius: var(--bs-radius-5);
+        line-height: 1.6;
+      }
+      .lte-docs :where(table) {
+        font-size: var(--bs-font-size-sm);
+      }
+      .lte-docs :where(th) {
+        font-weight: var(--bs-font-weight-semibold);
+        white-space: nowrap;
+        background-color: var(--bs-bg-1);
+      }
+    </style>
   </head>
   <!--end::Head-->
   <!--begin::Body-->
-  <body class="layout-fixed sidebar-expand-lg bg-body-tertiary docs-page">
+  <body class="layout-fixed fixed-header lg:sidebar-expand">
     <!--begin::App Wrapper-->
     <div class="app-wrapper">
       <!--begin::Header-->
@@ -133,7 +178,7 @@
             class="navbar-search d-none xl:d-block ms-4"
             role="search"
             aria-label="Site"
-            action="../../pages/search-results.html"
+            action="#"
           >
             <label for="navbar-search-input" class="visually-hidden">Search</label>
             <input
@@ -153,11 +198,7 @@
           <!--begin::End Navbar Links-->
           <ul class="nav navbar-nav ms-auto">
             <!--begin::Search (small screens: the field above is hidden, so link to the search page)-->
-            <li class="nav-item xl:d-none">
-              <a class="nav-link" href="../../pages/search-results.html" aria-label="Search">
-                <i class="bi bi-search" aria-hidden="true"></i>
-              </a>
-            </li>
+
             <!--end::Search-->
 
             <!--begin::Notifications Menu-->
@@ -174,7 +215,7 @@
                 <span class="navbar-badge badge theme-danger">3</span>
               </button>
               <div class="menu menu-xl">
-                <h6 class="menu-header">Notifications</h6>
+                <div class="menu-header fw-medium">Notifications</div>
                 <a href="#" class="menu-item menu-item-unread">
                   <span class="avatar avatar-sm avatar-subtle theme-success" aria-hidden="true">
                     <i class="bi bi-bag-check"></i>
@@ -428,71 +469,68 @@
               data-accordion="false"
               id="docs-navigation"
             >
-              <li class="nav-header">START HERE</li>
+              <li class="nav-header">Start here</li>
+
               <li class="nav-item">
                 <a href="../../docs/introduction.html" class="nav-link">
-                  <i class="nav-icon bi bi-download"></i>
+                  <i class="nav-icon bi bi-download" aria-hidden="true"></i>
                   <p>Installation</p>
                 </a>
               </li>
+
               <li class="nav-item">
                 <a href="../../docs/getting-started.html" class="nav-link">
-                  <i class="nav-icon bi bi-rocket-takeoff"></i>
+                  <i class="nav-icon bi bi-rocket-takeoff" aria-hidden="true"></i>
                   <p>Getting Started</p>
                 </a>
               </li>
 
-              <li class="nav-header">FOUNDATIONS</li>
+              <li class="nav-item">
+                <a href="../../docs/migration.html" class="nav-link">
+                  <i class="nav-icon bi bi-arrow-up-right-square" aria-hidden="true"></i>
+                  <p>Migration from v4</p>
+                </a>
+              </li>
+
+              <li class="nav-header">Foundations</li>
+
               <li class="nav-item">
                 <a href="../../docs/layout.html" class="nav-link">
-                  <i class="nav-icon bi bi-grip-horizontal"></i>
-                  <p>Layout Classes</p>
+                  <i class="nav-icon bi bi-grip-horizontal" aria-hidden="true"></i>
+                  <p>Layout</p>
                 </a>
               </li>
-              <li class="nav-item">
-                <a href="../../docs/layout-blueprint.html" class="nav-link">
-                  <i class="nav-icon bi bi-diagram-3"></i>
-                  <p>Layout Blueprint</p>
-                </a>
-              </li>
+
               <li class="nav-item">
                 <a href="../../docs/customization.html" class="nav-link">
-                  <i class="nav-icon bi bi-palette"></i>
+                  <i class="nav-icon bi bi-palette" aria-hidden="true"></i>
                   <p>Customization</p>
                 </a>
               </li>
+
               <li class="nav-item">
                 <a href="../../docs/color-mode.html" class="nav-link">
-                  <i class="nav-icon bi bi-star-half"></i>
+                  <i class="nav-icon bi bi-star-half" aria-hidden="true"></i>
                   <p>Color Mode</p>
                 </a>
               </li>
-              <li class="nav-item">
-                <a href="../../docs/colors.html" class="nav-link">
-                  <i class="nav-icon bi bi-palette"></i>
-                  <p>Colors</p>
-                </a>
-              </li>
+
               <li class="nav-item">
                 <a href="../../docs/rtl.html" class="nav-link">
-                  <i class="nav-icon bi bi-text-paragraph"></i>
+                  <i class="nav-icon bi bi-text-paragraph" aria-hidden="true"></i>
                   <p>RTL Support</p>
                 </a>
               </li>
 
-              <li class="nav-header">BUILDING</li>
-              <li class="nav-item">
-                <a href="../../docs/recipes.html" class="nav-link">
-                  <i class="nav-icon bi bi-clipboard-check"></i>
-                  <p>Recipes</p>
-                </a>
-              </li>
+              <li class="nav-header">Building</li>
+
               <li class="nav-item">
                 <a href="#" class="nav-link">
-                  <i class="nav-icon bi bi-ui-checks-grid"></i>
+                  <i class="nav-icon bi bi-ui-checks-grid" aria-hidden="true"></i>
                   <p>
                     Components
-                    <i class="nav-arrow bi bi-chevron-right"></i>
+
+                    <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
                   </p>
                 </a>
                 <ul class="nav nav-treeview">
@@ -501,16 +539,19 @@
                       <p>Main Header</p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../../docs/components/main-sidebar.html" class="nav-link">
                       <p>Main Sidebar</p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../../docs/components/card.html" class="nav-link">
                       <p>Card</p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../../docs/components/miscellaneous.html" class="nav-link">
                       <p>Miscellaneous</p>
@@ -518,12 +559,14 @@
                   </li>
                 </ul>
               </li>
+
               <li class="nav-item menu-open">
                 <a href="#" class="nav-link active">
-                  <i class="nav-icon bi bi-filetype-js"></i>
+                  <i class="nav-icon bi bi-filetype-js" aria-hidden="true"></i>
                   <p>
                     JavaScript Plugins
-                    <i class="nav-arrow bi bi-chevron-right"></i>
+
+                    <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
                   </p>
                 </a>
                 <ul class="nav nav-treeview">
@@ -532,41 +575,53 @@
                       <p>Overview</p>
                     </a>
                   </li>
+
                   <li class="nav-item">
-                    <a href="../../docs/javascript/layout.html" class="nav-link active">
+                    <a
+                      href="../../docs/javascript/layout.html"
+                      class="nav-link active"
+                      aria-current="page"
+                    >
                       <p>Layout</p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../../docs/javascript/pushmenu.html" class="nav-link">
                       <p>PushMenu</p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../../docs/javascript/treeview.html" class="nav-link">
                       <p>Treeview</p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../../docs/javascript/card-widget.html" class="nav-link">
                       <p>Card Widget</p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../../docs/javascript/direct-chat.html" class="nav-link">
                       <p>Direct Chat</p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../../docs/javascript/fullscreen.html" class="nav-link">
                       <p>Fullscreen</p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../../docs/javascript/sidebar-search.html" class="nav-link">
                       <p>Sidebar Search</p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../../docs/javascript/accessibility.html" class="nav-link">
                       <p>Accessibility</p>
@@ -574,62 +629,36 @@
                   </li>
                 </ul>
               </li>
-              <li class="nav-item">
-                <a href="../../docs/integrations.html" class="nav-link">
-                  <i class="nav-icon bi bi-puzzle"></i>
-                  <p>Integrations</p>
-                </a>
-              </li>
 
-              <li class="nav-header">SHIPPING</li>
-              <li class="nav-item">
-                <a href="../../docs/migration.html" class="nav-link">
-                  <i class="nav-icon bi bi-arrow-up-right-square"></i>
-                  <p>Migration from v3</p>
-                </a>
-              </li>
-              <li class="nav-item">
-                <a href="../../docs/deployment.html" class="nav-link">
-                  <i class="nav-icon bi bi-cloud-upload"></i>
-                  <p>Deployment</p>
-                </a>
-              </li>
+              <li class="nav-header">Shipping</li>
+
               <li class="nav-item">
                 <a href="../../docs/browser-support.html" class="nav-link">
-                  <i class="nav-icon bi bi-browser-chrome"></i>
+                  <i class="nav-icon bi bi-browser-chrome" aria-hidden="true"></i>
                   <p>Browser Support</p>
                 </a>
               </li>
 
-              <li class="nav-header">RESOURCES</li>
-              <li class="nav-item">
-                <a href="../../docs/faq.html" class="nav-link">
-                  <i class="nav-icon bi bi-question-circle"></i>
-                  <p>FAQ</p>
-                </a>
-              </li>
-              <li class="nav-item">
-                <a href="../../docs/how-to-contribute.html" class="nav-link">
-                  <i class="nav-icon bi bi-people"></i>
-                  <p>Contributing</p>
-                </a>
-              </li>
+              <li class="nav-header">Resources</li>
+
               <li class="nav-item">
                 <a href="../../docs/license.html" class="nav-link">
-                  <i class="nav-icon bi bi-patch-check"></i>
+                  <i class="nav-icon bi bi-patch-check" aria-hidden="true"></i>
                   <p>License</p>
                 </a>
               </li>
+
               <li class="nav-item">
                 <a
                   href="https://github.com/ColorlibHQ/AdminLTE"
+                  class="nav-link"
                   target="_blank"
                   rel="noopener"
-                  class="nav-link"
                 >
-                  <i class="nav-icon bi bi-github"></i>
+                  <i class="nav-icon bi bi-github" aria-hidden="true"></i>
                   <p>
                     GitHub
+
                     <i class="bi bi-box-arrow-up-right ms-1" aria-hidden="true"></i>
                   </p>
                 </a>
@@ -655,159 +684,123 @@
         <div class="app-content-header">
           <!--begin::Container-->
           <div class="container-fluid">
-            <!--begin::Row-->
-            <div class="row">
-              <div class="col-sm-6">
-                <h1 class="mb-0 fs-3">Layout Plugin</h1>
-              </div>
-              <div class="col-sm-6">
+            <div class="d-flex flex-wrap align-items-end justify-content-between gap-4">
+              <div>
                 <nav aria-label="breadcrumb">
-                  <ol class="breadcrumb float-sm-end">
-                    <li class="breadcrumb-item"><a href="#">Docs</a></li>
-                    <li class="breadcrumb-item active" aria-current="page">Layout Plugin</li>
+                  <ol class="breadcrumb">
+                    <li class="breadcrumb-item">
+                      <a class="breadcrumb-link" href="#">Docs</a>
+                    </li>
+                    <li class="breadcrumb-divider"></li>
+
+                    <li class="breadcrumb-item">
+                      <a class="breadcrumb-link" href="#">JavaScript</a>
+                    </li>
+                    <li class="breadcrumb-divider"></li>
+
+                    <li class="breadcrumb-item" aria-current="page">
+                      <a class="breadcrumb-link active" href="#">Layout</a>
+                    </li>
                   </ol>
                 </nav>
+                <h1 class="app-content-title">Layout</h1>
               </div>
             </div>
-            <!--end::Row-->
           </div>
           <!--end::Container-->
         </div>
         <!--end::App Content Header-->
+
         <!--begin::App Content-->
         <div class="app-content">
           <!--begin::Container-->
           <div class="container-fluid">
-            <div class="row">
-              <div class="col-12">
-                <div class="card">
-                  <div class="card-body">
-                    <p>
-                      The Layout plugin manages CSS transitions during layout changes and signals
-                      when the app has finished loading.
-                    </p>
-                    <h5 id="behavior">Behavior</h5>
-                    <p>The Layout plugin performs two key tasks automatically:</p>
-                    <ol>
-                      <li>
-                        <p>
-                          <strong>Hold Transitions</strong> - During window resize, CSS transitions
-                          on the sidebar, navbar, and content area are temporarily disabled to
-                          prevent visual glitches. The <code>hold-transition</code> class is added
-                          to <code>&lt;body&gt;</code> for the duration.
-                        </p>
-                      </li>
-                      <li>
-                        <p>
-                          <strong>App Loaded Signal</strong> - After a 400ms delay on
-                          DOMContentLoaded, the <code>app-loaded</code> class is added to
-                          <code>&lt;body&gt;</code>. Use this class in CSS to defer animations until
-                          the app is ready, preventing flicker on initial page load.
-                        </p>
-                      </li>
-                    </ol>
-                    <h5 id="css-classes">CSS Classes</h5>
-                    <div class="table-responsive" tabindex="0">
-                      <table>
-                        <thead>
-                          <tr>
-                            <th>Class</th>
-                            <th>Description</th>
-                          </tr>
-                        </thead>
-                        <tbody>
-                          <tr>
-                            <td><code>hold-transition</code></td>
-                            <td>
-                              Temporarily disables CSS transitions on layout elements. Applied
-                              during window resize.
-                            </td>
-                          </tr>
-                          <tr>
-                            <td><code>app-loaded</code></td>
-                            <td>
-                              Added to <code>&lt;body&gt;</code> after the initial layout is ready.
-                              Use for entrance animations.
-                            </td>
-                          </tr>
-                        </tbody>
-                      </table>
-                    </div>
-                    <h5 id="usage-in-css">Usage in CSS</h5>
-                    <pre
-                      class="astro-code dark-plus"
-                      style="background-color: #1e1e1e; color: #d4d4d4; overflow-x: auto"
-                      tabindex="0"
-                      data-language="css"
-                    ><code><span class="line"><span style="color:#6A9955">/* Hide sidebar transitions until the app is loaded */</span></span>
-<span class="line"><span style="color:#D7BA7D">body:not</span><span style="color:#D4D4D4">(</span><span style="color:#D7BA7D">.app-loaded</span><span style="color:#D4D4D4">) </span><span style="color:#D7BA7D">.app-sidebar</span><span style="color:#D4D4D4"> {</span></span>
-<span class="line"><span style="color:#9CDCFE">  transition</span><span style="color:#D4D4D4">: </span><span style="color:#CE9178">none</span><span style="color:#569CD6"> !important</span><span style="color:#D4D4D4">;</span></span>
-<span class="line"><span style="color:#D4D4D4">}</span></span>
-<span class="line"></span>
-<span class="line"><span style="color:#6A9955">/* Only animate after app is loaded */</span></span>
-<span class="line"><span style="color:#D7BA7D">body.app-loaded</span><span style="color:#D7BA7D"> .app-sidebar</span><span style="color:#D4D4D4"> {</span></span>
-<span class="line"><span style="color:#9CDCFE">  transition</span><span style="color:#D4D4D4">: width </span><span style="color:#B5CEA8">0.3s</span><span style="color:#CE9178"> ease</span><span style="color:#D4D4D4">;</span></span>
-<span class="line"><span style="color:#D4D4D4">}</span></span></code></pre>
-                    <h5 id="programmatic-api">Programmatic API</h5>
-                    <p>
-                      The Layout plugin self-initializes on <code>DOMContentLoaded</code> — there’s
-                      nothing to wire up manually. The only public method is exposed for advanced
-                      cases where you want to suppress transitions around your own DOM mutations:
-                    </p>
-                    <pre
-                      class="astro-code dark-plus"
-                      style="background-color: #1e1e1e; color: #d4d4d4; overflow-x: auto"
-                      tabindex="0"
-                      data-language="js"
-                    ><code><span class="line"><span style="color:#C586C0">import</span><span style="color:#D4D4D4"> { </span><span style="color:#9CDCFE">Layout</span><span style="color:#D4D4D4"> } </span><span style="color:#C586C0">from</span><span style="color:#CE9178"> &quot;admin-lte&quot;</span></span>
+            <div class="card">
+              <div class="card-body prose lte-docs">
+                <p>
+                  The Layout plugin stops the shell from animating at two moments when movement
+                  would be a distraction: while the page loads, and while the window is resized. It
+                  needs no markup and has no options.
+                </p>
+                <h2 id="what-it-does">What it does</h2>
+                <div class="table-responsive" tabindex="0">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>When</th>
+                        <th>Effect</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>400 ms after the page loads</td>
+                        <td>
+                          Adds <code>app-loaded</code> to <code>&lt;body&gt;</code>. Until then the
+                          header, the sidebar, the page and the footer do not animate, so a sidebar
+                          that starts collapsed is drawn collapsed and does not slide shut.
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>While the window is resized</td>
+                        <td>
+                          Adds <code>hold-transition</code> to <code>&lt;body&gt;</code>, and
+                          removes it 200 ms after the last resize. The shell follows the window
+                          without easing.
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p>
+                  Both classes are set for you. Leave them out of your markup: a page that ships
+                  <code>app-loaded</code> animates from the first frame.
+                </p>
+                <h2 id="holding-transitions-yourself">Holding transitions yourself</h2>
+                <p>
+                  To make a change to the shell without animation, hold its transitions for as long
+                  as the change takes:
+                </p>
+                <pre
+                  class="astro-code dark-plus"
+                  style="background-color: #1e1e1e; color: #d4d4d4; overflow-x: auto"
+                  tabindex="0"
+                  data-language="js"
+                ><code><span class="line"><span style="color:#C586C0">import</span><span style="color:#D4D4D4"> { </span><span style="color:#9CDCFE">Layout</span><span style="color:#D4D4D4"> } </span><span style="color:#C586C0">from</span><span style="color:#CE9178"> &quot;admin-lte&quot;</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:#569CD6">const</span><span style="color:#4FC1FF"> layout</span><span style="color:#D4D4D4"> = </span><span style="color:#569CD6">new</span><span style="color:#DCDCAA"> Layout</span><span style="color:#D4D4D4">(</span><span style="color:#9CDCFE">document</span><span style="color:#D4D4D4">.</span><span style="color:#9CDCFE">body</span><span style="color:#D4D4D4">)</span></span>
-<span class="line"><span style="color:#9CDCFE">layout</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">holdTransition</span><span style="color:#D4D4D4">(</span><span style="color:#B5CEA8">200</span><span style="color:#D4D4D4">)   </span><span style="color:#6A9955">// disable transitions for 200ms</span></span>
 <span class="line"></span>
-<span class="line"><span style="color:#6A9955">// ... do something that would otherwise animate awkwardly</span></span>
-<span class="line"><span style="color:#9CDCFE">document</span><span style="color:#D4D4D4">.</span><span style="color:#9CDCFE">body</span><span style="color:#D4D4D4">.</span><span style="color:#9CDCFE">classList</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">toggle</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">&quot;sidebar-mini&quot;</span><span style="color:#D4D4D4">)</span></span></code></pre>
-                    <h6 id="methods">Methods</h6>
-                    <div class="table-responsive" tabindex="0">
-                      <table>
-                        <thead>
-                          <tr>
-                            <th>Method</th>
-                            <th>Returns</th>
-                            <th>Description</th>
-                          </tr>
-                        </thead>
-                        <tbody>
-                          <tr>
-                            <td><code>holdTransition(time?)</code></td>
-                            <td><code>void</code></td>
-                            <td>
-                              Adds <code>hold-transition</code> to <code>&lt;body&gt;</code>,
-                              removes it after <code>time</code> milliseconds (default
-                              <code>100</code>). Use to suppress CSS transitions during programmatic
-                              layout changes.
-                            </td>
-                          </tr>
-                        </tbody>
-                      </table>
-                    </div>
-                    <h5 id="notes">Notes</h5>
-                    <ul>
-                      <li>
-                        The <code>hold-transition</code> class is automatically removed after the
-                        timeout. You don’t need to clean up.
-                      </li>
-                      <li>
-                        No data attributes — the plugin reads no config and initialises with the
-                        body element on page load.
-                      </li>
-                      <li>
-                        If you need to detect when the initial page-load animations are done, watch
-                        for the <code>app-loaded</code> class on <code>&lt;body&gt;</code> or listen
-                        for the standard <code>load</code> event.
-                      </li>
-                    </ul>
-                  </div>
+<span class="line"><span style="color:#9CDCFE">layout</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">holdTransition</span><span style="color:#D4D4D4">(</span><span style="color:#B5CEA8">300</span><span style="color:#D4D4D4">)</span></span>
+<span class="line"><span style="color:#9CDCFE">document</span><span style="color:#D4D4D4">.</span><span style="color:#9CDCFE">body</span><span style="color:#D4D4D4">.</span><span style="color:#9CDCFE">classList</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">add</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">&quot;sidebar-collapse&quot;</span><span style="color:#D4D4D4">)</span></span></code></pre>
+                <div class="table-responsive" tabindex="0">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Method</th>
+                        <th>Effect</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><code>holdTransition(time)</code></td>
+                        <td>
+                          Adds <code>hold-transition</code> to <code>&lt;body&gt;</code> and removes
+                          it after <code>time</code> milliseconds. The default is 100. Calling it
+                          again restarts the wait.
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
                 </div>
+                <p>
+                  Layout is a plain class: it has no <code>getInstance()</code>, no events and
+                  nothing to dispose of.
+                </p>
+                <h2 id="what-it-does-not-do">What it does not do</h2>
+                <p>
+                  The shell itself is CSS. The classes on <code>&lt;body&gt;</code> that fix the
+                  header, the sidebar or the footer work without this plugin; see
+                  <a href="../layout.html">Layout</a>.
+                </p>
               </div>
             </div>
           </div>
@@ -846,6 +839,7 @@
     <!--end::Required Plugin(AdminLTE)-->
 
     <!--email_on-->
+
     <!--end::Script-->
   </body>
   <!--end::Body-->

@@ -3,7 +3,7 @@
   <!--begin::Head-->
   <head>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-    <title>AdminLTE 4 | Widgets - Social &amp; Post</title>
+    <title>AdminLTE 5 | Social &amp; Post Widgets</title>
 
     <!--begin::Theme Init (prevents flash of incorrect theme on load, #6043)-->
     <script>
@@ -54,7 +54,7 @@
     <!--end::Accessibility Meta Tags-->
 
     <!--begin::Primary Meta Tags-->
-    <meta name="title" content="AdminLTE 4 | Widgets - Social &amp; Post" />
+    <meta name="title" content="AdminLTE 5 | Social &amp; Post Widgets" />
     <meta name="author" content="ColorlibHQ" />
     <meta
       name="description"
@@ -97,7 +97,7 @@
   </head>
   <!--end::Head-->
   <!--begin::Body-->
-  <body class="layout-fixed sidebar-expand-lg bg-body-tertiary">
+  <body class="layout-fixed fixed-header lg:sidebar-expand">
     <!--begin::App Wrapper-->
     <div class="app-wrapper">
       <!--begin::Header-->
@@ -131,7 +131,7 @@
             class="navbar-search d-none xl:d-block ms-4"
             role="search"
             aria-label="Site"
-            action="../pages/search-results.html"
+            action="#"
           >
             <label for="navbar-search-input" class="visually-hidden">Search</label>
             <input
@@ -151,11 +151,7 @@
           <!--begin::End Navbar Links-->
           <ul class="nav navbar-nav ms-auto">
             <!--begin::Search (small screens: the field above is hidden, so link to the search page)-->
-            <li class="nav-item xl:d-none">
-              <a class="nav-link" href="../pages/search-results.html" aria-label="Search">
-                <i class="bi bi-search" aria-hidden="true"></i>
-              </a>
-            </li>
+
             <!--end::Search-->
 
             <!--begin::Notifications Menu-->
@@ -172,7 +168,7 @@
                 <span class="navbar-badge badge theme-danger">3</span>
               </button>
               <div class="menu menu-xl">
-                <h6 class="menu-header">Notifications</h6>
+                <div class="menu-header fw-medium">Notifications</div>
                 <a href="#" class="menu-item menu-item-unread">
                   <span class="avatar avatar-sm avatar-subtle theme-success" aria-hidden="true">
                     <i class="bi bi-bag-check"></i>
@@ -432,10 +428,11 @@
             >
               <li class="nav-item">
                 <a href="#" class="nav-link">
-                  <i class="nav-icon bi bi-speedometer"></i>
+                  <i class="nav-icon bi bi-speedometer" aria-hidden="true"></i>
                   <p>
                     Dashboard
-                    <i class="nav-arrow bi bi-chevron-right"></i>
+
+                    <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
                   </p>
                 </a>
                 <ul class="nav nav-treeview">
@@ -444,36 +441,23 @@
                       <p>Dashboard v1</p>
                     </a>
                   </li>
-                  <li class="nav-item">
-                    <a href="../index2.html" class="nav-link">
-                      <p>Dashboard v2</p>
-                    </a>
-                  </li>
-                  <li class="nav-item">
-                    <a href="../index3.html" class="nav-link">
-                      <p>Dashboard v3</p>
-                    </a>
-                  </li>
                 </ul>
               </li>
+
               <li class="nav-item">
                 <a href="../starter.html" class="nav-link">
-                  <i class="nav-icon bi bi-file-earmark"></i>
+                  <i class="nav-icon bi bi-file-earmark" aria-hidden="true"></i>
                   <p>Starter Page</p>
                 </a>
               </li>
-              <li class="nav-item">
-                <a href="../generate/theme.html" class="nav-link">
-                  <i class="nav-icon bi bi-palette"></i>
-                  <p>Theme Generate</p>
-                </a>
-              </li>
+
               <li class="nav-item menu-open">
                 <a href="#" class="nav-link active">
-                  <i class="nav-icon bi bi-box-seam-fill"></i>
+                  <i class="nav-icon bi bi-box-seam-fill" aria-hidden="true"></i>
                   <p>
                     Widgets
-                    <i class="nav-arrow bi bi-chevron-right"></i>
+
+                    <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
                   </p>
                 </a>
                 <ul class="nav nav-treeview">
@@ -482,30 +466,35 @@
                       <p>Small Box</p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../widgets/info-box.html" class="nav-link">
-                      <p>info Box</p>
+                      <p>Info Box</p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../widgets/cards.html" class="nav-link">
                       <p>Cards</p>
                     </a>
                   </li>
+
                   <li class="nav-item">
-                    <a href="../widgets/social.html" class="nav-link active">
+                    <a href="../widgets/social.html" class="nav-link active" aria-current="page">
                       <p>Social &amp; Post</p>
                     </a>
                   </li>
                 </ul>
               </li>
+
               <li class="nav-item">
                 <a href="#" class="nav-link">
-                  <i class="nav-icon bi bi-clipboard-fill"></i>
+                  <i class="nav-icon bi bi-clipboard-fill" aria-hidden="true"></i>
                   <p>
                     Layout Options
+
                     <span class="nav-badge badge">12</span>
-                    <i class="nav-arrow bi bi-chevron-right"></i>
+                    <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
                   </p>
                 </a>
                 <ul class="nav nav-treeview">
@@ -514,56 +503,82 @@
                       <p>Default Sidebar</p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../layout/fixed-sidebar.html" class="nav-link">
                       <p>Fixed Sidebar</p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../layout/fixed-header.html" class="nav-link">
                       <p>Fixed Header</p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../layout/fixed-footer.html" class="nav-link">
                       <p>Fixed Footer</p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../layout/fixed-complete.html" class="nav-link">
                       <p>Fixed Complete</p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../layout/layout-custom-area.html" class="nav-link">
-                      <p>Layout <small>+ Custom Area </small></p>
+                      <p>
+                        Layout
+                        <small>+ Custom Area</small>
+                      </p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../layout/sidebar-mini.html" class="nav-link">
                       <p>Sidebar Mini</p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../layout/collapsed-sidebar.html" class="nav-link">
-                      <p>Sidebar Mini <small>+ Collapsed</small></p>
+                      <p>
+                        Sidebar Mini
+                        <small>+ Collapsed</small>
+                      </p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../layout/collapsed-sidebar-without-hover.html" class="nav-link">
-                      <p>Sidebar Mini <small>+ Collapsed + No Hover</small></p>
+                      <p>
+                        Sidebar Mini
+                        <small>+ Collapsed + No Hover</small>
+                      </p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../layout/logo-switch.html" class="nav-link">
-                      <p>Sidebar Mini <small>+ Logo Switch</small></p>
+                      <p>
+                        Sidebar Mini
+                        <small>+ Logo Switch</small>
+                      </p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../layout/top-nav.html" class="nav-link">
-                      <p>Top Nav <small>+ No Sidebar</small></p>
+                      <p>
+                        Top Nav
+                        <small>+ No Sidebar</small>
+                      </p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../layout/layout-rtl.html" class="nav-link">
                       <p>Layout RTL</p>
@@ -571,12 +586,14 @@
                   </li>
                 </ul>
               </li>
+
               <li class="nav-item">
                 <a href="#" class="nav-link">
-                  <i class="nav-icon bi bi-tree-fill"></i>
+                  <i class="nav-icon bi bi-tree-fill" aria-hidden="true"></i>
                   <p>
                     UI Elements
-                    <i class="nav-arrow bi bi-chevron-right"></i>
+
+                    <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
                   </p>
                 </a>
                 <ul class="nav nav-treeview">
@@ -585,50 +602,22 @@
                       <p>General</p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../UI/icons.html" class="nav-link">
                       <p>Icons</p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../UI/timeline.html" class="nav-link">
                       <p>Timeline</p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../UI/ribbons.html" class="nav-link">
                       <p>Ribbons</p>
-                    </a>
-                  </li>
-                  <li class="nav-item">
-                    <a href="../UI/colors.html" class="nav-link">
-                      <p>Colors</p>
-                    </a>
-                  </li>
-                </ul>
-              </li>
-              <li class="nav-item">
-                <a href="#" class="nav-link">
-                  <i class="nav-icon bi bi-envelope"></i>
-                  <p>
-                    Mailbox
-                    <i class="nav-arrow bi bi-chevron-right"></i>
-                  </p>
-                </a>
-                <ul class="nav nav-treeview">
-                  <li class="nav-item">
-                    <a href="../mailbox/inbox.html" class="nav-link">
-                      <p>Inbox</p>
-                    </a>
-                  </li>
-                  <li class="nav-item">
-                    <a href="../mailbox/read.html" class="nav-link">
-                      <p>Read Message</p>
-                    </a>
-                  </li>
-                  <li class="nav-item">
-                    <a href="../mailbox/compose.html" class="nav-link">
-                      <p>Compose</p>
                     </a>
                   </li>
                 </ul>
@@ -636,10 +625,11 @@
 
               <li class="nav-item">
                 <a href="#" class="nav-link">
-                  <i class="nav-icon bi bi-pencil-square"></i>
+                  <i class="nav-icon bi bi-pencil-square" aria-hidden="true"></i>
                   <p>
                     Forms
-                    <i class="nav-arrow bi bi-chevron-right"></i>
+
+                    <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
                   </p>
                 </a>
                 <ul class="nav nav-treeview">
@@ -648,39 +638,16 @@
                       <p>Elements</p>
                     </a>
                   </li>
-                  <li class="nav-item">
-                    <a href="../forms/layout.html" class="nav-link">
-                      <p>Layout</p>
-                    </a>
-                  </li>
-                  <li class="nav-item">
-                    <a href="../forms/validation.html" class="nav-link">
-                      <p>Validation</p>
-                    </a>
-                  </li>
-                  <li class="nav-item">
-                    <a href="../forms/wizard.html" class="nav-link">
-                      <p>Wizard</p>
-                    </a>
-                  </li>
-                  <li class="nav-item">
-                    <a href="../forms/advanced.html" class="nav-link">
-                      <p>Advanced Elements</p>
-                    </a>
-                  </li>
-                  <li class="nav-item">
-                    <a href="../forms/editors.html" class="nav-link">
-                      <p>Editors</p>
-                    </a>
-                  </li>
                 </ul>
               </li>
+
               <li class="nav-item">
                 <a href="#" class="nav-link">
-                  <i class="nav-icon bi bi-table"></i>
+                  <i class="nav-icon bi bi-table" aria-hidden="true"></i>
                   <p>
                     Tables
-                    <i class="nav-arrow bi bi-chevron-right"></i>
+
+                    <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
                   </p>
                 </a>
                 <ul class="nav nav-treeview">
@@ -689,105 +656,27 @@
                       <p>Simple Tables</p>
                     </a>
                   </li>
-                  <li class="nav-item">
-                    <a href="../tables/data.html" class="nav-link">
-                      <p>Data Tables</p>
-                    </a>
-                  </li>
-                </ul>
-              </li>
-              <li class="nav-item">
-                <a href="#" class="nav-link">
-                  <i class="nav-icon bi bi-graph-up"></i>
-                  <p>
-                    Charts
-                    <i class="nav-arrow bi bi-chevron-right"></i>
-                  </p>
-                </a>
-                <ul class="nav nav-treeview">
-                  <li class="nav-item">
-                    <a href="../charts/chartjs.html" class="nav-link">
-                      <p>Chart.js</p>
-                    </a>
-                  </li>
                 </ul>
               </li>
 
-              <li class="nav-header">PAGES</li>
+              <li class="nav-header">Pages</li>
+
               <li class="nav-item">
                 <a href="#" class="nav-link">
-                  <i class="nav-icon bi bi-file-earmark-text"></i>
+                  <i class="nav-icon bi bi-file-earmark-text" aria-hidden="true"></i>
                   <p>
                     Pages
-                    <i class="nav-arrow bi bi-chevron-right"></i>
+
+                    <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
                   </p>
                 </a>
                 <ul class="nav nav-treeview">
-                  <li class="nav-item">
-                    <a href="../pages/profile.html" class="nav-link">
-                      <p>Profile</p>
-                    </a>
-                  </li>
-                  <li class="nav-item">
-                    <a href="../pages/settings.html" class="nav-link">
-                      <p>Settings</p>
-                    </a>
-                  </li>
-                  <li class="nav-item">
-                    <a href="../pages/invoice.html" class="nav-link">
-                      <p>Invoice</p>
-                    </a>
-                  </li>
-                  <li class="nav-item">
-                    <a href="../pages/calendar.html" class="nav-link">
-                      <p>Calendar</p>
-                    </a>
-                  </li>
-                  <li class="nav-item">
-                    <a href="../pages/kanban.html" class="nav-link">
-                      <p>Kanban</p>
-                    </a>
-                  </li>
-                  <li class="nav-item">
-                    <a href="../pages/chat.html" class="nav-link">
-                      <p>Chat</p>
-                    </a>
-                  </li>
-                  <li class="nav-item">
-                    <a href="../pages/file-manager.html" class="nav-link">
-                      <p>File Manager</p>
-                    </a>
-                  </li>
-                  <li class="nav-item">
-                    <a href="../pages/projects.html" class="nav-link">
-                      <p>Projects</p>
-                    </a>
-                  </li>
-                  <li class="nav-item">
-                    <a href="../pages/gallery.html" class="nav-link">
-                      <p>Gallery</p>
-                    </a>
-                  </li>
-                  <li class="nav-item">
-                    <a href="../pages/search-results.html" class="nav-link">
-                      <p>Search Results</p>
-                    </a>
-                  </li>
-                  <li class="nav-item">
-                    <a href="../pages/pricing.html" class="nav-link">
-                      <p>Pricing</p>
-                    </a>
-                  </li>
-                  <li class="nav-item">
-                    <a href="../pages/faq.html" class="nav-link">
-                      <p>FAQ</p>
-                    </a>
-                  </li>
                   <li class="nav-item">
                     <a href="#" class="nav-link">
                       <p>
                         Error
-                        <i class="nav-arrow bi bi-chevron-right"></i>
+
+                        <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
                       </p>
                     </a>
                     <ul class="nav nav-treeview">
@@ -796,11 +685,13 @@
                           <p>404</p>
                         </a>
                       </li>
+
                       <li class="nav-item">
                         <a href="../pages/500.html" class="nav-link">
                           <p>500</p>
                         </a>
                       </li>
+
                       <li class="nav-item">
                         <a href="../pages/maintenance.html" class="nav-link">
                           <p>Maintenance</p>
@@ -810,29 +701,25 @@
                   </li>
                 </ul>
               </li>
-              <li class="nav-item">
-                <a href="../users.html" class="nav-link">
-                  <i class="nav-icon bi bi-people"></i>
-                  <p>Users</p>
-                </a>
-              </li>
 
-              <li class="nav-header">EXAMPLES</li>
+              <li class="nav-header">Examples</li>
+
               <li class="nav-item">
                 <a href="#" class="nav-link">
-                  <i class="nav-icon bi bi-box-arrow-in-right"></i>
+                  <i class="nav-icon bi bi-box-arrow-in-right" aria-hidden="true"></i>
                   <p>
                     Auth
-                    <i class="nav-arrow bi bi-chevron-right"></i>
+
+                    <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
                   </p>
                 </a>
                 <ul class="nav nav-treeview">
                   <li class="nav-item">
                     <a href="#" class="nav-link">
-                      <i class="nav-icon bi bi-box-arrow-in-right"></i>
                       <p>
                         Version 1
-                        <i class="nav-arrow bi bi-chevron-right"></i>
+
+                        <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
                       </p>
                     </a>
                     <ul class="nav nav-treeview">
@@ -841,11 +728,13 @@
                           <p>Login</p>
                         </a>
                       </li>
+
                       <li class="nav-item">
                         <a href="../examples/register.html" class="nav-link">
                           <p>Register</p>
                         </a>
                       </li>
+
                       <li class="nav-item">
                         <a href="../examples/forgot-password.html" class="nav-link">
                           <p>Forgot Password</p>
@@ -853,12 +742,13 @@
                       </li>
                     </ul>
                   </li>
+
                   <li class="nav-item">
                     <a href="#" class="nav-link">
-                      <i class="nav-icon bi bi-box-arrow-in-right"></i>
                       <p>
                         Version 2
-                        <i class="nav-arrow bi bi-chevron-right"></i>
+
+                        <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
                       </p>
                     </a>
                     <ul class="nav nav-treeview">
@@ -867,6 +757,7 @@
                           <p>Login</p>
                         </a>
                       </li>
+
                       <li class="nav-item">
                         <a href="../examples/register-v2.html" class="nav-link">
                           <p>Register</p>
@@ -874,6 +765,7 @@
                       </li>
                     </ul>
                   </li>
+
                   <li class="nav-item">
                     <a href="../examples/lockscreen.html" class="nav-link">
                       <p>Lockscreen</p>
@@ -882,19 +774,22 @@
                 </ul>
               </li>
 
-              <li class="nav-header">MULTI LEVEL EXAMPLE</li>
+              <li class="nav-header">Multi level example</li>
+
               <li class="nav-item">
                 <a href="#" class="nav-link">
-                  <i class="nav-icon bi bi-layers"></i>
+                  <i class="nav-icon bi bi-layers" aria-hidden="true"></i>
                   <p>Level 1</p>
                 </a>
               </li>
+
               <li class="nav-item">
                 <a href="#" class="nav-link">
-                  <i class="nav-icon bi bi-layers"></i>
+                  <i class="nav-icon bi bi-layers" aria-hidden="true"></i>
                   <p>
                     Level 1
-                    <i class="nav-arrow bi bi-chevron-right"></i>
+
+                    <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
                   </p>
                 </a>
                 <ul class="nav nav-treeview">
@@ -903,11 +798,13 @@
                       <p>Level 2</p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="#" class="nav-link">
                       <p>
                         Level 2
-                        <i class="nav-arrow bi bi-chevron-right"></i>
+
+                        <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
                       </p>
                     </a>
                     <ul class="nav nav-treeview">
@@ -916,11 +813,13 @@
                           <p>Level 3</p>
                         </a>
                       </li>
+
                       <li class="nav-item">
                         <a href="#" class="nav-link">
                           <p>Level 3</p>
                         </a>
                       </li>
+
                       <li class="nav-item">
                         <a href="#" class="nav-link">
                           <p>Level 3</p>
@@ -928,6 +827,7 @@
                       </li>
                     </ul>
                   </li>
+
                   <li class="nav-item">
                     <a href="#" class="nav-link">
                       <p>Level 2</p>
@@ -935,29 +835,36 @@
                   </li>
                 </ul>
               </li>
+
               <li class="nav-item">
                 <a href="#" class="nav-link">
-                  <i class="nav-icon bi bi-layers"></i>
+                  <i class="nav-icon bi bi-layers" aria-hidden="true"></i>
                   <p>Level 1</p>
                 </a>
               </li>
 
-              <li class="nav-header">LABELS</li>
+              <li class="nav-header">Labels</li>
+
               <li class="nav-item">
                 <a href="#" class="nav-link">
                   <span class="nav-icon"><span class="status-dot theme-danger"></span></span>
+
                   <p>Important</p>
                 </a>
               </li>
+
               <li class="nav-item">
                 <a href="#" class="nav-link">
                   <span class="nav-icon"><span class="status-dot theme-warning"></span></span>
+
                   <p>Warning</p>
                 </a>
               </li>
+
               <li class="nav-item">
                 <a href="#" class="nav-link">
                   <span class="nav-icon"><span class="status-dot theme-info"></span></span>
+
                   <p>Informational</p>
                 </a>
               </li>
@@ -982,311 +889,444 @@
         <div class="app-content-header">
           <!--begin::Container-->
           <div class="container-fluid">
-            <!--begin::Row-->
-            <div class="row">
-              <div class="col-sm-6">
-                <h1 class="mb-0 fs-3">Social &amp; Post Widgets</h1>
-              </div>
-              <div class="col-sm-6">
+            <div class="d-flex flex-wrap align-items-end justify-content-between gap-4">
+              <div>
                 <nav aria-label="breadcrumb">
-                  <ol class="breadcrumb float-sm-end">
-                    <li class="breadcrumb-item"><a href="#">Home</a></li>
-                    <li class="breadcrumb-item active" aria-current="page">
-                      Social &amp; Post Widgets
+                  <ol class="breadcrumb">
+                    <li class="breadcrumb-item">
+                      <a class="breadcrumb-link" href="#">Home</a>
+                    </li>
+                    <li class="breadcrumb-divider"></li>
+
+                    <li class="breadcrumb-item">
+                      <a class="breadcrumb-link" href="#">Widgets</a>
+                    </li>
+                    <li class="breadcrumb-divider"></li>
+
+                    <li class="breadcrumb-item" aria-current="page">
+                      <a class="breadcrumb-link active" href="#">Social &amp; Post Widgets</a>
                     </li>
                   </ol>
                 </nav>
+                <h1 class="app-content-title">Social &amp; Post Widgets</h1>
               </div>
             </div>
-            <!--end::Row-->
           </div>
           <!--end::Container-->
         </div>
         <!--end::App Content Header-->
+
         <!--begin::App Content-->
         <div class="app-content">
           <!--begin::Container-->
           <div class="container-fluid">
-            <!--begin::User Widgets-->
-            <h5 class="mb-3">User widgets</h5>
-            <!--begin::Row-->
-            <div class="row g-4">
+            <h2 class="fs-md fw-semibold mb-4">Profile cards</h2>
+
+            <div class="row g-5 mb-7">
               <!--begin::Col-->
-              <div class="col-lg-6">
+              <div class="col-12 lg:col-6">
                 <!--begin::Widget User-->
-                <div class="card widget-user mb-0">
-                  <!--begin::Widget User Header-->
-                  <div class="widget-user-header text-bg-primary">
+                <div class="card card-fill widget-user">
+                  <div class="widget-user-header theme-primary">
                     <h3 class="widget-user-username">Elizabeth Pierce</h3>
-                    <h5 class="widget-user-desc">Web Designer</h5>
+                    <p class="widget-user-desc">Web Designer</p>
                   </div>
-                  <!--end::Widget User Header-->
                   <div class="widget-user-image">
-                    <img
-                      class="rounded-circle shadow"
-                      src="../assets/img/user3-128x128.jpg"
-                      alt=""
-                    />
+                    <img src="../assets/img/user3-128x128.jpg" alt="" />
                   </div>
-                  <!--begin::Card Footer-->
                   <div class="card-footer">
-                    <!--begin::Row-->
                     <div class="row">
-                      <div class="col-sm-4 border-end">
+                      <div class="col-4">
                         <div class="description-block">
                           <p class="description-header">3,200</p>
                           <span class="description-text">Sales</span>
                         </div>
                       </div>
-                      <div class="col-sm-4 border-end">
+                      <div class="col-4 border-start">
                         <div class="description-block">
                           <p class="description-header">13,000</p>
                           <span class="description-text">Followers</span>
                         </div>
                       </div>
-                      <div class="col-sm-4">
+                      <div class="col-4 border-start">
                         <div class="description-block">
                           <p class="description-header">35</p>
                           <span class="description-text">Products</span>
                         </div>
                       </div>
                     </div>
-                    <!--end::Row-->
                   </div>
-                  <!--end::Card Footer-->
                 </div>
                 <!--end::Widget User-->
               </div>
               <!--end::Col-->
               <!--begin::Col-->
-              <div class="col-lg-6">
+              <div class="col-12 lg:col-6">
                 <!--begin::Widget User 2-->
-                <div class="card widget-user-2 mb-0">
-                  <!--begin::Widget User Header-->
-                  <div class="widget-user-header text-bg-warning">
+                <div class="card card-fill widget-user-2">
+                  <div class="widget-user-header theme-warning">
                     <div class="widget-user-image">
-                      <img
-                        class="rounded-circle shadow"
-                        src="../assets/img/user7-128x128.jpg"
-                        alt=""
-                      />
+                      <img src="../assets/img/user7-128x128.jpg" alt="" />
                     </div>
                     <div>
                       <h3 class="widget-user-username">Nadia Carmichael</h3>
-                      <h5 class="widget-user-desc">Lead Developer</h5>
+                      <p class="widget-user-desc">Lead Developer</p>
                     </div>
                   </div>
-                  <!--end::Widget User Header-->
-                  <!--begin::Card Footer-->
-                  <div class="card-footer p-0">
-                    <ul class="nav flex-column">
-                      <li class="nav-item">
-                        <a href="#" class="nav-link link-body-emphasis">
-                          Projects
-                          <span class="float-end badge text-bg-primary">31</span>
-                        </a>
-                      </li>
-                      <li class="nav-item">
-                        <a href="#" class="nav-link link-body-emphasis">
-                          Tasks
-                          <span class="float-end badge text-bg-info">5</span>
-                        </a>
-                      </li>
-                      <li class="nav-item">
-                        <a href="#" class="nav-link link-body-emphasis">
-                          Completed Projects
-                          <span class="float-end badge text-bg-success">12</span>
-                        </a>
-                      </li>
-                      <li class="nav-item">
-                        <a href="#" class="nav-link link-body-emphasis">
-                          Followers
-                          <span class="float-end badge text-bg-danger">842</span>
-                        </a>
-                      </li>
-                    </ul>
-                  </div>
-                  <!--end::Card Footer-->
+                  <ul class="list-group list-group-flush">
+                    <li class="list-group-item d-flex align-items-center justify-content-between">
+                      Projects
+                      <span class="badge badge-subtle theme-primary">31</span>
+                    </li>
+                    <li class="list-group-item d-flex align-items-center justify-content-between">
+                      Open tasks
+                      <span class="badge badge-subtle theme-info">5</span>
+                    </li>
+                    <li class="list-group-item d-flex align-items-center justify-content-between">
+                      Completed projects
+                      <span class="badge badge-subtle theme-success">12</span>
+                    </li>
+                    <li class="list-group-item d-flex align-items-center justify-content-between">
+                      Followers
+                      <span class="badge badge-subtle theme-secondary">842</span>
+                    </li>
+                  </ul>
                 </div>
                 <!--end::Widget User 2-->
               </div>
               <!--end::Col-->
             </div>
-            <!--end::Row-->
-            <!--end::User Widgets-->
 
-            <!--begin::Social & Post-->
-            <h5 class="mb-3 mt-4">Social feed</h5>
-            <!--begin::Row-->
-            <div class="row g-4">
+            <h2 class="fs-md fw-semibold mb-4">Posts and conversations</h2>
+
+            <div class="row g-5">
               <!--begin::Col-->
-              <div class="col-lg-6">
+              <div class="col-12 xl:col-4">
                 <!--begin::Social Widget-->
-                <div class="card mb-0">
-                  <!--begin::Card Header-->
+                <div class="card">
                   <div class="card-header">
                     <div class="user-block">
-                      <img class="rounded-circle" src="../assets/img/user1-128x128.jpg" alt="" />
-                      <span class="username">
-                        <a href="#">Jonathan Burke Jr.</a>
-                      </span>
+                      <img src="../assets/img/user1-128x128.jpg" alt="" />
+                      <span class="username"><a href="#">Jonathan Burke Jr.</a></span>
                       <span class="description">Shared publicly &middot; 7:30 PM today</span>
                     </div>
                     <div class="card-tools">
                       <button
                         type="button"
-                        class="btn btn-tool"
+                        class="btn-icon btn-sm btn-tool"
                         data-lte-toggle="card-collapse"
                         aria-label="Collapse card"
                       >
-                        <i data-lte-icon="expand" class="bi bi-plus-lg"></i>
-                        <i data-lte-icon="collapse" class="bi bi-dash-lg"></i>
+                        <i data-lte-icon="collapse" class="bi bi-chevron-up" aria-hidden="true"></i>
+                        <i data-lte-icon="expand" class="bi bi-chevron-down" aria-hidden="true"></i>
                       </button>
                     </div>
                   </div>
-                  <!--end::Card Header-->
-                  <!--begin::Card Body-->
                   <div class="card-body">
-                    <img class="img-fluid rounded mb-3" src="../assets/img/photo1.png" alt="" />
-                    <p>I took this photo this morning. What do you guys think?</p>
-                    <button type="button" class="btn btn-sm btn-outline-secondary me-1">
-                      <i class="bi bi-share me-1" aria-hidden="true"></i> Share
-                    </button>
-                    <button type="button" class="btn btn-sm btn-outline-secondary">
-                      <i class="bi bi-hand-thumbs-up me-1" aria-hidden="true"></i> Like
-                    </button>
-                    <span class="float-end text-body-secondary">45 likes &middot; 2 comments</span>
+                    <img
+                      class="img-fluid rounded-5 mb-4"
+                      src="../assets/img/photo1.png"
+                      alt="A narrow street between old houses at dusk"
+                    />
+                    <p>I took this on the way to the office this morning. What do you think?</p>
+                    <div class="d-flex flex-wrap align-items-center gap-3">
+                      <button type="button" class="btn-outline theme-secondary btn-sm">
+                        <i class="bi bi-share" aria-hidden="true"></i>
+                        Share
+                      </button>
+                      <button type="button" class="btn-outline theme-secondary btn-sm">
+                        <i class="bi bi-hand-thumbs-up" aria-hidden="true"></i>
+                        Like
+                      </button>
+                      <span class="ms-auto fs-sm fg-3">45 likes &middot; 2 comments</span>
+                    </div>
                   </div>
-                  <!--end::Card Body-->
-                  <!--begin::Card Footer-->
                   <div class="card-footer">
-                    <div class="user-block user-block-sm mb-3">
-                      <img class="rounded-circle" src="../assets/img/user4-128x128.jpg" alt="" />
+                    <div class="user-block user-block-sm mb-4">
+                      <img src="../assets/img/user4-128x128.jpg" alt="" />
                       <span class="username"><a href="#">Maria Gonzales</a></span>
                       <span class="description">Posted 5 minutes ago</span>
-                      <span class="comment">
-                        It is a long established fact that a reader will be distracted by the
-                        readable content of a page.
-                      </span>
+                      <span class="comment fs-sm"
+                        >The light on the left wall is lovely. Was this before or after the
+                        rain?</span
+                      >
                     </div>
-                    <div class="user-block user-block-sm">
-                      <img class="rounded-circle" src="../assets/img/user5-128x128.jpg" alt="" />
+                    <div class="user-block user-block-sm mb-4">
+                      <img src="../assets/img/user5-128x128.jpg" alt="" />
                       <span class="username"><a href="#">Nora Havisham</a></span>
                       <span class="description">Posted 27 minutes ago</span>
-                      <span class="comment">
-                        The point of using Lorem Ipsum is that it has a more-or-less normal
-                        distribution of letters.
-                      </span>
+                      <span class="comment fs-sm">Saving this one for the office wall.</span>
                     </div>
-                    <!--begin::Comment Form-->
-                    <form class="mt-3">
-                      <label for="social-comment" class="visually-hidden"> Write a comment </label>
+                    <form>
+                      <label for="social-comment" class="visually-hidden">Write a comment</label>
                       <input
                         type="text"
                         id="social-comment"
                         class="form-control form-control-sm"
-                        placeholder="Type a comment"
+                        placeholder="Write a comment…"
                       />
                     </form>
-                    <!--end::Comment Form-->
                   </div>
-                  <!--end::Card Footer-->
                 </div>
                 <!--end::Social Widget-->
               </div>
               <!--end::Col-->
               <!--begin::Col-->
-              <div class="col-lg-6">
+              <div class="col-12 xl:col-4">
                 <!--begin::Post Widget-->
-                <div class="card mb-0">
-                  <!--begin::Card Header-->
+                <div class="card">
                   <div class="card-header">
-                    <div class="card-title">Latest activity</div>
+                    <h3 class="card-title">Latest activity</h3>
                   </div>
-                  <!--end::Card Header-->
-                  <!--begin::Card Body-->
                   <div class="card-body">
-                    <!--begin::Post-->
                     <div class="post">
                       <div class="user-block">
-                        <img class="rounded-circle" src="../assets/img/user1-128x128.jpg" alt="" />
+                        <img src="../assets/img/user1-128x128.jpg" alt="" />
                         <span class="username"><a href="#">Jonathan Burke Jr.</a></span>
-                        <span class="description">Shared publicly &middot; 7:30 PM today</span>
+                        <span class="description">Shared publicly · 7:30 PM today</span>
                       </div>
-                      <p>
-                        Lorem ipsum represents a long-held tradition for designers, typographers and
-                        the like.
+                      <p class="fs-sm">
+                        We moved the weekly report to Mondays. The numbers are final by then, and
+                        nobody has to rework a slide on Friday night.
                       </p>
-                      <p class="mb-0">
-                        <a href="#" class="link-body-emphasis me-2">
-                          <i class="bi bi-share me-1" aria-hidden="true"></i> Share
+                      <div class="d-flex flex-wrap gap-5 fs-sm">
+                        <a href="#" class="fg-3 text-decoration-none">
+                          <i class="bi bi-hand-thumbs-up" aria-hidden="true"></i>
+                          Like (12)
                         </a>
-                        <a href="#" class="link-body-emphasis">
-                          <i class="bi bi-hand-thumbs-up me-1" aria-hidden="true"></i> Like
+                        <a href="#" class="fg-3 text-decoration-none">
+                          <i class="bi bi-chat" aria-hidden="true"></i>
+                          Comments (5)
                         </a>
-                      </p>
+                      </div>
                     </div>
-                    <!--end::Post-->
-                    <!--begin::Post-->
                     <div class="post">
                       <div class="user-block">
-                        <img class="rounded-circle" src="../assets/img/user7-128x128.jpg" alt="" />
+                        <img src="../assets/img/user7-128x128.jpg" alt="" />
                         <span class="username"><a href="#">Sarah Ross</a></span>
-                        <span class="description">Sent you a message &middot; 3 days ago</span>
+                        <span class="description">Sent you a message · 3 days ago</span>
                       </div>
-                      <p>
-                        Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium
-                        doloremque laudantium.
+                      <p class="fs-sm">
+                        The design review is booked for Thursday at ten. Bring the two dashboard
+                        options and the notes from support.
                       </p>
-                      <p class="mb-0">
-                        <a href="#" class="link-body-emphasis me-2">
-                          <i class="bi bi-share me-1" aria-hidden="true"></i> Share
+                      <div class="d-flex flex-wrap gap-5 fs-sm">
+                        <a href="#" class="fg-3 text-decoration-none">
+                          <i class="bi bi-hand-thumbs-up" aria-hidden="true"></i>
+                          Like (3)
                         </a>
-                        <a href="#" class="link-body-emphasis">
-                          <i class="bi bi-hand-thumbs-up me-1" aria-hidden="true"></i> Like
+                        <a href="#" class="fg-3 text-decoration-none">
+                          <i class="bi bi-chat" aria-hidden="true"></i>
+                          Comments (1)
                         </a>
-                      </p>
+                      </div>
                     </div>
-                    <!--end::Post-->
-                    <!--begin::Post-->
                     <div class="post">
                       <div class="user-block">
-                        <img class="rounded-circle" src="../assets/img/user6-128x128.jpg" alt="" />
+                        <img src="../assets/img/user6-128x128.jpg" alt="" />
                         <span class="username"><a href="#">Adam Jones</a></span>
-                        <span class="description">Posted 5 photos &middot; 1 week ago</span>
+                        <span class="description">Posted 5 photos · 5 days ago</span>
                       </div>
-                      <!--begin::Row-->
-                      <div class="row g-2 mb-3">
-                        <div class="col-4">
-                          <img class="img-fluid rounded" src="../assets/img/photo2.png" alt="" />
-                        </div>
-                        <div class="col-4">
-                          <img class="img-fluid rounded" src="../assets/img/photo3.jpg" alt="" />
-                        </div>
-                        <div class="col-4">
-                          <img class="img-fluid rounded" src="../assets/img/photo4.jpg" alt="" />
-                        </div>
+                      <p class="fs-sm">Photos from the warehouse visit are in the shared folder.</p>
+                      <div class="d-flex flex-wrap gap-5 fs-sm">
+                        <a href="#" class="fg-3 text-decoration-none">
+                          <i class="bi bi-hand-thumbs-up" aria-hidden="true"></i>
+                          Like (21)
+                        </a>
+                        <a href="#" class="fg-3 text-decoration-none">
+                          <i class="bi bi-chat" aria-hidden="true"></i>
+                          Comments (2)
+                        </a>
                       </div>
-                      <!--end::Row-->
-                      <p class="mb-0">
-                        <a href="#" class="link-body-emphasis me-2">
-                          <i class="bi bi-share me-1" aria-hidden="true"></i> Share
-                        </a>
-                        <a href="#" class="link-body-emphasis">
-                          <i class="bi bi-hand-thumbs-up me-1" aria-hidden="true"></i> Like
-                        </a>
-                      </p>
                     </div>
-                    <!--end::Post-->
                   </div>
-                  <!--end::Card Body-->
                 </div>
                 <!--end::Post Widget-->
               </div>
               <!--end::Col-->
+              <!--begin::Col-->
+              <div class="col-12 xl:col-4">
+                <!--begin::Direct Chat-->
+                <div class="card direct-chat">
+                  <div class="card-header">
+                    <h3 class="card-title">Direct chat</h3>
+                    <div class="card-tools">
+                      <span class="badge badge-subtle theme-primary me-2" title="3 new messages"
+                        >3</span
+                      >
+                      <button
+                        type="button"
+                        class="btn-icon btn-sm btn-tool"
+                        data-lte-toggle="chat-pane"
+                        aria-label="Show or hide contacts"
+                      >
+                        <i class="bi bi-people" aria-hidden="true"></i>
+                      </button>
+                      <button
+                        type="button"
+                        class="btn-icon btn-sm btn-tool"
+                        data-lte-toggle="card-collapse"
+                        aria-label="Collapse card"
+                      >
+                        <i data-lte-icon="collapse" class="bi bi-chevron-up" aria-hidden="true"></i>
+                        <i data-lte-icon="expand" class="bi bi-chevron-down" aria-hidden="true"></i>
+                      </button>
+                    </div>
+                  </div>
+                  <div class="card-body">
+                    <!--begin::Messages-->
+                    <div class="direct-chat-messages" tabindex="0" role="log" aria-label="Messages">
+                      <div class="direct-chat-msg">
+                        <div class="direct-chat-infos">
+                          <span class="direct-chat-name">Alexander Pierce</span>
+                          <span class="direct-chat-timestamp">2:00 pm</span>
+                        </div>
+                        <img class="direct-chat-img" src="../assets/img/user1-128x128.jpg" alt="" />
+                        <div class="direct-chat-text">
+                          Is this template really free? That&#39;s hard to believe.
+                        </div>
+                      </div>
+                      <div class="direct-chat-msg end">
+                        <div class="direct-chat-infos">
+                          <span class="direct-chat-name">Sarah Bullock</span>
+                          <span class="direct-chat-timestamp">2:05 pm</span>
+                        </div>
+                        <img class="direct-chat-img" src="../assets/img/user3-128x128.jpg" alt="" />
+                        <div class="direct-chat-text">
+                          It is. MIT licensed, so you can ship it in a paid product too.
+                        </div>
+                      </div>
+                      <div class="direct-chat-msg">
+                        <div class="direct-chat-infos">
+                          <span class="direct-chat-name">Alexander Pierce</span>
+                          <span class="direct-chat-timestamp">5:37 pm</span>
+                        </div>
+                        <img class="direct-chat-img" src="../assets/img/user1-128x128.jpg" alt="" />
+                        <div class="direct-chat-text">
+                          Then I&#39;m switching the admin over this week.
+                        </div>
+                      </div>
+                      <div class="direct-chat-msg end">
+                        <div class="direct-chat-infos">
+                          <span class="direct-chat-name">Sarah Bullock</span>
+                          <span class="direct-chat-timestamp">5:41 pm</span>
+                        </div>
+                        <img class="direct-chat-img" src="../assets/img/user3-128x128.jpg" alt="" />
+                        <div class="direct-chat-text">
+                          Send me the repo when it&#39;s up and I&#39;ll take a look.
+                        </div>
+                      </div>
+                    </div>
+                    <!--end::Messages-->
+                    <!--begin::Contacts-->
+                    <div class="direct-chat-contacts">
+                      <ul class="contacts-list">
+                        <li>
+                          <a href="#">
+                            <img
+                              class="contacts-list-img"
+                              src="../assets/img/user1-128x128.jpg"
+                              alt=""
+                            />
+                            <div class="contacts-list-info">
+                              <span class="contacts-list-name">
+                                Count Dracula
+                                <small class="contacts-list-date">28 Feb</small>
+                              </span>
+                              <span class="contacts-list-msg"
+                                >How have you been? I was thinking about…</span
+                              >
+                            </div>
+                          </a>
+                        </li>
+                        <li>
+                          <a href="#">
+                            <img
+                              class="contacts-list-img"
+                              src="../assets/img/user7-128x128.jpg"
+                              alt=""
+                            />
+                            <div class="contacts-list-info">
+                              <span class="contacts-list-name">
+                                Sarah Doe
+                                <small class="contacts-list-date">23 Feb</small>
+                              </span>
+                              <span class="contacts-list-msg"
+                                >I will be waiting for the files.</span
+                              >
+                            </div>
+                          </a>
+                        </li>
+                        <li>
+                          <a href="#">
+                            <img
+                              class="contacts-list-img"
+                              src="../assets/img/user3-128x128.jpg"
+                              alt=""
+                            />
+                            <div class="contacts-list-info">
+                              <span class="contacts-list-name">
+                                Nadia Jolie
+                                <small class="contacts-list-date">20 Feb</small>
+                              </span>
+                              <span class="contacts-list-msg">I&#39;ll call you back at 3pm.</span>
+                            </div>
+                          </a>
+                        </li>
+                        <li>
+                          <a href="#">
+                            <img
+                              class="contacts-list-img"
+                              src="../assets/img/user5-128x128.jpg"
+                              alt=""
+                            />
+                            <div class="contacts-list-info">
+                              <span class="contacts-list-name">
+                                Nora S. Vans
+                                <small class="contacts-list-date">10 Feb</small>
+                              </span>
+                              <span class="contacts-list-msg">Where is your new office?</span>
+                            </div>
+                          </a>
+                        </li>
+                        <li>
+                          <a href="#">
+                            <img
+                              class="contacts-list-img"
+                              src="../assets/img/user6-128x128.jpg"
+                              alt=""
+                            />
+                            <div class="contacts-list-info">
+                              <span class="contacts-list-name">
+                                John K.
+                                <small class="contacts-list-date">27 Jan</small>
+                              </span>
+                              <span class="contacts-list-msg">Can I take a look at the draft?</span>
+                            </div>
+                          </a>
+                        </li>
+                      </ul>
+                    </div>
+                    <!--end::Contacts-->
+                  </div>
+                  <div class="card-footer">
+                    <form class="d-flex gap-3">
+                      <label for="chat-message" class="visually-hidden">Message</label>
+                      <input
+                        type="text"
+                        id="chat-message"
+                        class="form-control"
+                        placeholder="Type a message…"
+                        autocomplete="off"
+                      />
+                      <button type="submit" class="btn-solid theme-primary">Send</button>
+                    </form>
+                  </div>
+                </div>
+                <!--end::Direct Chat-->
+              </div>
+              <!--end::Col-->
             </div>
-            <!--end::Row-->
-            <!--end::Social & Post-->
           </div>
           <!--end::Container-->
         </div>

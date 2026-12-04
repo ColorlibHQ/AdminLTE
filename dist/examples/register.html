@@ -3,7 +3,7 @@
   <!--begin::Head-->
   <head>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-    <title>AdminLTE 4 | Register Page</title>
+    <title>AdminLTE 5 | Register</title>
 
     <!--begin::Theme Init (prevents flash of incorrect theme on load, #6043)-->
     <script>
@@ -54,7 +54,7 @@
     <!--end::Accessibility Meta Tags-->
 
     <!--begin::Primary Meta Tags-->
-    <meta name="title" content="AdminLTE 4 | Register Page" />
+    <meta name="title" content="AdminLTE 5 | Register" />
     <meta name="author" content="ColorlibHQ" />
     <meta
       name="description"
@@ -97,84 +97,83 @@
   </head>
   <!--end::Head-->
   <!--begin::Body-->
-  <body class="register-page bg-body-secondary">
+  <body class="register-page">
     <main class="register-box">
       <h1 class="register-logo">
-        <a href="../index2.html"><b>Admin</b>LTE</a>
+        <a href="../index.html"><b>Admin</b>LTE</a>
       </h1>
-      <!-- /.register-logo -->
+      <!--begin::Card-->
       <div class="card">
         <div class="card-body register-card-body">
-          <p class="register-box-msg">Register a new membership</p>
+          <p class="register-box-msg">Create your account</p>
 
-          <form action="../index3.html" method="post">
-            <label class="visually-hidden" for="registerName">Full Name</label>
-            <div class="input-group mb-3">
-              <input id="registerName" type="text" class="form-control" placeholder="Full Name" />
-              <div class="input-group-text">
-                <span class="bi bi-person"></span>
-              </div>
+          <!--begin::Form-->
+          <form action="../index.html" method="post" class="vstack gap-5">
+            <div class="form-field">
+              <label for="registerName" class="form-label">Full name</label>
+              <input
+                id="registerName"
+                type="text"
+                class="form-control"
+                autocomplete="name"
+                required
+              />
             </div>
-            <label class="visually-hidden" for="registerEmail">Email</label>
-            <div class="input-group mb-3">
-              <input id="registerEmail" type="email" class="form-control" placeholder="Email" />
-              <div class="input-group-text">
-                <span class="bi bi-envelope"></span>
-              </div>
+            <div class="form-field">
+              <label for="registerEmail" class="form-label">Email</label>
+              <input
+                id="registerEmail"
+                type="email"
+                class="form-control"
+                autocomplete="email"
+                placeholder="name@example.com"
+                required
+              />
             </div>
-            <label class="visually-hidden" for="registerPassword">Password</label>
-            <div class="input-group mb-3">
+            <div class="form-field">
+              <label for="registerPassword" class="form-label">Password</label>
               <input
                 id="registerPassword"
                 type="password"
                 class="form-control"
-                placeholder="Password"
+                autocomplete="new-password"
+                aria-describedby="registerPasswordHelp"
+                minlength="8"
+                required
               />
-              <div class="input-group-text">
-                <span class="bi bi-lock-fill"></span>
-              </div>
+              <div id="registerPasswordHelp" class="form-text">At least 8 characters.</div>
             </div>
-            <!--begin::Row-->
-            <div class="row">
-              <div class="col-8">
-                <div class="form-check">
-                  <input class="form-check-input" type="checkbox" value="" id="flexCheckDefault" />
-                  <label class="form-check-label" for="flexCheckDefault">
-                    I agree to the <a href="#">terms</a>
-                  </label>
-                </div>
-              </div>
-              <!-- /.col -->
-              <div class="col-4">
-                <div class="d-grid gap-2">
-                  <button type="submit" class="btn btn-primary">Register</button>
-                </div>
-              </div>
-              <!-- /.col -->
+            <div class="form-field">
+              <input type="checkbox" id="registerTerms" class="check" required />
+              <label for="registerTerms">I agree to the <a href="#">terms of service</a></label>
             </div>
-            <!--end::Row-->
+            <button type="submit" class="btn-solid theme-primary w-100">Create account</button>
           </form>
+          <!--end::Form-->
 
-          <div class="social-auth-links text-center mb-3 d-grid gap-2">
-            <p>- OR -</p>
-            <a href="#" class="btn btn-primary">
-              <i class="bi bi-facebook me-2"></i> Sign up using Facebook
+          <div class="auth-divider">or</div>
+
+          <!--begin::Other ways in-->
+          <div class="social-auth-links">
+            <a href="#" class="btn-outline theme-secondary">
+              <i class="bi bi-google" aria-hidden="true"></i>
+              Sign up with Google
             </a>
-            <a href="#" class="btn btn-danger">
-              <i class="bi bi-google me-2"></i> Sign up using Google
+            <a href="#" class="btn-outline theme-secondary">
+              <i class="bi bi-github" aria-hidden="true"></i>
+              Sign up with GitHub
             </a>
           </div>
-          <!-- /.social-auth-links -->
-
-          <p class="mb-0">
-            <a href="login.html" class="text-center"> I already have a membership </a>
-          </p>
+          <!--end::Other ways in-->
         </div>
-        <!-- /.register-card-body -->
       </div>
+      <!--end::Card-->
+      <p class="text-center fs-sm fg-3 mt-5 mb-0">
+        Already have an account? <a href="login.html">Sign in</a>
+      </p>
     </main>
-    <!-- /.register-box -->
 
+    <!--begin::Script-->
     <!--begin::Required Plugin(Bootstrap 6)-->
     <!-- Bootstrap 6 ships as ES modules only. The bundle includes Floating UI and
      wires up every data-bs-* attribute on its own; nothing is put on window. -->

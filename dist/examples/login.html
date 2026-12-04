@@ -3,7 +3,7 @@
   <!--begin::Head-->
   <head>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-    <title>AdminLTE 4 | Login Page</title>
+    <title>AdminLTE 5 | Sign in</title>
 
     <!--begin::Theme Init (prevents flash of incorrect theme on load, #6043)-->
     <script>
@@ -54,7 +54,7 @@
     <!--end::Accessibility Meta Tags-->
 
     <!--begin::Primary Meta Tags-->
-    <meta name="title" content="AdminLTE 4 | Login Page" />
+    <meta name="title" content="AdminLTE 5 | Sign in" />
     <meta name="author" content="ColorlibHQ" />
     <meta
       name="description"
@@ -97,78 +97,73 @@
   </head>
   <!--end::Head-->
   <!--begin::Body-->
-  <body class="login-page bg-body-secondary">
+  <body class="login-page">
     <main class="login-box">
       <h1 class="login-logo">
-        <a href="../index2.html"><b>Admin</b>LTE</a>
+        <a href="../index.html"><b>Admin</b>LTE</a>
       </h1>
-      <!-- /.login-logo -->
+      <!--begin::Card-->
       <div class="card">
         <div class="card-body login-card-body">
           <p class="login-box-msg">Sign in to start your session</p>
 
-          <form action="../index3.html" method="post">
-            <label class="visually-hidden" for="loginEmail">Email</label>
-            <div class="input-group mb-3">
-              <input id="loginEmail" type="email" class="form-control" placeholder="Email" />
-              <div class="input-group-text">
-                <span class="bi bi-envelope"></span>
-              </div>
+          <!--begin::Form-->
+          <form action="../index.html" method="post" class="vstack gap-5">
+            <div class="form-field">
+              <label for="loginEmail" class="form-label">Email</label>
+              <input
+                id="loginEmail"
+                type="email"
+                class="form-control"
+                autocomplete="email"
+                placeholder="name@example.com"
+                required
+              />
             </div>
-            <label class="visually-hidden" for="loginPassword">Password</label>
-            <div class="input-group mb-3">
+            <div class="form-field">
+              <label for="loginPassword" class="form-label">Password</label>
               <input
                 id="loginPassword"
                 type="password"
                 class="form-control"
-                placeholder="Password"
+                autocomplete="current-password"
+                required
               />
-              <div class="input-group-text">
-                <span class="bi bi-lock-fill"></span>
-              </div>
             </div>
-            <!--begin::Row-->
-            <div class="row">
-              <div class="col-8">
-                <div class="form-check">
-                  <input class="form-check-input" type="checkbox" value="" id="flexCheckDefault" />
-                  <label class="form-check-label" for="flexCheckDefault"> Remember Me </label>
-                </div>
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+              <div class="form-field">
+                <input type="checkbox" id="loginRemember" class="check" />
+                <label for="loginRemember">Remember me</label>
               </div>
-              <!-- /.col -->
-              <div class="col-4">
-                <div class="d-grid gap-2">
-                  <button type="submit" class="btn btn-primary">Sign In</button>
-                </div>
-              </div>
-              <!-- /.col -->
+              <a href="forgot-password.html" class="fs-sm">Forgot your password?</a>
             </div>
-            <!--end::Row-->
+            <button type="submit" class="btn-solid theme-primary w-100">Sign in</button>
           </form>
+          <!--end::Form-->
 
-          <div class="social-auth-links text-center mb-3 d-grid gap-2">
-            <p>- OR -</p>
-            <a href="#" class="btn btn-primary">
-              <i class="bi bi-facebook me-2"></i> Sign in using Facebook
+          <div class="auth-divider">or</div>
+
+          <!--begin::Other ways in-->
+          <div class="social-auth-links">
+            <a href="#" class="btn-outline theme-secondary">
+              <i class="bi bi-google" aria-hidden="true"></i>
+              Continue with Google
             </a>
-            <a href="#" class="btn btn-danger">
-              <i class="bi bi-google me-2"></i> Sign in using Google
+            <a href="#" class="btn-outline theme-secondary">
+              <i class="bi bi-github" aria-hidden="true"></i>
+              Continue with GitHub
             </a>
           </div>
-          <!-- /.social-auth-links -->
-
-          <p class="mb-1">
-            <a href="forgot-password.html">I forgot my password</a>
-          </p>
-          <p class="mb-0">
-            <a href="register.html" class="text-center"> Register a new membership </a>
-          </p>
+          <!--end::Other ways in-->
         </div>
-        <!-- /.login-card-body -->
       </div>
+      <!--end::Card-->
+      <p class="text-center fs-sm fg-3 mt-5 mb-0">
+        New here? <a href="register.html">Create an account</a>
+      </p>
     </main>
-    <!-- /.login-box -->
 
+    <!--begin::Script-->
     <!--begin::Required Plugin(Bootstrap 6)-->
     <!-- Bootstrap 6 ships as ES modules only. The bundle includes Floating UI and
      wires up every data-bs-* attribute on its own; nothing is put on window. -->

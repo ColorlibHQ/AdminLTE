@@ -3,7 +3,7 @@
   <!--begin::Head-->
   <head>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-    <title>AdminLTE 4 | Sidebar Mini</title>
+    <title>AdminLTE 5 | Sidebar Mini + Logo Switch</title>
 
     <!--begin::Theme Init (prevents flash of incorrect theme on load, #6043)-->
     <script>
@@ -54,7 +54,7 @@
     <!--end::Accessibility Meta Tags-->
 
     <!--begin::Primary Meta Tags-->
-    <meta name="title" content="AdminLTE 4 | Sidebar Mini" />
+    <meta name="title" content="AdminLTE 5 | Sidebar Mini + Logo Switch" />
     <meta name="author" content="ColorlibHQ" />
     <meta
       name="description"
@@ -97,7 +97,7 @@
   </head>
   <!--end::Head-->
   <!--begin::Body-->
-  <body class="layout-fixed sidebar-expand-lg sidebar-mini bg-body-tertiary">
+  <body class="layout-fixed fixed-header lg:sidebar-expand sidebar-mini sidebar-collapse">
     <!--begin::App Wrapper-->
     <div class="app-wrapper">
       <!--begin::Header-->
@@ -131,7 +131,7 @@
             class="navbar-search d-none xl:d-block ms-4"
             role="search"
             aria-label="Site"
-            action="../pages/search-results.html"
+            action="#"
           >
             <label for="navbar-search-input" class="visually-hidden">Search</label>
             <input
@@ -151,11 +151,7 @@
           <!--begin::End Navbar Links-->
           <ul class="nav navbar-nav ms-auto">
             <!--begin::Search (small screens: the field above is hidden, so link to the search page)-->
-            <li class="nav-item xl:d-none">
-              <a class="nav-link" href="../pages/search-results.html" aria-label="Search">
-                <i class="bi bi-search" aria-hidden="true"></i>
-              </a>
-            </li>
+
             <!--end::Search-->
 
             <!--begin::Notifications Menu-->
@@ -172,7 +168,7 @@
                 <span class="navbar-badge badge theme-danger">3</span>
               </button>
               <div class="menu menu-xl">
-                <h6 class="menu-header">Notifications</h6>
+                <div class="menu-header fw-medium">Notifications</div>
                 <a href="#" class="menu-item menu-item-unread">
                   <span class="avatar avatar-sm avatar-subtle theme-success" aria-hidden="true">
                     <i class="bi bi-bag-check"></i>
@@ -388,101 +384,496 @@
       </nav>
       <!--end::Header-->
       <!--begin::Sidebar-->
-      <aside class="app-sidebar bg-body-secondary shadow" data-bs-theme="dark">
+      <aside class="app-sidebar">
         <!--begin::Sidebar Brand-->
         <div class="sidebar-brand">
           <!--begin::Brand Link-->
-          <a href="../index.html" class="brand-link logo-switch">
-            <!--begin::Brand Image Small-->
-            <img
-              src="../assets/img/AdminLTELogo.png"
-              alt="AdminLTE Logo Small"
-              class="brand-image-xl logo-xs opacity-75 shadow"
-            />
-            <!--end::Brand Image Small-->
-            <!--begin::Brand Image Large-->
+          <a href="../index.html" class="brand-link">
+            <!--begin::Brand Image, icon rail-->
+            <img src="../assets/img/AdminLTELogo.png" alt="AdminLTE" class="brand-image logo-xs" />
+            <!--end::Brand Image, icon rail-->
+            <!--begin::Brand Image, open sidebar-->
             <img
               src="../assets/img/AdminLTEFullLogo.png"
-              alt="AdminLTE Logo Large"
-              class="brand-image-xs logo-xl opacity-75"
+              alt="AdminLTE"
+              class="brand-image logo-xl"
             />
-            <!--end::Brand Image Large-->
+            <!--end::Brand Image, open sidebar-->
           </a>
           <!--end::Brand Link-->
         </div>
-        <!-- Sidebar -->
+        <!--end::Sidebar Brand-->
+        <!--begin::Sidebar Search-->
+        <div class="sidebar-search" role="search" aria-label="Menu">
+          <label for="sidebar-search-input" class="visually-hidden">Filter menu</label>
+          <input
+            type="search"
+            id="sidebar-search-input"
+            class="form-control form-control-sm"
+            placeholder="Filter menu…"
+            autocomplete="off"
+            data-lte-toggle="sidebar-search"
+            data-lte-target="#navigation"
+          />
+          <p class="fs-xs fg-3 mt-3 mb-0" data-lte-search-empty role="status" hidden>
+            No matching pages.
+          </p>
+        </div>
+        <!--end::Sidebar Search-->
         <!--begin::Sidebar Wrapper-->
         <div class="sidebar-wrapper">
-          <nav class="mt-2" aria-label="Main navigation">
+          <nav aria-label="Main navigation">
             <!--begin::Sidebar Menu-->
             <ul
               class="nav sidebar-menu flex-column"
               data-lte-toggle="treeview"
               data-accordion="false"
+              id="navigation"
             >
-              <li class="nav-header">MULTI LEVEL EXAMPLE</li>
               <li class="nav-item">
                 <a href="#" class="nav-link">
-                  <i class="nav-icon bi bi-circle-fill"></i>
-                  <p>Level 1</p>
+                  <i class="nav-icon bi bi-speedometer" aria-hidden="true"></i>
+                  <p>
+                    Dashboard
+
+                    <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
+                  </p>
+                </a>
+                <ul class="nav nav-treeview">
+                  <li class="nav-item">
+                    <a href="../index.html" class="nav-link">
+                      <p>Dashboard v1</p>
+                    </a>
+                  </li>
+                </ul>
+              </li>
+
+              <li class="nav-item">
+                <a href="../starter.html" class="nav-link">
+                  <i class="nav-icon bi bi-file-earmark" aria-hidden="true"></i>
+                  <p>Starter Page</p>
                 </a>
               </li>
+
               <li class="nav-item">
                 <a href="#" class="nav-link">
-                  <i class="nav-icon bi bi-circle-fill"></i>
+                  <i class="nav-icon bi bi-box-seam-fill" aria-hidden="true"></i>
                   <p>
-                    Level 1
-                    <i class="nav-arrow bi bi-chevron-right"></i>
+                    Widgets
+
+                    <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
+                  </p>
+                </a>
+                <ul class="nav nav-treeview">
+                  <li class="nav-item">
+                    <a href="../widgets/small-box.html" class="nav-link">
+                      <p>Small Box</p>
+                    </a>
+                  </li>
+
+                  <li class="nav-item">
+                    <a href="../widgets/info-box.html" class="nav-link">
+                      <p>Info Box</p>
+                    </a>
+                  </li>
+
+                  <li class="nav-item">
+                    <a href="../widgets/cards.html" class="nav-link">
+                      <p>Cards</p>
+                    </a>
+                  </li>
+
+                  <li class="nav-item">
+                    <a href="../widgets/social.html" class="nav-link">
+                      <p>Social &amp; Post</p>
+                    </a>
+                  </li>
+                </ul>
+              </li>
+
+              <li class="nav-item menu-open">
+                <a href="#" class="nav-link active">
+                  <i class="nav-icon bi bi-clipboard-fill" aria-hidden="true"></i>
+                  <p>
+                    Layout Options
+
+                    <span class="nav-badge badge">12</span>
+                    <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
+                  </p>
+                </a>
+                <ul class="nav nav-treeview">
+                  <li class="nav-item">
+                    <a href="../layout/unfixed-sidebar.html" class="nav-link">
+                      <p>Default Sidebar</p>
+                    </a>
+                  </li>
+
+                  <li class="nav-item">
+                    <a href="../layout/fixed-sidebar.html" class="nav-link">
+                      <p>Fixed Sidebar</p>
+                    </a>
+                  </li>
+
+                  <li class="nav-item">
+                    <a href="../layout/fixed-header.html" class="nav-link">
+                      <p>Fixed Header</p>
+                    </a>
+                  </li>
+
+                  <li class="nav-item">
+                    <a href="../layout/fixed-footer.html" class="nav-link">
+                      <p>Fixed Footer</p>
+                    </a>
+                  </li>
+
+                  <li class="nav-item">
+                    <a href="../layout/fixed-complete.html" class="nav-link">
+                      <p>Fixed Complete</p>
+                    </a>
+                  </li>
+
+                  <li class="nav-item">
+                    <a href="../layout/layout-custom-area.html" class="nav-link">
+                      <p>
+                        Layout
+                        <small>+ Custom Area</small>
+                      </p>
+                    </a>
+                  </li>
+
+                  <li class="nav-item">
+                    <a href="../layout/sidebar-mini.html" class="nav-link">
+                      <p>Sidebar Mini</p>
+                    </a>
+                  </li>
+
+                  <li class="nav-item">
+                    <a href="../layout/collapsed-sidebar.html" class="nav-link">
+                      <p>
+                        Sidebar Mini
+                        <small>+ Collapsed</small>
+                      </p>
+                    </a>
+                  </li>
+
+                  <li class="nav-item">
+                    <a href="../layout/collapsed-sidebar-without-hover.html" class="nav-link">
+                      <p>
+                        Sidebar Mini
+                        <small>+ Collapsed + No Hover</small>
+                      </p>
+                    </a>
+                  </li>
+
+                  <li class="nav-item">
+                    <a
+                      href="../layout/logo-switch.html"
+                      class="nav-link active"
+                      aria-current="page"
+                    >
+                      <p>
+                        Sidebar Mini
+                        <small>+ Logo Switch</small>
+                      </p>
+                    </a>
+                  </li>
+
+                  <li class="nav-item">
+                    <a href="../layout/top-nav.html" class="nav-link">
+                      <p>
+                        Top Nav
+                        <small>+ No Sidebar</small>
+                      </p>
+                    </a>
+                  </li>
+
+                  <li class="nav-item">
+                    <a href="../layout/layout-rtl.html" class="nav-link">
+                      <p>Layout RTL</p>
+                    </a>
+                  </li>
+                </ul>
+              </li>
+
+              <li class="nav-item">
+                <a href="#" class="nav-link">
+                  <i class="nav-icon bi bi-tree-fill" aria-hidden="true"></i>
+                  <p>
+                    UI Elements
+
+                    <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
+                  </p>
+                </a>
+                <ul class="nav nav-treeview">
+                  <li class="nav-item">
+                    <a href="../UI/general.html" class="nav-link">
+                      <p>General</p>
+                    </a>
+                  </li>
+
+                  <li class="nav-item">
+                    <a href="../UI/icons.html" class="nav-link">
+                      <p>Icons</p>
+                    </a>
+                  </li>
+
+                  <li class="nav-item">
+                    <a href="../UI/timeline.html" class="nav-link">
+                      <p>Timeline</p>
+                    </a>
+                  </li>
+
+                  <li class="nav-item">
+                    <a href="../UI/ribbons.html" class="nav-link">
+                      <p>Ribbons</p>
+                    </a>
+                  </li>
+                </ul>
+              </li>
+
+              <li class="nav-item">
+                <a href="#" class="nav-link">
+                  <i class="nav-icon bi bi-pencil-square" aria-hidden="true"></i>
+                  <p>
+                    Forms
+
+                    <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
+                  </p>
+                </a>
+                <ul class="nav nav-treeview">
+                  <li class="nav-item">
+                    <a href="../forms/elements.html" class="nav-link">
+                      <p>Elements</p>
+                    </a>
+                  </li>
+                </ul>
+              </li>
+
+              <li class="nav-item">
+                <a href="#" class="nav-link">
+                  <i class="nav-icon bi bi-table" aria-hidden="true"></i>
+                  <p>
+                    Tables
+
+                    <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
+                  </p>
+                </a>
+                <ul class="nav nav-treeview">
+                  <li class="nav-item">
+                    <a href="../tables/simple.html" class="nav-link">
+                      <p>Simple Tables</p>
+                    </a>
+                  </li>
+                </ul>
+              </li>
+
+              <li class="nav-header">Pages</li>
+
+              <li class="nav-item">
+                <a href="#" class="nav-link">
+                  <i class="nav-icon bi bi-file-earmark-text" aria-hidden="true"></i>
+                  <p>
+                    Pages
+
+                    <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
                   </p>
                 </a>
                 <ul class="nav nav-treeview">
                   <li class="nav-item">
                     <a href="#" class="nav-link">
-                      <i class="nav-icon bi bi-circle"></i>
+                      <p>
+                        Error
+
+                        <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
+                      </p>
+                    </a>
+                    <ul class="nav nav-treeview">
+                      <li class="nav-item">
+                        <a href="../pages/404.html" class="nav-link">
+                          <p>404</p>
+                        </a>
+                      </li>
+
+                      <li class="nav-item">
+                        <a href="../pages/500.html" class="nav-link">
+                          <p>500</p>
+                        </a>
+                      </li>
+
+                      <li class="nav-item">
+                        <a href="../pages/maintenance.html" class="nav-link">
+                          <p>Maintenance</p>
+                        </a>
+                      </li>
+                    </ul>
+                  </li>
+                </ul>
+              </li>
+
+              <li class="nav-header">Examples</li>
+
+              <li class="nav-item">
+                <a href="#" class="nav-link">
+                  <i class="nav-icon bi bi-box-arrow-in-right" aria-hidden="true"></i>
+                  <p>
+                    Auth
+
+                    <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
+                  </p>
+                </a>
+                <ul class="nav nav-treeview">
+                  <li class="nav-item">
+                    <a href="#" class="nav-link">
+                      <p>
+                        Version 1
+
+                        <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
+                      </p>
+                    </a>
+                    <ul class="nav nav-treeview">
+                      <li class="nav-item">
+                        <a href="../examples/login.html" class="nav-link">
+                          <p>Login</p>
+                        </a>
+                      </li>
+
+                      <li class="nav-item">
+                        <a href="../examples/register.html" class="nav-link">
+                          <p>Register</p>
+                        </a>
+                      </li>
+
+                      <li class="nav-item">
+                        <a href="../examples/forgot-password.html" class="nav-link">
+                          <p>Forgot Password</p>
+                        </a>
+                      </li>
+                    </ul>
+                  </li>
+
+                  <li class="nav-item">
+                    <a href="#" class="nav-link">
+                      <p>
+                        Version 2
+
+                        <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
+                      </p>
+                    </a>
+                    <ul class="nav nav-treeview">
+                      <li class="nav-item">
+                        <a href="../examples/login-v2.html" class="nav-link">
+                          <p>Login</p>
+                        </a>
+                      </li>
+
+                      <li class="nav-item">
+                        <a href="../examples/register-v2.html" class="nav-link">
+                          <p>Register</p>
+                        </a>
+                      </li>
+                    </ul>
+                  </li>
+
+                  <li class="nav-item">
+                    <a href="../examples/lockscreen.html" class="nav-link">
+                      <p>Lockscreen</p>
+                    </a>
+                  </li>
+                </ul>
+              </li>
+
+              <li class="nav-header">Multi level example</li>
+
+              <li class="nav-item">
+                <a href="#" class="nav-link">
+                  <i class="nav-icon bi bi-layers" aria-hidden="true"></i>
+                  <p>Level 1</p>
+                </a>
+              </li>
+
+              <li class="nav-item">
+                <a href="#" class="nav-link">
+                  <i class="nav-icon bi bi-layers" aria-hidden="true"></i>
+                  <p>
+                    Level 1
+
+                    <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
+                  </p>
+                </a>
+                <ul class="nav nav-treeview">
+                  <li class="nav-item">
+                    <a href="#" class="nav-link">
                       <p>Level 2</p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="#" class="nav-link">
-                      <i class="nav-icon bi bi-circle"></i>
                       <p>
                         Level 2
-                        <i class="nav-arrow bi bi-chevron-right"></i>
+
+                        <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
                       </p>
                     </a>
                     <ul class="nav nav-treeview">
                       <li class="nav-item">
                         <a href="#" class="nav-link">
-                          <i class="nav-icon bi bi-record-circle-fill"></i>
                           <p>Level 3</p>
                         </a>
                       </li>
+
                       <li class="nav-item">
                         <a href="#" class="nav-link">
-                          <i class="nav-icon bi bi-record-circle-fill"></i>
                           <p>Level 3</p>
                         </a>
                       </li>
+
                       <li class="nav-item">
                         <a href="#" class="nav-link">
-                          <i class="nav-icon bi bi-record-circle-fill"></i>
                           <p>Level 3</p>
                         </a>
                       </li>
                     </ul>
                   </li>
+
                   <li class="nav-item">
                     <a href="#" class="nav-link">
-                      <i class="nav-icon bi bi-circle"></i>
                       <p>Level 2</p>
                     </a>
                   </li>
                 </ul>
               </li>
+
               <li class="nav-item">
                 <a href="#" class="nav-link">
-                  <i class="nav-icon bi bi-circle-fill"></i>
+                  <i class="nav-icon bi bi-layers" aria-hidden="true"></i>
                   <p>Level 1</p>
+                </a>
+              </li>
+
+              <li class="nav-header">Labels</li>
+
+              <li class="nav-item">
+                <a href="#" class="nav-link">
+                  <span class="nav-icon"><span class="status-dot theme-danger"></span></span>
+
+                  <p>Important</p>
+                </a>
+              </li>
+
+              <li class="nav-item">
+                <a href="#" class="nav-link">
+                  <span class="nav-icon"><span class="status-dot theme-warning"></span></span>
+
+                  <p>Warning</p>
+                </a>
+              </li>
+
+              <li class="nav-item">
+                <a href="#" class="nav-link">
+                  <span class="nav-icon"><span class="status-dot theme-info"></span></span>
+
+                  <p>Informational</p>
                 </a>
               </li>
             </ul>
@@ -490,6 +881,14 @@
           </nav>
         </div>
         <!--end::Sidebar Wrapper-->
+        <!--begin::Sidebar Footer-->
+        <div class="sidebar-footer">
+          <a href="../docs/introduction.html" class="btn-outline theme-secondary btn-sm w-100">
+            <i class="bi bi-book" aria-hidden="true"></i>
+            View documentation
+          </a>
+        </div>
+        <!--end::Sidebar Footer-->
       </aside>
       <!--end::Sidebar-->
       <!--begin::App Main-->
@@ -498,68 +897,202 @@
         <div class="app-content-header">
           <!--begin::Container-->
           <div class="container-fluid">
-            <!--begin::Row-->
-            <div class="row">
-              <div class="col-sm-6">
-                <h1 class="mb-0 fs-3">Logo Switch</h1>
-              </div>
-              <div class="col-sm-6">
+            <div class="d-flex flex-wrap align-items-end justify-content-between gap-4">
+              <div>
                 <nav aria-label="breadcrumb">
-                  <ol class="breadcrumb float-sm-end">
-                    <li class="breadcrumb-item"><a href="#">Home</a></li>
-                    <li class="breadcrumb-item active" aria-current="page">Logo Switch</li>
+                  <ol class="breadcrumb">
+                    <li class="breadcrumb-item">
+                      <a class="breadcrumb-link" href="#">Home</a>
+                    </li>
+                    <li class="breadcrumb-divider"></li>
+
+                    <li class="breadcrumb-item">
+                      <a class="breadcrumb-link" href="#">Layout Options</a>
+                    </li>
+                    <li class="breadcrumb-divider"></li>
+
+                    <li class="breadcrumb-item" aria-current="page">
+                      <a class="breadcrumb-link active" href="#">Sidebar Mini + Logo Switch</a>
+                    </li>
                   </ol>
                 </nav>
+                <h1 class="app-content-title">Sidebar Mini + Logo Switch</h1>
               </div>
             </div>
-            <!--end::Row-->
           </div>
           <!--end::Container-->
         </div>
         <!--end::App Content Header-->
+
         <!--begin::App Content-->
         <div class="app-content">
           <!--begin::Container-->
           <div class="container-fluid">
-            <!--begin::Row-->
-            <div class="row">
-              <div class="col-12">
-                <!-- Default box -->
-                <div class="card">
-                  <div class="card-header">
-                    <h3 class="card-title">Title</h3>
-
-                    <div class="card-tools">
-                      <button
-                        type="button"
-                        class="btn btn-tool"
-                        data-lte-toggle="card-collapse"
-                        aria-label="Collapse card"
-                        title="Collapse"
-                      >
-                        <i data-lte-icon="expand" class="bi bi-plus-lg"></i>
-                        <i data-lte-icon="collapse" class="bi bi-dash-lg"></i>
-                      </button>
-                      <button
-                        type="button"
-                        class="btn btn-tool"
-                        data-lte-toggle="card-remove"
-                        aria-label="Remove card"
-                        title="Remove"
-                      >
-                        <i class="bi bi-x-lg"></i>
-                      </button>
-                    </div>
-                  </div>
-                  <div class="card-body">Start creating your amazing application!</div>
-                  <!-- /.card-body -->
-                  <div class="card-footer">Footer</div>
-                  <!-- /.card-footer-->
-                </div>
-                <!-- /.card -->
+            <!--begin::Layout notes-->
+            <div class="card mb-7">
+              <div class="card-header">
+                <h2 class="card-title">How this layout is made</h2>
+              </div>
+              <div class="card-body">
+                <p>
+                  The brand holds two images. The icon rail shows the mark; the open sidebar shows
+                  the full logo. Move the pointer over the rail, or press the sidebar button in the
+                  header, to see them change places.
+                </p>
+                <p>
+                  Give the small image <code>.logo-xs</code> and the wide one <code>.logo-xl</code>,
+                  both inside <code>.brand-link</code>:
+                </p>
+                <pre
+                  class="mb-0"
+                  tabindex="0"
+                ><code>&lt;a href=&quot;index.html&quot; class=&quot;brand-link&quot;&gt;
+  &lt;img src=&quot;assets/img/logo-mark.png&quot; alt=&quot;AdminLTE&quot; class=&quot;brand-image logo-xs&quot; /&gt;
+  &lt;img src=&quot;assets/img/logo-full.png&quot; alt=&quot;AdminLTE&quot; class=&quot;brand-image logo-xl&quot; /&gt;
+&lt;/a&gt;</code></pre>
+              </div>
+              <div class="table-responsive border-top">
+                <table class="table align-middle">
+                  <thead>
+                    <tr>
+                      <th scope="col">Class on <code>&lt;body&gt;</code></th>
+                      <th scope="col">What it does</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="text-nowrap"><code>layout-fixed</code></td>
+                      <td>
+                        The sidebar stays in view, as tall as the window, while the page scrolls.
+                        Its menu scrolls on its own.
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="text-nowrap"><code>fixed-header</code></td>
+                      <td>The header stays at the top of the window.</td>
+                    </tr>
+                    <tr>
+                      <td class="text-nowrap"><code>lg:sidebar-expand</code></td>
+                      <td>
+                        From the lg breakpoint up, the sidebar is part of the page. Below it, the
+                        sidebar is an overlay that the button in the header opens.
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="text-nowrap"><code>sidebar-mini</code></td>
+                      <td>
+                        A collapsed sidebar narrows to a rail of icons instead of leaving the page.
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="text-nowrap"><code>sidebar-collapse</code></td>
+                      <td>
+                        The sidebar starts collapsed. The button in the header adds and removes this
+                        class.
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
               </div>
             </div>
-            <!--begin::Row-->
+            <!--end::Layout notes-->
+
+            <!--begin::Content to scroll-->
+            <h2 class="fs-md fw-semibold mb-2">Content to scroll</h2>
+            <p class="fs-sm fg-3 mb-4">Placeholder cards, so the page is longer than the window.</p>
+            <div class="row g-5" aria-hidden="true">
+              <div class="col-12 md:col-6 xl:col-4">
+                <div class="card">
+                  <div class="card-body">
+                    <span class="placeholder d-block rounded-3 mb-5" style="width: 45%"></span
+                    ><span class="placeholder d-block rounded-3 mb-3" style="width: 92%"></span
+                    ><span class="placeholder d-block rounded-3 mb-3" style="width: 84%"></span
+                    ><span class="placeholder d-block rounded-3 mb-3" style="width: 68%"></span>
+                  </div>
+                </div>
+              </div>
+              <div class="col-12 md:col-6 xl:col-4">
+                <div class="card">
+                  <div class="card-body">
+                    <span class="placeholder d-block rounded-3 mb-5" style="width: 45%"></span
+                    ><span class="placeholder d-block rounded-3 mb-3" style="width: 92%"></span
+                    ><span class="placeholder d-block rounded-3 mb-3" style="width: 84%"></span
+                    ><span class="placeholder d-block rounded-3 mb-3" style="width: 68%"></span>
+                  </div>
+                </div>
+              </div>
+              <div class="col-12 md:col-6 xl:col-4">
+                <div class="card">
+                  <div class="card-body">
+                    <span class="placeholder d-block rounded-3 mb-5" style="width: 45%"></span
+                    ><span class="placeholder d-block rounded-3 mb-3" style="width: 92%"></span
+                    ><span class="placeholder d-block rounded-3 mb-3" style="width: 84%"></span
+                    ><span class="placeholder d-block rounded-3 mb-3" style="width: 68%"></span>
+                  </div>
+                </div>
+              </div>
+              <div class="col-12 md:col-6 xl:col-4">
+                <div class="card">
+                  <div class="card-body">
+                    <span class="placeholder d-block rounded-3 mb-5" style="width: 45%"></span
+                    ><span class="placeholder d-block rounded-3 mb-3" style="width: 92%"></span
+                    ><span class="placeholder d-block rounded-3 mb-3" style="width: 84%"></span
+                    ><span class="placeholder d-block rounded-3 mb-3" style="width: 68%"></span>
+                  </div>
+                </div>
+              </div>
+              <div class="col-12 md:col-6 xl:col-4">
+                <div class="card">
+                  <div class="card-body">
+                    <span class="placeholder d-block rounded-3 mb-5" style="width: 45%"></span
+                    ><span class="placeholder d-block rounded-3 mb-3" style="width: 92%"></span
+                    ><span class="placeholder d-block rounded-3 mb-3" style="width: 84%"></span
+                    ><span class="placeholder d-block rounded-3 mb-3" style="width: 68%"></span>
+                  </div>
+                </div>
+              </div>
+              <div class="col-12 md:col-6 xl:col-4">
+                <div class="card">
+                  <div class="card-body">
+                    <span class="placeholder d-block rounded-3 mb-5" style="width: 45%"></span
+                    ><span class="placeholder d-block rounded-3 mb-3" style="width: 92%"></span
+                    ><span class="placeholder d-block rounded-3 mb-3" style="width: 84%"></span
+                    ><span class="placeholder d-block rounded-3 mb-3" style="width: 68%"></span>
+                  </div>
+                </div>
+              </div>
+              <div class="col-12 md:col-6 xl:col-4">
+                <div class="card">
+                  <div class="card-body">
+                    <span class="placeholder d-block rounded-3 mb-5" style="width: 45%"></span
+                    ><span class="placeholder d-block rounded-3 mb-3" style="width: 92%"></span
+                    ><span class="placeholder d-block rounded-3 mb-3" style="width: 84%"></span
+                    ><span class="placeholder d-block rounded-3 mb-3" style="width: 68%"></span>
+                  </div>
+                </div>
+              </div>
+              <div class="col-12 md:col-6 xl:col-4">
+                <div class="card">
+                  <div class="card-body">
+                    <span class="placeholder d-block rounded-3 mb-5" style="width: 45%"></span
+                    ><span class="placeholder d-block rounded-3 mb-3" style="width: 92%"></span
+                    ><span class="placeholder d-block rounded-3 mb-3" style="width: 84%"></span
+                    ><span class="placeholder d-block rounded-3 mb-3" style="width: 68%"></span>
+                  </div>
+                </div>
+              </div>
+              <div class="col-12 md:col-6 xl:col-4">
+                <div class="card">
+                  <div class="card-body">
+                    <span class="placeholder d-block rounded-3 mb-5" style="width: 45%"></span
+                    ><span class="placeholder d-block rounded-3 mb-3" style="width: 92%"></span
+                    ><span class="placeholder d-block rounded-3 mb-3" style="width: 84%"></span
+                    ><span class="placeholder d-block rounded-3 mb-3" style="width: 68%"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!--end::Content to scroll-->
           </div>
           <!--end::Container-->
         </div>

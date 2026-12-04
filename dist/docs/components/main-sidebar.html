@@ -3,7 +3,7 @@
   <!--begin::Head-->
   <head>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-    <title>Main Sidebar Component | AdminLTE 4</title>
+    <title>AdminLTE 5 | Main Sidebar</title>
 
     <!--begin::Theme Init (prevents flash of incorrect theme on load, #6043)-->
     <script>
@@ -54,7 +54,7 @@
     <!--end::Accessibility Meta Tags-->
 
     <!--begin::Primary Meta Tags-->
-    <meta name="title" content="Main Sidebar Component | AdminLTE 4" />
+    <meta name="title" content="AdminLTE 5 | Main Sidebar" />
     <meta name="author" content="ColorlibHQ" />
     <meta
       name="description"
@@ -96,10 +96,55 @@
     <!--end::Required Plugin(AdminLTE)-->
 
     <!--email_off-->
+
+    <style>
+      .lte-docs {
+        max-width: none;
+        padding: var(--bs-spacer-7);
+        margin-inline: 0;
+      }
+      .lte-docs > :where(p, ul, ol, dl, h2, h3, h4, blockquote, .callout) {
+        max-width: 48rem;
+      }
+      .lte-docs :where(h2, h3, h4):not([class]) {
+        font-weight: var(--bs-font-weight-semibold);
+        letter-spacing: -0.01em;
+      }
+      .lte-docs :where(h2):not([class]) {
+        font-size: 1.25rem;
+      }
+      .lte-docs :where(h3):not([class]) {
+        font-size: 1.0625rem;
+      }
+      .lte-docs :where(h4):not([class]) {
+        font-size: var(--bs-font-size-md);
+      }
+      .lte-docs :where(:not(pre) > code) {
+        color: var(--bs-fg-body);
+        background-color: var(--bs-bg-2);
+        border-radius: var(--bs-radius-3);
+        padding: 0.125em 0.375em;
+      }
+      .lte-docs :where(pre) {
+        padding: var(--bs-spacer-5);
+        font-size: var(--bs-font-size-sm);
+        border: var(--bs-border-width) solid var(--bs-border-color);
+        border-radius: var(--bs-radius-5);
+        line-height: 1.6;
+      }
+      .lte-docs :where(table) {
+        font-size: var(--bs-font-size-sm);
+      }
+      .lte-docs :where(th) {
+        font-weight: var(--bs-font-weight-semibold);
+        white-space: nowrap;
+        background-color: var(--bs-bg-1);
+      }
+    </style>
   </head>
   <!--end::Head-->
   <!--begin::Body-->
-  <body class="layout-fixed sidebar-expand-lg bg-body-tertiary docs-page">
+  <body class="layout-fixed fixed-header lg:sidebar-expand">
     <!--begin::App Wrapper-->
     <div class="app-wrapper">
       <!--begin::Header-->
@@ -133,7 +178,7 @@
             class="navbar-search d-none xl:d-block ms-4"
             role="search"
             aria-label="Site"
-            action="../../pages/search-results.html"
+            action="#"
           >
             <label for="navbar-search-input" class="visually-hidden">Search</label>
             <input
@@ -153,11 +198,7 @@
           <!--begin::End Navbar Links-->
           <ul class="nav navbar-nav ms-auto">
             <!--begin::Search (small screens: the field above is hidden, so link to the search page)-->
-            <li class="nav-item xl:d-none">
-              <a class="nav-link" href="../../pages/search-results.html" aria-label="Search">
-                <i class="bi bi-search" aria-hidden="true"></i>
-              </a>
-            </li>
+
             <!--end::Search-->
 
             <!--begin::Notifications Menu-->
@@ -174,7 +215,7 @@
                 <span class="navbar-badge badge theme-danger">3</span>
               </button>
               <div class="menu menu-xl">
-                <h6 class="menu-header">Notifications</h6>
+                <div class="menu-header fw-medium">Notifications</div>
                 <a href="#" class="menu-item menu-item-unread">
                   <span class="avatar avatar-sm avatar-subtle theme-success" aria-hidden="true">
                     <i class="bi bi-bag-check"></i>
@@ -428,71 +469,68 @@
               data-accordion="false"
               id="docs-navigation"
             >
-              <li class="nav-header">START HERE</li>
+              <li class="nav-header">Start here</li>
+
               <li class="nav-item">
                 <a href="../../docs/introduction.html" class="nav-link">
-                  <i class="nav-icon bi bi-download"></i>
+                  <i class="nav-icon bi bi-download" aria-hidden="true"></i>
                   <p>Installation</p>
                 </a>
               </li>
+
               <li class="nav-item">
                 <a href="../../docs/getting-started.html" class="nav-link">
-                  <i class="nav-icon bi bi-rocket-takeoff"></i>
+                  <i class="nav-icon bi bi-rocket-takeoff" aria-hidden="true"></i>
                   <p>Getting Started</p>
                 </a>
               </li>
 
-              <li class="nav-header">FOUNDATIONS</li>
+              <li class="nav-item">
+                <a href="../../docs/migration.html" class="nav-link">
+                  <i class="nav-icon bi bi-arrow-up-right-square" aria-hidden="true"></i>
+                  <p>Migration from v4</p>
+                </a>
+              </li>
+
+              <li class="nav-header">Foundations</li>
+
               <li class="nav-item">
                 <a href="../../docs/layout.html" class="nav-link">
-                  <i class="nav-icon bi bi-grip-horizontal"></i>
-                  <p>Layout Classes</p>
+                  <i class="nav-icon bi bi-grip-horizontal" aria-hidden="true"></i>
+                  <p>Layout</p>
                 </a>
               </li>
-              <li class="nav-item">
-                <a href="../../docs/layout-blueprint.html" class="nav-link">
-                  <i class="nav-icon bi bi-diagram-3"></i>
-                  <p>Layout Blueprint</p>
-                </a>
-              </li>
+
               <li class="nav-item">
                 <a href="../../docs/customization.html" class="nav-link">
-                  <i class="nav-icon bi bi-palette"></i>
+                  <i class="nav-icon bi bi-palette" aria-hidden="true"></i>
                   <p>Customization</p>
                 </a>
               </li>
+
               <li class="nav-item">
                 <a href="../../docs/color-mode.html" class="nav-link">
-                  <i class="nav-icon bi bi-star-half"></i>
+                  <i class="nav-icon bi bi-star-half" aria-hidden="true"></i>
                   <p>Color Mode</p>
                 </a>
               </li>
-              <li class="nav-item">
-                <a href="../../docs/colors.html" class="nav-link">
-                  <i class="nav-icon bi bi-palette"></i>
-                  <p>Colors</p>
-                </a>
-              </li>
+
               <li class="nav-item">
                 <a href="../../docs/rtl.html" class="nav-link">
-                  <i class="nav-icon bi bi-text-paragraph"></i>
+                  <i class="nav-icon bi bi-text-paragraph" aria-hidden="true"></i>
                   <p>RTL Support</p>
                 </a>
               </li>
 
-              <li class="nav-header">BUILDING</li>
-              <li class="nav-item">
-                <a href="../../docs/recipes.html" class="nav-link">
-                  <i class="nav-icon bi bi-clipboard-check"></i>
-                  <p>Recipes</p>
-                </a>
-              </li>
+              <li class="nav-header">Building</li>
+
               <li class="nav-item menu-open">
                 <a href="#" class="nav-link active">
-                  <i class="nav-icon bi bi-ui-checks-grid"></i>
+                  <i class="nav-icon bi bi-ui-checks-grid" aria-hidden="true"></i>
                   <p>
                     Components
-                    <i class="nav-arrow bi bi-chevron-right"></i>
+
+                    <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
                   </p>
                 </a>
                 <ul class="nav nav-treeview">
@@ -501,16 +539,23 @@
                       <p>Main Header</p>
                     </a>
                   </li>
+
                   <li class="nav-item">
-                    <a href="../../docs/components/main-sidebar.html" class="nav-link active">
+                    <a
+                      href="../../docs/components/main-sidebar.html"
+                      class="nav-link active"
+                      aria-current="page"
+                    >
                       <p>Main Sidebar</p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../../docs/components/card.html" class="nav-link">
                       <p>Card</p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../../docs/components/miscellaneous.html" class="nav-link">
                       <p>Miscellaneous</p>
@@ -518,12 +563,14 @@
                   </li>
                 </ul>
               </li>
+
               <li class="nav-item">
                 <a href="#" class="nav-link">
-                  <i class="nav-icon bi bi-filetype-js"></i>
+                  <i class="nav-icon bi bi-filetype-js" aria-hidden="true"></i>
                   <p>
                     JavaScript Plugins
-                    <i class="nav-arrow bi bi-chevron-right"></i>
+
+                    <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
                   </p>
                 </a>
                 <ul class="nav nav-treeview">
@@ -532,41 +579,49 @@
                       <p>Overview</p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../../docs/javascript/layout.html" class="nav-link">
                       <p>Layout</p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../../docs/javascript/pushmenu.html" class="nav-link">
                       <p>PushMenu</p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../../docs/javascript/treeview.html" class="nav-link">
                       <p>Treeview</p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../../docs/javascript/card-widget.html" class="nav-link">
                       <p>Card Widget</p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../../docs/javascript/direct-chat.html" class="nav-link">
                       <p>Direct Chat</p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../../docs/javascript/fullscreen.html" class="nav-link">
                       <p>Fullscreen</p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../../docs/javascript/sidebar-search.html" class="nav-link">
                       <p>Sidebar Search</p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../../docs/javascript/accessibility.html" class="nav-link">
                       <p>Accessibility</p>
@@ -574,62 +629,36 @@
                   </li>
                 </ul>
               </li>
-              <li class="nav-item">
-                <a href="../../docs/integrations.html" class="nav-link">
-                  <i class="nav-icon bi bi-puzzle"></i>
-                  <p>Integrations</p>
-                </a>
-              </li>
 
-              <li class="nav-header">SHIPPING</li>
-              <li class="nav-item">
-                <a href="../../docs/migration.html" class="nav-link">
-                  <i class="nav-icon bi bi-arrow-up-right-square"></i>
-                  <p>Migration from v3</p>
-                </a>
-              </li>
-              <li class="nav-item">
-                <a href="../../docs/deployment.html" class="nav-link">
-                  <i class="nav-icon bi bi-cloud-upload"></i>
-                  <p>Deployment</p>
-                </a>
-              </li>
+              <li class="nav-header">Shipping</li>
+
               <li class="nav-item">
                 <a href="../../docs/browser-support.html" class="nav-link">
-                  <i class="nav-icon bi bi-browser-chrome"></i>
+                  <i class="nav-icon bi bi-browser-chrome" aria-hidden="true"></i>
                   <p>Browser Support</p>
                 </a>
               </li>
 
-              <li class="nav-header">RESOURCES</li>
-              <li class="nav-item">
-                <a href="../../docs/faq.html" class="nav-link">
-                  <i class="nav-icon bi bi-question-circle"></i>
-                  <p>FAQ</p>
-                </a>
-              </li>
-              <li class="nav-item">
-                <a href="../../docs/how-to-contribute.html" class="nav-link">
-                  <i class="nav-icon bi bi-people"></i>
-                  <p>Contributing</p>
-                </a>
-              </li>
+              <li class="nav-header">Resources</li>
+
               <li class="nav-item">
                 <a href="../../docs/license.html" class="nav-link">
-                  <i class="nav-icon bi bi-patch-check"></i>
+                  <i class="nav-icon bi bi-patch-check" aria-hidden="true"></i>
                   <p>License</p>
                 </a>
               </li>
+
               <li class="nav-item">
                 <a
                   href="https://github.com/ColorlibHQ/AdminLTE"
+                  class="nav-link"
                   target="_blank"
                   rel="noopener"
-                  class="nav-link"
                 >
-                  <i class="nav-icon bi bi-github"></i>
+                  <i class="nav-icon bi bi-github" aria-hidden="true"></i>
                   <p>
                     GitHub
+
                     <i class="bi bi-box-arrow-up-right ms-1" aria-hidden="true"></i>
                   </p>
                 </a>
@@ -655,239 +684,415 @@
         <div class="app-content-header">
           <!--begin::Container-->
           <div class="container-fluid">
-            <!--begin::Row-->
-            <div class="row">
-              <div class="col-sm-6">
-                <h1 class="mb-0 fs-3">Main Sidebar Component</h1>
-              </div>
-              <div class="col-sm-6">
+            <div class="d-flex flex-wrap align-items-end justify-content-between gap-4">
+              <div>
                 <nav aria-label="breadcrumb">
-                  <ol class="breadcrumb float-sm-end">
-                    <li class="breadcrumb-item"><a href="#">Docs</a></li>
-                    <li class="breadcrumb-item active" aria-current="page">
-                      Main Sidebar Component
+                  <ol class="breadcrumb">
+                    <li class="breadcrumb-item">
+                      <a class="breadcrumb-link" href="#">Docs</a>
+                    </li>
+                    <li class="breadcrumb-divider"></li>
+
+                    <li class="breadcrumb-item">
+                      <a class="breadcrumb-link" href="#">Components</a>
+                    </li>
+                    <li class="breadcrumb-divider"></li>
+
+                    <li class="breadcrumb-item" aria-current="page">
+                      <a class="breadcrumb-link active" href="#">Main Sidebar</a>
                     </li>
                   </ol>
                 </nav>
+                <h1 class="app-content-title">Main Sidebar</h1>
               </div>
             </div>
-            <!--end::Row-->
           </div>
           <!--end::Container-->
         </div>
         <!--end::App Content Header-->
+
         <!--begin::App Content-->
         <div class="app-content">
           <!--begin::Container-->
           <div class="container-fluid">
-            <div class="row">
-              <div class="col-12">
-                <div class="card">
-                  <div class="card-body">
-                    <p>
-                      The sidebar used in this page to the left provides an example of what your
-                      sidebar would look like. Construction of a sidebar:
-                    </p>
-                    <pre
-                      class="astro-code dark-plus"
-                      style="background-color: #1e1e1e; color: #d4d4d4; overflow-x: auto"
-                      tabindex="0"
-                      data-language="html"
-                    ><code><span class="line"><span style="color:#6A9955">&lt;!--begin::Sidebar--&gt;</span></span>
-<span class="line"><span style="color:#808080">&lt;</span><span style="color:#569CD6">aside</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;app-sidebar bg-body-secondary shadow&quot;</span><span style="color:#9CDCFE"> data-bs-theme</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;dark&quot;</span><span style="color:#808080">&gt;</span></span>
-<span class="line"><span style="color:#6A9955">  &lt;!--begin::Sidebar Brand--&gt;</span></span>
+            <div class="card">
+              <div class="card-body prose lte-docs">
+                <p>
+                  The sidebar is the navigation column: a brand, an optional filter field, a menu
+                  that scrolls, and an optional footer. On a wide screen it is part of the page;
+                  below the breakpoint chosen on <code>&lt;body&gt;</code> it opens over the page.
+                </p>
+                <pre
+                  class="astro-code dark-plus"
+                  style="background-color: #1e1e1e; color: #d4d4d4; overflow-x: auto"
+                  tabindex="0"
+                  data-language="html"
+                ><code><span class="line"><span style="color:#808080">&lt;</span><span style="color:#569CD6">aside</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;app-sidebar&quot;</span><span style="color:#808080">&gt;</span></span>
 <span class="line"><span style="color:#808080">  &lt;</span><span style="color:#569CD6">div</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;sidebar-brand&quot;</span><span style="color:#808080">&gt;</span></span>
-<span class="line"><span style="color:#6A9955">    &lt;!--begin::Brand Link--&gt;</span></span>
-<span class="line"><span style="color:#808080">    &lt;</span><span style="color:#569CD6">a</span><span style="color:#9CDCFE"> href</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;./index.html&quot;</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;brand-link&quot;</span><span style="color:#808080">&gt;</span></span>
-<span class="line"><span style="color:#6A9955">      &lt;!--begin::Brand Image--&gt;</span></span>
-<span class="line"><span style="color:#808080">      &lt;</span><span style="color:#569CD6">img</span></span>
-<span class="line"><span style="color:#9CDCFE">        src</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;./assets/img/AdminLTELogo.png&quot;</span></span>
-<span class="line"><span style="color:#9CDCFE">        alt</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;AdminLTE Logo&quot;</span></span>
-<span class="line"><span style="color:#9CDCFE">        class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;brand-image opacity-75 shadow&quot;</span></span>
-<span class="line"><span style="color:#808080">      /&gt;</span></span>
-<span class="line"><span style="color:#6A9955">      &lt;!--end::Brand Image--&gt;</span></span>
-<span class="line"><span style="color:#6A9955">      &lt;!--begin::Brand Text--&gt;</span></span>
-<span class="line"><span style="color:#808080">      &lt;</span><span style="color:#569CD6">span</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;brand-text fw-light&quot;</span><span style="color:#808080">&gt;</span><span style="color:#D4D4D4">AdminLTE 4</span><span style="color:#808080">&lt;/</span><span style="color:#569CD6">span</span><span style="color:#808080">&gt;</span></span>
-<span class="line"><span style="color:#6A9955">      &lt;!--end::Brand Text--&gt;</span></span>
+<span class="line"><span style="color:#808080">    &lt;</span><span style="color:#569CD6">a</span><span style="color:#9CDCFE"> href</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;/&quot;</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;brand-link&quot;</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">      &lt;</span><span style="color:#569CD6">img</span><span style="color:#9CDCFE"> src</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;logo.png&quot;</span><span style="color:#9CDCFE"> alt</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;&quot;</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;brand-image&quot;</span><span style="color:#808080"> /&gt;</span></span>
+<span class="line"><span style="color:#808080">      &lt;</span><span style="color:#569CD6">span</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;brand-text&quot;</span><span style="color:#808080">&gt;</span><span style="color:#D4D4D4">AdminLTE 5</span><span style="color:#808080">&lt;/</span><span style="color:#569CD6">span</span><span style="color:#808080">&gt;</span></span>
 <span class="line"><span style="color:#808080">    &lt;/</span><span style="color:#569CD6">a</span><span style="color:#808080">&gt;</span></span>
-<span class="line"><span style="color:#6A9955">    &lt;!--end::Brand Link--&gt;</span></span>
 <span class="line"><span style="color:#808080">  &lt;/</span><span style="color:#569CD6">div</span><span style="color:#808080">&gt;</span></span>
-<span class="line"><span style="color:#6A9955">  &lt;!--end::Sidebar Brand--&gt;</span></span>
-<span class="line"><span style="color:#6A9955">  &lt;!--begin::Sidebar Wrapper--&gt;</span></span>
+<span class="line"></span>
 <span class="line"><span style="color:#808080">  &lt;</span><span style="color:#569CD6">div</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;sidebar-wrapper&quot;</span><span style="color:#808080">&gt;</span></span>
-<span class="line"><span style="color:#808080">    &lt;</span><span style="color:#569CD6">nav</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;mt-2&quot;</span><span style="color:#9CDCFE"> aria-label</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;Main navigation&quot;</span><span style="color:#808080">&gt;</span></span>
-<span class="line"><span style="color:#6A9955">      &lt;!--begin::Sidebar Menu--&gt;</span></span>
-<span class="line"><span style="color:#808080">      &lt;</span><span style="color:#569CD6">ul</span></span>
-<span class="line"><span style="color:#9CDCFE">        class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;nav sidebar-menu flex-column&quot;</span></span>
-<span class="line"><span style="color:#9CDCFE">        data-lte-toggle</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;treeview&quot;</span></span>
-<span class="line"><span style="color:#9CDCFE">        data-accordion</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;false&quot;</span></span>
-<span class="line"><span style="color:#808080">      &gt;</span></span>
-<span class="line"><span style="color:#808080">        &lt;</span><span style="color:#569CD6">li</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;nav-header&quot;</span><span style="color:#808080">&gt;</span><span style="color:#D4D4D4">Nav Header</span><span style="color:#808080">&lt;/</span><span style="color:#569CD6">li</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">    &lt;</span><span style="color:#569CD6">nav</span><span style="color:#9CDCFE"> aria-label</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;Main navigation&quot;</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">      &lt;</span><span style="color:#569CD6">ul</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;nav sidebar-menu flex-column&quot;</span><span style="color:#9CDCFE"> data-lte-toggle</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;treeview&quot;</span><span style="color:#9CDCFE"> id</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;navigation&quot;</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">        &lt;</span><span style="color:#569CD6">li</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;nav-header&quot;</span><span style="color:#808080">&gt;</span><span style="color:#D4D4D4">Manage</span><span style="color:#808080">&lt;/</span><span style="color:#569CD6">li</span><span style="color:#808080">&gt;</span></span>
 <span class="line"><span style="color:#808080">        &lt;</span><span style="color:#569CD6">li</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;nav-item&quot;</span><span style="color:#808080">&gt;</span></span>
-<span class="line"><span style="color:#808080">          &lt;</span><span style="color:#569CD6">a</span><span style="color:#9CDCFE"> href</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;./index.html&quot;</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;nav-link&quot;</span><span style="color:#808080">&gt;</span></span>
-<span class="line"><span style="color:#808080">            &lt;</span><span style="color:#569CD6">i</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;nav-icon bi bi-circle-fill&quot;</span><span style="color:#808080">&gt;&lt;/</span><span style="color:#569CD6">i</span><span style="color:#808080">&gt;</span></span>
-<span class="line"><span style="color:#808080">            &lt;</span><span style="color:#569CD6">p</span><span style="color:#808080">&gt;</span><span style="color:#D4D4D4">Level 1</span><span style="color:#808080">&lt;/</span><span style="color:#569CD6">p</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">          &lt;</span><span style="color:#569CD6">a</span><span style="color:#9CDCFE"> href</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;orders.html&quot;</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;nav-link active&quot;</span><span style="color:#9CDCFE"> aria-current</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;page&quot;</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">            &lt;</span><span style="color:#569CD6">i</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;nav-icon bi bi-bag&quot;</span><span style="color:#9CDCFE"> aria-hidden</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;true&quot;</span><span style="color:#808080">&gt;&lt;/</span><span style="color:#569CD6">i</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">            &lt;</span><span style="color:#569CD6">p</span><span style="color:#808080">&gt;</span><span style="color:#D4D4D4">Orders</span><span style="color:#808080">&lt;/</span><span style="color:#569CD6">p</span><span style="color:#808080">&gt;</span></span>
 <span class="line"><span style="color:#808080">          &lt;/</span><span style="color:#569CD6">a</span><span style="color:#808080">&gt;</span></span>
 <span class="line"><span style="color:#808080">        &lt;/</span><span style="color:#569CD6">li</span><span style="color:#808080">&gt;</span></span>
 <span class="line"><span style="color:#808080">        &lt;</span><span style="color:#569CD6">li</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;nav-item&quot;</span><span style="color:#808080">&gt;</span></span>
 <span class="line"><span style="color:#808080">          &lt;</span><span style="color:#569CD6">a</span><span style="color:#9CDCFE"> href</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;#&quot;</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;nav-link&quot;</span><span style="color:#808080">&gt;</span></span>
-<span class="line"><span style="color:#808080">            &lt;</span><span style="color:#569CD6">i</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;nav-icon bi bi-circle-fill&quot;</span><span style="color:#808080">&gt;&lt;/</span><span style="color:#569CD6">i</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">            &lt;</span><span style="color:#569CD6">i</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;nav-icon bi bi-bar-chart&quot;</span><span style="color:#9CDCFE"> aria-hidden</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;true&quot;</span><span style="color:#808080">&gt;&lt;/</span><span style="color:#569CD6">i</span><span style="color:#808080">&gt;</span></span>
 <span class="line"><span style="color:#808080">            &lt;</span><span style="color:#569CD6">p</span><span style="color:#808080">&gt;</span></span>
-<span class="line"><span style="color:#D4D4D4">              Treeview</span></span>
-<span class="line"><span style="color:#808080">              &lt;</span><span style="color:#569CD6">i</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;nav-arrow bi bi-chevron-right&quot;</span><span style="color:#808080">&gt;&lt;/</span><span style="color:#569CD6">i</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#D4D4D4">              Reports</span></span>
+<span class="line"><span style="color:#808080">              &lt;</span><span style="color:#569CD6">i</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;nav-arrow bi bi-chevron-right&quot;</span><span style="color:#9CDCFE"> aria-hidden</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;true&quot;</span><span style="color:#808080">&gt;&lt;/</span><span style="color:#569CD6">i</span><span style="color:#808080">&gt;</span></span>
 <span class="line"><span style="color:#808080">            &lt;/</span><span style="color:#569CD6">p</span><span style="color:#808080">&gt;</span></span>
 <span class="line"><span style="color:#808080">          &lt;/</span><span style="color:#569CD6">a</span><span style="color:#808080">&gt;</span></span>
 <span class="line"><span style="color:#808080">          &lt;</span><span style="color:#569CD6">ul</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;nav nav-treeview&quot;</span><span style="color:#808080">&gt;</span></span>
 <span class="line"><span style="color:#808080">            &lt;</span><span style="color:#569CD6">li</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;nav-item&quot;</span><span style="color:#808080">&gt;</span></span>
-<span class="line"><span style="color:#808080">              &lt;</span><span style="color:#569CD6">a</span><span style="color:#9CDCFE"> href</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;./index.html&quot;</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;nav-link&quot;</span><span style="color:#808080">&gt;</span></span>
-<span class="line"><span style="color:#808080">                &lt;</span><span style="color:#569CD6">i</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;nav-icon bi bi-circle&quot;</span><span style="color:#808080">&gt;&lt;/</span><span style="color:#569CD6">i</span><span style="color:#808080">&gt;</span></span>
-<span class="line"><span style="color:#808080">                &lt;</span><span style="color:#569CD6">p</span><span style="color:#808080">&gt;</span></span>
-<span class="line"><span style="color:#D4D4D4">                  Level 2 (Badge)</span></span>
-<span class="line"><span style="color:#808080">                  &lt;</span><span style="color:#569CD6">span</span></span>
-<span class="line"><span style="color:#9CDCFE">                    class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;nav-badge badge text-bg-secondary me-3&quot;</span></span>
-<span class="line"><span style="color:#808080">                  &gt;</span></span>
-<span class="line"><span style="color:#D4D4D4">                    6</span></span>
-<span class="line"><span style="color:#808080">                  &lt;/</span><span style="color:#569CD6">span</span><span style="color:#808080">&gt;</span></span>
-<span class="line"><span style="color:#808080">                &lt;/</span><span style="color:#569CD6">p</span><span style="color:#808080">&gt;</span></span>
-<span class="line"><span style="color:#808080">              &lt;/</span><span style="color:#569CD6">a</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">              &lt;</span><span style="color:#569CD6">a</span><span style="color:#9CDCFE"> href</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;sales.html&quot;</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;nav-link&quot;</span><span style="color:#808080">&gt;&lt;</span><span style="color:#569CD6">p</span><span style="color:#808080">&gt;</span><span style="color:#D4D4D4">Sales</span><span style="color:#808080">&lt;/</span><span style="color:#569CD6">p</span><span style="color:#808080">&gt;&lt;/</span><span style="color:#569CD6">a</span><span style="color:#808080">&gt;</span></span>
 <span class="line"><span style="color:#808080">            &lt;/</span><span style="color:#569CD6">li</span><span style="color:#808080">&gt;</span></span>
 <span class="line"><span style="color:#808080">            &lt;</span><span style="color:#569CD6">li</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;nav-item&quot;</span><span style="color:#808080">&gt;</span></span>
-<span class="line"><span style="color:#808080">              &lt;</span><span style="color:#569CD6">a</span><span style="color:#9CDCFE"> href</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;./index.html&quot;</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;nav-link&quot;</span><span style="color:#808080">&gt;</span></span>
-<span class="line"><span style="color:#808080">                &lt;</span><span style="color:#569CD6">i</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;nav-icon bi bi-circle&quot;</span><span style="color:#808080">&gt;&lt;/</span><span style="color:#569CD6">i</span><span style="color:#808080">&gt;</span></span>
-<span class="line"><span style="color:#808080">                &lt;</span><span style="color:#569CD6">p</span><span style="color:#808080">&gt;</span><span style="color:#D4D4D4">Level 2</span><span style="color:#808080">&lt;/</span><span style="color:#569CD6">p</span><span style="color:#808080">&gt;</span></span>
-<span class="line"><span style="color:#808080">              &lt;/</span><span style="color:#569CD6">a</span><span style="color:#808080">&gt;</span></span>
-<span class="line"><span style="color:#808080">            &lt;/</span><span style="color:#569CD6">li</span><span style="color:#808080">&gt;</span></span>
-<span class="line"><span style="color:#808080">          &lt;/</span><span style="color:#569CD6">ul</span><span style="color:#808080">&gt;</span></span>
-<span class="line"><span style="color:#808080">        &lt;/</span><span style="color:#569CD6">li</span><span style="color:#808080">&gt;</span></span>
-<span class="line"><span style="color:#808080">        &lt;</span><span style="color:#569CD6">li</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;nav-item&quot;</span><span style="color:#808080">&gt;</span></span>
-<span class="line"><span style="color:#808080">          &lt;</span><span style="color:#569CD6">a</span><span style="color:#9CDCFE"> href</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;./index.html&quot;</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;nav-link active&quot;</span><span style="color:#808080">&gt;</span></span>
-<span class="line"><span style="color:#808080">            &lt;</span><span style="color:#569CD6">i</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;nav-icon bi bi-circle-fill&quot;</span><span style="color:#808080">&gt;&lt;/</span><span style="color:#569CD6">i</span><span style="color:#808080">&gt;</span></span>
-<span class="line"><span style="color:#808080">            &lt;</span><span style="color:#569CD6">p</span><span style="color:#808080">&gt;</span><span style="color:#D4D4D4">Level 1 Active</span><span style="color:#808080">&lt;/</span><span style="color:#569CD6">p</span><span style="color:#808080">&gt;</span></span>
-<span class="line"><span style="color:#808080">          &lt;/</span><span style="color:#569CD6">a</span><span style="color:#808080">&gt;</span></span>
-<span class="line"><span style="color:#808080">        &lt;/</span><span style="color:#569CD6">li</span><span style="color:#808080">&gt;</span></span>
-<span class="line"></span>
-<span class="line"><span style="color:#808080">        &lt;</span><span style="color:#569CD6">li</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;nav-item menu-open&quot;</span><span style="color:#808080">&gt;</span></span>
-<span class="line"><span style="color:#808080">          &lt;</span><span style="color:#569CD6">a</span><span style="color:#9CDCFE"> href</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;#&quot;</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;nav-link active&quot;</span><span style="color:#808080">&gt;</span></span>
-<span class="line"><span style="color:#808080">            &lt;</span><span style="color:#569CD6">i</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;nav-icon bi bi-circle-fill&quot;</span><span style="color:#808080">&gt;&lt;/</span><span style="color:#569CD6">i</span><span style="color:#808080">&gt;</span></span>
-<span class="line"><span style="color:#808080">            &lt;</span><span style="color:#569CD6">p</span><span style="color:#808080">&gt;</span></span>
-<span class="line"><span style="color:#D4D4D4">              Treeview Menu Open</span></span>
-<span class="line"><span style="color:#808080">              &lt;</span><span style="color:#569CD6">i</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;nav-arrow bi bi-chevron-right&quot;</span><span style="color:#808080">&gt;&lt;/</span><span style="color:#569CD6">i</span><span style="color:#808080">&gt;</span></span>
-<span class="line"><span style="color:#808080">            &lt;/</span><span style="color:#569CD6">p</span><span style="color:#808080">&gt;</span></span>
-<span class="line"><span style="color:#808080">          &lt;/</span><span style="color:#569CD6">a</span><span style="color:#808080">&gt;</span></span>
-<span class="line"><span style="color:#808080">          &lt;</span><span style="color:#569CD6">ul</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;nav nav-treeview&quot;</span><span style="color:#808080">&gt;</span></span>
-<span class="line"><span style="color:#808080">            &lt;</span><span style="color:#569CD6">li</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;nav-item&quot;</span><span style="color:#808080">&gt;</span></span>
-<span class="line"><span style="color:#808080">              &lt;</span><span style="color:#569CD6">a</span><span style="color:#9CDCFE"> href</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;./index.html&quot;</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;nav-link active&quot;</span><span style="color:#808080">&gt;</span></span>
-<span class="line"><span style="color:#808080">                &lt;</span><span style="color:#569CD6">i</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;nav-icon bi bi-circle&quot;</span><span style="color:#808080">&gt;&lt;/</span><span style="color:#569CD6">i</span><span style="color:#808080">&gt;</span></span>
-<span class="line"><span style="color:#808080">                &lt;</span><span style="color:#569CD6">p</span><span style="color:#808080">&gt;</span><span style="color:#D4D4D4">Level 2 Active</span><span style="color:#808080">&lt;/</span><span style="color:#569CD6">p</span><span style="color:#808080">&gt;</span></span>
-<span class="line"><span style="color:#808080">              &lt;/</span><span style="color:#569CD6">a</span><span style="color:#808080">&gt;</span></span>
-<span class="line"><span style="color:#808080">            &lt;/</span><span style="color:#569CD6">li</span><span style="color:#808080">&gt;</span></span>
-<span class="line"><span style="color:#808080">            &lt;</span><span style="color:#569CD6">li</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;nav-item&quot;</span><span style="color:#808080">&gt;</span></span>
-<span class="line"><span style="color:#808080">              &lt;</span><span style="color:#569CD6">a</span><span style="color:#9CDCFE"> href</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;./index.html&quot;</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;nav-link&quot;</span><span style="color:#808080">&gt;</span></span>
-<span class="line"><span style="color:#808080">                &lt;</span><span style="color:#569CD6">i</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;nav-icon bi bi-circle&quot;</span><span style="color:#808080">&gt;&lt;/</span><span style="color:#569CD6">i</span><span style="color:#808080">&gt;</span></span>
-<span class="line"><span style="color:#808080">                &lt;</span><span style="color:#569CD6">p</span><span style="color:#808080">&gt;</span><span style="color:#D4D4D4">Level 2</span><span style="color:#808080">&lt;/</span><span style="color:#569CD6">p</span><span style="color:#808080">&gt;</span></span>
-<span class="line"><span style="color:#808080">              &lt;/</span><span style="color:#569CD6">a</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">              &lt;</span><span style="color:#569CD6">a</span><span style="color:#9CDCFE"> href</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;traffic.html&quot;</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;nav-link&quot;</span><span style="color:#808080">&gt;&lt;</span><span style="color:#569CD6">p</span><span style="color:#808080">&gt;</span><span style="color:#D4D4D4">Traffic</span><span style="color:#808080">&lt;/</span><span style="color:#569CD6">p</span><span style="color:#808080">&gt;&lt;/</span><span style="color:#569CD6">a</span><span style="color:#808080">&gt;</span></span>
 <span class="line"><span style="color:#808080">            &lt;/</span><span style="color:#569CD6">li</span><span style="color:#808080">&gt;</span></span>
 <span class="line"><span style="color:#808080">          &lt;/</span><span style="color:#569CD6">ul</span><span style="color:#808080">&gt;</span></span>
 <span class="line"><span style="color:#808080">        &lt;/</span><span style="color:#569CD6">li</span><span style="color:#808080">&gt;</span></span>
 <span class="line"><span style="color:#808080">      &lt;/</span><span style="color:#569CD6">ul</span><span style="color:#808080">&gt;</span></span>
-<span class="line"><span style="color:#6A9955">      &lt;!--end::Sidebar Menu--&gt;</span></span>
 <span class="line"><span style="color:#808080">    &lt;/</span><span style="color:#569CD6">nav</span><span style="color:#808080">&gt;</span></span>
 <span class="line"><span style="color:#808080">  &lt;/</span><span style="color:#569CD6">div</span><span style="color:#808080">&gt;</span></span>
-<span class="line"><span style="color:#6A9955">  &lt;!--end::Sidebar Wrapper--&gt;</span></span>
-<span class="line"><span style="color:#808080">&lt;/</span><span style="color:#569CD6">aside</span><span style="color:#808080">&gt;</span></span>
-<span class="line"><span style="color:#6A9955">&lt;!--end::Sidebar--&gt;</span></span></code></pre>
-                    <h2 id="marking-the-current-page">Marking the current page</h2>
-                    <p>
-                      AdminLTE’s JavaScript never looks at the URL, so it never marks the current
-                      page. In the demo every <code>.active</code> and <code>.menu-open</code> class
-                      is written into the HTML when the pages are built, and your app has to do the
-                      same. Give the current link <code>.active</code> and
-                      <code>aria-current=&quot;page&quot;</code>, and give each parent
-                      <code>.nav-item</code> <code>.menu-open</code> plus <code>.active</code> on
-                      its own link, so the open trail stays visible:
-                    </p>
-                    <pre
-                      class="astro-code dark-plus"
-                      style="background-color: #1e1e1e; color: #d4d4d4; overflow-x: auto"
-                      tabindex="0"
-                      data-language="html"
-                    ><code><span class="line"><span style="color:#808080">&lt;</span><span style="color:#569CD6">li</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;nav-item menu-open&quot;</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">&lt;/</span><span style="color:#569CD6">aside</span><span style="color:#808080">&gt;</span></span></code></pre>
+                <div class="table-responsive" tabindex="0">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Class</th>
+                        <th>Role</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><code>.sidebar-brand</code></td>
+                        <td>The top of the sidebar, as tall as the header beside it.</td>
+                      </tr>
+                      <tr>
+                        <td>
+                          <code>.brand-link</code>, <code>.brand-image</code>,
+                          <code>.brand-text</code>
+                        </td>
+                        <td>
+                          The link, a small logo and the name. On the icon rail only the image
+                          remains.
+                        </td>
+                      </tr>
+                      <tr>
+                        <td><code>.sidebar-wrapper</code></td>
+                        <td>The part that scrolls.</td>
+                      </tr>
+                      <tr>
+                        <td><code>.sidebar-menu</code></td>
+                        <td>The menu. It is a Bootstrap <code>.nav</code>.</td>
+                      </tr>
+                      <tr>
+                        <td><code>.nav-header</code></td>
+                        <td>A heading for a group of items.</td>
+                      </tr>
+                      <tr>
+                        <td><code>.nav-item</code>, <code>.nav-link</code></td>
+                        <td>
+                          An entry. The label goes in a <code>&lt;p&gt;</code>, so it can be hidden
+                          on the icon rail.
+                        </td>
+                      </tr>
+                      <tr>
+                        <td><code>.nav-icon</code></td>
+                        <td>
+                          The icon before the label, in a box of fixed width so labels line up.
+                        </td>
+                      </tr>
+                      <tr>
+                        <td><code>.nav-arrow</code></td>
+                        <td>
+                          The chevron of an item that has a submenu. It turns when the submenu
+                          opens.
+                        </td>
+                      </tr>
+                      <tr>
+                        <td><code>.nav-treeview</code></td>
+                        <td>A submenu. It can hold further submenus.</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p>
+                  <code>data-lte-toggle=&quot;treeview&quot;</code> on the menu makes the submenus
+                  open and close; see <a href="../javascript/treeview.html">Treeview</a>. The class
+                  on <code>&lt;body&gt;</code> decides where the sidebar becomes an overlay, whether
+                  it stays in view, and what collapsing does; see
+                  <a href="../layout.html">Layout</a>.
+                </p>
+                <h2 id="the-current-page">The current page</h2>
+                <p>
+                  Put <code>.active</code> on the link of the current page, with
+                  <code>aria-current=&quot;page&quot;</code>. When that link is inside a submenu,
+                  also put <code>.menu-open</code> on each <code>.nav-item</code> above it, and
+                  <code>.active</code> on their links:
+                </p>
+                <pre
+                  class="astro-code dark-plus"
+                  style="background-color: #1e1e1e; color: #d4d4d4; overflow-x: auto"
+                  tabindex="0"
+                  data-language="html"
+                ><code><span class="line"><span style="color:#808080">&lt;</span><span style="color:#569CD6">li</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;nav-item menu-open&quot;</span><span style="color:#808080">&gt;</span></span>
 <span class="line"><span style="color:#808080">  &lt;</span><span style="color:#569CD6">a</span><span style="color:#9CDCFE"> href</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;#&quot;</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;nav-link active&quot;</span><span style="color:#808080">&gt;</span></span>
-<span class="line"><span style="color:#808080">    &lt;</span><span style="color:#569CD6">i</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;nav-icon bi bi-bar-chart&quot;</span><span style="color:#808080">&gt;&lt;/</span><span style="color:#569CD6">i</span><span style="color:#808080">&gt;</span></span>
-<span class="line"><span style="color:#808080">    &lt;</span><span style="color:#569CD6">p</span><span style="color:#808080">&gt;</span><span style="color:#D4D4D4">Reports </span><span style="color:#808080">&lt;</span><span style="color:#569CD6">i</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;nav-arrow bi bi-chevron-right&quot;</span><span style="color:#808080">&gt;&lt;/</span><span style="color:#569CD6">i</span><span style="color:#808080">&gt;&lt;/</span><span style="color:#569CD6">p</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">    &lt;</span><span style="color:#569CD6">i</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;nav-icon bi bi-bar-chart&quot;</span><span style="color:#9CDCFE"> aria-hidden</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;true&quot;</span><span style="color:#808080">&gt;&lt;/</span><span style="color:#569CD6">i</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">    &lt;</span><span style="color:#569CD6">p</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#D4D4D4">      Reports</span></span>
+<span class="line"><span style="color:#808080">      &lt;</span><span style="color:#569CD6">i</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;nav-arrow bi bi-chevron-right&quot;</span><span style="color:#9CDCFE"> aria-hidden</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;true&quot;</span><span style="color:#808080">&gt;&lt;/</span><span style="color:#569CD6">i</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">    &lt;/</span><span style="color:#569CD6">p</span><span style="color:#808080">&gt;</span></span>
 <span class="line"><span style="color:#808080">  &lt;/</span><span style="color:#569CD6">a</span><span style="color:#808080">&gt;</span></span>
 <span class="line"><span style="color:#808080">  &lt;</span><span style="color:#569CD6">ul</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;nav nav-treeview&quot;</span><span style="color:#808080">&gt;</span></span>
 <span class="line"><span style="color:#808080">    &lt;</span><span style="color:#569CD6">li</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;nav-item&quot;</span><span style="color:#808080">&gt;</span></span>
-<span class="line"><span style="color:#808080">      &lt;</span><span style="color:#569CD6">a</span><span style="color:#9CDCFE"> href</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;/reports/revenue&quot;</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;nav-link active&quot;</span><span style="color:#9CDCFE"> aria-current</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;page&quot;</span><span style="color:#808080">&gt;</span></span>
-<span class="line"><span style="color:#808080">        &lt;</span><span style="color:#569CD6">i</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;nav-icon bi bi-circle&quot;</span><span style="color:#808080">&gt;&lt;/</span><span style="color:#569CD6">i</span><span style="color:#808080">&gt;</span></span>
-<span class="line"><span style="color:#808080">        &lt;</span><span style="color:#569CD6">p</span><span style="color:#808080">&gt;</span><span style="color:#D4D4D4">Revenue</span><span style="color:#808080">&lt;/</span><span style="color:#569CD6">p</span><span style="color:#808080">&gt;</span></span>
-<span class="line"><span style="color:#808080">      &lt;/</span><span style="color:#569CD6">a</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">      &lt;</span><span style="color:#569CD6">a</span><span style="color:#9CDCFE"> href</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;sales.html&quot;</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;nav-link active&quot;</span><span style="color:#9CDCFE"> aria-current</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;page&quot;</span><span style="color:#808080">&gt;&lt;</span><span style="color:#569CD6">p</span><span style="color:#808080">&gt;</span><span style="color:#D4D4D4">Sales</span><span style="color:#808080">&lt;/</span><span style="color:#569CD6">p</span><span style="color:#808080">&gt;&lt;/</span><span style="color:#569CD6">a</span><span style="color:#808080">&gt;</span></span>
 <span class="line"><span style="color:#808080">    &lt;/</span><span style="color:#569CD6">li</span><span style="color:#808080">&gt;</span></span>
 <span class="line"><span style="color:#808080">  &lt;/</span><span style="color:#569CD6">ul</span><span style="color:#808080">&gt;</span></span>
 <span class="line"><span style="color:#808080">&lt;/</span><span style="color:#569CD6">li</span><span style="color:#808080">&gt;</span></span></code></pre>
-                    <p>
-                      Rendering these classes on the server is best, because the menu is right on
-                      the first paint. On a static site you can mark the link in the browser
-                      instead. Run this before AdminLTE’s <code>DOMContentLoaded</code> handlers,
-                      for example in a script placed right after the sidebar, so Treeview opens the
-                      marked submenus without animating them:
-                    </p>
-                    <pre
-                      class="astro-code dark-plus"
-                      style="background-color: #1e1e1e; color: #d4d4d4; overflow-x: auto"
-                      tabindex="0"
-                      data-language="js"
-                    ><code><span class="line"><span style="color:#569CD6">const</span><span style="color:#4FC1FF"> path</span><span style="color:#D4D4D4"> = </span><span style="color:#9CDCFE">window</span><span style="color:#D4D4D4">.</span><span style="color:#9CDCFE">location</span><span style="color:#D4D4D4">.</span><span style="color:#9CDCFE">pathname</span></span>
-<span class="line"><span style="color:#569CD6">const</span><span style="color:#4FC1FF"> links</span><span style="color:#D4D4D4"> = [...</span><span style="color:#9CDCFE">document</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">querySelectorAll</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">&quot;.sidebar-menu a.nav-link[href]:not([href=&#39;#&#39;])&quot;</span><span style="color:#D4D4D4">)]</span></span>
-<span class="line"><span style="color:#6A9955">// The longest matching path wins, so /orders/pending beats /orders.</span></span>
-<span class="line"><span style="color:#569CD6">const</span><span style="color:#4FC1FF"> current</span><span style="color:#D4D4D4"> = </span><span style="color:#9CDCFE">links</span></span>
-<span class="line"><span style="color:#D4D4D4">  .</span><span style="color:#DCDCAA">filter</span><span style="color:#D4D4D4">((</span><span style="color:#9CDCFE">link</span><span style="color:#D4D4D4">) </span><span style="color:#569CD6">=&gt;</span><span style="color:#9CDCFE"> path</span><span style="color:#D4D4D4"> === </span><span style="color:#9CDCFE">link</span><span style="color:#D4D4D4">.</span><span style="color:#9CDCFE">pathname</span><span style="color:#D4D4D4"> || </span><span style="color:#9CDCFE">path</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">startsWith</span><span style="color:#D4D4D4">(</span><span style="color:#9CDCFE">link</span><span style="color:#D4D4D4">.</span><span style="color:#9CDCFE">pathname</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">replace</span><span style="color:#D4D4D4">(</span><span style="color:#D16969">/</span><span style="color:#D7BA7D">\/</span><span style="color:#DCDCAA">$</span><span style="color:#D16969">/</span><span style="color:#D4D4D4">, </span><span style="color:#CE9178">&quot;&quot;</span><span style="color:#D4D4D4">) + </span><span style="color:#CE9178">&quot;/&quot;</span><span style="color:#D4D4D4">))</span></span>
-<span class="line"><span style="color:#D4D4D4">  .</span><span style="color:#DCDCAA">sort</span><span style="color:#D4D4D4">((</span><span style="color:#9CDCFE">a</span><span style="color:#D4D4D4">, </span><span style="color:#9CDCFE">b</span><span style="color:#D4D4D4">) </span><span style="color:#569CD6">=&gt;</span><span style="color:#9CDCFE"> b</span><span style="color:#D4D4D4">.</span><span style="color:#9CDCFE">pathname</span><span style="color:#D4D4D4">.</span><span style="color:#9CDCFE">length</span><span style="color:#D4D4D4"> - </span><span style="color:#9CDCFE">a</span><span style="color:#D4D4D4">.</span><span style="color:#9CDCFE">pathname</span><span style="color:#D4D4D4">.</span><span style="color:#9CDCFE">length</span><span style="color:#D4D4D4">)[</span><span style="color:#B5CEA8">0</span><span style="color:#D4D4D4">]</span></span>
-<span class="line"></span>
-<span class="line"><span style="color:#C586C0">if</span><span style="color:#D4D4D4"> (</span><span style="color:#9CDCFE">current</span><span style="color:#D4D4D4">) {</span></span>
-<span class="line"><span style="color:#9CDCFE">  current</span><span style="color:#D4D4D4">.</span><span style="color:#9CDCFE">classList</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">add</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">&quot;active&quot;</span><span style="color:#D4D4D4">)</span></span>
-<span class="line"><span style="color:#9CDCFE">  current</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">setAttribute</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">&quot;aria-current&quot;</span><span style="color:#D4D4D4">, </span><span style="color:#CE9178">&quot;page&quot;</span><span style="color:#D4D4D4">)</span></span>
-<span class="line"><span style="color:#569CD6">  let</span><span style="color:#9CDCFE"> item</span><span style="color:#D4D4D4"> = </span><span style="color:#9CDCFE">current</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">closest</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">&quot;.nav-treeview&quot;</span><span style="color:#D4D4D4">)?.</span><span style="color:#DCDCAA">closest</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">&quot;.nav-item&quot;</span><span style="color:#D4D4D4">)</span></span>
-<span class="line"><span style="color:#C586C0">  while</span><span style="color:#D4D4D4"> (</span><span style="color:#9CDCFE">item</span><span style="color:#D4D4D4">) {</span></span>
-<span class="line"><span style="color:#9CDCFE">    item</span><span style="color:#D4D4D4">.</span><span style="color:#9CDCFE">classList</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">add</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">&quot;menu-open&quot;</span><span style="color:#D4D4D4">)</span></span>
-<span class="line"><span style="color:#9CDCFE">    item</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">querySelector</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">&quot;:scope &gt; .nav-link&quot;</span><span style="color:#D4D4D4">)?.</span><span style="color:#9CDCFE">classList</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">add</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">&quot;active&quot;</span><span style="color:#D4D4D4">)</span></span>
-<span class="line"><span style="color:#9CDCFE">    item</span><span style="color:#D4D4D4"> = </span><span style="color:#9CDCFE">item</span><span style="color:#D4D4D4">.</span><span style="color:#9CDCFE">parentElement</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">closest</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">&quot;.nav-treeview&quot;</span><span style="color:#D4D4D4">)?.</span><span style="color:#DCDCAA">closest</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">&quot;.nav-item&quot;</span><span style="color:#D4D4D4">)</span></span>
-<span class="line"><span style="color:#D4D4D4">  }</span></span>
-<span class="line"><span style="color:#D4D4D4">}</span></span></code></pre>
-                    <p>
-                      Use a plain <code>&lt;nav&gt;</code> and list for the sidebar, as above, not
-                      <code>role=&quot;menu&quot;</code>. The <code>menu</code> role is for
-                      application menus, such as a dropdown of commands. On a list of navigation
-                      links it is invalid without <code>menuitem</code> children, and it tells
-                      screen readers to expect arrow-key menu behaviour that a sidebar does not
-                      have.
-                    </p>
-                    <h2 id="alternate-logo">Alternate Logo</h2>
-                    <p>
-                      You can use two logo images instead of logo with text, you only need to change
-                      the markup to this:
-                    </p>
-                    <pre
-                      class="astro-code dark-plus"
-                      style="background-color: #1e1e1e; color: #d4d4d4; overflow-x: auto"
-                      tabindex="0"
-                      data-language="html"
-                    ><code><span class="line"><span style="color:#808080">&lt;</span><span style="color:#569CD6">div</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;sidebar-brand&quot;</span><span style="color:#808080">&gt;</span></span>
-<span class="line"><span style="color:#808080">  &lt;</span><span style="color:#569CD6">a</span><span style="color:#9CDCFE"> href</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;./index.html&quot;</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;brand-link logo-switch&quot;</span><span style="color:#808080">&gt;</span></span>
-<span class="line"><span style="color:#808080">    &lt;</span><span style="color:#569CD6">img</span></span>
-<span class="line"><span style="color:#9CDCFE">      src</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;./assets/img/AdminLTELogo.png&quot;</span></span>
-<span class="line"><span style="color:#9CDCFE">      alt</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;AdminLTE Logo Small&quot;</span></span>
-<span class="line"><span style="color:#9CDCFE">      class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;brand-image-xl logo-xs opacity-75 shadow&quot;</span></span>
-<span class="line"><span style="color:#808080">    /&gt;</span></span>
-<span class="line"><span style="color:#808080">    &lt;</span><span style="color:#569CD6">img</span></span>
-<span class="line"><span style="color:#9CDCFE">      src</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;./assets/img/AdminLTEFullLogo.png&quot;</span></span>
-<span class="line"><span style="color:#9CDCFE">      alt</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;AdminLTE Logo Large&quot;</span></span>
-<span class="line"><span style="color:#9CDCFE">      class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;brand-image-xs logo-xl opacity-75&quot;</span></span>
-<span class="line"><span style="color:#808080">    /&gt;</span></span>
-<span class="line"><span style="color:#808080">  &lt;/</span><span style="color:#569CD6">a</span><span style="color:#808080">&gt;</span></span>
+                <ul>
+                  <li><code>.menu-open</code> shows the submenu when the page loads.</li>
+                  <li>
+                    A parent marked <code>.active</code> does not take the accent colour while its
+                    submenu is visible; the link inside it does. On the icon rail, where submenus
+                    are hidden, the parent carries the accent instead.
+                  </li>
+                </ul>
+                <p>
+                  AdminLTE does not work out the current page for you. Set these classes where you
+                  render the menu.
+                </p>
+                <h2 id="badges-and-notes">Badges and notes</h2>
+                <pre
+                  class="astro-code dark-plus"
+                  style="background-color: #1e1e1e; color: #d4d4d4; overflow-x: auto"
+                  tabindex="0"
+                  data-language="html"
+                ><code><span class="line"><span style="color:#808080">&lt;</span><span style="color:#569CD6">a</span><span style="color:#9CDCFE"> href</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;inbox.html&quot;</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;nav-link&quot;</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">  &lt;</span><span style="color:#569CD6">i</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;nav-icon bi bi-inbox&quot;</span><span style="color:#9CDCFE"> aria-hidden</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;true&quot;</span><span style="color:#808080">&gt;&lt;/</span><span style="color:#569CD6">i</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">  &lt;</span><span style="color:#569CD6">p</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#D4D4D4">    Inbox</span></span>
+<span class="line"><span style="color:#808080">    &lt;</span><span style="color:#569CD6">span</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;nav-badge badge theme-danger&quot;</span><span style="color:#808080">&gt;</span><span style="color:#D4D4D4">4</span><span style="color:#808080">&lt;/</span><span style="color:#569CD6">span</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">  &lt;/</span><span style="color:#569CD6">p</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">&lt;/</span><span style="color:#569CD6">a</span><span style="color:#808080">&gt;</span></span></code></pre>
+                <p>
+                  <code>.nav-badge</code> places a badge at the end of the link. A link can have a
+                  badge and an arrow; the badge moves over to make room.
+                </p>
+                <h2 id="filter-field">Filter field</h2>
+                <pre
+                  class="astro-code dark-plus"
+                  style="background-color: #1e1e1e; color: #d4d4d4; overflow-x: auto"
+                  tabindex="0"
+                  data-language="html"
+                ><code><span class="line"><span style="color:#808080">&lt;</span><span style="color:#569CD6">div</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;sidebar-search&quot;</span><span style="color:#9CDCFE"> role</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;search&quot;</span><span style="color:#9CDCFE"> aria-label</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;Menu&quot;</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">  &lt;</span><span style="color:#569CD6">label</span><span style="color:#9CDCFE"> for</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;sidebar-search-input&quot;</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;visually-hidden&quot;</span><span style="color:#808080">&gt;</span><span style="color:#D4D4D4">Filter menu</span><span style="color:#808080">&lt;/</span><span style="color:#569CD6">label</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">  &lt;</span><span style="color:#569CD6">input</span></span>
+<span class="line"><span style="color:#9CDCFE">    type</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;search&quot;</span></span>
+<span class="line"><span style="color:#9CDCFE">    id</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;sidebar-search-input&quot;</span></span>
+<span class="line"><span style="color:#9CDCFE">    class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;form-control form-control-sm&quot;</span></span>
+<span class="line"><span style="color:#9CDCFE">    placeholder</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;Filter menu…&quot;</span></span>
+<span class="line"><span style="color:#9CDCFE">    autocomplete</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;off&quot;</span></span>
+<span class="line"><span style="color:#9CDCFE">    data-lte-toggle</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;sidebar-search&quot;</span></span>
+<span class="line"><span style="color:#808080">  /&gt;</span></span>
+<span class="line"><span style="color:#808080">  &lt;</span><span style="color:#569CD6">p</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;fs-xs fg-3 mt-3 mb-0&quot;</span><span style="color:#9CDCFE"> data-lte-search-empty</span><span style="color:#9CDCFE"> role</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;status&quot;</span><span style="color:#9CDCFE"> hidden</span><span style="color:#808080">&gt;</span><span style="color:#D4D4D4">No matching pages.</span><span style="color:#808080">&lt;/</span><span style="color:#569CD6">p</span><span style="color:#808080">&gt;</span></span>
 <span class="line"><span style="color:#808080">&lt;/</span><span style="color:#569CD6">div</span><span style="color:#808080">&gt;</span></span></code></pre>
-                  </div>
+                <p>
+                  Place it between <code>.sidebar-brand</code> and <code>.sidebar-wrapper</code>, so
+                  it stays put while the menu scrolls.
+                  <a href="../javascript/sidebar-search.html">Sidebar Search</a> does the filtering.
+                </p>
+                <h2 id="footer">Footer</h2>
+                <pre
+                  class="astro-code dark-plus"
+                  style="background-color: #1e1e1e; color: #d4d4d4; overflow-x: auto"
+                  tabindex="0"
+                  data-language="html"
+                ><code><span class="line"><span style="color:#808080">&lt;</span><span style="color:#569CD6">div</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;sidebar-footer&quot;</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">  &lt;</span><span style="color:#569CD6">a</span><span style="color:#9CDCFE"> href</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;docs.html&quot;</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;btn-outline theme-secondary btn-sm w-100&quot;</span><span style="color:#808080">&gt;</span><span style="color:#D4D4D4">Documentation</span><span style="color:#808080">&lt;/</span><span style="color:#569CD6">a</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">&lt;/</span><span style="color:#569CD6">div</span><span style="color:#808080">&gt;</span></span></code></pre>
+                <p>
+                  <code>.sidebar-footer</code> goes after <code>.sidebar-wrapper</code> and stays at
+                  the bottom. Use it for a user block, a notice or a version number.
+                </p>
+                <p>
+                  The filter field, the footer, the group headings, the arrows and the badges are
+                  all hidden on the icon rail.
+                </p>
+                <h2 id="two-logos">Two logos</h2>
+                <p>
+                  To show a full logo while the sidebar is open and a mark on the icon rail, put
+                  both images in the brand link:
+                </p>
+                <pre
+                  class="astro-code dark-plus"
+                  style="background-color: #1e1e1e; color: #d4d4d4; overflow-x: auto"
+                  tabindex="0"
+                  data-language="html"
+                ><code><span class="line"><span style="color:#808080">&lt;</span><span style="color:#569CD6">a</span><span style="color:#9CDCFE"> href</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;/&quot;</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;brand-link&quot;</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">  &lt;</span><span style="color:#569CD6">img</span><span style="color:#9CDCFE"> src</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;mark.png&quot;</span><span style="color:#9CDCFE"> alt</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;&quot;</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;brand-image logo-xs&quot;</span><span style="color:#808080"> /&gt;</span></span>
+<span class="line"><span style="color:#808080">  &lt;</span><span style="color:#569CD6">img</span><span style="color:#9CDCFE"> src</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;logo.png&quot;</span><span style="color:#9CDCFE"> alt</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;AdminLTE&quot;</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;brand-image logo-xl&quot;</span><span style="color:#808080"> /&gt;</span></span>
+<span class="line"><span style="color:#808080">&lt;/</span><span style="color:#569CD6">a</span><span style="color:#808080">&gt;</span></span></code></pre>
+                <p>
+                  <code>.logo-xl</code> is shown while the sidebar is open, <code>.logo-xs</code> on
+                  the rail. The <a href="../../layout/logo-switch.html">logo switch demo</a> shows
+                  it.
+                </p>
+                <h2 id="colour">Colour</h2>
+                <p>
+                  The sidebar follows the page’s colour mode. For a sidebar that is dark in both
+                  modes:
+                </p>
+                <pre
+                  class="astro-code dark-plus"
+                  style="background-color: #1e1e1e; color: #d4d4d4; overflow-x: auto"
+                  tabindex="0"
+                  data-language="html"
+                ><code><span class="line"><span style="color:#808080">&lt;</span><span style="color:#569CD6">aside</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;app-sidebar&quot;</span><span style="color:#9CDCFE"> data-bs-theme</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;dark&quot;</span><span style="color:#808080">&gt;</span><span style="color:#D4D4D4">…</span><span style="color:#808080">&lt;/</span><span style="color:#569CD6">aside</span><span style="color:#808080">&gt;</span></span></code></pre>
+                <p>For other colours, set the properties below.</p>
+                <h2 id="properties">Properties</h2>
+                <p>Set these on <code>.app-sidebar</code>:</p>
+                <div class="table-responsive" tabindex="0">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Property</th>
+                        <th>Default</th>
+                        <th>Sets</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><code>--lte-sidebar-bg</code></td>
+                        <td><code>var(--bs-bg-body)</code></td>
+                        <td>Background.</td>
+                      </tr>
+                      <tr>
+                        <td><code>--lte-sidebar-color</code></td>
+                        <td><code>var(--bs-fg-2)</code></td>
+                        <td>Text that is not a link.</td>
+                      </tr>
+                      <tr>
+                        <td><code>--lte-sidebar-border-color</code></td>
+                        <td><code>var(--bs-border-color)</code></td>
+                        <td>The line at the sidebar’s edge and under the brand.</td>
+                      </tr>
+                      <tr>
+                        <td>
+                          <code>--lte-sidebar-padding-x</code>, <code>--lte-sidebar-padding-y</code>
+                        </td>
+                        <td><code>var(--bs-spacer-3)</code></td>
+                        <td>Padding round the menu.</td>
+                      </tr>
+                      <tr>
+                        <td><code>--lte-sidebar-box-shadow</code></td>
+                        <td><code>var(--bs-box-shadow-lg)</code></td>
+                        <td>The shadow while the sidebar is over the page.</td>
+                      </tr>
+                      <tr>
+                        <td>
+                          <code>--lte-sidebar-link-padding-x</code>,
+                          <code>--lte-sidebar-link-padding-y</code>
+                        </td>
+                        <td><code>var(--bs-spacer-4)</code>, <code>var(--bs-spacer-2)</code></td>
+                        <td>Padding of a link.</td>
+                      </tr>
+                      <tr>
+                        <td><code>--lte-sidebar-link-gap</code></td>
+                        <td><code>var(--bs-spacer-4)</code></td>
+                        <td>Space between icon and label.</td>
+                      </tr>
+                      <tr>
+                        <td><code>--lte-sidebar-link-font-size</code></td>
+                        <td><code>var(--bs-font-size-sm)</code></td>
+                        <td>Link text.</td>
+                      </tr>
+                      <tr>
+                        <td><code>--lte-sidebar-link-color</code></td>
+                        <td><code>var(--bs-fg-2)</code></td>
+                        <td>A link at rest.</td>
+                      </tr>
+                      <tr>
+                        <td>
+                          <code>--lte-sidebar-link-hover-color</code>,
+                          <code>--lte-sidebar-link-hover-bg</code>
+                        </td>
+                        <td><code>var(--bs-fg-body)</code>, <code>var(--bs-bg-2)</code></td>
+                        <td>A link under the pointer.</td>
+                      </tr>
+                      <tr>
+                        <td>
+                          <code>--lte-sidebar-link-active-color</code>,
+                          <code>--lte-sidebar-link-active-bg</code>
+                        </td>
+                        <td>
+                          <code>var(--bs-primary-fg-emphasis)</code>,
+                          <code>var(--bs-primary-bg-subtle)</code>
+                        </td>
+                        <td>The current page.</td>
+                      </tr>
+                      <tr>
+                        <td><code>--lte-sidebar-link-active-font-weight</code></td>
+                        <td><code>var(--bs-font-weight-medium)</code></td>
+                        <td>The current page’s weight.</td>
+                      </tr>
+                      <tr>
+                        <td>
+                          <code>--lte-sidebar-icon-box</code>, <code>--lte-sidebar-icon-size</code>
+                        </td>
+                        <td><code>1.5rem</code>, <code>1.125rem</code></td>
+                        <td>The icon’s box and the glyph in it.</td>
+                      </tr>
+                      <tr>
+                        <td><code>--lte-sidebar-icon-color</code></td>
+                        <td><code>var(--bs-fg-3)</code></td>
+                        <td>Icons and arrows.</td>
+                      </tr>
+                      <tr>
+                        <td>
+                          <code>--lte-sidebar-header-color</code>,
+                          <code>--lte-sidebar-header-font-size</code>
+                        </td>
+                        <td><code>var(--bs-fg-3)</code>, <code>var(--bs-font-size-xs)</code></td>
+                        <td>Group headings.</td>
+                      </tr>
+                      <tr>
+                        <td><code>--lte-sidebar-guide-color</code></td>
+                        <td><code>var(--bs-border-color)</code></td>
+                        <td>The line beside a submenu.</td>
+                      </tr>
+                      <tr>
+                        <td><code>--lte-sidebar-mini-width</code></td>
+                        <td>Worked out from the padding and the icon box</td>
+                        <td>The icon rail.</td>
+                      </tr>
+                    </tbody>
+                  </table>
                 </div>
+                <p>
+                  The sidebar’s width is <code>--lte-sidebar-width</code>, on <code>:root</code>.
+                </p>
+                <pre
+                  class="astro-code dark-plus"
+                  style="background-color: #1e1e1e; color: #d4d4d4; overflow-x: auto"
+                  tabindex="0"
+                  data-language="css"
+                ><code><span class="line"><span style="color:#6A9955">/* A sidebar in the accent colour */</span></span>
+<span class="line"><span style="color:#D7BA7D">.app-sidebar</span><span style="color:#D4D4D4"> {</span></span>
+<span class="line"><span style="color:#9CDCFE">  --lte-sidebar-link-active-color</span><span style="color:#D4D4D4">: </span><span style="color:#DCDCAA">var</span><span style="color:#D4D4D4">(</span><span style="color:#9CDCFE">--bs-accent-fg-emphasis</span><span style="color:#D4D4D4">);</span></span>
+<span class="line"><span style="color:#9CDCFE">  --lte-sidebar-link-active-bg</span><span style="color:#D4D4D4">: </span><span style="color:#DCDCAA">var</span><span style="color:#D4D4D4">(</span><span style="color:#9CDCFE">--bs-accent-bg-subtle</span><span style="color:#D4D4D4">);</span></span>
+<span class="line"><span style="color:#D4D4D4">}</span></span></code></pre>
               </div>
             </div>
           </div>
@@ -926,6 +1131,7 @@
     <!--end::Required Plugin(AdminLTE)-->
 
     <!--email_on-->
+
     <!--end::Script-->
   </body>
   <!--end::Body-->

@@ -3,7 +3,7 @@
   <!--begin::Head-->
   <head>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-    <title>AdminLTE 4 | Ribbons</title>
+    <title>AdminLTE 5 | Ribbons</title>
 
     <!--begin::Theme Init (prevents flash of incorrect theme on load, #6043)-->
     <script>
@@ -54,7 +54,7 @@
     <!--end::Accessibility Meta Tags-->
 
     <!--begin::Primary Meta Tags-->
-    <meta name="title" content="AdminLTE 4 | Ribbons" />
+    <meta name="title" content="AdminLTE 5 | Ribbons" />
     <meta name="author" content="ColorlibHQ" />
     <meta
       name="description"
@@ -97,7 +97,7 @@
   </head>
   <!--end::Head-->
   <!--begin::Body-->
-  <body class="layout-fixed sidebar-expand-lg bg-body-tertiary">
+  <body class="layout-fixed fixed-header lg:sidebar-expand">
     <!--begin::App Wrapper-->
     <div class="app-wrapper">
       <!--begin::Header-->
@@ -131,7 +131,7 @@
             class="navbar-search d-none xl:d-block ms-4"
             role="search"
             aria-label="Site"
-            action="../pages/search-results.html"
+            action="#"
           >
             <label for="navbar-search-input" class="visually-hidden">Search</label>
             <input
@@ -151,11 +151,7 @@
           <!--begin::End Navbar Links-->
           <ul class="nav navbar-nav ms-auto">
             <!--begin::Search (small screens: the field above is hidden, so link to the search page)-->
-            <li class="nav-item xl:d-none">
-              <a class="nav-link" href="../pages/search-results.html" aria-label="Search">
-                <i class="bi bi-search" aria-hidden="true"></i>
-              </a>
-            </li>
+
             <!--end::Search-->
 
             <!--begin::Notifications Menu-->
@@ -172,7 +168,7 @@
                 <span class="navbar-badge badge theme-danger">3</span>
               </button>
               <div class="menu menu-xl">
-                <h6 class="menu-header">Notifications</h6>
+                <div class="menu-header fw-medium">Notifications</div>
                 <a href="#" class="menu-item menu-item-unread">
                   <span class="avatar avatar-sm avatar-subtle theme-success" aria-hidden="true">
                     <i class="bi bi-bag-check"></i>
@@ -432,10 +428,11 @@
             >
               <li class="nav-item">
                 <a href="#" class="nav-link">
-                  <i class="nav-icon bi bi-speedometer"></i>
+                  <i class="nav-icon bi bi-speedometer" aria-hidden="true"></i>
                   <p>
                     Dashboard
-                    <i class="nav-arrow bi bi-chevron-right"></i>
+
+                    <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
                   </p>
                 </a>
                 <ul class="nav nav-treeview">
@@ -444,36 +441,23 @@
                       <p>Dashboard v1</p>
                     </a>
                   </li>
-                  <li class="nav-item">
-                    <a href="../index2.html" class="nav-link">
-                      <p>Dashboard v2</p>
-                    </a>
-                  </li>
-                  <li class="nav-item">
-                    <a href="../index3.html" class="nav-link">
-                      <p>Dashboard v3</p>
-                    </a>
-                  </li>
                 </ul>
               </li>
+
               <li class="nav-item">
                 <a href="../starter.html" class="nav-link">
-                  <i class="nav-icon bi bi-file-earmark"></i>
+                  <i class="nav-icon bi bi-file-earmark" aria-hidden="true"></i>
                   <p>Starter Page</p>
                 </a>
               </li>
-              <li class="nav-item">
-                <a href="../generate/theme.html" class="nav-link">
-                  <i class="nav-icon bi bi-palette"></i>
-                  <p>Theme Generate</p>
-                </a>
-              </li>
+
               <li class="nav-item">
                 <a href="#" class="nav-link">
-                  <i class="nav-icon bi bi-box-seam-fill"></i>
+                  <i class="nav-icon bi bi-box-seam-fill" aria-hidden="true"></i>
                   <p>
                     Widgets
-                    <i class="nav-arrow bi bi-chevron-right"></i>
+
+                    <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
                   </p>
                 </a>
                 <ul class="nav nav-treeview">
@@ -482,16 +466,19 @@
                       <p>Small Box</p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../widgets/info-box.html" class="nav-link">
-                      <p>info Box</p>
+                      <p>Info Box</p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../widgets/cards.html" class="nav-link">
                       <p>Cards</p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../widgets/social.html" class="nav-link">
                       <p>Social &amp; Post</p>
@@ -499,13 +486,15 @@
                   </li>
                 </ul>
               </li>
+
               <li class="nav-item">
                 <a href="#" class="nav-link">
-                  <i class="nav-icon bi bi-clipboard-fill"></i>
+                  <i class="nav-icon bi bi-clipboard-fill" aria-hidden="true"></i>
                   <p>
                     Layout Options
+
                     <span class="nav-badge badge">12</span>
-                    <i class="nav-arrow bi bi-chevron-right"></i>
+                    <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
                   </p>
                 </a>
                 <ul class="nav nav-treeview">
@@ -514,56 +503,82 @@
                       <p>Default Sidebar</p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../layout/fixed-sidebar.html" class="nav-link">
                       <p>Fixed Sidebar</p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../layout/fixed-header.html" class="nav-link">
                       <p>Fixed Header</p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../layout/fixed-footer.html" class="nav-link">
                       <p>Fixed Footer</p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../layout/fixed-complete.html" class="nav-link">
                       <p>Fixed Complete</p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../layout/layout-custom-area.html" class="nav-link">
-                      <p>Layout <small>+ Custom Area </small></p>
+                      <p>
+                        Layout
+                        <small>+ Custom Area</small>
+                      </p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../layout/sidebar-mini.html" class="nav-link">
                       <p>Sidebar Mini</p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../layout/collapsed-sidebar.html" class="nav-link">
-                      <p>Sidebar Mini <small>+ Collapsed</small></p>
+                      <p>
+                        Sidebar Mini
+                        <small>+ Collapsed</small>
+                      </p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../layout/collapsed-sidebar-without-hover.html" class="nav-link">
-                      <p>Sidebar Mini <small>+ Collapsed + No Hover</small></p>
+                      <p>
+                        Sidebar Mini
+                        <small>+ Collapsed + No Hover</small>
+                      </p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../layout/logo-switch.html" class="nav-link">
-                      <p>Sidebar Mini <small>+ Logo Switch</small></p>
+                      <p>
+                        Sidebar Mini
+                        <small>+ Logo Switch</small>
+                      </p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../layout/top-nav.html" class="nav-link">
-                      <p>Top Nav <small>+ No Sidebar</small></p>
+                      <p>
+                        Top Nav
+                        <small>+ No Sidebar</small>
+                      </p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../layout/layout-rtl.html" class="nav-link">
                       <p>Layout RTL</p>
@@ -571,12 +586,14 @@
                   </li>
                 </ul>
               </li>
+
               <li class="nav-item menu-open">
                 <a href="#" class="nav-link active">
-                  <i class="nav-icon bi bi-tree-fill"></i>
+                  <i class="nav-icon bi bi-tree-fill" aria-hidden="true"></i>
                   <p>
                     UI Elements
-                    <i class="nav-arrow bi bi-chevron-right"></i>
+
+                    <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
                   </p>
                 </a>
                 <ul class="nav nav-treeview">
@@ -585,50 +602,22 @@
                       <p>General</p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../UI/icons.html" class="nav-link">
                       <p>Icons</p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../UI/timeline.html" class="nav-link">
                       <p>Timeline</p>
                     </a>
                   </li>
+
                   <li class="nav-item">
-                    <a href="../UI/ribbons.html" class="nav-link active">
+                    <a href="../UI/ribbons.html" class="nav-link active" aria-current="page">
                       <p>Ribbons</p>
-                    </a>
-                  </li>
-                  <li class="nav-item">
-                    <a href="../UI/colors.html" class="nav-link">
-                      <p>Colors</p>
-                    </a>
-                  </li>
-                </ul>
-              </li>
-              <li class="nav-item">
-                <a href="#" class="nav-link">
-                  <i class="nav-icon bi bi-envelope"></i>
-                  <p>
-                    Mailbox
-                    <i class="nav-arrow bi bi-chevron-right"></i>
-                  </p>
-                </a>
-                <ul class="nav nav-treeview">
-                  <li class="nav-item">
-                    <a href="../mailbox/inbox.html" class="nav-link">
-                      <p>Inbox</p>
-                    </a>
-                  </li>
-                  <li class="nav-item">
-                    <a href="../mailbox/read.html" class="nav-link">
-                      <p>Read Message</p>
-                    </a>
-                  </li>
-                  <li class="nav-item">
-                    <a href="../mailbox/compose.html" class="nav-link">
-                      <p>Compose</p>
                     </a>
                   </li>
                 </ul>
@@ -636,10 +625,11 @@
 
               <li class="nav-item">
                 <a href="#" class="nav-link">
-                  <i class="nav-icon bi bi-pencil-square"></i>
+                  <i class="nav-icon bi bi-pencil-square" aria-hidden="true"></i>
                   <p>
                     Forms
-                    <i class="nav-arrow bi bi-chevron-right"></i>
+
+                    <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
                   </p>
                 </a>
                 <ul class="nav nav-treeview">
@@ -648,39 +638,16 @@
                       <p>Elements</p>
                     </a>
                   </li>
-                  <li class="nav-item">
-                    <a href="../forms/layout.html" class="nav-link">
-                      <p>Layout</p>
-                    </a>
-                  </li>
-                  <li class="nav-item">
-                    <a href="../forms/validation.html" class="nav-link">
-                      <p>Validation</p>
-                    </a>
-                  </li>
-                  <li class="nav-item">
-                    <a href="../forms/wizard.html" class="nav-link">
-                      <p>Wizard</p>
-                    </a>
-                  </li>
-                  <li class="nav-item">
-                    <a href="../forms/advanced.html" class="nav-link">
-                      <p>Advanced Elements</p>
-                    </a>
-                  </li>
-                  <li class="nav-item">
-                    <a href="../forms/editors.html" class="nav-link">
-                      <p>Editors</p>
-                    </a>
-                  </li>
                 </ul>
               </li>
+
               <li class="nav-item">
                 <a href="#" class="nav-link">
-                  <i class="nav-icon bi bi-table"></i>
+                  <i class="nav-icon bi bi-table" aria-hidden="true"></i>
                   <p>
                     Tables
-                    <i class="nav-arrow bi bi-chevron-right"></i>
+
+                    <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
                   </p>
                 </a>
                 <ul class="nav nav-treeview">
@@ -689,105 +656,27 @@
                       <p>Simple Tables</p>
                     </a>
                   </li>
-                  <li class="nav-item">
-                    <a href="../tables/data.html" class="nav-link">
-                      <p>Data Tables</p>
-                    </a>
-                  </li>
-                </ul>
-              </li>
-              <li class="nav-item">
-                <a href="#" class="nav-link">
-                  <i class="nav-icon bi bi-graph-up"></i>
-                  <p>
-                    Charts
-                    <i class="nav-arrow bi bi-chevron-right"></i>
-                  </p>
-                </a>
-                <ul class="nav nav-treeview">
-                  <li class="nav-item">
-                    <a href="../charts/chartjs.html" class="nav-link">
-                      <p>Chart.js</p>
-                    </a>
-                  </li>
                 </ul>
               </li>
 
-              <li class="nav-header">PAGES</li>
+              <li class="nav-header">Pages</li>
+
               <li class="nav-item">
                 <a href="#" class="nav-link">
-                  <i class="nav-icon bi bi-file-earmark-text"></i>
+                  <i class="nav-icon bi bi-file-earmark-text" aria-hidden="true"></i>
                   <p>
                     Pages
-                    <i class="nav-arrow bi bi-chevron-right"></i>
+
+                    <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
                   </p>
                 </a>
                 <ul class="nav nav-treeview">
-                  <li class="nav-item">
-                    <a href="../pages/profile.html" class="nav-link">
-                      <p>Profile</p>
-                    </a>
-                  </li>
-                  <li class="nav-item">
-                    <a href="../pages/settings.html" class="nav-link">
-                      <p>Settings</p>
-                    </a>
-                  </li>
-                  <li class="nav-item">
-                    <a href="../pages/invoice.html" class="nav-link">
-                      <p>Invoice</p>
-                    </a>
-                  </li>
-                  <li class="nav-item">
-                    <a href="../pages/calendar.html" class="nav-link">
-                      <p>Calendar</p>
-                    </a>
-                  </li>
-                  <li class="nav-item">
-                    <a href="../pages/kanban.html" class="nav-link">
-                      <p>Kanban</p>
-                    </a>
-                  </li>
-                  <li class="nav-item">
-                    <a href="../pages/chat.html" class="nav-link">
-                      <p>Chat</p>
-                    </a>
-                  </li>
-                  <li class="nav-item">
-                    <a href="../pages/file-manager.html" class="nav-link">
-                      <p>File Manager</p>
-                    </a>
-                  </li>
-                  <li class="nav-item">
-                    <a href="../pages/projects.html" class="nav-link">
-                      <p>Projects</p>
-                    </a>
-                  </li>
-                  <li class="nav-item">
-                    <a href="../pages/gallery.html" class="nav-link">
-                      <p>Gallery</p>
-                    </a>
-                  </li>
-                  <li class="nav-item">
-                    <a href="../pages/search-results.html" class="nav-link">
-                      <p>Search Results</p>
-                    </a>
-                  </li>
-                  <li class="nav-item">
-                    <a href="../pages/pricing.html" class="nav-link">
-                      <p>Pricing</p>
-                    </a>
-                  </li>
-                  <li class="nav-item">
-                    <a href="../pages/faq.html" class="nav-link">
-                      <p>FAQ</p>
-                    </a>
-                  </li>
                   <li class="nav-item">
                     <a href="#" class="nav-link">
                       <p>
                         Error
-                        <i class="nav-arrow bi bi-chevron-right"></i>
+
+                        <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
                       </p>
                     </a>
                     <ul class="nav nav-treeview">
@@ -796,11 +685,13 @@
                           <p>404</p>
                         </a>
                       </li>
+
                       <li class="nav-item">
                         <a href="../pages/500.html" class="nav-link">
                           <p>500</p>
                         </a>
                       </li>
+
                       <li class="nav-item">
                         <a href="../pages/maintenance.html" class="nav-link">
                           <p>Maintenance</p>
@@ -810,29 +701,25 @@
                   </li>
                 </ul>
               </li>
-              <li class="nav-item">
-                <a href="../users.html" class="nav-link">
-                  <i class="nav-icon bi bi-people"></i>
-                  <p>Users</p>
-                </a>
-              </li>
 
-              <li class="nav-header">EXAMPLES</li>
+              <li class="nav-header">Examples</li>
+
               <li class="nav-item">
                 <a href="#" class="nav-link">
-                  <i class="nav-icon bi bi-box-arrow-in-right"></i>
+                  <i class="nav-icon bi bi-box-arrow-in-right" aria-hidden="true"></i>
                   <p>
                     Auth
-                    <i class="nav-arrow bi bi-chevron-right"></i>
+
+                    <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
                   </p>
                 </a>
                 <ul class="nav nav-treeview">
                   <li class="nav-item">
                     <a href="#" class="nav-link">
-                      <i class="nav-icon bi bi-box-arrow-in-right"></i>
                       <p>
                         Version 1
-                        <i class="nav-arrow bi bi-chevron-right"></i>
+
+                        <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
                       </p>
                     </a>
                     <ul class="nav nav-treeview">
@@ -841,11 +728,13 @@
                           <p>Login</p>
                         </a>
                       </li>
+
                       <li class="nav-item">
                         <a href="../examples/register.html" class="nav-link">
                           <p>Register</p>
                         </a>
                       </li>
+
                       <li class="nav-item">
                         <a href="../examples/forgot-password.html" class="nav-link">
                           <p>Forgot Password</p>
@@ -853,12 +742,13 @@
                       </li>
                     </ul>
                   </li>
+
                   <li class="nav-item">
                     <a href="#" class="nav-link">
-                      <i class="nav-icon bi bi-box-arrow-in-right"></i>
                       <p>
                         Version 2
-                        <i class="nav-arrow bi bi-chevron-right"></i>
+
+                        <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
                       </p>
                     </a>
                     <ul class="nav nav-treeview">
@@ -867,6 +757,7 @@
                           <p>Login</p>
                         </a>
                       </li>
+
                       <li class="nav-item">
                         <a href="../examples/register-v2.html" class="nav-link">
                           <p>Register</p>
@@ -874,6 +765,7 @@
                       </li>
                     </ul>
                   </li>
+
                   <li class="nav-item">
                     <a href="../examples/lockscreen.html" class="nav-link">
                       <p>Lockscreen</p>
@@ -882,19 +774,22 @@
                 </ul>
               </li>
 
-              <li class="nav-header">MULTI LEVEL EXAMPLE</li>
+              <li class="nav-header">Multi level example</li>
+
               <li class="nav-item">
                 <a href="#" class="nav-link">
-                  <i class="nav-icon bi bi-layers"></i>
+                  <i class="nav-icon bi bi-layers" aria-hidden="true"></i>
                   <p>Level 1</p>
                 </a>
               </li>
+
               <li class="nav-item">
                 <a href="#" class="nav-link">
-                  <i class="nav-icon bi bi-layers"></i>
+                  <i class="nav-icon bi bi-layers" aria-hidden="true"></i>
                   <p>
                     Level 1
-                    <i class="nav-arrow bi bi-chevron-right"></i>
+
+                    <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
                   </p>
                 </a>
                 <ul class="nav nav-treeview">
@@ -903,11 +798,13 @@
                       <p>Level 2</p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="#" class="nav-link">
                       <p>
                         Level 2
-                        <i class="nav-arrow bi bi-chevron-right"></i>
+
+                        <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
                       </p>
                     </a>
                     <ul class="nav nav-treeview">
@@ -916,11 +813,13 @@
                           <p>Level 3</p>
                         </a>
                       </li>
+
                       <li class="nav-item">
                         <a href="#" class="nav-link">
                           <p>Level 3</p>
                         </a>
                       </li>
+
                       <li class="nav-item">
                         <a href="#" class="nav-link">
                           <p>Level 3</p>
@@ -928,6 +827,7 @@
                       </li>
                     </ul>
                   </li>
+
                   <li class="nav-item">
                     <a href="#" class="nav-link">
                       <p>Level 2</p>
@@ -935,29 +835,36 @@
                   </li>
                 </ul>
               </li>
+
               <li class="nav-item">
                 <a href="#" class="nav-link">
-                  <i class="nav-icon bi bi-layers"></i>
+                  <i class="nav-icon bi bi-layers" aria-hidden="true"></i>
                   <p>Level 1</p>
                 </a>
               </li>
 
-              <li class="nav-header">LABELS</li>
+              <li class="nav-header">Labels</li>
+
               <li class="nav-item">
                 <a href="#" class="nav-link">
                   <span class="nav-icon"><span class="status-dot theme-danger"></span></span>
+
                   <p>Important</p>
                 </a>
               </li>
+
               <li class="nav-item">
                 <a href="#" class="nav-link">
                   <span class="nav-icon"><span class="status-dot theme-warning"></span></span>
+
                   <p>Warning</p>
                 </a>
               </li>
+
               <li class="nav-item">
                 <a href="#" class="nav-link">
                   <span class="nav-icon"><span class="status-dot theme-info"></span></span>
+
                   <p>Informational</p>
                 </a>
               </li>
@@ -982,228 +889,238 @@
         <div class="app-content-header">
           <!--begin::Container-->
           <div class="container-fluid">
-            <!--begin::Row-->
-            <div class="row">
-              <div class="col-sm-6">
-                <h1 class="mb-0 fs-3">Ribbons</h1>
-              </div>
-              <div class="col-sm-6">
+            <div class="d-flex flex-wrap align-items-end justify-content-between gap-4">
+              <div>
                 <nav aria-label="breadcrumb">
-                  <ol class="breadcrumb float-sm-end">
-                    <li class="breadcrumb-item"><a href="#">Home</a></li>
-                    <li class="breadcrumb-item active" aria-current="page">Ribbons</li>
+                  <ol class="breadcrumb">
+                    <li class="breadcrumb-item">
+                      <a class="breadcrumb-link" href="#">Home</a>
+                    </li>
+                    <li class="breadcrumb-divider"></li>
+
+                    <li class="breadcrumb-item">
+                      <a class="breadcrumb-link" href="#">UI Elements</a>
+                    </li>
+                    <li class="breadcrumb-divider"></li>
+
+                    <li class="breadcrumb-item" aria-current="page">
+                      <a class="breadcrumb-link active" href="#">Ribbons</a>
+                    </li>
                   </ol>
                 </nav>
+                <h1 class="app-content-title">Ribbons</h1>
               </div>
             </div>
-            <!--end::Row-->
           </div>
           <!--end::Container-->
         </div>
         <!--end::App Content Header-->
+
         <!--begin::App Content-->
         <div class="app-content">
           <!--begin::Container-->
           <div class="container-fluid">
-            <div class="callout callout-info mb-4">
+            <div class="callout theme-info mb-7">
               <p>
                 A ribbon is pinned to the top corner of its nearest positioned ancestor. Cards are
-                already positioned, so
-                <code>.ribbon-wrapper</code> works inside one as-is — on any other element, add
-                <code>.position-relative</code> to the parent.
+                positioned already, so <code>.ribbon-wrapper</code> works inside one as it is. On
+                any other element, add <code>.position-relative</code> to the parent.
               </p>
-              <p class="mb-0">
-                Keep labels short. The banner is clipped to the corner, so only about
-                <code>64px</code> of it is readable at the default size — roughly six characters.
-                Step up to <code>.ribbon-lg</code> or <code>.ribbon-xl</code> for longer words.
+              <p>
+                Keep the label short. The band is clipped to the corner, so only a few characters of
+                it show at the default size. Step up to
+                <code>.ribbon-lg</code> or <code>.ribbon-xl</code> for a longer word.
               </p>
             </div>
 
-            <!--begin::Colors-->
-            <h5 class="mb-3">Colors</h5>
-            <!--begin::Row-->
-            <div class="row g-4">
-              <div class="col-md-4 col-sm-6">
-                <div class="card mb-0">
+            <h2 class="fs-md fw-semibold mb-4">Colors</h2>
+
+            <div class="row g-5 mb-7">
+              <div class="col-12 sm:col-6 xl:col-3">
+                <div class="card">
                   <div class="ribbon-wrapper">
-                    <div class="ribbon text-bg-primary">New</div>
+                    <div class="ribbon theme-primary">New</div>
                   </div>
                   <div class="card-body" style="min-height: 5rem">
-                    <h6 class="card-title text-capitalize mb-0">primary</h6>
+                    <h3 class="card-title text-capitalize">primary</h3>
                   </div>
                   <div class="card-footer">
-                    <code class="text-body-emphasis"> .ribbon.text-bg-primary </code>
+                    <code>.ribbon.theme-primary</code>
                   </div>
                 </div>
               </div>
-              <div class="col-md-4 col-sm-6">
-                <div class="card mb-0">
+              <div class="col-12 sm:col-6 xl:col-3">
+                <div class="card">
                   <div class="ribbon-wrapper">
-                    <div class="ribbon text-bg-secondary">Draft</div>
+                    <div class="ribbon theme-secondary">Draft</div>
                   </div>
                   <div class="card-body" style="min-height: 5rem">
-                    <h6 class="card-title text-capitalize mb-0">secondary</h6>
+                    <h3 class="card-title text-capitalize">secondary</h3>
                   </div>
                   <div class="card-footer">
-                    <code class="text-body-emphasis"> .ribbon.text-bg-secondary </code>
+                    <code>.ribbon.theme-secondary</code>
                   </div>
                 </div>
               </div>
-              <div class="col-md-4 col-sm-6">
-                <div class="card mb-0">
+              <div class="col-12 sm:col-6 xl:col-3">
+                <div class="card">
                   <div class="ribbon-wrapper">
-                    <div class="ribbon text-bg-success">Live</div>
+                    <div class="ribbon theme-success">Live</div>
                   </div>
                   <div class="card-body" style="min-height: 5rem">
-                    <h6 class="card-title text-capitalize mb-0">success</h6>
+                    <h3 class="card-title text-capitalize">success</h3>
                   </div>
                   <div class="card-footer">
-                    <code class="text-body-emphasis"> .ribbon.text-bg-success </code>
+                    <code>.ribbon.theme-success</code>
                   </div>
                 </div>
               </div>
-              <div class="col-md-4 col-sm-6">
-                <div class="card mb-0">
+              <div class="col-12 sm:col-6 xl:col-3">
+                <div class="card">
                   <div class="ribbon-wrapper">
-                    <div class="ribbon text-bg-danger">Hot</div>
+                    <div class="ribbon theme-danger">Hot</div>
                   </div>
                   <div class="card-body" style="min-height: 5rem">
-                    <h6 class="card-title text-capitalize mb-0">danger</h6>
+                    <h3 class="card-title text-capitalize">danger</h3>
                   </div>
                   <div class="card-footer">
-                    <code class="text-body-emphasis"> .ribbon.text-bg-danger </code>
+                    <code>.ribbon.theme-danger</code>
                   </div>
                 </div>
               </div>
-              <div class="col-md-4 col-sm-6">
-                <div class="card mb-0">
+              <div class="col-12 sm:col-6 xl:col-3">
+                <div class="card">
                   <div class="ribbon-wrapper">
-                    <div class="ribbon text-bg-warning">Beta</div>
+                    <div class="ribbon theme-warning">Beta</div>
                   </div>
                   <div class="card-body" style="min-height: 5rem">
-                    <h6 class="card-title text-capitalize mb-0">warning</h6>
+                    <h3 class="card-title text-capitalize">warning</h3>
                   </div>
                   <div class="card-footer">
-                    <code class="text-body-emphasis"> .ribbon.text-bg-warning </code>
+                    <code>.ribbon.theme-warning</code>
                   </div>
                 </div>
               </div>
-              <div class="col-md-4 col-sm-6">
-                <div class="card mb-0">
+              <div class="col-12 sm:col-6 xl:col-3">
+                <div class="card">
                   <div class="ribbon-wrapper">
-                    <div class="ribbon text-bg-info">Tip</div>
+                    <div class="ribbon theme-info">Tip</div>
                   </div>
                   <div class="card-body" style="min-height: 5rem">
-                    <h6 class="card-title text-capitalize mb-0">info</h6>
+                    <h3 class="card-title text-capitalize">info</h3>
                   </div>
                   <div class="card-footer">
-                    <code class="text-body-emphasis"> .ribbon.text-bg-info </code>
+                    <code>.ribbon.theme-info</code>
                   </div>
                 </div>
               </div>
-              <div class="col-md-4 col-sm-6">
-                <div class="card mb-0">
+              <div class="col-12 sm:col-6 xl:col-3">
+                <div class="card">
                   <div class="ribbon-wrapper">
-                    <div class="ribbon text-bg-dark">Pro</div>
+                    <div class="ribbon theme-accent">Pick</div>
                   </div>
                   <div class="card-body" style="min-height: 5rem">
-                    <h6 class="card-title text-capitalize mb-0">dark</h6>
+                    <h3 class="card-title text-capitalize">accent</h3>
                   </div>
                   <div class="card-footer">
-                    <code class="text-body-emphasis"> .ribbon.text-bg-dark </code>
+                    <code>.ribbon.theme-accent</code>
+                  </div>
+                </div>
+              </div>
+              <div class="col-12 sm:col-6 xl:col-3">
+                <div class="card">
+                  <div class="ribbon-wrapper">
+                    <div class="ribbon theme-inverse">Pro</div>
+                  </div>
+                  <div class="card-body" style="min-height: 5rem">
+                    <h3 class="card-title text-capitalize">inverse</h3>
+                  </div>
+                  <div class="card-footer">
+                    <code>.ribbon.theme-inverse</code>
                   </div>
                 </div>
               </div>
             </div>
-            <!--end::Row-->
-            <!--end::Colors-->
 
-            <!--begin::Sizes-->
-            <h5 class="mb-3 mt-4">Sizes</h5>
-            <!--begin::Row-->
-            <div class="row g-4">
-              <div class="col-lg-4">
-                <div class="card mb-0">
+            <h2 class="fs-md fw-semibold mb-4">Sizes</h2>
+
+            <div class="row g-5 mb-7">
+              <div class="col-12 lg:col-4">
+                <div class="card">
                   <div class="ribbon-wrapper">
-                    <div class="ribbon text-bg-primary">Default</div>
+                    <div class="ribbon theme-primary">New</div>
                   </div>
                   <div class="card-body" style="min-height: 9rem">
-                    <h6 class="card-title mb-0">Default</h6>
+                    <h3 class="card-title">Default</h3>
                   </div>
                   <div class="card-footer">
-                    <code class="text-body-emphasis">.ribbon-wrapper</code>
+                    <code>.ribbon-wrapper</code>
                   </div>
                 </div>
               </div>
-              <div class="col-lg-4">
-                <div class="card mb-0">
+              <div class="col-12 lg:col-4">
+                <div class="card">
                   <div class="ribbon-wrapper ribbon-lg">
-                    <div class="ribbon text-bg-success">Large</div>
+                    <div class="ribbon theme-success">Popular</div>
                   </div>
                   <div class="card-body" style="min-height: 9rem">
-                    <h6 class="card-title mb-0">Large</h6>
+                    <h3 class="card-title">Large</h3>
                   </div>
                   <div class="card-footer">
-                    <code class="text-body-emphasis">.ribbon-wrapper.ribbon-lg</code>
+                    <code>.ribbon-wrapper.ribbon-lg</code>
                   </div>
                 </div>
               </div>
-              <div class="col-lg-4">
-                <div class="card mb-0">
+              <div class="col-12 lg:col-4">
+                <div class="card">
                   <div class="ribbon-wrapper ribbon-xl">
-                    <div class="ribbon text-bg-danger">X-Large</div>
+                    <div class="ribbon theme-danger">Best value</div>
                   </div>
                   <div class="card-body" style="min-height: 9rem">
-                    <h6 class="card-title mb-0">Extra large</h6>
+                    <h3 class="card-title">Extra large</h3>
                   </div>
                   <div class="card-footer">
-                    <code class="text-body-emphasis">.ribbon-wrapper.ribbon-xl</code>
+                    <code>.ribbon-wrapper.ribbon-xl</code>
                   </div>
                 </div>
               </div>
             </div>
-            <!--end::Row-->
-            <!--end::Sizes-->
 
-            <!--begin::Outside a card-->
-            <h5 class="mb-3 mt-4">Outside a card</h5>
-            <!--begin::Row-->
-            <div class="row g-4">
-              <div class="col-lg-6">
+            <h2 class="fs-md fw-semibold mb-4">Placement</h2>
+
+            <div class="row g-5">
+              <div class="col-12 lg:col-6">
                 <div
-                  class="position-relative overflow-hidden rounded border bg-body p-4"
+                  class="position-relative overflow-hidden rounded-7 border bg-body p-6 h-100"
                   style="min-height: 10rem"
                 >
                   <div class="ribbon-wrapper">
-                    <div class="ribbon text-bg-warning">New</div>
+                    <div class="ribbon theme-warning">New</div>
                   </div>
-                  <h6>Any positioned element</h6>
-                  <p class="mb-0">
-                    The wrapper only needs an ancestor with
-                    <code>position: relative</code>. Add <code>.overflow-hidden</code> as well when
-                    the parent is rounded, so the banner is clipped to the corner radius.
+                  <h3 class="fs-md fw-semibold">Any positioned element</h3>
+                  <p class="mb-0 pe-9">
+                    The wrapper needs an ancestor with <code>position: relative</code>. It follows
+                    that ancestor's corner radius, so the band is cut to the same curve.
                   </p>
                 </div>
               </div>
-              <div class="col-lg-6">
-                <div class="card mb-0">
+              <div class="col-12 lg:col-6">
+                <div class="card card-fill">
                   <div class="ribbon-wrapper ribbon-lg">
-                    <div class="ribbon text-bg-info">
-                      <a href="#">Linked</a>
+                    <div class="ribbon theme-info">
+                      <a href="#">See offer</a>
                     </div>
                   </div>
                   <div class="card-body" style="min-height: 10rem">
-                    <h6>Interactive ribbon</h6>
-                    <p class="mb-0 pe-4">
-                      A ribbon can wrap a link. It inherits whatever contrast colour the utility
-                      picked, so the label stays readable in both colour modes.
+                    <h3 class="fs-md fw-semibold">A ribbon that is a link</h3>
+                    <p class="mb-0 pe-11">
+                      A ribbon can hold a link. The link takes the band's own text colour, so it
+                      stays readable in both colour modes.
                     </p>
                   </div>
                 </div>
               </div>
             </div>
-            <!--end::Row-->
-            <!--end::Outside a card-->
           </div>
           <!--end::Container-->
         </div>

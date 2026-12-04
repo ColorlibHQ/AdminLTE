@@ -3,7 +3,7 @@
   <!--begin::Head-->
   <head>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-    <title>SidebarSearch Plugin | AdminLTE 4</title>
+    <title>AdminLTE 5 | Sidebar Search</title>
 
     <!--begin::Theme Init (prevents flash of incorrect theme on load, #6043)-->
     <script>
@@ -54,7 +54,7 @@
     <!--end::Accessibility Meta Tags-->
 
     <!--begin::Primary Meta Tags-->
-    <meta name="title" content="SidebarSearch Plugin | AdminLTE 4" />
+    <meta name="title" content="AdminLTE 5 | Sidebar Search" />
     <meta name="author" content="ColorlibHQ" />
     <meta
       name="description"
@@ -96,10 +96,55 @@
     <!--end::Required Plugin(AdminLTE)-->
 
     <!--email_off-->
+
+    <style>
+      .lte-docs {
+        max-width: none;
+        padding: var(--bs-spacer-7);
+        margin-inline: 0;
+      }
+      .lte-docs > :where(p, ul, ol, dl, h2, h3, h4, blockquote, .callout) {
+        max-width: 48rem;
+      }
+      .lte-docs :where(h2, h3, h4):not([class]) {
+        font-weight: var(--bs-font-weight-semibold);
+        letter-spacing: -0.01em;
+      }
+      .lte-docs :where(h2):not([class]) {
+        font-size: 1.25rem;
+      }
+      .lte-docs :where(h3):not([class]) {
+        font-size: 1.0625rem;
+      }
+      .lte-docs :where(h4):not([class]) {
+        font-size: var(--bs-font-size-md);
+      }
+      .lte-docs :where(:not(pre) > code) {
+        color: var(--bs-fg-body);
+        background-color: var(--bs-bg-2);
+        border-radius: var(--bs-radius-3);
+        padding: 0.125em 0.375em;
+      }
+      .lte-docs :where(pre) {
+        padding: var(--bs-spacer-5);
+        font-size: var(--bs-font-size-sm);
+        border: var(--bs-border-width) solid var(--bs-border-color);
+        border-radius: var(--bs-radius-5);
+        line-height: 1.6;
+      }
+      .lte-docs :where(table) {
+        font-size: var(--bs-font-size-sm);
+      }
+      .lte-docs :where(th) {
+        font-weight: var(--bs-font-weight-semibold);
+        white-space: nowrap;
+        background-color: var(--bs-bg-1);
+      }
+    </style>
   </head>
   <!--end::Head-->
   <!--begin::Body-->
-  <body class="layout-fixed sidebar-expand-lg bg-body-tertiary docs-page">
+  <body class="layout-fixed fixed-header lg:sidebar-expand">
     <!--begin::App Wrapper-->
     <div class="app-wrapper">
       <!--begin::Header-->
@@ -133,7 +178,7 @@
             class="navbar-search d-none xl:d-block ms-4"
             role="search"
             aria-label="Site"
-            action="../../pages/search-results.html"
+            action="#"
           >
             <label for="navbar-search-input" class="visually-hidden">Search</label>
             <input
@@ -153,11 +198,7 @@
           <!--begin::End Navbar Links-->
           <ul class="nav navbar-nav ms-auto">
             <!--begin::Search (small screens: the field above is hidden, so link to the search page)-->
-            <li class="nav-item xl:d-none">
-              <a class="nav-link" href="../../pages/search-results.html" aria-label="Search">
-                <i class="bi bi-search" aria-hidden="true"></i>
-              </a>
-            </li>
+
             <!--end::Search-->
 
             <!--begin::Notifications Menu-->
@@ -174,7 +215,7 @@
                 <span class="navbar-badge badge theme-danger">3</span>
               </button>
               <div class="menu menu-xl">
-                <h6 class="menu-header">Notifications</h6>
+                <div class="menu-header fw-medium">Notifications</div>
                 <a href="#" class="menu-item menu-item-unread">
                   <span class="avatar avatar-sm avatar-subtle theme-success" aria-hidden="true">
                     <i class="bi bi-bag-check"></i>
@@ -428,71 +469,68 @@
               data-accordion="false"
               id="docs-navigation"
             >
-              <li class="nav-header">START HERE</li>
+              <li class="nav-header">Start here</li>
+
               <li class="nav-item">
                 <a href="../../docs/introduction.html" class="nav-link">
-                  <i class="nav-icon bi bi-download"></i>
+                  <i class="nav-icon bi bi-download" aria-hidden="true"></i>
                   <p>Installation</p>
                 </a>
               </li>
+
               <li class="nav-item">
                 <a href="../../docs/getting-started.html" class="nav-link">
-                  <i class="nav-icon bi bi-rocket-takeoff"></i>
+                  <i class="nav-icon bi bi-rocket-takeoff" aria-hidden="true"></i>
                   <p>Getting Started</p>
                 </a>
               </li>
 
-              <li class="nav-header">FOUNDATIONS</li>
+              <li class="nav-item">
+                <a href="../../docs/migration.html" class="nav-link">
+                  <i class="nav-icon bi bi-arrow-up-right-square" aria-hidden="true"></i>
+                  <p>Migration from v4</p>
+                </a>
+              </li>
+
+              <li class="nav-header">Foundations</li>
+
               <li class="nav-item">
                 <a href="../../docs/layout.html" class="nav-link">
-                  <i class="nav-icon bi bi-grip-horizontal"></i>
-                  <p>Layout Classes</p>
+                  <i class="nav-icon bi bi-grip-horizontal" aria-hidden="true"></i>
+                  <p>Layout</p>
                 </a>
               </li>
-              <li class="nav-item">
-                <a href="../../docs/layout-blueprint.html" class="nav-link">
-                  <i class="nav-icon bi bi-diagram-3"></i>
-                  <p>Layout Blueprint</p>
-                </a>
-              </li>
+
               <li class="nav-item">
                 <a href="../../docs/customization.html" class="nav-link">
-                  <i class="nav-icon bi bi-palette"></i>
+                  <i class="nav-icon bi bi-palette" aria-hidden="true"></i>
                   <p>Customization</p>
                 </a>
               </li>
+
               <li class="nav-item">
                 <a href="../../docs/color-mode.html" class="nav-link">
-                  <i class="nav-icon bi bi-star-half"></i>
+                  <i class="nav-icon bi bi-star-half" aria-hidden="true"></i>
                   <p>Color Mode</p>
                 </a>
               </li>
-              <li class="nav-item">
-                <a href="../../docs/colors.html" class="nav-link">
-                  <i class="nav-icon bi bi-palette"></i>
-                  <p>Colors</p>
-                </a>
-              </li>
+
               <li class="nav-item">
                 <a href="../../docs/rtl.html" class="nav-link">
-                  <i class="nav-icon bi bi-text-paragraph"></i>
+                  <i class="nav-icon bi bi-text-paragraph" aria-hidden="true"></i>
                   <p>RTL Support</p>
                 </a>
               </li>
 
-              <li class="nav-header">BUILDING</li>
-              <li class="nav-item">
-                <a href="../../docs/recipes.html" class="nav-link">
-                  <i class="nav-icon bi bi-clipboard-check"></i>
-                  <p>Recipes</p>
-                </a>
-              </li>
+              <li class="nav-header">Building</li>
+
               <li class="nav-item">
                 <a href="#" class="nav-link">
-                  <i class="nav-icon bi bi-ui-checks-grid"></i>
+                  <i class="nav-icon bi bi-ui-checks-grid" aria-hidden="true"></i>
                   <p>
                     Components
-                    <i class="nav-arrow bi bi-chevron-right"></i>
+
+                    <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
                   </p>
                 </a>
                 <ul class="nav nav-treeview">
@@ -501,16 +539,19 @@
                       <p>Main Header</p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../../docs/components/main-sidebar.html" class="nav-link">
                       <p>Main Sidebar</p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../../docs/components/card.html" class="nav-link">
                       <p>Card</p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../../docs/components/miscellaneous.html" class="nav-link">
                       <p>Miscellaneous</p>
@@ -518,12 +559,14 @@
                   </li>
                 </ul>
               </li>
+
               <li class="nav-item menu-open">
                 <a href="#" class="nav-link active">
-                  <i class="nav-icon bi bi-filetype-js"></i>
+                  <i class="nav-icon bi bi-filetype-js" aria-hidden="true"></i>
                   <p>
                     JavaScript Plugins
-                    <i class="nav-arrow bi bi-chevron-right"></i>
+
+                    <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
                   </p>
                 </a>
                 <ul class="nav nav-treeview">
@@ -532,41 +575,53 @@
                       <p>Overview</p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../../docs/javascript/layout.html" class="nav-link">
                       <p>Layout</p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../../docs/javascript/pushmenu.html" class="nav-link">
                       <p>PushMenu</p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../../docs/javascript/treeview.html" class="nav-link">
                       <p>Treeview</p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../../docs/javascript/card-widget.html" class="nav-link">
                       <p>Card Widget</p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../../docs/javascript/direct-chat.html" class="nav-link">
                       <p>Direct Chat</p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../../docs/javascript/fullscreen.html" class="nav-link">
                       <p>Fullscreen</p>
                     </a>
                   </li>
+
                   <li class="nav-item">
-                    <a href="../../docs/javascript/sidebar-search.html" class="nav-link active">
+                    <a
+                      href="../../docs/javascript/sidebar-search.html"
+                      class="nav-link active"
+                      aria-current="page"
+                    >
                       <p>Sidebar Search</p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../../docs/javascript/accessibility.html" class="nav-link">
                       <p>Accessibility</p>
@@ -574,62 +629,36 @@
                   </li>
                 </ul>
               </li>
-              <li class="nav-item">
-                <a href="../../docs/integrations.html" class="nav-link">
-                  <i class="nav-icon bi bi-puzzle"></i>
-                  <p>Integrations</p>
-                </a>
-              </li>
 
-              <li class="nav-header">SHIPPING</li>
-              <li class="nav-item">
-                <a href="../../docs/migration.html" class="nav-link">
-                  <i class="nav-icon bi bi-arrow-up-right-square"></i>
-                  <p>Migration from v3</p>
-                </a>
-              </li>
-              <li class="nav-item">
-                <a href="../../docs/deployment.html" class="nav-link">
-                  <i class="nav-icon bi bi-cloud-upload"></i>
-                  <p>Deployment</p>
-                </a>
-              </li>
+              <li class="nav-header">Shipping</li>
+
               <li class="nav-item">
                 <a href="../../docs/browser-support.html" class="nav-link">
-                  <i class="nav-icon bi bi-browser-chrome"></i>
+                  <i class="nav-icon bi bi-browser-chrome" aria-hidden="true"></i>
                   <p>Browser Support</p>
                 </a>
               </li>
 
-              <li class="nav-header">RESOURCES</li>
-              <li class="nav-item">
-                <a href="../../docs/faq.html" class="nav-link">
-                  <i class="nav-icon bi bi-question-circle"></i>
-                  <p>FAQ</p>
-                </a>
-              </li>
-              <li class="nav-item">
-                <a href="../../docs/how-to-contribute.html" class="nav-link">
-                  <i class="nav-icon bi bi-people"></i>
-                  <p>Contributing</p>
-                </a>
-              </li>
+              <li class="nav-header">Resources</li>
+
               <li class="nav-item">
                 <a href="../../docs/license.html" class="nav-link">
-                  <i class="nav-icon bi bi-patch-check"></i>
+                  <i class="nav-icon bi bi-patch-check" aria-hidden="true"></i>
                   <p>License</p>
                 </a>
               </li>
+
               <li class="nav-item">
                 <a
                   href="https://github.com/ColorlibHQ/AdminLTE"
+                  class="nav-link"
                   target="_blank"
                   rel="noopener"
-                  class="nav-link"
                 >
-                  <i class="nav-icon bi bi-github"></i>
+                  <i class="nav-icon bi bi-github" aria-hidden="true"></i>
                   <p>
                     GitHub
+
                     <i class="bi bi-box-arrow-up-right ms-1" aria-hidden="true"></i>
                   </p>
                 </a>
@@ -655,54 +684,49 @@
         <div class="app-content-header">
           <!--begin::Container-->
           <div class="container-fluid">
-            <!--begin::Row-->
-            <div class="row">
-              <div class="col-sm-6">
-                <h1 class="mb-0 fs-3">SidebarSearch Plugin</h1>
-              </div>
-              <div class="col-sm-6">
+            <div class="d-flex flex-wrap align-items-end justify-content-between gap-4">
+              <div>
                 <nav aria-label="breadcrumb">
-                  <ol class="breadcrumb float-sm-end">
-                    <li class="breadcrumb-item"><a href="#">Docs</a></li>
-                    <li class="breadcrumb-item active" aria-current="page">SidebarSearch Plugin</li>
+                  <ol class="breadcrumb">
+                    <li class="breadcrumb-item">
+                      <a class="breadcrumb-link" href="#">Docs</a>
+                    </li>
+                    <li class="breadcrumb-divider"></li>
+
+                    <li class="breadcrumb-item">
+                      <a class="breadcrumb-link" href="#">JavaScript</a>
+                    </li>
+                    <li class="breadcrumb-divider"></li>
+
+                    <li class="breadcrumb-item" aria-current="page">
+                      <a class="breadcrumb-link active" href="#">Sidebar Search</a>
+                    </li>
                   </ol>
                 </nav>
+                <h1 class="app-content-title">Sidebar Search</h1>
               </div>
             </div>
-            <!--end::Row-->
           </div>
           <!--end::Container-->
         </div>
         <!--end::App Content Header-->
+
         <!--begin::App Content-->
         <div class="app-content">
           <!--begin::Container-->
           <div class="container-fluid">
-            <div class="row">
-              <div class="col-12">
-                <div class="card">
-                  <div class="card-body">
-                    <p>
-                      SidebarSearch filters the sidebar menu as you type. Matching entries stay,
-                      everything else is hidden, and any submenu holding a match is expanded so the
-                      result is actually visible. Clearing the field puts the menu back exactly as
-                      it was — including which submenus were open.
-                    </p>
-                    <p>The search box in this page’s sidebar is a live example.</p>
-                    <h5 id="usage">Usage</h5>
-                    <p>This plugin is activated via data attributes.</p>
-                    <p><strong>Data API</strong></p>
-                    <p>
-                      Put <code>data-lte-toggle=&quot;sidebar-search&quot;</code> on a text input.
-                      Place it outside <code>.sidebar-wrapper</code> so it stays put while the menu
-                      scrolls under it.
-                    </p>
-                    <pre
-                      class="astro-code dark-plus"
-                      style="background-color: #1e1e1e; color: #d4d4d4; overflow-x: auto"
-                      tabindex="0"
-                      data-language="html"
-                    ><code><span class="line"><span style="color:#808080">&lt;</span><span style="color:#569CD6">div</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;sidebar-search&quot;</span><span style="color:#9CDCFE"> role</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;search&quot;</span><span style="color:#808080">&gt;</span></span>
+            <div class="card">
+              <div class="card-body prose lte-docs">
+                <p>
+                  Sidebar Search filters the sidebar menu as you type. It works on the links already
+                  in the page; nothing is sent to a server.
+                </p>
+                <pre
+                  class="astro-code dark-plus"
+                  style="background-color: #1e1e1e; color: #d4d4d4; overflow-x: auto"
+                  tabindex="0"
+                  data-language="html"
+                ><code><span class="line"><span style="color:#808080">&lt;</span><span style="color:#569CD6">div</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;sidebar-search&quot;</span><span style="color:#9CDCFE"> role</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;search&quot;</span><span style="color:#9CDCFE"> aria-label</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;Menu&quot;</span><span style="color:#808080">&gt;</span></span>
 <span class="line"><span style="color:#808080">  &lt;</span><span style="color:#569CD6">label</span><span style="color:#9CDCFE"> for</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;sidebar-search-input&quot;</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;visually-hidden&quot;</span><span style="color:#808080">&gt;</span><span style="color:#D4D4D4">Filter menu</span><span style="color:#808080">&lt;/</span><span style="color:#569CD6">label</span><span style="color:#808080">&gt;</span></span>
 <span class="line"><span style="color:#808080">  &lt;</span><span style="color:#569CD6">input</span></span>
 <span class="line"><span style="color:#9CDCFE">    type</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;search&quot;</span></span>
@@ -711,188 +735,158 @@
 <span class="line"><span style="color:#9CDCFE">    placeholder</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;Filter menu…&quot;</span></span>
 <span class="line"><span style="color:#9CDCFE">    autocomplete</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;off&quot;</span></span>
 <span class="line"><span style="color:#9CDCFE">    data-lte-toggle</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;sidebar-search&quot;</span></span>
-<span class="line"><span style="color:#9CDCFE">    data-lte-target</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;#navigation&quot;</span></span>
-<span class="line"><span style="color:#808080">  &gt;</span></span>
-<span class="line"><span style="color:#808080">  &lt;</span><span style="color:#569CD6">p</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;fs-7 text-secondary mt-2 mb-0&quot;</span><span style="color:#9CDCFE"> data-lte-search-empty</span><span style="color:#9CDCFE"> role</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;status&quot;</span><span style="color:#9CDCFE"> hidden</span><span style="color:#808080">&gt;</span></span>
-<span class="line"><span style="color:#D4D4D4">    No matching pages.</span></span>
-<span class="line"><span style="color:#808080">  &lt;/</span><span style="color:#569CD6">p</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">  /&gt;</span></span>
+<span class="line"><span style="color:#808080">  &lt;</span><span style="color:#569CD6">p</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;fs-xs fg-3 mt-3 mb-0&quot;</span><span style="color:#9CDCFE"> data-lte-search-empty</span><span style="color:#9CDCFE"> role</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;status&quot;</span><span style="color:#9CDCFE"> hidden</span><span style="color:#808080">&gt;</span><span style="color:#D4D4D4">No matching pages.</span><span style="color:#808080">&lt;/</span><span style="color:#569CD6">p</span><span style="color:#808080">&gt;</span></span>
 <span class="line"><span style="color:#808080">&lt;/</span><span style="color:#569CD6">div</span><span style="color:#808080">&gt;</span></span></code></pre>
-                    <div class="table-responsive" tabindex="0">
-                      <table>
-                        <thead>
-                          <tr>
-                            <th>Attribute</th>
-                            <th>Description</th>
-                          </tr>
-                        </thead>
-                        <tbody>
-                          <tr>
-                            <td><code>data-lte-toggle=&quot;sidebar-search&quot;</code></td>
-                            <td>Marks the input as a menu filter.</td>
-                          </tr>
-                          <tr>
-                            <td><code>data-lte-target</code></td>
-                            <td>
-                              Selector for the menu to filter. Optional — without it, the
-                              <code>.sidebar-menu</code> inside the input’s own
-                              <code>.app-sidebar</code> is used.
-                            </td>
-                          </tr>
-                          <tr>
-                            <td><code>data-lte-search-empty</code></td>
-                            <td>
-                              Optional element shown only while a query matches nothing. Give it
-                              <code>role=&quot;status&quot;</code> so the result is announced.
-                            </td>
-                          </tr>
-                        </tbody>
-                      </table>
-                    </div>
-                    <p>
-                      <code>type=&quot;search&quot;</code> is worth using: the browser’s built-in
-                      clear button fires <code>input</code>, so it restores the menu for free.
-                      <kbd>ESC</kbd> in the field does the same.
-                    </p>
-                    <h5 id="matching-rules">Matching rules</h5>
-                    <ul>
-                      <li>
-                        Matching is case-insensitive and matches anywhere in a
-                        <code>.nav-link</code>’s text, not just at the start.
-                      </li>
-                      <li>
-                        A parent survives if any descendant matches, and is expanded to reveal it.
-                      </li>
-                      <li>
-                        A parent whose own name matches keeps its entire subtree, so expanding it is
-                        never a dead end.
-                      </li>
-                      <li>
-                        <code>.nav-header</code> section labels are hidden while filtering, because
-                        the groups they label are no longer intact.
-                      </li>
-                    </ul>
-                    <h5 id="events">Events</h5>
-                    <div class="table-responsive" tabindex="0">
-                      <table>
-                        <thead>
-                          <tr>
-                            <th>Event</th>
-                            <th>Description</th>
-                          </tr>
-                        </thead>
-                        <tbody>
-                          <tr>
-                            <td><code>filtered.lte.sidebar-search</code></td>
-                            <td>
-                              Fired on the input after each filter pass.
-                              <code>event.detail</code> is <code>{ query, matches }</code>;
-                              <code>matches</code> is <code>-1</code> when the filter was cleared.
-                            </td>
-                          </tr>
-                        </tbody>
-                      </table>
-                    </div>
-                    <pre
-                      class="astro-code dark-plus"
-                      style="background-color: #1e1e1e; color: #d4d4d4; overflow-x: auto"
-                      tabindex="0"
-                      data-language="js"
-                    ><code><span class="line"><span style="color:#9CDCFE">document</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">addEventListener</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">&quot;filtered.lte.sidebar-search&quot;</span><span style="color:#D4D4D4">, </span><span style="color:#9CDCFE">event</span><span style="color:#569CD6"> =&gt;</span><span style="color:#D4D4D4"> {</span></span>
-<span class="line"><span style="color:#9CDCFE">  console</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">log</span><span style="color:#D4D4D4">(</span><span style="color:#9CDCFE">event</span><span style="color:#D4D4D4">.</span><span style="color:#9CDCFE">detail</span><span style="color:#D4D4D4">.</span><span style="color:#9CDCFE">query</span><span style="color:#D4D4D4">, </span><span style="color:#9CDCFE">event</span><span style="color:#D4D4D4">.</span><span style="color:#9CDCFE">detail</span><span style="color:#D4D4D4">.</span><span style="color:#9CDCFE">matches</span><span style="color:#D4D4D4">)</span></span>
-<span class="line"><span style="color:#D4D4D4">})</span></span></code></pre>
-                    <h5 id="programmatic-api">Programmatic API</h5>
-                    <pre
-                      class="astro-code dark-plus"
-                      style="background-color: #1e1e1e; color: #d4d4d4; overflow-x: auto"
-                      tabindex="0"
-                      data-language="js"
-                    ><code><span class="line"><span style="color:#C586C0">import</span><span style="color:#D4D4D4"> { </span><span style="color:#9CDCFE">SidebarSearch</span><span style="color:#D4D4D4"> } </span><span style="color:#C586C0">from</span><span style="color:#CE9178"> &quot;admin-lte&quot;</span></span>
+                <p>
+                  Put it in the sidebar, between <code>.sidebar-brand</code> and
+                  <code>.sidebar-wrapper</code>. The input filters the <code>.sidebar-menu</code> of
+                  the <code>.app-sidebar</code> it is in.
+                </p>
+                <h2 id="how-it-filters">How it filters</h2>
+                <ul>
+                  <li>
+                    An item matches when the text of its link contains what was typed. Case is
+                    ignored, and so is space at either end.
+                  </li>
+                  <li>An item that matches stays, with everything under it.</li>
+                  <li>
+                    An item that does not match stays only if something under it matches. Its
+                    submenu is opened so the match can be seen.
+                  </li>
+                  <li>
+                    Group headings (<code>.nav-header</code>) are hidden while a filter is on.
+                  </li>
+                  <li><kbd>Esc</kbd> in the field empties it.</li>
+                  <li>
+                    Emptying the field brings every item back, and each submenu returns to the state
+                    it was in before the filter: open ones open, closed ones closed.
+                  </li>
+                  <li>
+                    A field that already has text when the page loads, because the browser restored
+                    it, is applied straight away.
+                  </li>
+                </ul>
+                <p>Items are hidden with the <code>hidden</code> attribute.</p>
+                <h2 id="options">Options</h2>
+                <div class="table-responsive" tabindex="0">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Attribute</th>
+                        <th>On</th>
+                        <th>Effect</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><code>data-lte-target=&quot;#navigation&quot;</code></td>
+                        <td>The input</td>
+                        <td>
+                          A selector for the menu to filter. Use it when the input is not inside the
+                          sidebar, or when the sidebar has more than one menu.
+                        </td>
+                      </tr>
+                      <tr>
+                        <td><code>data-lte-search-empty</code></td>
+                        <td>Any element</td>
+                        <td>
+                          A message for when nothing matches. Give it <code>hidden</code> in the
+                          markup; the plugin shows it when a filter leaves no items and hides it
+                          otherwise. It is looked for inside the input’s <code>.app-sidebar</code>,
+                          or in the whole page if the input is not in one.
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <h2 id="methods">Methods</h2>
+                <p>The instance belongs to the input.</p>
+                <pre
+                  class="astro-code dark-plus"
+                  style="background-color: #1e1e1e; color: #d4d4d4; overflow-x: auto"
+                  tabindex="0"
+                  data-language="js"
+                ><code><span class="line"><span style="color:#C586C0">import</span><span style="color:#D4D4D4"> { </span><span style="color:#9CDCFE">SidebarSearch</span><span style="color:#D4D4D4"> } </span><span style="color:#C586C0">from</span><span style="color:#CE9178"> &quot;admin-lte&quot;</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:#569CD6">const</span><span style="color:#4FC1FF"> input</span><span style="color:#D4D4D4"> = </span><span style="color:#9CDCFE">document</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">querySelector</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">&#39;[data-lte-toggle=&quot;sidebar-search&quot;]&#39;</span><span style="color:#D4D4D4">)</span></span>
 <span class="line"><span style="color:#569CD6">const</span><span style="color:#4FC1FF"> search</span><span style="color:#D4D4D4"> = </span><span style="color:#9CDCFE">SidebarSearch</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">getOrCreateInstance</span><span style="color:#D4D4D4">(</span><span style="color:#9CDCFE">input</span><span style="color:#D4D4D4">)</span></span>
 <span class="line"></span>
-<span class="line"><span style="color:#9CDCFE">search</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">search</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">&quot;layout&quot;</span><span style="color:#D4D4D4">)  </span><span style="color:#6A9955">// filter the menu</span></span>
-<span class="line"><span style="color:#9CDCFE">search</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">clear</span><span style="color:#D4D4D4">()           </span><span style="color:#6A9955">// restore it</span></span>
-<span class="line"><span style="color:#9CDCFE">search</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">dispose</span><span style="color:#D4D4D4">()         </span><span style="color:#6A9955">// restore, then drop the instance</span></span></code></pre>
-                    <h6 id="methods">Methods</h6>
-                    <div class="table-responsive" tabindex="0">
-                      <table>
-                        <thead>
-                          <tr>
-                            <th>Method</th>
-                            <th>Returns</th>
-                            <th>Description</th>
-                          </tr>
-                        </thead>
-                        <tbody>
-                          <tr>
-                            <td><code>search(term)</code></td>
-                            <td><code>void</code></td>
-                            <td>
-                              Filters the menu to entries matching <code>term</code>. An empty or
-                              whitespace-only term calls <code>clear()</code>.
-                            </td>
-                          </tr>
-                          <tr>
-                            <td><code>clear()</code></td>
-                            <td><code>void</code></td>
-                            <td>
-                              Un-hides every entry and restores each submenu’s pre-search open
-                              state.
-                            </td>
-                          </tr>
-                          <tr>
-                            <td><code>dispose()</code></td>
-                            <td><code>void</code></td>
-                            <td>Clears the filter, then removes the instance from the registry.</td>
-                          </tr>
-                          <tr>
-                            <td><code>SidebarSearch.getInstance(el)</code></td>
-                            <td><code>SidebarSearch | null</code></td>
-                            <td>The existing instance for an element, if any.</td>
-                          </tr>
-                          <tr>
-                            <td><code>SidebarSearch.getOrCreateInstance(el)</code></td>
-                            <td><code>SidebarSearch</code></td>
-                            <td>The existing instance, or a new one.</td>
-                          </tr>
-                        </tbody>
-                      </table>
-                    </div>
-                    <p>
-                      The constructor takes no config — the target menu comes from
-                      <code>data-lte-target</code>.
-                    </p>
-                    <h5 id="notes">Notes</h5>
-                    <ul>
-                      <li>
-                        Entries are hidden with the <code>hidden</code> attribute, not a class, so
-                        they leave the accessibility tree as well as the layout. Nothing in your CSS
-                        has to know about the filter.
-                      </li>
-                      <li>
-                        The plugin snapshots each submenu’s open state <em>and</em> its inline
-                        <code>display</code> before the first keystroke. Both matter:
-                        <a href="treeview.html">Treeview</a> writes an inline
-                        <code>display</code> while sliding a menu open or shut, and that would
-                        otherwise outrank <code>.menu-open &gt; .nav-treeview</code> after a search.
-                      </li>
-                      <li>
-                        Because a search rewrites <code>.menu-open</code>, don’t drive the same
-                        submenus from your own code while a filter is active — clear it first.
-                      </li>
-                      <li>
-                        In the mini sidebar the field is hidden, since a text input can’t render
-                        usefully in the rail. It returns on hover along with the labels it filters.
-                      </li>
-                      <li>
-                        Both listeners are delegated on <code>document</code>, so a sidebar rendered
-                        after page load — a Turbo Frame, a client-side router — needs no
-                        re-initialisation.
-                      </li>
-                    </ul>
-                  </div>
+<span class="line"><span style="color:#9CDCFE">search</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">search</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">&quot;orders&quot;</span><span style="color:#D4D4D4">)</span></span></code></pre>
+                <div class="table-responsive" tabindex="0">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Method</th>
+                        <th>Effect</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><code>search(term)</code></td>
+                        <td>
+                          Filters the menu. An empty term clears the filter. It does not change the
+                          text in the field.
+                        </td>
+                      </tr>
+                      <tr>
+                        <td><code>clear()</code></td>
+                        <td>Shows every item again and restores the submenus.</td>
+                      </tr>
+                      <tr>
+                        <td><code>dispose()</code></td>
+                        <td>Clears the filter and forgets the instance.</td>
+                      </tr>
+                    </tbody>
+                  </table>
                 </div>
+                <h2 id="events">Events</h2>
+                <p>Fired on the input. It cannot be cancelled.</p>
+                <div class="table-responsive" tabindex="0">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Event</th>
+                        <th>When</th>
+                        <th><code>event.detail</code></th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><code>filtered.lte.sidebar-search</code></td>
+                        <td>After a filter has been applied.</td>
+                        <td>
+                          <code>query</code>: the term, trimmed and in lower case.
+                          <code>matches</code>: the number of items left showing.
+                        </td>
+                      </tr>
+                      <tr>
+                        <td></td>
+                        <td>After the filter has been cleared.</td>
+                        <td>
+                          <code>query</code> is <code>&quot;&quot;</code> and
+                          <code>matches</code> is <code>-1</code>.
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <pre
+                  class="astro-code dark-plus"
+                  style="background-color: #1e1e1e; color: #d4d4d4; overflow-x: auto"
+                  tabindex="0"
+                  data-language="js"
+                ><code><span class="line"><span style="color:#9CDCFE">document</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">addEventListener</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">&quot;filtered.lte.sidebar-search&quot;</span><span style="color:#D4D4D4">, </span><span style="color:#9CDCFE">event</span><span style="color:#569CD6"> =&gt;</span><span style="color:#D4D4D4"> {</span></span>
+<span class="line"><span style="color:#569CD6">  const</span><span style="color:#D4D4D4"> { </span><span style="color:#4FC1FF">query</span><span style="color:#D4D4D4">, </span><span style="color:#4FC1FF">matches</span><span style="color:#D4D4D4"> } = </span><span style="color:#9CDCFE">event</span><span style="color:#D4D4D4">.</span><span style="color:#9CDCFE">detail</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#C586C0">  if</span><span style="color:#D4D4D4"> (</span><span style="color:#9CDCFE">matches</span><span style="color:#D4D4D4"> === </span><span style="color:#B5CEA8">0</span><span style="color:#D4D4D4">) {</span></span>
+<span class="line"><span style="color:#9CDCFE">    console</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">log</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">`Nothing in the menu matches &quot;</span><span style="color:#569CD6">${</span><span style="color:#9CDCFE">query</span><span style="color:#569CD6">}</span><span style="color:#CE9178">&quot;`</span><span style="color:#D4D4D4">)</span></span>
+<span class="line"><span style="color:#D4D4D4">  }</span></span>
+<span class="line"><span style="color:#D4D4D4">})</span></span></code></pre>
+                <p>
+                  <code>matches</code> counts every item left showing: the ones that matched, the
+                  parents kept above them and the items under a parent that matched.
+                </p>
               </div>
             </div>
           </div>
@@ -931,6 +925,7 @@
     <!--end::Required Plugin(AdminLTE)-->
 
     <!--email_on-->
+
     <!--end::Script-->
   </body>
   <!--end::Body-->

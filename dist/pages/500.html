@@ -1,8 +1,9 @@
 <!doctype html>
 <html lang="en">
+  <!--begin::Head-->
   <head>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-    <title>AdminLTE 4 | 500 Error Page</title>
+    <title>AdminLTE 5 | 500 Server error</title>
 
     <!--begin::Theme Init (prevents flash of incorrect theme on load, #6043)-->
     <script>
@@ -53,7 +54,7 @@
     <!--end::Accessibility Meta Tags-->
 
     <!--begin::Primary Meta Tags-->
-    <meta name="title" content="AdminLTE 4 | 500 Error Page" />
+    <meta name="title" content="AdminLTE 5 | 500 Server error" />
     <meta name="author" content="ColorlibHQ" />
     <meta
       name="description"
@@ -94,31 +95,31 @@
     <link rel="stylesheet" href="../css/adminlte.css" />
     <!--end::Required Plugin(AdminLTE)-->
   </head>
-  <body class="bg-body-tertiary">
-    <main class="d-flex align-items-center min-vh-100 py-5">
-      <div class="container">
-        <div class="row justify-content-center">
-          <div class="col-md-8 col-lg-6 text-center">
-            <div class="display-1 fw-bold text-danger lh-1 mb-3">500</div>
-            <h1 class="h3 mb-3">Something went wrong on our end.</h1>
-            <p class="text-secondary mb-4">
-              The server encountered an unexpected condition. Our team has been notified. Please try
-              again in a moment, or contact support if the issue persists.
-            </p>
-            <div class="d-flex gap-2 justify-content-center">
-              <a href="../index.html" class="btn btn-primary">
-                <i class="bi bi-arrow-left me-1" aria-hidden="true"></i>
-                Back to dashboard
-              </a>
-              <a href="mailto:support@example.com" class="btn btn-outline-secondary">
-                <i class="bi bi-life-preserver me-1" aria-hidden="true"></i>
-                Contact support
-              </a>
-            </div>
-          </div>
+  <!--end::Head-->
+  <!--begin::Body-->
+  <body class="bg-1">
+    <main class="d-flex align-items-center justify-content-center min-vh-100 p-6">
+      <div class="text-center" style="max-width: 30rem">
+        <p class="fs-5xl fw-bold lh-1 fg-danger mb-4" aria-hidden="true">500</p>
+        <h1 class="fs-xl fw-semibold mb-3">Something went wrong on our end</h1>
+        <p class="fg-3 mb-6">
+          The server could not finish the request, and our team has been told. Try again in a
+          moment. If it keeps happening, contact support.
+        </p>
+        <div class="d-flex flex-wrap gap-3 justify-content-center">
+          <a href="../index.html" class="btn-solid theme-primary">
+            <i class="bi bi-arrow-left" aria-hidden="true"></i>
+            Back to dashboard
+          </a>
+          <a href="mailto:support@example.com" class="btn-outline theme-secondary">
+            <i class="bi bi-life-preserver" aria-hidden="true"></i>
+            Contact support
+          </a>
         </div>
       </div>
     </main>
+
+    <!--begin::Script-->
     <!--begin::Required Plugin(Bootstrap 6)-->
     <!-- Bootstrap 6 ships as ES modules only. The bundle includes Floating UI and
      wires up every data-bs-* attribute on its own; nothing is put on window. -->
@@ -133,5 +134,8 @@
      data-lte-* attributes are wired up as soon as it loads. -->
     <script type="module" src="../js/adminlte.js"></script>
     <!--end::Required Plugin(AdminLTE)-->
+
+    <!--end::Script-->
   </body>
+  <!--end::Body-->
 </html>

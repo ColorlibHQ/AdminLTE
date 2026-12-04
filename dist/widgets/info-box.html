@@ -3,7 +3,7 @@
   <!--begin::Head-->
   <head>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-    <title>AdminLTE 4 | Widgets - Info Box</title>
+    <title>AdminLTE 5 | Info Box</title>
 
     <!--begin::Theme Init (prevents flash of incorrect theme on load, #6043)-->
     <script>
@@ -54,7 +54,7 @@
     <!--end::Accessibility Meta Tags-->
 
     <!--begin::Primary Meta Tags-->
-    <meta name="title" content="AdminLTE 4 | Widgets - Info Box" />
+    <meta name="title" content="AdminLTE 5 | Info Box" />
     <meta name="author" content="ColorlibHQ" />
     <meta
       name="description"
@@ -97,7 +97,7 @@
   </head>
   <!--end::Head-->
   <!--begin::Body-->
-  <body class="layout-fixed sidebar-expand-lg bg-body-tertiary">
+  <body class="layout-fixed fixed-header lg:sidebar-expand">
     <!--begin::App Wrapper-->
     <div class="app-wrapper">
       <!--begin::Header-->
@@ -131,7 +131,7 @@
             class="navbar-search d-none xl:d-block ms-4"
             role="search"
             aria-label="Site"
-            action="../pages/search-results.html"
+            action="#"
           >
             <label for="navbar-search-input" class="visually-hidden">Search</label>
             <input
@@ -151,11 +151,7 @@
           <!--begin::End Navbar Links-->
           <ul class="nav navbar-nav ms-auto">
             <!--begin::Search (small screens: the field above is hidden, so link to the search page)-->
-            <li class="nav-item xl:d-none">
-              <a class="nav-link" href="../pages/search-results.html" aria-label="Search">
-                <i class="bi bi-search" aria-hidden="true"></i>
-              </a>
-            </li>
+
             <!--end::Search-->
 
             <!--begin::Notifications Menu-->
@@ -172,7 +168,7 @@
                 <span class="navbar-badge badge theme-danger">3</span>
               </button>
               <div class="menu menu-xl">
-                <h6 class="menu-header">Notifications</h6>
+                <div class="menu-header fw-medium">Notifications</div>
                 <a href="#" class="menu-item menu-item-unread">
                   <span class="avatar avatar-sm avatar-subtle theme-success" aria-hidden="true">
                     <i class="bi bi-bag-check"></i>
@@ -432,10 +428,11 @@
             >
               <li class="nav-item">
                 <a href="#" class="nav-link">
-                  <i class="nav-icon bi bi-speedometer"></i>
+                  <i class="nav-icon bi bi-speedometer" aria-hidden="true"></i>
                   <p>
                     Dashboard
-                    <i class="nav-arrow bi bi-chevron-right"></i>
+
+                    <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
                   </p>
                 </a>
                 <ul class="nav nav-treeview">
@@ -444,36 +441,23 @@
                       <p>Dashboard v1</p>
                     </a>
                   </li>
-                  <li class="nav-item">
-                    <a href="../index2.html" class="nav-link">
-                      <p>Dashboard v2</p>
-                    </a>
-                  </li>
-                  <li class="nav-item">
-                    <a href="../index3.html" class="nav-link">
-                      <p>Dashboard v3</p>
-                    </a>
-                  </li>
                 </ul>
               </li>
+
               <li class="nav-item">
                 <a href="../starter.html" class="nav-link">
-                  <i class="nav-icon bi bi-file-earmark"></i>
+                  <i class="nav-icon bi bi-file-earmark" aria-hidden="true"></i>
                   <p>Starter Page</p>
                 </a>
               </li>
-              <li class="nav-item">
-                <a href="../generate/theme.html" class="nav-link">
-                  <i class="nav-icon bi bi-palette"></i>
-                  <p>Theme Generate</p>
-                </a>
-              </li>
+
               <li class="nav-item menu-open">
                 <a href="#" class="nav-link active">
-                  <i class="nav-icon bi bi-box-seam-fill"></i>
+                  <i class="nav-icon bi bi-box-seam-fill" aria-hidden="true"></i>
                   <p>
                     Widgets
-                    <i class="nav-arrow bi bi-chevron-right"></i>
+
+                    <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
                   </p>
                 </a>
                 <ul class="nav nav-treeview">
@@ -482,16 +466,19 @@
                       <p>Small Box</p>
                     </a>
                   </li>
+
                   <li class="nav-item">
-                    <a href="../widgets/info-box.html" class="nav-link active">
-                      <p>info Box</p>
+                    <a href="../widgets/info-box.html" class="nav-link active" aria-current="page">
+                      <p>Info Box</p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../widgets/cards.html" class="nav-link">
                       <p>Cards</p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../widgets/social.html" class="nav-link">
                       <p>Social &amp; Post</p>
@@ -499,13 +486,15 @@
                   </li>
                 </ul>
               </li>
+
               <li class="nav-item">
                 <a href="#" class="nav-link">
-                  <i class="nav-icon bi bi-clipboard-fill"></i>
+                  <i class="nav-icon bi bi-clipboard-fill" aria-hidden="true"></i>
                   <p>
                     Layout Options
+
                     <span class="nav-badge badge">12</span>
-                    <i class="nav-arrow bi bi-chevron-right"></i>
+                    <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
                   </p>
                 </a>
                 <ul class="nav nav-treeview">
@@ -514,56 +503,82 @@
                       <p>Default Sidebar</p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../layout/fixed-sidebar.html" class="nav-link">
                       <p>Fixed Sidebar</p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../layout/fixed-header.html" class="nav-link">
                       <p>Fixed Header</p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../layout/fixed-footer.html" class="nav-link">
                       <p>Fixed Footer</p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../layout/fixed-complete.html" class="nav-link">
                       <p>Fixed Complete</p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../layout/layout-custom-area.html" class="nav-link">
-                      <p>Layout <small>+ Custom Area </small></p>
+                      <p>
+                        Layout
+                        <small>+ Custom Area</small>
+                      </p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../layout/sidebar-mini.html" class="nav-link">
                       <p>Sidebar Mini</p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../layout/collapsed-sidebar.html" class="nav-link">
-                      <p>Sidebar Mini <small>+ Collapsed</small></p>
+                      <p>
+                        Sidebar Mini
+                        <small>+ Collapsed</small>
+                      </p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../layout/collapsed-sidebar-without-hover.html" class="nav-link">
-                      <p>Sidebar Mini <small>+ Collapsed + No Hover</small></p>
+                      <p>
+                        Sidebar Mini
+                        <small>+ Collapsed + No Hover</small>
+                      </p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../layout/logo-switch.html" class="nav-link">
-                      <p>Sidebar Mini <small>+ Logo Switch</small></p>
+                      <p>
+                        Sidebar Mini
+                        <small>+ Logo Switch</small>
+                      </p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../layout/top-nav.html" class="nav-link">
-                      <p>Top Nav <small>+ No Sidebar</small></p>
+                      <p>
+                        Top Nav
+                        <small>+ No Sidebar</small>
+                      </p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../layout/layout-rtl.html" class="nav-link">
                       <p>Layout RTL</p>
@@ -571,12 +586,14 @@
                   </li>
                 </ul>
               </li>
+
               <li class="nav-item">
                 <a href="#" class="nav-link">
-                  <i class="nav-icon bi bi-tree-fill"></i>
+                  <i class="nav-icon bi bi-tree-fill" aria-hidden="true"></i>
                   <p>
                     UI Elements
-                    <i class="nav-arrow bi bi-chevron-right"></i>
+
+                    <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
                   </p>
                 </a>
                 <ul class="nav nav-treeview">
@@ -585,50 +602,22 @@
                       <p>General</p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../UI/icons.html" class="nav-link">
                       <p>Icons</p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../UI/timeline.html" class="nav-link">
                       <p>Timeline</p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../UI/ribbons.html" class="nav-link">
                       <p>Ribbons</p>
-                    </a>
-                  </li>
-                  <li class="nav-item">
-                    <a href="../UI/colors.html" class="nav-link">
-                      <p>Colors</p>
-                    </a>
-                  </li>
-                </ul>
-              </li>
-              <li class="nav-item">
-                <a href="#" class="nav-link">
-                  <i class="nav-icon bi bi-envelope"></i>
-                  <p>
-                    Mailbox
-                    <i class="nav-arrow bi bi-chevron-right"></i>
-                  </p>
-                </a>
-                <ul class="nav nav-treeview">
-                  <li class="nav-item">
-                    <a href="../mailbox/inbox.html" class="nav-link">
-                      <p>Inbox</p>
-                    </a>
-                  </li>
-                  <li class="nav-item">
-                    <a href="../mailbox/read.html" class="nav-link">
-                      <p>Read Message</p>
-                    </a>
-                  </li>
-                  <li class="nav-item">
-                    <a href="../mailbox/compose.html" class="nav-link">
-                      <p>Compose</p>
                     </a>
                   </li>
                 </ul>
@@ -636,10 +625,11 @@
 
               <li class="nav-item">
                 <a href="#" class="nav-link">
-                  <i class="nav-icon bi bi-pencil-square"></i>
+                  <i class="nav-icon bi bi-pencil-square" aria-hidden="true"></i>
                   <p>
                     Forms
-                    <i class="nav-arrow bi bi-chevron-right"></i>
+
+                    <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
                   </p>
                 </a>
                 <ul class="nav nav-treeview">
@@ -648,39 +638,16 @@
                       <p>Elements</p>
                     </a>
                   </li>
-                  <li class="nav-item">
-                    <a href="../forms/layout.html" class="nav-link">
-                      <p>Layout</p>
-                    </a>
-                  </li>
-                  <li class="nav-item">
-                    <a href="../forms/validation.html" class="nav-link">
-                      <p>Validation</p>
-                    </a>
-                  </li>
-                  <li class="nav-item">
-                    <a href="../forms/wizard.html" class="nav-link">
-                      <p>Wizard</p>
-                    </a>
-                  </li>
-                  <li class="nav-item">
-                    <a href="../forms/advanced.html" class="nav-link">
-                      <p>Advanced Elements</p>
-                    </a>
-                  </li>
-                  <li class="nav-item">
-                    <a href="../forms/editors.html" class="nav-link">
-                      <p>Editors</p>
-                    </a>
-                  </li>
                 </ul>
               </li>
+
               <li class="nav-item">
                 <a href="#" class="nav-link">
-                  <i class="nav-icon bi bi-table"></i>
+                  <i class="nav-icon bi bi-table" aria-hidden="true"></i>
                   <p>
                     Tables
-                    <i class="nav-arrow bi bi-chevron-right"></i>
+
+                    <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
                   </p>
                 </a>
                 <ul class="nav nav-treeview">
@@ -689,105 +656,27 @@
                       <p>Simple Tables</p>
                     </a>
                   </li>
-                  <li class="nav-item">
-                    <a href="../tables/data.html" class="nav-link">
-                      <p>Data Tables</p>
-                    </a>
-                  </li>
-                </ul>
-              </li>
-              <li class="nav-item">
-                <a href="#" class="nav-link">
-                  <i class="nav-icon bi bi-graph-up"></i>
-                  <p>
-                    Charts
-                    <i class="nav-arrow bi bi-chevron-right"></i>
-                  </p>
-                </a>
-                <ul class="nav nav-treeview">
-                  <li class="nav-item">
-                    <a href="../charts/chartjs.html" class="nav-link">
-                      <p>Chart.js</p>
-                    </a>
-                  </li>
                 </ul>
               </li>
 
-              <li class="nav-header">PAGES</li>
+              <li class="nav-header">Pages</li>
+
               <li class="nav-item">
                 <a href="#" class="nav-link">
-                  <i class="nav-icon bi bi-file-earmark-text"></i>
+                  <i class="nav-icon bi bi-file-earmark-text" aria-hidden="true"></i>
                   <p>
                     Pages
-                    <i class="nav-arrow bi bi-chevron-right"></i>
+
+                    <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
                   </p>
                 </a>
                 <ul class="nav nav-treeview">
-                  <li class="nav-item">
-                    <a href="../pages/profile.html" class="nav-link">
-                      <p>Profile</p>
-                    </a>
-                  </li>
-                  <li class="nav-item">
-                    <a href="../pages/settings.html" class="nav-link">
-                      <p>Settings</p>
-                    </a>
-                  </li>
-                  <li class="nav-item">
-                    <a href="../pages/invoice.html" class="nav-link">
-                      <p>Invoice</p>
-                    </a>
-                  </li>
-                  <li class="nav-item">
-                    <a href="../pages/calendar.html" class="nav-link">
-                      <p>Calendar</p>
-                    </a>
-                  </li>
-                  <li class="nav-item">
-                    <a href="../pages/kanban.html" class="nav-link">
-                      <p>Kanban</p>
-                    </a>
-                  </li>
-                  <li class="nav-item">
-                    <a href="../pages/chat.html" class="nav-link">
-                      <p>Chat</p>
-                    </a>
-                  </li>
-                  <li class="nav-item">
-                    <a href="../pages/file-manager.html" class="nav-link">
-                      <p>File Manager</p>
-                    </a>
-                  </li>
-                  <li class="nav-item">
-                    <a href="../pages/projects.html" class="nav-link">
-                      <p>Projects</p>
-                    </a>
-                  </li>
-                  <li class="nav-item">
-                    <a href="../pages/gallery.html" class="nav-link">
-                      <p>Gallery</p>
-                    </a>
-                  </li>
-                  <li class="nav-item">
-                    <a href="../pages/search-results.html" class="nav-link">
-                      <p>Search Results</p>
-                    </a>
-                  </li>
-                  <li class="nav-item">
-                    <a href="../pages/pricing.html" class="nav-link">
-                      <p>Pricing</p>
-                    </a>
-                  </li>
-                  <li class="nav-item">
-                    <a href="../pages/faq.html" class="nav-link">
-                      <p>FAQ</p>
-                    </a>
-                  </li>
                   <li class="nav-item">
                     <a href="#" class="nav-link">
                       <p>
                         Error
-                        <i class="nav-arrow bi bi-chevron-right"></i>
+
+                        <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
                       </p>
                     </a>
                     <ul class="nav nav-treeview">
@@ -796,11 +685,13 @@
                           <p>404</p>
                         </a>
                       </li>
+
                       <li class="nav-item">
                         <a href="../pages/500.html" class="nav-link">
                           <p>500</p>
                         </a>
                       </li>
+
                       <li class="nav-item">
                         <a href="../pages/maintenance.html" class="nav-link">
                           <p>Maintenance</p>
@@ -810,29 +701,25 @@
                   </li>
                 </ul>
               </li>
-              <li class="nav-item">
-                <a href="../users.html" class="nav-link">
-                  <i class="nav-icon bi bi-people"></i>
-                  <p>Users</p>
-                </a>
-              </li>
 
-              <li class="nav-header">EXAMPLES</li>
+              <li class="nav-header">Examples</li>
+
               <li class="nav-item">
                 <a href="#" class="nav-link">
-                  <i class="nav-icon bi bi-box-arrow-in-right"></i>
+                  <i class="nav-icon bi bi-box-arrow-in-right" aria-hidden="true"></i>
                   <p>
                     Auth
-                    <i class="nav-arrow bi bi-chevron-right"></i>
+
+                    <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
                   </p>
                 </a>
                 <ul class="nav nav-treeview">
                   <li class="nav-item">
                     <a href="#" class="nav-link">
-                      <i class="nav-icon bi bi-box-arrow-in-right"></i>
                       <p>
                         Version 1
-                        <i class="nav-arrow bi bi-chevron-right"></i>
+
+                        <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
                       </p>
                     </a>
                     <ul class="nav nav-treeview">
@@ -841,11 +728,13 @@
                           <p>Login</p>
                         </a>
                       </li>
+
                       <li class="nav-item">
                         <a href="../examples/register.html" class="nav-link">
                           <p>Register</p>
                         </a>
                       </li>
+
                       <li class="nav-item">
                         <a href="../examples/forgot-password.html" class="nav-link">
                           <p>Forgot Password</p>
@@ -853,12 +742,13 @@
                       </li>
                     </ul>
                   </li>
+
                   <li class="nav-item">
                     <a href="#" class="nav-link">
-                      <i class="nav-icon bi bi-box-arrow-in-right"></i>
                       <p>
                         Version 2
-                        <i class="nav-arrow bi bi-chevron-right"></i>
+
+                        <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
                       </p>
                     </a>
                     <ul class="nav nav-treeview">
@@ -867,6 +757,7 @@
                           <p>Login</p>
                         </a>
                       </li>
+
                       <li class="nav-item">
                         <a href="../examples/register-v2.html" class="nav-link">
                           <p>Register</p>
@@ -874,6 +765,7 @@
                       </li>
                     </ul>
                   </li>
+
                   <li class="nav-item">
                     <a href="../examples/lockscreen.html" class="nav-link">
                       <p>Lockscreen</p>
@@ -882,19 +774,22 @@
                 </ul>
               </li>
 
-              <li class="nav-header">MULTI LEVEL EXAMPLE</li>
+              <li class="nav-header">Multi level example</li>
+
               <li class="nav-item">
                 <a href="#" class="nav-link">
-                  <i class="nav-icon bi bi-layers"></i>
+                  <i class="nav-icon bi bi-layers" aria-hidden="true"></i>
                   <p>Level 1</p>
                 </a>
               </li>
+
               <li class="nav-item">
                 <a href="#" class="nav-link">
-                  <i class="nav-icon bi bi-layers"></i>
+                  <i class="nav-icon bi bi-layers" aria-hidden="true"></i>
                   <p>
                     Level 1
-                    <i class="nav-arrow bi bi-chevron-right"></i>
+
+                    <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
                   </p>
                 </a>
                 <ul class="nav nav-treeview">
@@ -903,11 +798,13 @@
                       <p>Level 2</p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="#" class="nav-link">
                       <p>
                         Level 2
-                        <i class="nav-arrow bi bi-chevron-right"></i>
+
+                        <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
                       </p>
                     </a>
                     <ul class="nav nav-treeview">
@@ -916,11 +813,13 @@
                           <p>Level 3</p>
                         </a>
                       </li>
+
                       <li class="nav-item">
                         <a href="#" class="nav-link">
                           <p>Level 3</p>
                         </a>
                       </li>
+
                       <li class="nav-item">
                         <a href="#" class="nav-link">
                           <p>Level 3</p>
@@ -928,6 +827,7 @@
                       </li>
                     </ul>
                   </li>
+
                   <li class="nav-item">
                     <a href="#" class="nav-link">
                       <p>Level 2</p>
@@ -935,29 +835,36 @@
                   </li>
                 </ul>
               </li>
+
               <li class="nav-item">
                 <a href="#" class="nav-link">
-                  <i class="nav-icon bi bi-layers"></i>
+                  <i class="nav-icon bi bi-layers" aria-hidden="true"></i>
                   <p>Level 1</p>
                 </a>
               </li>
 
-              <li class="nav-header">LABELS</li>
+              <li class="nav-header">Labels</li>
+
               <li class="nav-item">
                 <a href="#" class="nav-link">
                   <span class="nav-icon"><span class="status-dot theme-danger"></span></span>
+
                   <p>Important</p>
                 </a>
               </li>
+
               <li class="nav-item">
                 <a href="#" class="nav-link">
                   <span class="nav-icon"><span class="status-dot theme-warning"></span></span>
+
                   <p>Warning</p>
                 </a>
               </li>
+
               <li class="nav-item">
                 <a href="#" class="nav-link">
                   <span class="nav-icon"><span class="status-dot theme-info"></span></span>
+
                   <p>Informational</p>
                 </a>
               </li>
@@ -982,358 +889,371 @@
         <div class="app-content-header">
           <!--begin::Container-->
           <div class="container-fluid">
-            <!--begin::Row-->
-            <div class="row">
-              <div class="col-sm-6">
-                <h1 class="mb-0 fs-3">Info Box</h1>
-              </div>
-              <div class="col-sm-6">
+            <div class="d-flex flex-wrap align-items-end justify-content-between gap-4">
+              <div>
                 <nav aria-label="breadcrumb">
-                  <ol class="breadcrumb float-sm-end">
-                    <li class="breadcrumb-item"><a href="#">Home</a></li>
-                    <li class="breadcrumb-item active" aria-current="page">Info Box</li>
+                  <ol class="breadcrumb">
+                    <li class="breadcrumb-item">
+                      <a class="breadcrumb-link" href="#">Home</a>
+                    </li>
+                    <li class="breadcrumb-divider"></li>
+
+                    <li class="breadcrumb-item">
+                      <a class="breadcrumb-link" href="#">Widgets</a>
+                    </li>
+                    <li class="breadcrumb-divider"></li>
+
+                    <li class="breadcrumb-item" aria-current="page">
+                      <a class="breadcrumb-link active" href="#">Info Box</a>
+                    </li>
                   </ol>
                 </nav>
+                <h1 class="app-content-title">Info Box</h1>
               </div>
             </div>
-            <!--end::Row-->
           </div>
           <!--end::Container-->
         </div>
         <!--end::App Content Header-->
+
         <!--begin::App Content-->
         <div class="app-content">
           <!--begin::Container-->
           <div class="container-fluid">
-            <h5 class="mb-2">Info Box</h5>
-            <!--begin::Row-->
-            <div class="row">
-              <div class="col-12 col-sm-6 col-md-3">
-                <div class="info-box">
-                  <span class="info-box-icon text-bg-primary shadow-sm">
-                    <i class="bi bi-gear-fill"></i>
-                  </span>
+            <h2 class="fs-md fw-semibold mb-2">Default</h2>
+            <p class="fs-sm fg-3 mb-4">
+              An icon beside a label and a figure. A theme class on
+              <code>.info-box</code> tints the icon.
+            </p>
 
+            <div class="row g-5 mb-7">
+              <div class="col-12 sm:col-6 xl:col-3">
+                <div class="info-box theme-info">
+                  <span class="info-box-icon" aria-hidden="true">
+                    <i class="bi bi-cpu"></i>
+                  </span>
                   <div class="info-box-content">
-                    <span class="info-box-text">CPU Traffic</span>
-                    <span class="info-box-number">
-                      10
-                      <small>%</small>
-                    </span>
+                    <span class="info-box-text">CPU load</span>
+                    <span class="info-box-number">10<small>%</small></span>
                   </div>
-                  <!-- /.info-box-content -->
                 </div>
-                <!-- /.info-box -->
               </div>
-              <!-- /.col -->
-
-              <div class="col-12 col-sm-6 col-md-3">
-                <div class="info-box">
-                  <span class="info-box-icon text-bg-success shadow-sm">
-                    <i class="bi bi-cart-fill"></i>
+              <div class="col-12 sm:col-6 xl:col-3">
+                <div class="info-box theme-danger">
+                  <span class="info-box-icon" aria-hidden="true">
+                    <i class="bi bi-hand-thumbs-up"></i>
                   </span>
-
+                  <div class="info-box-content">
+                    <span class="info-box-text">Likes</span>
+                    <span class="info-box-number">41,410</span>
+                  </div>
+                </div>
+              </div>
+              <div class="col-12 sm:col-6 xl:col-3">
+                <div class="info-box theme-success">
+                  <span class="info-box-icon" aria-hidden="true">
+                    <i class="bi bi-cart-check"></i>
+                  </span>
                   <div class="info-box-content">
                     <span class="info-box-text">Sales</span>
                     <span class="info-box-number">760</span>
                   </div>
-                  <!-- /.info-box-content -->
                 </div>
-                <!-- /.info-box -->
               </div>
-              <!-- /.col -->
-
-              <!-- fix for small devices only -->
-              <!-- <div class="clearfix hidden-md-up"></div> -->
-
-              <div class="col-12 col-sm-6 col-md-3">
-                <div class="info-box">
-                  <span class="info-box-icon text-bg-warning shadow-sm">
-                    <i class="bi bi-people-fill"></i>
+              <div class="col-12 sm:col-6 xl:col-3">
+                <div class="info-box theme-warning">
+                  <span class="info-box-icon" aria-hidden="true">
+                    <i class="bi bi-people"></i>
                   </span>
-
                   <div class="info-box-content">
-                    <span class="info-box-text">New Members</span>
+                    <span class="info-box-text">New members</span>
                     <span class="info-box-number">2,000</span>
                   </div>
-                  <!-- /.info-box-content -->
                 </div>
-                <!-- /.info-box -->
               </div>
-              <!-- /.col -->
-
-              <div class="col-12 col-sm-6 col-md-3">
-                <div class="info-box">
-                  <span class="info-box-icon text-bg-danger shadow-sm">
-                    <i class="bi bi-hand-thumbs-up-fill"></i>
-                  </span>
-
-                  <div class="info-box-content">
-                    <span class="info-box-text">Likes</span>
-                    <span class="info-box-number">41,410</span>
-                  </div>
-                  <!-- /.info-box-content -->
-                </div>
-                <!-- /.info-box -->
-              </div>
-              <!-- /.col -->
             </div>
-            <!--end::Row-->
 
-            <!-- =========================================================== -->
-            <h5 class="mb-2">
-              Info Box With Custom Shadows
-              <small>
-                <i>Using Bootstrap's Shadow Utility</i>
-              </small>
-            </h5>
-            <!--begin::Row-->
-            <div class="row">
-              <div class="col-12 col-sm-6 col-md-3">
-                <div class="info-box shadow-none">
-                  <span class="info-box-icon text-bg-primary shadow-sm">
-                    <i class="bi bi-gear-fill"></i>
+            <h2 class="fs-md fw-semibold mb-2">With a progress line</h2>
+            <p class="fs-sm fg-3 mb-4">
+              A <code>.progress</code> inside the box is drawn thin and in the theme colour.
+              <code>.progress-description</code> says what it measures.
+            </p>
+
+            <div class="row g-5 mb-7">
+              <div class="col-12 sm:col-6 xl:col-3">
+                <div class="info-box theme-primary">
+                  <span class="info-box-icon" aria-hidden="true">
+                    <i class="bi bi-bookmark"></i>
                   </span>
-
-                  <div class="info-box-content">
-                    <span class="info-box-text">CPU Traffic</span>
-                    <span class="info-box-number">
-                      10
-                      <small>%</small>
-                    </span>
-                  </div>
-                  <!-- /.info-box-content -->
-                </div>
-                <!-- /.info-box -->
-              </div>
-              <!-- /.col -->
-
-              <div class="col-12 col-sm-6 col-md-3">
-                <div class="info-box shadow-sm">
-                  <span class="info-box-icon text-bg-success shadow-sm">
-                    <i class="bi bi-cart-fill"></i>
-                  </span>
-
-                  <div class="info-box-content">
-                    <span class="info-box-text">Sales</span>
-                    <span class="info-box-number">760</span>
-                  </div>
-                  <!-- /.info-box-content -->
-                </div>
-                <!-- /.info-box -->
-              </div>
-              <!-- /.col -->
-
-              <!-- fix for small devices only -->
-              <!-- <div class="clearfix hidden-md-up"></div> -->
-
-              <div class="col-12 col-sm-6 col-md-3">
-                <div class="info-box shadow">
-                  <span class="info-box-icon text-bg-warning shadow-sm">
-                    <i class="bi bi-people-fill"></i>
-                  </span>
-
-                  <div class="info-box-content">
-                    <span class="info-box-text">New Members</span>
-                    <span class="info-box-number">2,000</span>
-                  </div>
-                  <!-- /.info-box-content -->
-                </div>
-                <!-- /.info-box -->
-              </div>
-              <!-- /.col -->
-
-              <div class="col-12 col-sm-6 col-md-3">
-                <div class="info-box shadow-lg">
-                  <span class="info-box-icon text-bg-danger shadow-sm">
-                    <i class="bi bi-hand-thumbs-up-fill"></i>
-                  </span>
-
-                  <div class="info-box-content">
-                    <span class="info-box-text">Likes</span>
-                    <span class="info-box-number">41,410</span>
-                  </div>
-                  <!-- /.info-box-content -->
-                </div>
-                <!-- /.info-box -->
-              </div>
-              <!-- /.col -->
-            </div>
-            <!--end::Row-->
-
-            <!-- =========================================================== -->
-            <h5 class="mt-4 mb-2">Info Box With <code>bg-*</code></h5>
-            <!--begin::Row-->
-            <div class="row">
-              <div class="col-md-3 col-sm-6 col-12">
-                <div class="info-box text-bg-primary">
-                  <span class="info-box-icon">
-                    <i class="bi bi-bookmark-fill"></i>
-                  </span>
-
                   <div class="info-box-content">
                     <span class="info-box-text">Bookmarks</span>
                     <span class="info-box-number">41,410</span>
-
-                    <div class="progress">
+                    <div
+                      class="progress"
+                      role="progressbar"
+                      aria-label="Bookmarks"
+                      aria-valuenow="70"
+                      aria-valuemin="0"
+                      aria-valuemax="100"
+                    >
                       <div class="progress-bar" style="width: 70%"></div>
                     </div>
-                    <span class="progress-description"> 70% Increase in 30 Days </span>
+                    <span class="progress-description">70% of the monthly goal</span>
                   </div>
-                  <!-- /.info-box-content -->
                 </div>
-                <!-- /.info-box -->
               </div>
-              <!-- /.col -->
-              <div class="col-md-3 col-sm-6 col-12">
-                <div class="info-box text-bg-success">
-                  <span class="info-box-icon">
-                    <i class="bi bi-hand-thumbs-up"></i>
+              <div class="col-12 sm:col-6 xl:col-3">
+                <div class="info-box theme-success">
+                  <span class="info-box-icon" aria-hidden="true">
+                    <i class="bi bi-download"></i>
                   </span>
-
                   <div class="info-box-content">
-                    <span class="info-box-text">Likes</span>
-                    <span class="info-box-number">41,410</span>
-
-                    <div class="progress">
-                      <div class="progress-bar" style="width: 70%"></div>
+                    <span class="info-box-text">Downloads</span>
+                    <span class="info-box-number">114,381</span>
+                    <div
+                      class="progress"
+                      role="progressbar"
+                      aria-label="Downloads"
+                      aria-valuenow="82"
+                      aria-valuemin="0"
+                      aria-valuemax="100"
+                    >
+                      <div class="progress-bar" style="width: 82%"></div>
                     </div>
-                    <span class="progress-description"> 70% Increase in 30 Days </span>
+                    <span class="progress-description">82% more than last month</span>
                   </div>
-                  <!-- /.info-box-content -->
                 </div>
-                <!-- /.info-box -->
               </div>
-              <!-- /.col -->
-              <div class="col-md-3 col-sm-6 col-12">
-                <div class="info-box text-bg-warning">
-                  <span class="info-box-icon">
-                    <i class="bi bi-calendar3"></i>
+              <div class="col-12 sm:col-6 xl:col-3">
+                <div class="info-box theme-warning">
+                  <span class="info-box-icon" aria-hidden="true">
+                    <i class="bi bi-calendar-event"></i>
                   </span>
-
                   <div class="info-box-content">
                     <span class="info-box-text">Events</span>
-                    <span class="info-box-number">41,410</span>
-
-                    <div class="progress">
-                      <div class="progress-bar" style="width: 70%"></div>
+                    <span class="info-box-number">41</span>
+                    <div
+                      class="progress"
+                      role="progressbar"
+                      aria-label="Events"
+                      aria-valuenow="35"
+                      aria-valuemin="0"
+                      aria-valuemax="100"
+                    >
+                      <div class="progress-bar" style="width: 35%"></div>
                     </div>
-                    <span class="progress-description"> 70% Increase in 30 Days </span>
+                    <span class="progress-description">35% of seats taken</span>
                   </div>
-                  <!-- /.info-box-content -->
                 </div>
-                <!-- /.info-box -->
               </div>
-              <!-- /.col -->
-              <div class="col-md-3 col-sm-6 col-12">
-                <div class="info-box text-bg-danger">
-                  <span class="info-box-icon">
-                    <i class="bi bi-chat-text-fill"></i>
+              <div class="col-12 sm:col-6 xl:col-3">
+                <div class="info-box theme-danger">
+                  <span class="info-box-icon" aria-hidden="true">
+                    <i class="bi bi-chat-dots"></i>
                   </span>
-
                   <div class="info-box-content">
-                    <span class="info-box-text">Comments</span>
-                    <span class="info-box-number">41,410</span>
-
-                    <div class="progress">
-                      <div class="progress-bar" style="width: 70%"></div>
+                    <span class="info-box-text">Unanswered</span>
+                    <span class="info-box-number">93</span>
+                    <div
+                      class="progress"
+                      role="progressbar"
+                      aria-label="Unanswered"
+                      aria-valuenow="58"
+                      aria-valuemin="0"
+                      aria-valuemax="100"
+                    >
+                      <div class="progress-bar" style="width: 58%"></div>
                     </div>
-                    <span class="progress-description"> 70% Increase in 30 Days </span>
+                    <span class="progress-description">58% older than a day</span>
                   </div>
-                  <!-- /.info-box-content -->
                 </div>
-                <!-- /.info-box -->
               </div>
-              <!-- /.col -->
             </div>
-            <!--end::Row-->
 
-            <!-- =========================================================== -->
-            <h5 class="mt-4 mb-2">Info Box With <code>bg-gradient</code></h5>
-            <!--begin::Row-->
-            <div class="row">
-              <div class="col-md-3 col-sm-6 col-12">
-                <div class="info-box text-bg-primary bg-gradient">
-                  <span class="info-box-icon">
-                    <i class="bi bi-bookmark-fill"></i>
+            <h2 class="fs-md fw-semibold mb-2">Solid</h2>
+            <p class="fs-sm fg-3 mb-4">
+              <code>.info-box-solid</code> fills the whole box with the theme colour. Without a
+              theme class it is primary.
+            </p>
+
+            <div class="row g-5">
+              <div class="col-12 sm:col-6 xl:col-3">
+                <div class="info-box info-box-solid theme-primary">
+                  <span class="info-box-icon" aria-hidden="true">
+                    <i class="bi bi-bookmark"></i>
                   </span>
-
                   <div class="info-box-content">
                     <span class="info-box-text">Bookmarks</span>
                     <span class="info-box-number">41,410</span>
-
-                    <div class="progress">
+                    <div
+                      class="progress"
+                      role="progressbar"
+                      aria-label="Bookmarks"
+                      aria-valuenow="70"
+                      aria-valuemin="0"
+                      aria-valuemax="100"
+                    >
                       <div class="progress-bar" style="width: 70%"></div>
                     </div>
-                    <span class="progress-description"> 70% Increase in 30 Days </span>
+                    <span class="progress-description">70% of the goal</span>
                   </div>
-                  <!-- /.info-box-content -->
                 </div>
-                <!-- /.info-box -->
               </div>
-              <!-- /.col -->
-              <div class="col-md-3 col-sm-6 col-12">
-                <div class="info-box text-bg-success bg-gradient">
-                  <span class="info-box-icon">
-                    <i class="bi bi-hand-thumbs-up"></i>
+              <div class="col-12 sm:col-6 xl:col-3">
+                <div class="info-box info-box-solid theme-secondary">
+                  <span class="info-box-icon" aria-hidden="true">
+                    <i class="bi bi-archive"></i>
                   </span>
-
                   <div class="info-box-content">
-                    <span class="info-box-text">Likes</span>
-                    <span class="info-box-number">41,410</span>
-
-                    <div class="progress">
-                      <div class="progress-bar" style="width: 70%"></div>
+                    <span class="info-box-text">Archived</span>
+                    <span class="info-box-number">1,204</span>
+                    <div
+                      class="progress"
+                      role="progressbar"
+                      aria-label="Archived"
+                      aria-valuenow="24"
+                      aria-valuemin="0"
+                      aria-valuemax="100"
+                    >
+                      <div class="progress-bar" style="width: 24%"></div>
                     </div>
-                    <span class="progress-description"> 70% Increase in 30 Days </span>
+                    <span class="progress-description">24% of the goal</span>
                   </div>
-                  <!-- /.info-box-content -->
                 </div>
-                <!-- /.info-box -->
               </div>
-              <!-- /.col -->
-              <div class="col-md-3 col-sm-6 col-12">
-                <div class="info-box text-bg-warning bg-gradient">
-                  <span class="info-box-icon">
-                    <i class="bi bi-calendar3"></i>
+              <div class="col-12 sm:col-6 xl:col-3">
+                <div class="info-box info-box-solid theme-success">
+                  <span class="info-box-icon" aria-hidden="true">
+                    <i class="bi bi-download"></i>
                   </span>
-
+                  <div class="info-box-content">
+                    <span class="info-box-text">Downloads</span>
+                    <span class="info-box-number">114,381</span>
+                    <div
+                      class="progress"
+                      role="progressbar"
+                      aria-label="Downloads"
+                      aria-valuenow="82"
+                      aria-valuemin="0"
+                      aria-valuemax="100"
+                    >
+                      <div class="progress-bar" style="width: 82%"></div>
+                    </div>
+                    <span class="progress-description">82% of the goal</span>
+                  </div>
+                </div>
+              </div>
+              <div class="col-12 sm:col-6 xl:col-3">
+                <div class="info-box info-box-solid theme-danger">
+                  <span class="info-box-icon" aria-hidden="true">
+                    <i class="bi bi-chat-dots"></i>
+                  </span>
+                  <div class="info-box-content">
+                    <span class="info-box-text">Unanswered</span>
+                    <span class="info-box-number">93</span>
+                    <div
+                      class="progress"
+                      role="progressbar"
+                      aria-label="Unanswered"
+                      aria-valuenow="58"
+                      aria-valuemin="0"
+                      aria-valuemax="100"
+                    >
+                      <div class="progress-bar" style="width: 58%"></div>
+                    </div>
+                    <span class="progress-description">58% of the goal</span>
+                  </div>
+                </div>
+              </div>
+              <div class="col-12 sm:col-6 xl:col-3">
+                <div class="info-box info-box-solid theme-warning">
+                  <span class="info-box-icon" aria-hidden="true">
+                    <i class="bi bi-calendar-event"></i>
+                  </span>
                   <div class="info-box-content">
                     <span class="info-box-text">Events</span>
-                    <span class="info-box-number">41,410</span>
-
-                    <div class="progress">
-                      <div class="progress-bar" style="width: 70%"></div>
+                    <span class="info-box-number">41</span>
+                    <div
+                      class="progress"
+                      role="progressbar"
+                      aria-label="Events"
+                      aria-valuenow="35"
+                      aria-valuemin="0"
+                      aria-valuemax="100"
+                    >
+                      <div class="progress-bar" style="width: 35%"></div>
                     </div>
-                    <span class="progress-description"> 70% Increase in 30 Days </span>
+                    <span class="progress-description">35% of the goal</span>
                   </div>
-                  <!-- /.info-box-content -->
                 </div>
-                <!-- /.info-box -->
               </div>
-              <!-- /.col -->
-              <div class="col-md-3 col-sm-6 col-12">
-                <div class="info-box text-bg-danger bg-gradient">
-                  <span class="info-box-icon">
-                    <i class="bi bi-chat-text-fill"></i>
+              <div class="col-12 sm:col-6 xl:col-3">
+                <div class="info-box info-box-solid theme-info">
+                  <span class="info-box-icon" aria-hidden="true">
+                    <i class="bi bi-envelope"></i>
                   </span>
-
                   <div class="info-box-content">
-                    <span class="info-box-text">Comments</span>
-                    <span class="info-box-number">41,410</span>
-
-                    <div class="progress">
-                      <div class="progress-bar" style="width: 70%"></div>
+                    <span class="info-box-text">Messages</span>
+                    <span class="info-box-number">1,410</span>
+                    <div
+                      class="progress"
+                      role="progressbar"
+                      aria-label="Messages"
+                      aria-valuenow="46"
+                      aria-valuemin="0"
+                      aria-valuemax="100"
+                    >
+                      <div class="progress-bar" style="width: 46%"></div>
                     </div>
-                    <span class="progress-description"> 70% Increase in 30 Days </span>
+                    <span class="progress-description">46% of the goal</span>
                   </div>
-                  <!-- /.info-box-content -->
                 </div>
-                <!-- /.info-box -->
               </div>
-              <!-- /.col -->
+              <div class="col-12 sm:col-6 xl:col-3">
+                <div class="info-box info-box-solid theme-accent">
+                  <span class="info-box-icon" aria-hidden="true">
+                    <i class="bi bi-megaphone"></i>
+                  </span>
+                  <div class="info-box-content">
+                    <span class="info-box-text">Campaigns</span>
+                    <span class="info-box-number">7</span>
+                    <div
+                      class="progress"
+                      role="progressbar"
+                      aria-label="Campaigns"
+                      aria-valuenow="64"
+                      aria-valuemin="0"
+                      aria-valuemax="100"
+                    >
+                      <div class="progress-bar" style="width: 64%"></div>
+                    </div>
+                    <span class="progress-description">64% of the goal</span>
+                  </div>
+                </div>
+              </div>
+              <div class="col-12 sm:col-6 xl:col-3">
+                <div class="info-box info-box-solid theme-inverse">
+                  <span class="info-box-icon" aria-hidden="true">
+                    <i class="bi bi-hdd-network"></i>
+                  </span>
+                  <div class="info-box-content">
+                    <span class="info-box-text">API calls</span>
+                    <span class="info-box-number">1.2M</span>
+                    <div
+                      class="progress"
+                      role="progressbar"
+                      aria-label="API calls"
+                      aria-valuenow="91"
+                      aria-valuemin="0"
+                      aria-valuemax="100"
+                    >
+                      <div class="progress-bar" style="width: 91%"></div>
+                    </div>
+                    <span class="progress-description">91% of the goal</span>
+                  </div>
+                </div>
+              </div>
             </div>
-            <!--end::Row-->
           </div>
           <!--end::Container-->
         </div>

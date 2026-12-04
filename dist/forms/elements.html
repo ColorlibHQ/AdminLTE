@@ -1,8 +1,9 @@
 <!doctype html>
 <html lang="en">
+  <!--begin::Head-->
   <head>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-    <title>AdminLTE 4 | Form Elements</title>
+    <title>AdminLTE 5 | Form Elements</title>
 
     <!--begin::Theme Init (prevents flash of incorrect theme on load, #6043)-->
     <script>
@@ -53,7 +54,7 @@
     <!--end::Accessibility Meta Tags-->
 
     <!--begin::Primary Meta Tags-->
-    <meta name="title" content="AdminLTE 4 | Form Elements" />
+    <meta name="title" content="AdminLTE 5 | Form Elements" />
     <meta name="author" content="ColorlibHQ" />
     <meta
       name="description"
@@ -94,7 +95,10 @@
     <link rel="stylesheet" href="../css/adminlte.css" />
     <!--end::Required Plugin(AdminLTE)-->
   </head>
-  <body class="layout-fixed sidebar-expand-lg bg-body-tertiary">
+  <!--end::Head-->
+  <!--begin::Body-->
+  <body class="layout-fixed fixed-header lg:sidebar-expand">
+    <!--begin::App Wrapper-->
     <div class="app-wrapper">
       <!--begin::Header-->
       <nav class="app-header navbar navbar-expand" aria-label="Top bar">
@@ -127,7 +131,7 @@
             class="navbar-search d-none xl:d-block ms-4"
             role="search"
             aria-label="Site"
-            action="../pages/search-results.html"
+            action="#"
           >
             <label for="navbar-search-input" class="visually-hidden">Search</label>
             <input
@@ -147,11 +151,7 @@
           <!--begin::End Navbar Links-->
           <ul class="nav navbar-nav ms-auto">
             <!--begin::Search (small screens: the field above is hidden, so link to the search page)-->
-            <li class="nav-item xl:d-none">
-              <a class="nav-link" href="../pages/search-results.html" aria-label="Search">
-                <i class="bi bi-search" aria-hidden="true"></i>
-              </a>
-            </li>
+
             <!--end::Search-->
 
             <!--begin::Notifications Menu-->
@@ -168,7 +168,7 @@
                 <span class="navbar-badge badge theme-danger">3</span>
               </button>
               <div class="menu menu-xl">
-                <h6 class="menu-header">Notifications</h6>
+                <div class="menu-header fw-medium">Notifications</div>
                 <a href="#" class="menu-item menu-item-unread">
                   <span class="avatar avatar-sm avatar-subtle theme-success" aria-hidden="true">
                     <i class="bi bi-bag-check"></i>
@@ -428,10 +428,11 @@
             >
               <li class="nav-item">
                 <a href="#" class="nav-link">
-                  <i class="nav-icon bi bi-speedometer"></i>
+                  <i class="nav-icon bi bi-speedometer" aria-hidden="true"></i>
                   <p>
                     Dashboard
-                    <i class="nav-arrow bi bi-chevron-right"></i>
+
+                    <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
                   </p>
                 </a>
                 <ul class="nav nav-treeview">
@@ -440,36 +441,23 @@
                       <p>Dashboard v1</p>
                     </a>
                   </li>
-                  <li class="nav-item">
-                    <a href="../index2.html" class="nav-link">
-                      <p>Dashboard v2</p>
-                    </a>
-                  </li>
-                  <li class="nav-item">
-                    <a href="../index3.html" class="nav-link">
-                      <p>Dashboard v3</p>
-                    </a>
-                  </li>
                 </ul>
               </li>
+
               <li class="nav-item">
                 <a href="../starter.html" class="nav-link">
-                  <i class="nav-icon bi bi-file-earmark"></i>
+                  <i class="nav-icon bi bi-file-earmark" aria-hidden="true"></i>
                   <p>Starter Page</p>
                 </a>
               </li>
-              <li class="nav-item">
-                <a href="../generate/theme.html" class="nav-link">
-                  <i class="nav-icon bi bi-palette"></i>
-                  <p>Theme Generate</p>
-                </a>
-              </li>
+
               <li class="nav-item">
                 <a href="#" class="nav-link">
-                  <i class="nav-icon bi bi-box-seam-fill"></i>
+                  <i class="nav-icon bi bi-box-seam-fill" aria-hidden="true"></i>
                   <p>
                     Widgets
-                    <i class="nav-arrow bi bi-chevron-right"></i>
+
+                    <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
                   </p>
                 </a>
                 <ul class="nav nav-treeview">
@@ -478,16 +466,19 @@
                       <p>Small Box</p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../widgets/info-box.html" class="nav-link">
-                      <p>info Box</p>
+                      <p>Info Box</p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../widgets/cards.html" class="nav-link">
                       <p>Cards</p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../widgets/social.html" class="nav-link">
                       <p>Social &amp; Post</p>
@@ -495,13 +486,15 @@
                   </li>
                 </ul>
               </li>
+
               <li class="nav-item">
                 <a href="#" class="nav-link">
-                  <i class="nav-icon bi bi-clipboard-fill"></i>
+                  <i class="nav-icon bi bi-clipboard-fill" aria-hidden="true"></i>
                   <p>
                     Layout Options
+
                     <span class="nav-badge badge">12</span>
-                    <i class="nav-arrow bi bi-chevron-right"></i>
+                    <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
                   </p>
                 </a>
                 <ul class="nav nav-treeview">
@@ -510,56 +503,82 @@
                       <p>Default Sidebar</p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../layout/fixed-sidebar.html" class="nav-link">
                       <p>Fixed Sidebar</p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../layout/fixed-header.html" class="nav-link">
                       <p>Fixed Header</p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../layout/fixed-footer.html" class="nav-link">
                       <p>Fixed Footer</p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../layout/fixed-complete.html" class="nav-link">
                       <p>Fixed Complete</p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../layout/layout-custom-area.html" class="nav-link">
-                      <p>Layout <small>+ Custom Area </small></p>
+                      <p>
+                        Layout
+                        <small>+ Custom Area</small>
+                      </p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../layout/sidebar-mini.html" class="nav-link">
                       <p>Sidebar Mini</p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../layout/collapsed-sidebar.html" class="nav-link">
-                      <p>Sidebar Mini <small>+ Collapsed</small></p>
+                      <p>
+                        Sidebar Mini
+                        <small>+ Collapsed</small>
+                      </p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../layout/collapsed-sidebar-without-hover.html" class="nav-link">
-                      <p>Sidebar Mini <small>+ Collapsed + No Hover</small></p>
+                      <p>
+                        Sidebar Mini
+                        <small>+ Collapsed + No Hover</small>
+                      </p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../layout/logo-switch.html" class="nav-link">
-                      <p>Sidebar Mini <small>+ Logo Switch</small></p>
+                      <p>
+                        Sidebar Mini
+                        <small>+ Logo Switch</small>
+                      </p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../layout/top-nav.html" class="nav-link">
-                      <p>Top Nav <small>+ No Sidebar</small></p>
+                      <p>
+                        Top Nav
+                        <small>+ No Sidebar</small>
+                      </p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../layout/layout-rtl.html" class="nav-link">
                       <p>Layout RTL</p>
@@ -567,12 +586,14 @@
                   </li>
                 </ul>
               </li>
+
               <li class="nav-item">
                 <a href="#" class="nav-link">
-                  <i class="nav-icon bi bi-tree-fill"></i>
+                  <i class="nav-icon bi bi-tree-fill" aria-hidden="true"></i>
                   <p>
                     UI Elements
-                    <i class="nav-arrow bi bi-chevron-right"></i>
+
+                    <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
                   </p>
                 </a>
                 <ul class="nav nav-treeview">
@@ -581,50 +602,22 @@
                       <p>General</p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../UI/icons.html" class="nav-link">
                       <p>Icons</p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../UI/timeline.html" class="nav-link">
                       <p>Timeline</p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../UI/ribbons.html" class="nav-link">
                       <p>Ribbons</p>
-                    </a>
-                  </li>
-                  <li class="nav-item">
-                    <a href="../UI/colors.html" class="nav-link">
-                      <p>Colors</p>
-                    </a>
-                  </li>
-                </ul>
-              </li>
-              <li class="nav-item">
-                <a href="#" class="nav-link">
-                  <i class="nav-icon bi bi-envelope"></i>
-                  <p>
-                    Mailbox
-                    <i class="nav-arrow bi bi-chevron-right"></i>
-                  </p>
-                </a>
-                <ul class="nav nav-treeview">
-                  <li class="nav-item">
-                    <a href="../mailbox/inbox.html" class="nav-link">
-                      <p>Inbox</p>
-                    </a>
-                  </li>
-                  <li class="nav-item">
-                    <a href="../mailbox/read.html" class="nav-link">
-                      <p>Read Message</p>
-                    </a>
-                  </li>
-                  <li class="nav-item">
-                    <a href="../mailbox/compose.html" class="nav-link">
-                      <p>Compose</p>
                     </a>
                   </li>
                 </ul>
@@ -632,51 +625,29 @@
 
               <li class="nav-item menu-open">
                 <a href="#" class="nav-link active">
-                  <i class="nav-icon bi bi-pencil-square"></i>
+                  <i class="nav-icon bi bi-pencil-square" aria-hidden="true"></i>
                   <p>
                     Forms
-                    <i class="nav-arrow bi bi-chevron-right"></i>
+
+                    <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
                   </p>
                 </a>
                 <ul class="nav nav-treeview">
                   <li class="nav-item">
-                    <a href="../forms/elements.html" class="nav-link active">
+                    <a href="../forms/elements.html" class="nav-link active" aria-current="page">
                       <p>Elements</p>
-                    </a>
-                  </li>
-                  <li class="nav-item">
-                    <a href="../forms/layout.html" class="nav-link">
-                      <p>Layout</p>
-                    </a>
-                  </li>
-                  <li class="nav-item">
-                    <a href="../forms/validation.html" class="nav-link">
-                      <p>Validation</p>
-                    </a>
-                  </li>
-                  <li class="nav-item">
-                    <a href="../forms/wizard.html" class="nav-link">
-                      <p>Wizard</p>
-                    </a>
-                  </li>
-                  <li class="nav-item">
-                    <a href="../forms/advanced.html" class="nav-link">
-                      <p>Advanced Elements</p>
-                    </a>
-                  </li>
-                  <li class="nav-item">
-                    <a href="../forms/editors.html" class="nav-link">
-                      <p>Editors</p>
                     </a>
                   </li>
                 </ul>
               </li>
+
               <li class="nav-item">
                 <a href="#" class="nav-link">
-                  <i class="nav-icon bi bi-table"></i>
+                  <i class="nav-icon bi bi-table" aria-hidden="true"></i>
                   <p>
                     Tables
-                    <i class="nav-arrow bi bi-chevron-right"></i>
+
+                    <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
                   </p>
                 </a>
                 <ul class="nav nav-treeview">
@@ -685,105 +656,27 @@
                       <p>Simple Tables</p>
                     </a>
                   </li>
-                  <li class="nav-item">
-                    <a href="../tables/data.html" class="nav-link">
-                      <p>Data Tables</p>
-                    </a>
-                  </li>
-                </ul>
-              </li>
-              <li class="nav-item">
-                <a href="#" class="nav-link">
-                  <i class="nav-icon bi bi-graph-up"></i>
-                  <p>
-                    Charts
-                    <i class="nav-arrow bi bi-chevron-right"></i>
-                  </p>
-                </a>
-                <ul class="nav nav-treeview">
-                  <li class="nav-item">
-                    <a href="../charts/chartjs.html" class="nav-link">
-                      <p>Chart.js</p>
-                    </a>
-                  </li>
                 </ul>
               </li>
 
-              <li class="nav-header">PAGES</li>
+              <li class="nav-header">Pages</li>
+
               <li class="nav-item">
                 <a href="#" class="nav-link">
-                  <i class="nav-icon bi bi-file-earmark-text"></i>
+                  <i class="nav-icon bi bi-file-earmark-text" aria-hidden="true"></i>
                   <p>
                     Pages
-                    <i class="nav-arrow bi bi-chevron-right"></i>
+
+                    <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
                   </p>
                 </a>
                 <ul class="nav nav-treeview">
-                  <li class="nav-item">
-                    <a href="../pages/profile.html" class="nav-link">
-                      <p>Profile</p>
-                    </a>
-                  </li>
-                  <li class="nav-item">
-                    <a href="../pages/settings.html" class="nav-link">
-                      <p>Settings</p>
-                    </a>
-                  </li>
-                  <li class="nav-item">
-                    <a href="../pages/invoice.html" class="nav-link">
-                      <p>Invoice</p>
-                    </a>
-                  </li>
-                  <li class="nav-item">
-                    <a href="../pages/calendar.html" class="nav-link">
-                      <p>Calendar</p>
-                    </a>
-                  </li>
-                  <li class="nav-item">
-                    <a href="../pages/kanban.html" class="nav-link">
-                      <p>Kanban</p>
-                    </a>
-                  </li>
-                  <li class="nav-item">
-                    <a href="../pages/chat.html" class="nav-link">
-                      <p>Chat</p>
-                    </a>
-                  </li>
-                  <li class="nav-item">
-                    <a href="../pages/file-manager.html" class="nav-link">
-                      <p>File Manager</p>
-                    </a>
-                  </li>
-                  <li class="nav-item">
-                    <a href="../pages/projects.html" class="nav-link">
-                      <p>Projects</p>
-                    </a>
-                  </li>
-                  <li class="nav-item">
-                    <a href="../pages/gallery.html" class="nav-link">
-                      <p>Gallery</p>
-                    </a>
-                  </li>
-                  <li class="nav-item">
-                    <a href="../pages/search-results.html" class="nav-link">
-                      <p>Search Results</p>
-                    </a>
-                  </li>
-                  <li class="nav-item">
-                    <a href="../pages/pricing.html" class="nav-link">
-                      <p>Pricing</p>
-                    </a>
-                  </li>
-                  <li class="nav-item">
-                    <a href="../pages/faq.html" class="nav-link">
-                      <p>FAQ</p>
-                    </a>
-                  </li>
                   <li class="nav-item">
                     <a href="#" class="nav-link">
                       <p>
                         Error
-                        <i class="nav-arrow bi bi-chevron-right"></i>
+
+                        <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
                       </p>
                     </a>
                     <ul class="nav nav-treeview">
@@ -792,11 +685,13 @@
                           <p>404</p>
                         </a>
                       </li>
+
                       <li class="nav-item">
                         <a href="../pages/500.html" class="nav-link">
                           <p>500</p>
                         </a>
                       </li>
+
                       <li class="nav-item">
                         <a href="../pages/maintenance.html" class="nav-link">
                           <p>Maintenance</p>
@@ -806,29 +701,25 @@
                   </li>
                 </ul>
               </li>
-              <li class="nav-item">
-                <a href="../users.html" class="nav-link">
-                  <i class="nav-icon bi bi-people"></i>
-                  <p>Users</p>
-                </a>
-              </li>
 
-              <li class="nav-header">EXAMPLES</li>
+              <li class="nav-header">Examples</li>
+
               <li class="nav-item">
                 <a href="#" class="nav-link">
-                  <i class="nav-icon bi bi-box-arrow-in-right"></i>
+                  <i class="nav-icon bi bi-box-arrow-in-right" aria-hidden="true"></i>
                   <p>
                     Auth
-                    <i class="nav-arrow bi bi-chevron-right"></i>
+
+                    <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
                   </p>
                 </a>
                 <ul class="nav nav-treeview">
                   <li class="nav-item">
                     <a href="#" class="nav-link">
-                      <i class="nav-icon bi bi-box-arrow-in-right"></i>
                       <p>
                         Version 1
-                        <i class="nav-arrow bi bi-chevron-right"></i>
+
+                        <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
                       </p>
                     </a>
                     <ul class="nav nav-treeview">
@@ -837,11 +728,13 @@
                           <p>Login</p>
                         </a>
                       </li>
+
                       <li class="nav-item">
                         <a href="../examples/register.html" class="nav-link">
                           <p>Register</p>
                         </a>
                       </li>
+
                       <li class="nav-item">
                         <a href="../examples/forgot-password.html" class="nav-link">
                           <p>Forgot Password</p>
@@ -849,12 +742,13 @@
                       </li>
                     </ul>
                   </li>
+
                   <li class="nav-item">
                     <a href="#" class="nav-link">
-                      <i class="nav-icon bi bi-box-arrow-in-right"></i>
                       <p>
                         Version 2
-                        <i class="nav-arrow bi bi-chevron-right"></i>
+
+                        <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
                       </p>
                     </a>
                     <ul class="nav nav-treeview">
@@ -863,6 +757,7 @@
                           <p>Login</p>
                         </a>
                       </li>
+
                       <li class="nav-item">
                         <a href="../examples/register-v2.html" class="nav-link">
                           <p>Register</p>
@@ -870,6 +765,7 @@
                       </li>
                     </ul>
                   </li>
+
                   <li class="nav-item">
                     <a href="../examples/lockscreen.html" class="nav-link">
                       <p>Lockscreen</p>
@@ -878,19 +774,22 @@
                 </ul>
               </li>
 
-              <li class="nav-header">MULTI LEVEL EXAMPLE</li>
+              <li class="nav-header">Multi level example</li>
+
               <li class="nav-item">
                 <a href="#" class="nav-link">
-                  <i class="nav-icon bi bi-layers"></i>
+                  <i class="nav-icon bi bi-layers" aria-hidden="true"></i>
                   <p>Level 1</p>
                 </a>
               </li>
+
               <li class="nav-item">
                 <a href="#" class="nav-link">
-                  <i class="nav-icon bi bi-layers"></i>
+                  <i class="nav-icon bi bi-layers" aria-hidden="true"></i>
                   <p>
                     Level 1
-                    <i class="nav-arrow bi bi-chevron-right"></i>
+
+                    <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
                   </p>
                 </a>
                 <ul class="nav nav-treeview">
@@ -899,11 +798,13 @@
                       <p>Level 2</p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="#" class="nav-link">
                       <p>
                         Level 2
-                        <i class="nav-arrow bi bi-chevron-right"></i>
+
+                        <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
                       </p>
                     </a>
                     <ul class="nav nav-treeview">
@@ -912,11 +813,13 @@
                           <p>Level 3</p>
                         </a>
                       </li>
+
                       <li class="nav-item">
                         <a href="#" class="nav-link">
                           <p>Level 3</p>
                         </a>
                       </li>
+
                       <li class="nav-item">
                         <a href="#" class="nav-link">
                           <p>Level 3</p>
@@ -924,6 +827,7 @@
                       </li>
                     </ul>
                   </li>
+
                   <li class="nav-item">
                     <a href="#" class="nav-link">
                       <p>Level 2</p>
@@ -931,29 +835,36 @@
                   </li>
                 </ul>
               </li>
+
               <li class="nav-item">
                 <a href="#" class="nav-link">
-                  <i class="nav-icon bi bi-layers"></i>
+                  <i class="nav-icon bi bi-layers" aria-hidden="true"></i>
                   <p>Level 1</p>
                 </a>
               </li>
 
-              <li class="nav-header">LABELS</li>
+              <li class="nav-header">Labels</li>
+
               <li class="nav-item">
                 <a href="#" class="nav-link">
                   <span class="nav-icon"><span class="status-dot theme-danger"></span></span>
+
                   <p>Important</p>
                 </a>
               </li>
+
               <li class="nav-item">
                 <a href="#" class="nav-link">
                   <span class="nav-icon"><span class="status-dot theme-warning"></span></span>
+
                   <p>Warning</p>
                 </a>
               </li>
+
               <li class="nav-item">
                 <a href="#" class="nav-link">
                   <span class="nav-icon"><span class="status-dot theme-info"></span></span>
+
                   <p>Informational</p>
                 </a>
               </li>
@@ -972,354 +883,482 @@
         <!--end::Sidebar Footer-->
       </aside>
       <!--end::Sidebar-->
+      <!--begin::App Main-->
       <main class="app-main">
+        <!--begin::App Content Header-->
         <div class="app-content-header">
+          <!--begin::Container-->
           <div class="container-fluid">
-            <div class="row">
-              <div class="col-sm-6">
-                <h1 class="mb-0 fs-3">Form Elements</h1>
-              </div>
-              <div class="col-sm-6">
+            <div class="d-flex flex-wrap align-items-end justify-content-between gap-4">
+              <div>
                 <nav aria-label="breadcrumb">
-                  <ol class="breadcrumb float-sm-end">
-                    <li class="breadcrumb-item"><a href="#">Home</a></li>
-                    <li class="breadcrumb-item"><a href="#">Forms</a></li>
-                    <li class="breadcrumb-item active" aria-current="page">Elements</li>
+                  <ol class="breadcrumb">
+                    <li class="breadcrumb-item">
+                      <a class="breadcrumb-link" href="#">Home</a>
+                    </li>
+                    <li class="breadcrumb-divider"></li>
+
+                    <li class="breadcrumb-item">
+                      <a class="breadcrumb-link" href="#">Forms</a>
+                    </li>
+                    <li class="breadcrumb-divider"></li>
+
+                    <li class="breadcrumb-item" aria-current="page">
+                      <a class="breadcrumb-link active" href="#">Form Elements</a>
+                    </li>
                   </ol>
                 </nav>
+                <h1 class="app-content-title">Form Elements</h1>
               </div>
             </div>
           </div>
+          <!--end::Container-->
         </div>
-        <div class="app-content">
-          <div class="container-fluid">
-            <div class="row g-4">
-              <div class="col-12">
-                <div class="callout callout-info">
-                  For detailed documentation visit
-                  <a
-                    href="https://getbootstrap.com/docs/5.3/forms/overview/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="callout-link"
-                    >Bootstrap Forms</a
-                  >.
-                </div>
-              </div>
+        <!--end::App Content Header-->
 
-              <!-- Quick Example -->
-              <div class="col-md-6">
-                <div class="card card-primary card-outline mb-4">
+        <!--begin::App Content-->
+        <div class="app-content">
+          <!--begin::Container-->
+          <div class="container-fluid">
+            <div class="row g-5">
+              <!--begin::Col-->
+              <div class="col-12 xl:col-6">
+                <!--begin::Text fields-->
+                <div class="card card-fill">
                   <div class="card-header">
-                    <div class="card-title">Quick Example</div>
+                    <h2 class="card-title">Text fields</h2>
                   </div>
-                  <form>
-                    <div class="card-body">
-                      <div class="mb-3">
-                        <label for="exampleInputEmail1" class="form-label">Email address</label>
+                  <div class="card-body">
+                    <form class="vstack gap-5">
+                      <div class="form-field">
+                        <label for="fieldEmail" class="form-label">Email address</label>
                         <input
                           type="email"
                           class="form-control"
-                          id="exampleInputEmail1"
-                          aria-describedby="emailHelp"
+                          id="fieldEmail"
+                          placeholder="name@example.com"
+                          autocomplete="email"
+                          aria-describedby="fieldEmailHelp"
                         />
-                        <div id="emailHelp" class="form-text">
-                          We'll never share your email with anyone else.
+                        <div id="fieldEmailHelp" class="form-text">
+                          We only use it to send receipts.
                         </div>
                       </div>
-                      <div class="mb-3">
-                        <label for="exampleInputPassword1" class="form-label">Password</label>
-                        <input type="password" class="form-control" id="exampleInputPassword1" />
+                      <div class="form-field">
+                        <label for="fieldRole" class="form-label">Role</label>
+                        <select class="form-control" id="fieldRole">
+                          <option>Choose one…</option>
+                          <option value="admin">Administrator</option>
+                          <option value="editor">Editor</option>
+                          <option value="viewer">Viewer</option>
+                        </select>
                       </div>
-                      <div class="input-group mb-3">
-                        <input type="file" class="form-control" id="inputGroupFile02" />
-                        <label class="input-group-text" for="inputGroupFile02">Upload</label>
+                      <div class="form-field">
+                        <label for="fieldNotes" class="form-label">Notes</label>
+                        <textarea class="form-control" id="fieldNotes" rows="3"></textarea>
                       </div>
-                      <div class="mb-3 form-check">
-                        <input type="checkbox" class="form-check-input" id="exampleCheck1" />
-                        <label class="form-check-label" for="exampleCheck1">Check me out</label>
-                      </div>
-                    </div>
-                    <div class="card-footer">
-                      <button type="submit" class="btn btn-primary">Submit</button>
-                    </div>
-                  </form>
-                </div>
-              </div>
-
-              <!-- Input Group -->
-              <div class="col-md-6">
-                <div class="card card-success card-outline mb-4">
-                  <div class="card-header">
-                    <div class="card-title">Input Group</div>
-                  </div>
-                  <div class="card-body">
-                    <div class="input-group mb-3">
-                      <span class="input-group-text" id="basic-addon1">@</span>
-                      <input
-                        type="text"
-                        class="form-control"
-                        placeholder="Username"
-                        aria-label="Username"
-                        aria-describedby="basic-addon1"
-                      />
-                    </div>
-                    <div class="input-group mb-3">
-                      <input
-                        type="text"
-                        class="form-control"
-                        placeholder="Recipient's username"
-                        aria-label="Recipient's username"
-                        aria-describedby="basic-addon2"
-                      />
-                      <span class="input-group-text" id="basic-addon2">@example.com</span>
-                    </div>
-                    <div class="mb-3">
-                      <label for="basic-url" class="form-label">Your vanity URL</label>
-                      <div class="input-group">
-                        <span class="input-group-text" id="basic-addon3"
-                          >https://example.com/users/</span
-                        >
+                      <div class="form-field">
+                        <label for="fieldDisabled" class="form-label">Disabled</label>
                         <input
                           type="text"
                           class="form-control"
-                          id="basic-url"
-                          aria-describedby="basic-addon3 basic-addon4"
+                          id="fieldDisabled"
+                          value="Cannot be changed"
+                          disabled
                         />
                       </div>
-                      <div class="form-text" id="basic-addon4">
-                        Example help text goes outside the input group.
+                      <div class="form-field">
+                        <label for="fieldReadonly" class="form-label">Read only</label>
+                        <input
+                          type="text"
+                          class="form-control"
+                          id="fieldReadonly"
+                          value="Can be copied, not edited"
+                          readonly
+                        />
                       </div>
-                    </div>
-                    <div class="input-group mb-3">
-                      <span class="input-group-text">$</span>
-                      <input
-                        type="text"
-                        class="form-control"
-                        aria-label="Amount (to the nearest dollar)"
-                      />
-                      <span class="input-group-text">.00</span>
-                    </div>
-                    <div class="input-group mb-3">
-                      <input
-                        type="text"
-                        class="form-control"
-                        placeholder="Username"
-                        aria-label="Username"
-                      />
-                      <span class="input-group-text">@</span>
-                      <input
-                        type="text"
-                        class="form-control"
-                        placeholder="Server"
-                        aria-label="Server"
-                      />
-                    </div>
-                    <div class="input-group">
-                      <span class="input-group-text">With textarea</span>
-                      <textarea class="form-control" aria-label="With textarea"></textarea>
-                    </div>
+                    </form>
+                  </div>
+                  <div class="card-footer fs-sm fg-3">
+                    <code>.form-field</code> stacks a label, a control and its help text.
+                    <code>.form-control</code> styles inputs, selects and textareas alike.
                   </div>
                 </div>
+                <!--end::Text fields-->
               </div>
-
-              <!-- Checks & Radios -->
-              <div class="col-md-6">
-                <div class="card card-info card-outline mb-4">
+              <!--end::Col-->
+              <!--begin::Col-->
+              <div class="col-12 xl:col-6">
+                <!--begin::Choices-->
+                <div class="card card-fill">
                   <div class="card-header">
-                    <div class="card-title">Checks &amp; Radios</div>
+                    <h2 class="card-title">Checkboxes, radios and switches</h2>
                   </div>
                   <div class="card-body">
-                    <h6 class="text-secondary small text-uppercase mb-2">Checkboxes</h6>
-                    <div class="form-check mb-3">
-                      <input class="form-check-input" type="checkbox" id="check-default" />
-                      <label class="form-check-label" for="check-default">Default</label>
-                    </div>
-                    <div class="form-check mb-3">
-                      <input class="form-check-input" type="checkbox" id="check-checked" checked />
-                      <label class="form-check-label" for="check-checked">Pre-checked</label>
-                    </div>
-                    <div class="form-check mb-3">
-                      <input
-                        class="form-check-input"
-                        type="checkbox"
-                        id="check-disabled"
-                        disabled
-                      />
-                      <label class="form-check-label" for="check-disabled">Disabled</label>
-                    </div>
-
-                    <h6 class="text-secondary small text-uppercase mb-2 mt-3">Radios</h6>
-                    <div class="form-check mb-2">
-                      <input
-                        class="form-check-input"
-                        type="radio"
-                        name="radioGroup"
-                        id="radio-1"
-                        checked
-                      />
-                      <label class="form-check-label" for="radio-1">Option one</label>
-                    </div>
-                    <div class="form-check mb-3">
-                      <input class="form-check-input" type="radio" name="radioGroup" id="radio-2" />
-                      <label class="form-check-label" for="radio-2">Option two</label>
-                    </div>
-
-                    <h6 class="text-secondary small text-uppercase mb-2 mt-3">Switches</h6>
-                    <div class="form-check form-switch mb-2">
-                      <input class="form-check-input" type="checkbox" role="switch" id="switch-1" />
-                      <label class="form-check-label" for="switch-1">Notifications</label>
-                    </div>
-                    <div class="form-check form-switch">
-                      <input
-                        class="form-check-input"
-                        type="checkbox"
-                        role="switch"
-                        id="switch-2"
-                        checked
-                      />
-                      <label class="form-check-label" for="switch-2">Auto-save</label>
-                    </div>
+                    <form class="vstack gap-6">
+                      <div class="form-group" role="group" aria-labelledby="notifyLabel">
+                        <span class="form-label" id="notifyLabel">Notify me about</span>
+                        <div class="form-field">
+                          <input type="checkbox" id="notifyOrders" class="check" checked />
+                          <label for="notifyOrders">New orders</label>
+                        </div>
+                        <div class="form-field">
+                          <input type="checkbox" id="notifyRefunds" class="check" />
+                          <label for="notifyRefunds">Refunds</label>
+                        </div>
+                        <div class="form-field">
+                          <input type="checkbox" id="notifyDigest" class="check" disabled />
+                          <label for="notifyDigest">Weekly digest (not on this plan)</label>
+                        </div>
+                      </div>
+                      <div class="form-group" role="radiogroup" aria-labelledby="planLabel">
+                        <span class="form-label" id="planLabel">Plan</span>
+                        <div class="form-field">
+                          <input type="radio" id="planStarter" class="radio" name="plan" />
+                          <label for="planStarter">Starter</label>
+                        </div>
+                        <div class="form-field">
+                          <input type="radio" id="planTeam" class="radio" name="plan" checked />
+                          <label for="planTeam">Team</label>
+                        </div>
+                        <div class="form-field">
+                          <input type="radio" id="planBusiness" class="radio" name="plan" />
+                          <label for="planBusiness">Business</label>
+                        </div>
+                        <small class="form-text">You can change plans at any time.</small>
+                      </div>
+                      <div class="form-group" role="group" aria-labelledby="securityLabel">
+                        <span class="form-label" id="securityLabel">Security</span>
+                        <div class="form-field">
+                          <div class="switch">
+                            <input
+                              type="checkbox"
+                              id="switchTwoFactor"
+                              role="switch"
+                              switch
+                              checked
+                            />
+                          </div>
+                          <label for="switchTwoFactor">Two-factor sign-in</label>
+                        </div>
+                        <div class="form-field">
+                          <div class="switch theme-success">
+                            <input type="checkbox" id="switchAlerts" role="switch" switch checked />
+                          </div>
+                          <label for="switchAlerts">Email me about new devices</label>
+                        </div>
+                        <div class="form-field">
+                          <div class="switch">
+                            <input type="checkbox" id="switchApi" role="switch" switch disabled />
+                          </div>
+                          <label for="switchApi">API access (ask an administrator)</label>
+                        </div>
+                      </div>
+                    </form>
+                  </div>
+                  <div class="card-footer fs-sm fg-3">
+                    <code>.check</code> and <code>.radio</code> go on the input itself;
+                    <code>.switch</code> wraps its input. Each sits in a
+                    <code>.form-field</code> beside its label.
                   </div>
                 </div>
+                <!--end::Choices-->
               </div>
-
-              <!-- Select / Range / File -->
-              <div class="col-md-6">
-                <div class="card card-warning card-outline mb-4">
+              <!--end::Col-->
+              <!--begin::Col-->
+              <div class="col-12 xl:col-6">
+                <!--begin::Adornments-->
+                <div class="card card-fill">
                   <div class="card-header">
-                    <div class="card-title">Selects, Ranges &amp; File</div>
+                    <h2 class="card-title">Icons, units and add-ons</h2>
                   </div>
                   <div class="card-body">
-                    <div class="mb-3">
-                      <label class="form-label" for="select-default">Select</label>
-                      <select class="form-select" id="select-default">
-                        <option selected>Open this select menu</option>
-                        <option>One</option>
-                        <option>Two</option>
-                        <option>Three</option>
-                      </select>
-                    </div>
-                    <div class="mb-3">
-                      <label class="form-label" for="select-multiple">Multi-select</label>
-                      <select class="form-select" id="select-multiple" multiple size="3">
-                        <option>Apple</option>
-                        <option selected>Orange</option>
-                        <option>Pear</option>
-                        <option>Mango</option>
-                      </select>
-                    </div>
-                    <div class="mb-3">
-                      <label class="form-label" for="range-1">Range</label>
-                      <input
-                        type="range"
-                        class="form-range"
-                        id="range-1"
-                        min="0"
-                        max="100"
-                        value="35"
-                      />
-                    </div>
-                    <div class="mb-3">
-                      <label class="form-label" for="form-file-multi">Multiple files</label>
-                      <input class="form-control" type="file" id="form-file-multi" multiple />
-                    </div>
-                    <div>
-                      <label class="form-label" for="form-color">Color</label>
-                      <input
-                        type="color"
-                        class="form-control form-control-color"
-                        id="form-color"
-                        value="#0d6efd"
-                        title="Choose your color"
-                      />
-                    </div>
+                    <form class="vstack gap-5">
+                      <div class="form-field">
+                        <label for="adornSearch" class="form-label">Search</label>
+                        <label class="form-control form-adorn">
+                          <div class="form-adorn-icon" aria-hidden="true">
+                            <i class="bi bi-search"></i>
+                          </div>
+                          <input
+                            type="search"
+                            class="form-ghost"
+                            id="adornSearch"
+                            placeholder="Orders, customers, products"
+                          />
+                        </label>
+                      </div>
+                      <div class="form-field">
+                        <label for="adornPrice" class="form-label">Price</label>
+                        <label class="form-control form-adorn">
+                          <span class="form-adorn-text" aria-hidden="true">$</span>
+                          <input
+                            type="text"
+                            inputmode="decimal"
+                            class="form-ghost"
+                            id="adornPrice"
+                            value="49.00"
+                          />
+                        </label>
+                      </div>
+                      <div class="form-field">
+                        <label for="adornWeight" class="form-label">Weight</label>
+                        <label class="form-control form-adorn form-adorn-end">
+                          <span class="form-adorn-text" aria-hidden="true">kg</span>
+                          <input
+                            type="text"
+                            inputmode="decimal"
+                            class="form-ghost"
+                            id="adornWeight"
+                            value="1.2"
+                          />
+                        </label>
+                      </div>
+                      <div class="form-field">
+                        <label for="groupUrl" class="form-label">Store address</label>
+                        <div class="input-group">
+                          <span class="input-group-text">https://</span>
+                          <input
+                            type="text"
+                            class="form-control"
+                            id="groupUrl"
+                            placeholder="your-store"
+                            aria-describedby="groupUrlHelp"
+                          />
+                          <span class="input-group-text">.example.com</span>
+                        </div>
+                        <small id="groupUrlHelp" class="form-text"
+                          >Letters, numbers and hyphens.</small
+                        >
+                      </div>
+                      <div class="form-field">
+                        <label for="groupCoupon" class="form-label">Coupon</label>
+                        <div class="input-group">
+                          <input
+                            type="text"
+                            class="form-control"
+                            id="groupCoupon"
+                            placeholder="SPRING-25"
+                          />
+                          <button class="btn-outline theme-secondary input-group-btn" type="button">
+                            Apply
+                          </button>
+                        </div>
+                      </div>
+                    </form>
+                  </div>
+                  <div class="card-footer fs-sm fg-3">
+                    <code>.form-adorn</code> puts an icon or a unit inside the field;
+                    <code>.input-group</code> joins a field to text or a button.
                   </div>
                 </div>
+                <!--end::Adornments-->
               </div>
-
-              <!-- Floating labels -->
-              <div class="col-md-6">
-                <div class="card card-secondary card-outline mb-4">
+              <!--end::Col-->
+              <!--begin::Col-->
+              <div class="col-12 xl:col-6">
+                <!--begin::Pickers-->
+                <div class="card card-fill">
                   <div class="card-header">
-                    <div class="card-title">Floating Labels</div>
+                    <h2 class="card-title">Pick from a list</h2>
                   </div>
                   <div class="card-body">
-                    <div class="form-floating mb-3">
-                      <input
-                        type="email"
-                        class="form-control"
-                        id="floatingEmail"
-                        placeholder="name@example.com"
-                      />
-                      <label for="floatingEmail">Email address</label>
-                    </div>
-                    <div class="form-floating mb-3">
-                      <input
-                        type="password"
-                        class="form-control"
-                        id="floatingPwd"
-                        placeholder="Password"
-                      />
-                      <label for="floatingPwd">Password</label>
-                    </div>
-                    <div class="form-floating">
-                      <textarea
-                        class="form-control"
-                        id="floatingTextarea"
-                        placeholder="Leave a comment here"
-                        style="height: 6rem"
-                      ></textarea>
-                      <label for="floatingTextarea">Comments</label>
-                    </div>
+                    <form class="vstack gap-5">
+                      <div class="form-field">
+                        <label class="form-label" for="comboLanguage">Language</label>
+                        <div class="combobox" data-bs-toggle="combobox" data-bs-name="language">
+                          <input
+                            class="form-control combobox-input"
+                            id="comboLanguage"
+                            placeholder="Type to filter"
+                          />
+                        </div>
+                        <div class="menu" aria-label="Languages">
+                          <button class="menu-item" type="button" data-bs-value="en">English</button
+                          ><button class="menu-item" type="button" data-bs-value="es">
+                            Spanish</button
+                          ><button class="menu-item" type="button" data-bs-value="fr">French</button
+                          ><button class="menu-item" type="button" data-bs-value="de">German</button
+                          ><button class="menu-item" type="button" data-bs-value="ja">
+                            Japanese
+                          </button>
+                        </div>
+                      </div>
+                      <div class="form-field">
+                        <label class="form-label" for="comboTeams">Teams</label>
+                        <div
+                          class="combobox-control"
+                          data-bs-toggle="combobox"
+                          data-bs-name="teams"
+                          data-bs-multiple="true"
+                        >
+                          <input
+                            class="form-ghost combobox-input"
+                            id="comboTeams"
+                            placeholder="Add a team"
+                          />
+                        </div>
+                        <div class="menu" aria-label="Teams">
+                          <button class="menu-item" type="button" data-bs-value="design">
+                            Design</button
+                          ><button class="menu-item" type="button" data-bs-value="engineering">
+                            Engineering</button
+                          ><button class="menu-item" type="button" data-bs-value="marketing">
+                            Marketing</button
+                          ><button class="menu-item" type="button" data-bs-value="support">
+                            Support</button
+                          ><button class="menu-item" type="button" data-bs-value="sales">
+                            Sales
+                          </button>
+                        </div>
+                        <small class="form-text">Pick as many as apply. Each becomes a chip.</small>
+                      </div>
+                      <div class="row g-5">
+                        <div class="col-12 sm:col-6">
+                          <div class="form-field">
+                            <label for="typeDate" class="form-label">Date</label>
+                            <input
+                              type="date"
+                              class="form-control"
+                              id="typeDate"
+                              value="2026-12-04"
+                            />
+                          </div>
+                        </div>
+                        <div class="col-12 sm:col-6">
+                          <div class="form-field">
+                            <label for="typeTime" class="form-label">Time</label>
+                            <input type="time" class="form-control" id="typeTime" value="09:30" />
+                          </div>
+                        </div>
+                      </div>
+                      <div class="form-field">
+                        <label for="typeFile" class="form-label">Attachment</label>
+                        <input type="file" class="form-control" id="typeFile" />
+                      </div>
+                      <div class="form-field">
+                        <label for="rangeDiscount" class="form-label">Discount</label>
+                        <div class="form-range" data-bs-bubble>
+                          <input
+                            type="range"
+                            class="form-range-input"
+                            min="0"
+                            max="50"
+                            step="5"
+                            value="15"
+                            id="rangeDiscount"
+                          />
+                        </div>
+                      </div>
+                    </form>
+                  </div>
+                  <div class="card-footer fs-sm fg-3">
+                    The combobox and the range are Bootstrap 6 components that set themselves up
+                    from <code>data-bs-*</code> attributes. The date, time and file inputs are the
+                    browser's own.
                   </div>
                 </div>
+                <!--end::Pickers-->
               </div>
-
-              <!-- Disabled / Readonly -->
-              <div class="col-md-6">
-                <div class="card card-danger card-outline mb-4">
+              <!--end::Col-->
+              <!--begin::Col-->
+              <div class="col-12 xl:col-6">
+                <!--begin::Sizes-->
+                <div class="card card-fill">
                   <div class="card-header">
-                    <div class="card-title">Disabled &amp; Readonly</div>
+                    <h2 class="card-title">Sizes</h2>
                   </div>
                   <div class="card-body">
-                    <div class="mb-3">
-                      <label class="form-label" for="dis-text">Disabled text</label>
-                      <input
-                        type="text"
-                        class="form-control"
-                        id="dis-text"
-                        value="Can't touch this"
-                        disabled
-                      />
-                    </div>
-                    <div class="mb-3">
-                      <label class="form-label" for="ro-text">Readonly text</label>
-                      <input
-                        type="text"
-                        class="form-control"
-                        id="ro-text"
-                        value="Read me, but don't write me"
-                        readonly
-                      />
-                    </div>
-                    <div class="mb-3">
-                      <label class="form-label" for="dis-select">Disabled select</label>
-                      <select id="dis-select" class="form-select" disabled>
-                        <option>Locked option</option>
-                      </select>
-                    </div>
-                    <div class="form-check">
-                      <input class="form-check-input" type="checkbox" id="dis-check" disabled />
-                      <label class="form-check-label" for="dis-check">Can't check this</label>
-                    </div>
+                    <form class="vstack gap-5">
+                      <div class="form-field">
+                        <label for="sizeSmall" class="form-label">Small</label>
+                        <input
+                          type="text"
+                          class="form-control form-control-sm"
+                          id="sizeSmall"
+                          placeholder=".form-control-sm"
+                        />
+                      </div>
+                      <div class="form-field">
+                        <label for="sizeDefault" class="form-label">Default</label>
+                        <input
+                          type="text"
+                          class="form-control"
+                          id="sizeDefault"
+                          placeholder=".form-control"
+                        />
+                      </div>
+                      <div class="form-field">
+                        <label for="sizeLarge" class="form-label">Large</label>
+                        <input
+                          type="text"
+                          class="form-control form-control-lg"
+                          id="sizeLarge"
+                          placeholder=".form-control-lg"
+                        />
+                      </div>
+                    </form>
                   </div>
                 </div>
+                <!--end::Sizes-->
               </div>
+              <!--end::Col-->
+              <!--begin::Col-->
+              <div class="col-12 xl:col-6">
+                <!--begin::Floating labels-->
+                <div class="card card-fill">
+                  <div class="card-header">
+                    <h2 class="card-title">Floating labels</h2>
+                  </div>
+                  <div class="card-body">
+                    <form class="vstack gap-5">
+                      <div class="form-floating">
+                        <label for="floatingName">Full name</label>
+                        <input
+                          type="text"
+                          class="form-control"
+                          id="floatingName"
+                          placeholder="Full name"
+                          autocomplete="name"
+                        />
+                      </div>
+                      <div class="form-floating">
+                        <label for="floatingEmail">Email address</label>
+                        <input
+                          type="email"
+                          class="form-control"
+                          id="floatingEmail"
+                          placeholder="name@example.com"
+                          value="lena@example.com"
+                          autocomplete="email"
+                        />
+                      </div>
+                      <div class="form-floating">
+                        <label for="floatingMessage">Message</label>
+                        <textarea
+                          class="form-control"
+                          id="floatingMessage"
+                          placeholder="Message"
+                          style="height: 6rem"
+                        ></textarea>
+                      </div>
+                    </form>
+                  </div>
+                  <div class="card-footer fs-sm fg-3">
+                    In <code>.form-floating</code> the label comes before the control, and the
+                    control needs a <code>placeholder</code>.
+                  </div>
+                </div>
+                <!--end::Floating labels-->
+              </div>
+              <!--end::Col-->
             </div>
           </div>
+          <!--end::Container-->
         </div>
+        <!--end::App Content-->
       </main>
+      <!--end::App Main-->
       <!--begin::Footer-->
       <footer class="app-footer">
         <!--begin::To the end-->
@@ -1332,6 +1371,8 @@
       </footer>
       <!--end::Footer-->
     </div>
+    <!--end::App Wrapper-->
+    <!--begin::Script-->
     <!--begin::Required Plugin(Bootstrap 6)-->
     <!-- Bootstrap 6 ships as ES modules only. The bundle includes Floating UI and
      wires up every data-bs-* attribute on its own; nothing is put on window. -->
@@ -1346,5 +1387,8 @@
      data-lte-* attributes are wired up as soon as it loads. -->
     <script type="module" src="../js/adminlte.js"></script>
     <!--end::Required Plugin(AdminLTE)-->
+
+    <!--end::Script-->
   </body>
+  <!--end::Body-->
 </html>

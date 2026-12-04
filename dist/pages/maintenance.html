@@ -1,8 +1,9 @@
 <!doctype html>
 <html lang="en">
+  <!--begin::Head-->
   <head>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-    <title>AdminLTE 4 | Maintenance</title>
+    <title>AdminLTE 5 | Maintenance</title>
 
     <!--begin::Theme Init (prevents flash of incorrect theme on load, #6043)-->
     <script>
@@ -53,7 +54,7 @@
     <!--end::Accessibility Meta Tags-->
 
     <!--begin::Primary Meta Tags-->
-    <meta name="title" content="AdminLTE 4 | Maintenance" />
+    <meta name="title" content="AdminLTE 5 | Maintenance" />
     <meta name="author" content="ColorlibHQ" />
     <meta
       name="description"
@@ -94,34 +95,40 @@
     <link rel="stylesheet" href="../css/adminlte.css" />
     <!--end::Required Plugin(AdminLTE)-->
   </head>
-  <body class="bg-body-tertiary">
-    <main class="d-flex align-items-center min-vh-100 py-5">
-      <div class="container">
-        <div class="row justify-content-center">
-          <div class="col-md-8 col-lg-6 text-center">
-            <i class="bi bi-tools text-warning" style="font-size: 4rem" aria-hidden="true"></i>
-            <h1 class="h3 mt-3 mb-2">We&rsquo;ll be right back.</h1>
-            <p class="text-secondary mb-4">
-              The application is undergoing scheduled maintenance. We expect to be back online
-              shortly. Thanks for your patience.
-            </p>
-            <div class="card mx-auto" style="max-width: 24rem">
-              <div class="card-body text-start">
-                <p class="text-secondary small mb-2">Estimated completion</p>
-                <p class="fw-semibold mb-0">
-                  <i class="bi bi-clock me-1" aria-hidden="true"></i>
-                  In approximately 30 minutes
-                </p>
-              </div>
+  <!--end::Head-->
+  <!--begin::Body-->
+  <body class="bg-1">
+    <main class="d-flex align-items-center justify-content-center min-vh-100 p-6">
+      <div class="text-center" style="max-width: 30rem">
+        <p class="fs-5xl lh-1 fg-warning mb-4" aria-hidden="true">
+          <i class="bi bi-tools"></i>
+        </p>
+        <h1 class="fs-xl fw-semibold mb-3">We&rsquo;ll be right back</h1>
+        <p class="fg-3 mb-6">
+          The application is down for scheduled maintenance. Nothing you were working on has been
+          lost.
+        </p>
+        <!--begin::Estimate-->
+        <div class="card text-start mx-auto mb-6" style="max-width: 22rem">
+          <div class="card-body flex-row align-items-center gap-4">
+            <span class="avatar avatar-subtle theme-warning" aria-hidden="true">
+              <i class="bi bi-clock"></i>
+            </span>
+            <div>
+              <div class="fs-sm fg-3">Expected back</div>
+              <div class="fw-semibold">In about 30 minutes</div>
             </div>
-            <p class="text-secondary small mt-4 mb-0">
-              For urgent issues, reach us at
-              <a href="mailto:support@example.com">support@example.com</a>
-            </p>
           </div>
         </div>
+        <!--end::Estimate-->
+        <p class="fs-sm fg-3 mb-0">
+          For anything urgent, write to
+          <a href="mailto:support@example.com">support@example.com</a>.
+        </p>
       </div>
     </main>
+
+    <!--begin::Script-->
     <!--begin::Required Plugin(Bootstrap 6)-->
     <!-- Bootstrap 6 ships as ES modules only. The bundle includes Floating UI and
      wires up every data-bs-* attribute on its own; nothing is put on window. -->
@@ -136,5 +143,8 @@
      data-lte-* attributes are wired up as soon as it loads. -->
     <script type="module" src="../js/adminlte.js"></script>
     <!--end::Required Plugin(AdminLTE)-->
+
+    <!--end::Script-->
   </body>
+  <!--end::Body-->
 </html>

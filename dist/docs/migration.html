@@ -1,8 +1,9 @@
 <!doctype html>
 <html lang="en">
+  <!--begin::Head-->
   <head>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-    <title>Migration from v3 | AdminLTE 4</title>
+    <title>AdminLTE 5 | Migration from v4</title>
 
     <!--begin::Theme Init (prevents flash of incorrect theme on load, #6043)-->
     <script>
@@ -53,7 +54,7 @@
     <!--end::Accessibility Meta Tags-->
 
     <!--begin::Primary Meta Tags-->
-    <meta name="title" content="Migration from v3 | AdminLTE 4" />
+    <meta name="title" content="AdminLTE 5 | Migration from v4" />
     <meta name="author" content="ColorlibHQ" />
     <meta
       name="description"
@@ -95,8 +96,56 @@
     <!--end::Required Plugin(AdminLTE)-->
 
     <!--email_off-->
+
+    <style>
+      .lte-docs {
+        max-width: none;
+        padding: var(--bs-spacer-7);
+        margin-inline: 0;
+      }
+      .lte-docs > :where(p, ul, ol, dl, h2, h3, h4, blockquote, .callout) {
+        max-width: 48rem;
+      }
+      .lte-docs :where(h2, h3, h4):not([class]) {
+        font-weight: var(--bs-font-weight-semibold);
+        letter-spacing: -0.01em;
+      }
+      .lte-docs :where(h2):not([class]) {
+        font-size: 1.25rem;
+      }
+      .lte-docs :where(h3):not([class]) {
+        font-size: 1.0625rem;
+      }
+      .lte-docs :where(h4):not([class]) {
+        font-size: var(--bs-font-size-md);
+      }
+      .lte-docs :where(:not(pre) > code) {
+        color: var(--bs-fg-body);
+        background-color: var(--bs-bg-2);
+        border-radius: var(--bs-radius-3);
+        padding: 0.125em 0.375em;
+      }
+      .lte-docs :where(pre) {
+        padding: var(--bs-spacer-5);
+        font-size: var(--bs-font-size-sm);
+        border: var(--bs-border-width) solid var(--bs-border-color);
+        border-radius: var(--bs-radius-5);
+        line-height: 1.6;
+      }
+      .lte-docs :where(table) {
+        font-size: var(--bs-font-size-sm);
+      }
+      .lte-docs :where(th) {
+        font-weight: var(--bs-font-weight-semibold);
+        white-space: nowrap;
+        background-color: var(--bs-bg-1);
+      }
+    </style>
   </head>
-  <body class="layout-fixed sidebar-expand-lg bg-body-tertiary docs-page">
+  <!--end::Head-->
+  <!--begin::Body-->
+  <body class="layout-fixed fixed-header lg:sidebar-expand">
+    <!--begin::App Wrapper-->
     <div class="app-wrapper">
       <!--begin::Header-->
       <nav class="app-header navbar navbar-expand" aria-label="Top bar">
@@ -129,7 +178,7 @@
             class="navbar-search d-none xl:d-block ms-4"
             role="search"
             aria-label="Site"
-            action="../pages/search-results.html"
+            action="#"
           >
             <label for="navbar-search-input" class="visually-hidden">Search</label>
             <input
@@ -149,11 +198,7 @@
           <!--begin::End Navbar Links-->
           <ul class="nav navbar-nav ms-auto">
             <!--begin::Search (small screens: the field above is hidden, so link to the search page)-->
-            <li class="nav-item xl:d-none">
-              <a class="nav-link" href="../pages/search-results.html" aria-label="Search">
-                <i class="bi bi-search" aria-hidden="true"></i>
-              </a>
-            </li>
+
             <!--end::Search-->
 
             <!--begin::Notifications Menu-->
@@ -170,7 +215,7 @@
                 <span class="navbar-badge badge theme-danger">3</span>
               </button>
               <div class="menu menu-xl">
-                <h6 class="menu-header">Notifications</h6>
+                <div class="menu-header fw-medium">Notifications</div>
                 <a href="#" class="menu-item menu-item-unread">
                   <span class="avatar avatar-sm avatar-subtle theme-success" aria-hidden="true">
                     <i class="bi bi-bag-check"></i>
@@ -424,71 +469,68 @@
               data-accordion="false"
               id="docs-navigation"
             >
-              <li class="nav-header">START HERE</li>
+              <li class="nav-header">Start here</li>
+
               <li class="nav-item">
                 <a href="../docs/introduction.html" class="nav-link">
-                  <i class="nav-icon bi bi-download"></i>
+                  <i class="nav-icon bi bi-download" aria-hidden="true"></i>
                   <p>Installation</p>
                 </a>
               </li>
+
               <li class="nav-item">
                 <a href="../docs/getting-started.html" class="nav-link">
-                  <i class="nav-icon bi bi-rocket-takeoff"></i>
+                  <i class="nav-icon bi bi-rocket-takeoff" aria-hidden="true"></i>
                   <p>Getting Started</p>
                 </a>
               </li>
 
-              <li class="nav-header">FOUNDATIONS</li>
+              <li class="nav-item">
+                <a href="../docs/migration.html" class="nav-link active" aria-current="page">
+                  <i class="nav-icon bi bi-arrow-up-right-square" aria-hidden="true"></i>
+                  <p>Migration from v4</p>
+                </a>
+              </li>
+
+              <li class="nav-header">Foundations</li>
+
               <li class="nav-item">
                 <a href="../docs/layout.html" class="nav-link">
-                  <i class="nav-icon bi bi-grip-horizontal"></i>
-                  <p>Layout Classes</p>
+                  <i class="nav-icon bi bi-grip-horizontal" aria-hidden="true"></i>
+                  <p>Layout</p>
                 </a>
               </li>
-              <li class="nav-item">
-                <a href="../docs/layout-blueprint.html" class="nav-link">
-                  <i class="nav-icon bi bi-diagram-3"></i>
-                  <p>Layout Blueprint</p>
-                </a>
-              </li>
+
               <li class="nav-item">
                 <a href="../docs/customization.html" class="nav-link">
-                  <i class="nav-icon bi bi-palette"></i>
+                  <i class="nav-icon bi bi-palette" aria-hidden="true"></i>
                   <p>Customization</p>
                 </a>
               </li>
+
               <li class="nav-item">
                 <a href="../docs/color-mode.html" class="nav-link">
-                  <i class="nav-icon bi bi-star-half"></i>
+                  <i class="nav-icon bi bi-star-half" aria-hidden="true"></i>
                   <p>Color Mode</p>
                 </a>
               </li>
-              <li class="nav-item">
-                <a href="../docs/colors.html" class="nav-link">
-                  <i class="nav-icon bi bi-palette"></i>
-                  <p>Colors</p>
-                </a>
-              </li>
+
               <li class="nav-item">
                 <a href="../docs/rtl.html" class="nav-link">
-                  <i class="nav-icon bi bi-text-paragraph"></i>
+                  <i class="nav-icon bi bi-text-paragraph" aria-hidden="true"></i>
                   <p>RTL Support</p>
                 </a>
               </li>
 
-              <li class="nav-header">BUILDING</li>
-              <li class="nav-item">
-                <a href="../docs/recipes.html" class="nav-link">
-                  <i class="nav-icon bi bi-clipboard-check"></i>
-                  <p>Recipes</p>
-                </a>
-              </li>
+              <li class="nav-header">Building</li>
+
               <li class="nav-item">
                 <a href="#" class="nav-link">
-                  <i class="nav-icon bi bi-ui-checks-grid"></i>
+                  <i class="nav-icon bi bi-ui-checks-grid" aria-hidden="true"></i>
                   <p>
                     Components
-                    <i class="nav-arrow bi bi-chevron-right"></i>
+
+                    <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
                   </p>
                 </a>
                 <ul class="nav nav-treeview">
@@ -497,16 +539,19 @@
                       <p>Main Header</p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../docs/components/main-sidebar.html" class="nav-link">
                       <p>Main Sidebar</p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../docs/components/card.html" class="nav-link">
                       <p>Card</p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../docs/components/miscellaneous.html" class="nav-link">
                       <p>Miscellaneous</p>
@@ -514,12 +559,14 @@
                   </li>
                 </ul>
               </li>
+
               <li class="nav-item">
                 <a href="#" class="nav-link">
-                  <i class="nav-icon bi bi-filetype-js"></i>
+                  <i class="nav-icon bi bi-filetype-js" aria-hidden="true"></i>
                   <p>
                     JavaScript Plugins
-                    <i class="nav-arrow bi bi-chevron-right"></i>
+
+                    <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
                   </p>
                 </a>
                 <ul class="nav nav-treeview">
@@ -528,41 +575,49 @@
                       <p>Overview</p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../docs/javascript/layout.html" class="nav-link">
                       <p>Layout</p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../docs/javascript/pushmenu.html" class="nav-link">
                       <p>PushMenu</p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../docs/javascript/treeview.html" class="nav-link">
                       <p>Treeview</p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../docs/javascript/card-widget.html" class="nav-link">
                       <p>Card Widget</p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../docs/javascript/direct-chat.html" class="nav-link">
                       <p>Direct Chat</p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../docs/javascript/fullscreen.html" class="nav-link">
                       <p>Fullscreen</p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../docs/javascript/sidebar-search.html" class="nav-link">
                       <p>Sidebar Search</p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../docs/javascript/accessibility.html" class="nav-link">
                       <p>Accessibility</p>
@@ -570,62 +625,36 @@
                   </li>
                 </ul>
               </li>
-              <li class="nav-item">
-                <a href="../docs/integrations.html" class="nav-link">
-                  <i class="nav-icon bi bi-puzzle"></i>
-                  <p>Integrations</p>
-                </a>
-              </li>
 
-              <li class="nav-header">SHIPPING</li>
-              <li class="nav-item">
-                <a href="../docs/migration.html" class="nav-link active">
-                  <i class="nav-icon bi bi-arrow-up-right-square"></i>
-                  <p>Migration from v3</p>
-                </a>
-              </li>
-              <li class="nav-item">
-                <a href="../docs/deployment.html" class="nav-link">
-                  <i class="nav-icon bi bi-cloud-upload"></i>
-                  <p>Deployment</p>
-                </a>
-              </li>
+              <li class="nav-header">Shipping</li>
+
               <li class="nav-item">
                 <a href="../docs/browser-support.html" class="nav-link">
-                  <i class="nav-icon bi bi-browser-chrome"></i>
+                  <i class="nav-icon bi bi-browser-chrome" aria-hidden="true"></i>
                   <p>Browser Support</p>
                 </a>
               </li>
 
-              <li class="nav-header">RESOURCES</li>
-              <li class="nav-item">
-                <a href="../docs/faq.html" class="nav-link">
-                  <i class="nav-icon bi bi-question-circle"></i>
-                  <p>FAQ</p>
-                </a>
-              </li>
-              <li class="nav-item">
-                <a href="../docs/how-to-contribute.html" class="nav-link">
-                  <i class="nav-icon bi bi-people"></i>
-                  <p>Contributing</p>
-                </a>
-              </li>
+              <li class="nav-header">Resources</li>
+
               <li class="nav-item">
                 <a href="../docs/license.html" class="nav-link">
-                  <i class="nav-icon bi bi-patch-check"></i>
+                  <i class="nav-icon bi bi-patch-check" aria-hidden="true"></i>
                   <p>License</p>
                 </a>
               </li>
+
               <li class="nav-item">
                 <a
                   href="https://github.com/ColorlibHQ/AdminLTE"
+                  class="nav-link"
                   target="_blank"
                   rel="noopener"
-                  class="nav-link"
                 >
-                  <i class="nav-icon bi bi-github"></i>
+                  <i class="nav-icon bi bi-github" aria-hidden="true"></i>
                   <p>
                     GitHub
+
                     <i class="bi bi-box-arrow-up-right ms-1" aria-hidden="true"></i>
                   </p>
                 </a>
@@ -645,769 +674,973 @@
         <!--end::Sidebar Footer-->
       </aside>
       <!--end::Sidebar (docs mode)-->
+      <!--begin::App Main-->
       <main class="app-main">
+        <!--begin::App Content Header-->
         <div class="app-content-header">
+          <!--begin::Container-->
           <div class="container-fluid">
-            <div class="row">
-              <div class="col-sm-6">
-                <h1 class="mb-0 fs-3">Migration from v3</h1>
-              </div>
-              <div class="col-sm-6">
+            <div class="d-flex flex-wrap align-items-end justify-content-between gap-4">
+              <div>
                 <nav aria-label="breadcrumb">
-                  <ol class="breadcrumb float-sm-end">
-                    <li class="breadcrumb-item"><a href="#">Docs</a></li>
-                    <li class="breadcrumb-item active" aria-current="page">Migration</li>
+                  <ol class="breadcrumb">
+                    <li class="breadcrumb-item">
+                      <a class="breadcrumb-link" href="#">Docs</a>
+                    </li>
+                    <li class="breadcrumb-divider"></li>
+
+                    <li class="breadcrumb-item" aria-current="page">
+                      <a class="breadcrumb-link active" href="#">Migration from v4</a>
+                    </li>
                   </ol>
                 </nav>
+                <h1 class="app-content-title">Migration from v4</h1>
               </div>
             </div>
           </div>
+          <!--end::Container-->
         </div>
+        <!--end::App Content Header-->
+
+        <!--begin::App Content-->
         <div class="app-content">
+          <!--begin::Container-->
           <div class="container-fluid">
-            <div class="row">
-              <div class="col-12">
-                <div class="card">
-                  <div class="card-body">
-                    <p>
-                      AdminLTE 4 is a ground-up rewrite. It targets Bootstrap 5.3, drops jQuery,
-                      ships as TypeScript-authored vanilla JS, and reorganises the CSS class
-                      structure. If you’re upgrading an AdminLTE 3 project, the changes below are
-                      the ones most likely to bite.
-                    </p>
-                    <h5 id="the-high-level-summary">The high-level summary</h5>
-                    <div class="table-responsive" tabindex="0">
-                      <table>
-                        <thead>
-                          <tr>
-                            <th></th>
-                            <th>AdminLTE 3</th>
-                            <th>AdminLTE 4</th>
-                          </tr>
-                        </thead>
-                        <tbody>
-                          <tr>
-                            <td>CSS framework</td>
-                            <td>Bootstrap 4.6</td>
-                            <td><strong>Bootstrap 5.3</strong></td>
-                          </tr>
-                          <tr>
-                            <td>JavaScript</td>
-                            <td>jQuery + vanilla</td>
-                            <td><strong>Vanilla TypeScript only</strong></td>
-                          </tr>
-                          <tr>
-                            <td>Dark mode</td>
-                            <td>Manual <code>.dark-mode</code> class</td>
-                            <td>
-                              <strong
-                                ><code>data-bs-theme</code> attribute (Bootstrap-native)</strong
-                              >
-                            </td>
-                          </tr>
-                          <tr>
-                            <td>RTL</td>
-                            <td>Separate <code>rtl.css</code> build</td>
-                            <td><strong>Generated automatically via rtlcss</strong></td>
-                          </tr>
-                          <tr>
-                            <td>Browser support</td>
-                            <td>IE 11 forks available</td>
-                            <td>Modern evergreen browsers only</td>
-                          </tr>
-                          <tr>
-                            <td>Build tooling</td>
-                            <td>Gulp</td>
-                            <td><strong>Rollup + Sass + PostCSS</strong></td>
-                          </tr>
-                          <tr>
-                            <td>Icon library</td>
-                            <td>FontAwesome</td>
-                            <td>
-                              <strong>Bootstrap Icons</strong> (Lucide / Tabler Icons documented as
-                              alternatives)
-                            </td>
-                          </tr>
-                          <tr>
-                            <td>Form widgets</td>
-                            <td>~25 jQuery plugins bundled in <code>plugins/</code></td>
-                            <td>
-                              <strong>None bundled</strong> — vanilla-JS equivalents
-                              <a href="#third-party-plugin-replacements">documented</a> instead
-                            </td>
-                          </tr>
-                        </tbody>
-                      </table>
-                    </div>
-                    <p>
-                      If your project relies on jQuery or IE 11, stay on AdminLTE 3 — those
-                      constraints are not reversible in v4.
-                    </p>
-                    <h5 id="class-renames">Class renames</h5>
-                    <p>The most common find-and-replace work:</p>
-                    <div class="table-responsive" tabindex="0">
-                      <table>
-                        <thead>
-                          <tr>
-                            <th>AdminLTE 3</th>
-                            <th>AdminLTE 4</th>
-                          </tr>
-                        </thead>
-                        <tbody>
-                          <tr>
-                            <td><code>.wrapper</code></td>
-                            <td><code>.app-wrapper</code></td>
-                          </tr>
-                          <tr>
-                            <td><code>.main-header</code></td>
-                            <td><code>.app-header</code></td>
-                          </tr>
-                          <tr>
-                            <td><code>.main-sidebar</code></td>
-                            <td><code>.app-sidebar</code></td>
-                          </tr>
-                          <tr>
-                            <td><code>.content-wrapper</code></td>
-                            <td><code>.app-main</code></td>
-                          </tr>
-                          <tr>
-                            <td><code>.main-footer</code></td>
-                            <td><code>.app-footer</code></td>
-                          </tr>
-                          <tr>
-                            <td><code>.content-header</code></td>
-                            <td><code>.app-content-header</code></td>
-                          </tr>
-                          <tr>
-                            <td><code>.content</code></td>
-                            <td><code>.app-content</code></td>
-                          </tr>
-                          <tr>
-                            <td><code>.brand-link</code> (inside <code>.main-sidebar</code>)</td>
-                            <td><code>.sidebar-brand &gt; .brand-link</code></td>
-                          </tr>
-                          <tr>
-                            <td><code>data-widget=&quot;pushmenu&quot;</code></td>
-                            <td><code>data-lte-toggle=&quot;sidebar&quot;</code></td>
-                          </tr>
-                          <tr>
-                            <td><code>data-widget=&quot;treeview&quot;</code></td>
-                            <td>
-                              <code>data-lte-toggle=&quot;treeview&quot;</code> (on the parent menu)
-                            </td>
-                          </tr>
-                          <tr>
-                            <td><code>data-widget=&quot;card-widget&quot;</code></td>
-                            <td>
-                              <code>data-lte-toggle=&quot;card-collapse&quot;</code>,
-                              <code>card-remove</code>, <code>card-maximize</code>
-                            </td>
-                          </tr>
-                          <tr>
-                            <td><code>data-widget=&quot;fullscreen&quot;</code></td>
-                            <td><code>data-lte-toggle=&quot;fullscreen&quot;</code></td>
-                          </tr>
-                          <tr>
-                            <td><code>data-widget=&quot;control-sidebar&quot;</code></td>
-                            <td>(removed — Bootstrap offcanvas replaces this)</td>
-                          </tr>
-                          <tr>
-                            <td><code>data-widget=&quot;navbar-search&quot;</code></td>
-                            <td>
-                              (removed — use a normal search form with the
-                              <code>.navbar-search</code> class; see
-                              <a href="components/main-header.html">Main Header</a>)
-                            </td>
-                          </tr>
-                          <tr>
-                            <td><code>data-widget=&quot;sidebar-search&quot;</code></td>
-                            <td>
-                              <code>data-lte-toggle=&quot;sidebar-search&quot;</code> (on an input;
-                              see <a href="javascript/sidebar-search.html">SidebarSearch</a>)
-                            </td>
-                          </tr>
-                          <tr>
-                            <td><code>.dark-mode</code> (on <code>&lt;body&gt;</code>)</td>
-                            <td><code>data-bs-theme=&quot;dark&quot;</code> (on any element)</td>
-                          </tr>
-                        </tbody>
-                      </table>
-                    </div>
-                    <h5 id="bootstrap-4--5-utility-renames">Bootstrap 4 → 5 utility renames</h5>
-                    <p>
-                      These come from Bootstrap itself, not AdminLTE, but they affect every page:
-                    </p>
-                    <div class="table-responsive" tabindex="0">
-                      <table>
-                        <thead>
-                          <tr>
-                            <th>Bootstrap 4</th>
-                            <th>Bootstrap 5</th>
-                          </tr>
-                        </thead>
-                        <tbody>
-                          <tr>
-                            <td><code>data-toggle</code></td>
-                            <td><code>data-bs-toggle</code></td>
-                          </tr>
-                          <tr>
-                            <td><code>data-target</code></td>
-                            <td><code>data-bs-target</code></td>
-                          </tr>
-                          <tr>
-                            <td><code>data-dismiss</code></td>
-                            <td><code>data-bs-dismiss</code></td>
-                          </tr>
-                          <tr>
-                            <td><code>data-parent</code></td>
-                            <td><code>data-bs-parent</code></td>
-                          </tr>
-                          <tr>
-                            <td><code>data-spy</code></td>
-                            <td><code>data-bs-spy</code></td>
-                          </tr>
-                          <tr>
-                            <td><code>data-ride</code></td>
-                            <td><code>data-bs-ride</code></td>
-                          </tr>
-                          <tr>
-                            <td><code>.ml-*</code>, <code>.mr-*</code></td>
-                            <td><code>.ms-*</code>, <code>.me-*</code></td>
-                          </tr>
-                          <tr>
-                            <td><code>.pl-*</code>, <code>.pr-*</code></td>
-                            <td><code>.ps-*</code>, <code>.pe-*</code></td>
-                          </tr>
-                          <tr>
-                            <td><code>.float-left</code>, <code>.float-right</code></td>
-                            <td><code>.float-start</code>, <code>.float-end</code></td>
-                          </tr>
-                          <tr>
-                            <td><code>.text-left</code>, <code>.text-right</code></td>
-                            <td><code>.text-start</code>, <code>.text-end</code></td>
-                          </tr>
-                          <tr>
-                            <td><code>.border-left</code>, <code>.border-right</code></td>
-                            <td><code>.border-start</code>, <code>.border-end</code></td>
-                          </tr>
-                          <tr>
-                            <td><code>.rounded-left</code>, <code>.rounded-right</code></td>
-                            <td><code>.rounded-start</code>, <code>.rounded-end</code></td>
-                          </tr>
-                          <tr>
-                            <td><code>.font-weight-*</code></td>
-                            <td><code>.fw-*</code></td>
-                          </tr>
-                          <tr>
-                            <td><code>.font-italic</code></td>
-                            <td><code>.fst-italic</code></td>
-                          </tr>
-                          <tr>
-                            <td><code>.text-monospace</code></td>
-                            <td><code>.font-monospace</code></td>
-                          </tr>
-                        </tbody>
-                      </table>
-                    </div>
-                    <p>
-                      A regex find-replace handles most of this in a few minutes. The migration tool
-                      <a href="https://github.com/dbtek/bootstrap-5-migration"
-                        ><code>bootstrap-5-migration</code></a
-                      >
-                      automates the bulk.
-                    </p>
-                    <h5 id="jquery-removal">jQuery removal</h5>
-                    <p>
-                      If your app code calls AdminLTE 3 plugins via jQuery
-                      (<code>$(&#39;.sidebar&#39;).PushMenu()</code>, etc.), those calls no longer
-                      work. Replacements:
-                    </p>
-                    <pre
-                      class="astro-code dark-plus"
-                      style="background-color: #1e1e1e; color: #d4d4d4; overflow-x: auto"
-                      tabindex="0"
-                      data-language="js"
-                    ><code><span class="line"><span style="color:#6A9955">// AdminLTE 3</span></span>
-<span class="line"><span style="color:#DCDCAA">$</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">&#39;.sidebar-toggle&#39;</span><span style="color:#D4D4D4">).</span><span style="color:#DCDCAA">on</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">&#39;click&#39;</span><span style="color:#D4D4D4">, </span><span style="color:#569CD6">function</span><span style="color:#D4D4D4"> () {</span></span>
-<span class="line"><span style="color:#DCDCAA">  $</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">&#39;body&#39;</span><span style="color:#D4D4D4">).</span><span style="color:#DCDCAA">toggleClass</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">&#39;sidebar-collapse&#39;</span><span style="color:#D4D4D4">)</span></span>
-<span class="line"><span style="color:#D4D4D4">})</span></span></code></pre>
-                    <pre
-                      class="astro-code dark-plus"
-                      style="background-color: #1e1e1e; color: #d4d4d4; overflow-x: auto"
-                      tabindex="0"
-                      data-language="js"
-                    ><code><span class="line"><span style="color:#6A9955">// AdminLTE 4 — the data-API does this for you</span></span>
-<span class="line"><span style="color:#6A9955">// &lt;a href=&quot;#&quot; data-lte-toggle=&quot;sidebar&quot;&gt;...&lt;/a&gt;</span></span></code></pre>
-                    <p>If you need programmatic control, import the plugin class directly:</p>
-                    <pre
-                      class="astro-code dark-plus"
-                      style="background-color: #1e1e1e; color: #d4d4d4; overflow-x: auto"
-                      tabindex="0"
-                      data-language="js"
-                    ><code><span class="line"><span style="color:#C586C0">import</span><span style="color:#D4D4D4"> { </span><span style="color:#9CDCFE">PushMenu</span><span style="color:#D4D4D4"> } </span><span style="color:#C586C0">from</span><span style="color:#CE9178"> &quot;admin-lte&quot;</span></span>
-<span class="line"></span>
-<span class="line"><span style="color:#569CD6">new</span><span style="color:#DCDCAA"> PushMenu</span><span style="color:#D4D4D4">(</span><span style="color:#9CDCFE">document</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">querySelector</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">&quot;.sidebar-toggle&quot;</span><span style="color:#D4D4D4">)).</span><span style="color:#DCDCAA">toggle</span><span style="color:#D4D4D4">()</span></span></code></pre>
-                    <p>
-                      All eight JS plugins (<code>Layout</code>, <code>CardWidget</code>,
-                      <code>Treeview</code>, <code>DirectChat</code>, <code>FullScreen</code>,
-                      <code>PushMenu</code>, <code>ColorMode</code>, <code>SidebarSearch</code>),
-                      plus <code>initAccessibility</code>, are exported from <code>admin-lte</code>.
-                    </p>
-                    <h5 id="third-party-plugin-replacements">Third-party plugin replacements</h5>
-                    <p>
-                      AdminLTE 3 bundled a <code>plugins/</code> folder full of jQuery widgets.
-                      AdminLTE 4 ships none of them — it stays framework-only and documents
-                      best-in-class vanilla-JS equivalents instead. Every replacement below is
-                      MIT-licensed, actively maintained, and needs no jQuery:
-                    </p>
-                    <div class="table-responsive" tabindex="0">
-                      <table>
-                        <thead>
-                          <tr>
-                            <th>AdminLTE 3 plugin (jQuery)</th>
-                            <th>AdminLTE 4 replacement</th>
-                            <th>Notes</th>
-                          </tr>
-                        </thead>
-                        <tbody>
-                          <tr>
-                            <td><a href="https://select2.org/">Select2</a></td>
-                            <td>
-                              <strong><a href="https://tom-select.js.org/">Tom Select</a></strong>
-                            </td>
-                            <td>
-                              Search, multi-select, tagging, remote data, virtual scrolling. See the
-                              <a href="../forms/advanced.html#select2">API mapping</a> and the
-                              <a href="integrations.html#coming-from-select2"
-                                >Select2 compatibility theme</a
-                              >
-                              if you must keep Select2.
-                            </td>
-                          </tr>
-                          <tr>
-                            <td>
-                              <a href="https://www.virtuosoft.eu/code/bootstrap-duallistbox/"
-                                >Bootstrap4 Duallistbox</a
-                              >
-                            </td>
-                            <td>
-                              <strong><a href="https://tom-select.js.org/">Tom Select</a></strong>
-                            </td>
-                            <td>
-                              A <code>multiple</code> Tom Select covers the same job with less UI.
-                            </td>
-                          </tr>
-                          <tr>
-                            <td><a href="https://datatables.net/">DataTables</a></td>
-                            <td>
-                              <strong><a href="https://tabulator.info/">Tabulator</a></strong>
-                            </td>
-                            <td>
-                              Sorting, filtering, pagination, inline edit, export. Used in
-                              <code>tables/data.html</code>.
-                            </td>
-                          </tr>
-                          <tr>
-                            <td>
-                              <a href="https://github.com/uxsolutions/bootstrap-datepicker"
-                                >bootstrap-datepicker</a
-                              >
-                            </td>
-                            <td>
-                              <strong><a href="https://flatpickr.js.org/">Flatpickr</a></strong>
-                            </td>
-                            <td>One library replaces all four v3 date/time plugins.</td>
-                          </tr>
-                          <tr>
-                            <td><a href="https://www.daterangepicker.com/">daterangepicker</a></td>
-                            <td>
-                              <strong><a href="https://flatpickr.js.org/">Flatpickr</a></strong>
-                              (<code>mode: &quot;range&quot;</code>)
-                            </td>
-                            <td></td>
-                          </tr>
-                          <tr>
-                            <td>
-                              <a href="https://github.com/jdewit/bootstrap-timepicker"
-                                >Bootstrap Timepicker</a
-                              >
-                            </td>
-                            <td>
-                              <strong><a href="https://flatpickr.js.org/">Flatpickr</a></strong>
-                              (<code>noCalendar: true</code>)
-                            </td>
-                            <td></td>
-                          </tr>
-                          <tr>
-                            <td><a href="https://getdatepicker.com/">tempusdominus</a></td>
-                            <td>
-                              <strong><a href="https://flatpickr.js.org/">Flatpickr</a></strong>
-                            </td>
-                            <td></td>
-                          </tr>
-                          <tr>
-                            <td><a href="https://summernote.org/">Summernote</a></td>
-                            <td>
-                              <strong><a href="https://quilljs.com/">Quill</a></strong>
-                            </td>
-                            <td>Snow + bubble themes demoed in <code>forms/editors.html</code>.</td>
-                          </tr>
-                          <tr>
-                            <td>
-                              <a
-                                href="https://github.com/bootstrap-wysiwyg/bootstrap3-wysihtml5-bower"
-                                >bootstrap4-wysihtml5</a
-                              >
-                            </td>
-                            <td>
-                              <strong><a href="https://quilljs.com/">Quill</a></strong>
-                            </td>
-                            <td></td>
-                          </tr>
-                          <tr>
-                            <td><a href="https://simplemde.com/">SimpleMDE</a></td>
-                            <td>
-                              <strong
-                                ><a href="https://github.com/Ionaru/easy-markdown-editor"
-                                  >EasyMDE</a
-                                ></strong
-                              >
-                            </td>
-                            <td>EasyMDE <em>is</em> the maintained SimpleMDE fork — same API.</td>
-                          </tr>
-                          <tr>
-                            <td>
-                              <a href="https://github.com/seiyria/bootstrap-slider"
-                                >bootstrap-slider</a
-                              >
-                            </td>
-                            <td>
-                              <strong
-                                ><a href="https://refreshless.com/nouislider/"
-                                  >noUiSlider</a
-                                ></strong
-                              >
-                            </td>
-                            <td></td>
-                          </tr>
-                          <tr>
-                            <td>
-                              <a href="https://github.com/bantikyan/icheck-bootstrap"
-                                >iCheck / icheck-bootstrap</a
-                              >
-                            </td>
-                            <td>
-                              <strong>Native <code>.form-check</code></strong>
-                            </td>
-                            <td>Bootstrap 5.3’s own checkboxes and switches need no plugin.</td>
-                          </tr>
-                          <tr>
-                            <td>
-                              <a href="https://itsjavi.com/bootstrap-colorpicker/"
-                                >bootstrap-colorpicker</a
-                              >
-                            </td>
-                            <td>
-                              <strong><a href="https://github.com/Simonwep/pickr">Pickr</a></strong>
-                            </td>
-                            <td>
-                              Or the native
-                              <code
-                                >&lt;input type=&quot;color&quot; class=&quot;form-control
-                                form-control-color&quot;&gt;</code
-                              >.
-                            </td>
-                          </tr>
-                          <tr>
-                            <td>
-                              <a href="https://github.com/RobinHerbots/Inputmask"
-                                >jQuery InputMask</a
-                              >
-                            </td>
-                            <td>
-                              <strong><a href="https://imask.js.org/">IMask</a></strong>
-                            </td>
-                            <td></td>
-                          </tr>
-                          <tr>
-                            <td>
-                              <a href="https://github.com/aterrien/jQuery-Knob">jQuery Knob</a>
-                            </td>
-                            <td>
-                              <strong><a href="https://www.chartjs.org/">Chart.js 4</a></strong>
-                              doughnut
-                            </td>
-                            <td>
-                              A doughnut with <code>circumference</code>/<code>cutout</code> and a
-                              centre label — see the radial bar on <code>charts/chartjs.html</code>.
-                            </td>
-                          </tr>
-                          <tr>
-                            <td>
-                              <a href="https://www.vincentbroute.fr/mapael/">jQuery Mapael</a>
-                            </td>
-                            <td>
-                              <strong
-                                ><a href="https://github.com/themustafaomar/jsvectormap"
-                                  >jsVectorMap</a
-                                ></strong
-                              >
-                            </td>
-                            <td></td>
-                          </tr>
-                          <tr>
-                            <td><a href="https://jqueryui.com/sortable/">jQuery UI sortable</a></td>
-                            <td>
-                              <strong
-                                ><a href="https://sortablejs.github.io/Sortable/"
-                                  >SortableJS</a
-                                ></strong
-                              >
-                            </td>
-                            <td>Powers the kanban demo.</td>
-                          </tr>
-                          <tr>
-                            <td>
-                              <a href="https://fullcalendar.io/">fullCalendar</a> (jQuery build)
-                            </td>
-                            <td>
-                              <strong><a href="https://fullcalendar.io/">FullCalendar 7</a></strong>
-                            </td>
-                            <td>
-                              Same project — v5+ dropped jQuery. Used in
-                              <code>pages/calendar.html</code>.
-                            </td>
-                          </tr>
-                          <tr>
-                            <td><a href="https://www.chartjs.org/">Chart.js 2</a></td>
-                            <td>
-                              <strong><a href="https://www.chartjs.org/">Chart.js 4</a></strong>
-                            </td>
-                            <td>
-                              Chart.js was never jQuery-based; just a major bump. Used in the
-                              dashboards and <code>charts/chartjs.html</code>.
-                            </td>
-                          </tr>
-                          <tr>
-                            <td><a href="https://www.dropzone.dev/">dropzone</a></td>
-                            <td>
-                              <strong><a href="https://www.dropzone.dev/">Dropzone 6</a></strong> or
-                              <strong><a href="https://pqina.nl/filepond/">FilePond</a></strong>
-                            </td>
-                            <td>v6 is a plain-JS rewrite.</td>
-                          </tr>
-                          <tr>
-                            <td>
-                              <a href="https://github.com/ashleydw/lightbox">Ekko Lightbox</a>
-                            </td>
-                            <td>
-                              <strong
-                                ><a href="https://biati-digital.github.io/glightbox/"
-                                  >GLightbox</a
-                                ></strong
-                              >
-                            </td>
-                            <td></td>
-                          </tr>
-                          <tr>
-                            <td>
-                              <a href="https://kingsora.github.io/OverlayScrollbars/"
-                                >jQuery Overlay Scrollbars</a
-                              >
-                            </td>
-                            <td>
-                              <strong>Native <code>scrollbar-*</code> CSS</strong>
-                            </td>
-                            <td>AdminLTE 4 styles the sidebar scrollbar in CSS.</td>
-                          </tr>
-                          <tr>
-                            <td>
-                              <a href="https://github.com/CodeSeven/toastr">toastr</a> /
-                              <a href="https://sweetalert2.github.io/">SweetAlert2</a>
-                            </td>
-                            <td>
-                              <strong
-                                >Bootstrap
-                                <a href="https://getbootstrap.com/docs/5.3/components/toasts/"
-                                  >toasts</a
-                                ></strong
-                              >
-                              /
-                              <strong
-                                ><a href="https://sweetalert2.github.io/">SweetAlert2</a></strong
-                              >
-                            </td>
-                            <td>SweetAlert2 has been jQuery-free since v7.</td>
-                          </tr>
-                          <tr>
-                            <td><a href="https://js-grid.com/">jsGrid</a></td>
-                            <td>
-                              <strong><a href="https://tabulator.info/">Tabulator</a></strong>
-                            </td>
-                            <td></td>
-                          </tr>
-                        </tbody>
-                      </table>
-                    </div>
-                    <p>
-                      Install snippets and wiring code for each replacement live on the
-                      <a href="integrations.html">Recommended Integrations</a> page.
-                    </p>
-                    <h5 id="dark-mode">Dark mode</h5>
-                    <p>
-                      AdminLTE 3 used a <code>.dark-mode</code> class toggled on the
-                      <code>&lt;body&gt;</code>. AdminLTE 4 uses Bootstrap 5.3’s native
-                      <code>data-bs-theme=&quot;dark&quot;</code> attribute, which can be applied at
-                      any level — <code>&lt;html&gt;</code>, <code>&lt;body&gt;</code>, or a single
-                      component.
-                    </p>
-                    <pre
-                      class="astro-code dark-plus"
-                      style="background-color: #1e1e1e; color: #d4d4d4; overflow-x: auto"
-                      tabindex="0"
-                      data-language="html"
-                    ><code><span class="line"><span style="color:#6A9955">&lt;!-- AdminLTE 3 --&gt;</span></span>
-<span class="line"><span style="color:#808080">&lt;</span><span style="color:#569CD6">body</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;dark-mode&quot;</span><span style="color:#808080">&gt;</span></span>
-<span class="line"></span>
-<span class="line"><span style="color:#6A9955">&lt;!-- AdminLTE 4 --&gt;</span></span>
-<span class="line"><span style="color:#808080">&lt;</span><span style="color:#569CD6">html</span><span style="color:#9CDCFE"> data-bs-theme</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;dark&quot;</span><span style="color:#808080">&gt;</span></span></code></pre>
-                    <p>
-                      The included <a href="color-mode.html">Color Mode</a> widget reads/writes this
-                      attribute and persists the user’s choice in <code>localStorage</code>. See the
-                      <a href="color-mode.html">Color Mode</a> docs page for the toggle
-                      implementation.
-                    </p>
-                    <h5 id="extra-colours-moved-to-an-opt-in-stylesheet">
-                      Extra colours moved to an opt-in stylesheet
-                    </h5>
-                    <p>
-                      AdminLTE 3 shipped a lot of one-off colour classes (<code>.bg-navy</code>,
-                      <code>.bg-purple</code>, <code>.bg-fuchsia</code>,
-                      <code>.bg-gradient-*</code>, the sidebar/navbar skins) inside its main CSS. In
-                      v4 the core stylesheet only knows Bootstrap’s theme colours; the extended
-                      palette is a separate, opt-in file, <code>dist/css/adminlte-colors.css</code>,
-                      with a redesigned set of fourteen colours (every one takes white text at ≥
-                      4.5:1) and the same class families for each — <code>.bg-*</code>,
-                      <code>.text-bg-*</code>, <code>.bg-gradient-*</code>, <code>.card-*</code>,
-                      <code>.callout-*</code>, ….
-                    </p>
-                    <pre
-                      class="astro-code dark-plus"
-                      style="background-color: #1e1e1e; color: #d4d4d4; overflow-x: auto"
-                      tabindex="0"
-                      data-language="html"
-                    ><code><span class="line"><span style="color:#6A9955">&lt;!-- AdminLTE 3 --&gt;</span></span>
-<span class="line"><span style="color:#808080">&lt;</span><span style="color:#569CD6">div</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;card bg-navy&quot;</span><span style="color:#808080">&gt;</span><span style="color:#D4D4D4">…</span><span style="color:#808080">&lt;/</span><span style="color:#569CD6">div</span><span style="color:#808080">&gt;</span></span>
-<span class="line"><span style="color:#808080">&lt;</span><span style="color:#569CD6">aside</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;main-sidebar sidebar-dark-primary&quot;</span><span style="color:#808080">&gt;</span><span style="color:#D4D4D4">…</span><span style="color:#808080">&lt;/</span><span style="color:#569CD6">aside</span><span style="color:#808080">&gt;</span></span>
-<span class="line"></span>
-<span class="line"><span style="color:#6A9955">&lt;!-- AdminLTE 4 — load css/adminlte-colors.css after adminlte.css --&gt;</span></span>
-<span class="line"><span style="color:#808080">&lt;</span><span style="color:#569CD6">div</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;card text-bg-navy&quot;</span><span style="color:#808080">&gt;</span><span style="color:#D4D4D4">…</span><span style="color:#808080">&lt;/</span><span style="color:#569CD6">div</span><span style="color:#808080">&gt;</span></span>
-<span class="line"><span style="color:#808080">&lt;</span><span style="color:#569CD6">aside</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;app-sidebar text-bg-navy shadow&quot;</span><span style="color:#9CDCFE"> data-bs-theme</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;dark&quot;</span><span style="color:#808080">&gt;</span><span style="color:#D4D4D4">…</span><span style="color:#808080">&lt;/</span><span style="color:#569CD6">aside</span><span style="color:#808080">&gt;</span></span></code></pre>
-                    <p>
-                      <code>lightblue</code> became <code>sky</code> and <code>maroon</code> became
-                      <code>pink</code>; <code>$lte-palette-aliases</code> restores the old names if
-                      your markup depends on them. Everything else — the palette, skins, adding your
-                      brand colours — is on the <a href="colors.html">Colors</a> page. For retheming
-                      Bootstrap’s own colours, override <code>--bs-primary</code> etc. on
-                      <code>:root</code>; see <a href="customization.html">Customization</a>.
-                    </p>
-                    <h5 id="icons">Icons</h5>
-                    <p>
-                      AdminLTE 3 demos used FontAwesome 6 free. AdminLTE 4 standardises on
-                      <a href="https://icons.getbootstrap.com/">Bootstrap Icons</a> — they’re SVG,
-                      lighter, MIT-licensed, and ship with Bootstrap’s ecosystem.
-                    </p>
-                    <pre
-                      class="astro-code dark-plus"
-                      style="background-color: #1e1e1e; color: #d4d4d4; overflow-x: auto"
-                      tabindex="0"
-                      data-language="html"
-                    ><code><span class="line"><span style="color:#6A9955">&lt;!-- AdminLTE 3 --&gt;</span></span>
-<span class="line"><span style="color:#808080">&lt;</span><span style="color:#569CD6">i</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;fas fa-home&quot;</span><span style="color:#808080">&gt;&lt;/</span><span style="color:#569CD6">i</span><span style="color:#808080">&gt;</span></span>
-<span class="line"></span>
-<span class="line"><span style="color:#6A9955">&lt;!-- AdminLTE 4 --&gt;</span></span>
-<span class="line"><span style="color:#808080">&lt;</span><span style="color:#569CD6">i</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;bi bi-house&quot;</span><span style="color:#808080">&gt;&lt;/</span><span style="color:#569CD6">i</span><span style="color:#808080">&gt;</span></span></code></pre>
-                    <p>
-                      If you’d rather stick with FontAwesome (or use Lucide, Tabler Icons, Material
-                      Symbols, etc.), nothing in AdminLTE 4 forces Bootstrap Icons — load whichever
-                      icon font you prefer and replace the <code>&lt;i&gt;</code> classes. See
-                      <a href="integrations.html#icon-libraries">Recommended Integrations</a> for
-                      the comparison table.
-                    </p>
-                    <h5 id="pages-we-havent-ported-yet">Pages we haven’t ported yet</h5>
-                    <p>
-                      The v3 demo includes pages that haven’t all been recreated for v4. The v4
-                      release notes cover the current page catalog. If you depend on a specific v3
-                      page that hasn’t been ported, please
-                      <a href="https://github.com/ColorlibHQ/AdminLTE/issues">open an issue</a> —
-                      community contributions for missing pages are very welcome.
-                    </p>
-                    <h5 id="suggested-migration-order">Suggested migration order</h5>
-                    <p>For an existing AdminLTE 3 project:</p>
-                    <ol>
-                      <li>
-                        <strong>Branch first.</strong> This is not a small change — keep
-                        <code>master</code> on v3 until v4 is stable.
-                      </li>
-                      <li>
-                        <strong>Update CSS class names</strong> with a find-replace pass using the
-                        table above. Most layouts compile but look broken until step 3.
-                      </li>
-                      <li>
-                        <strong
-                          >Update <code>data-toggle</code> → <code>data-bs-toggle</code></strong
-                        >
-                        etc. across all your templates.
-                      </li>
-                      <li>
-                        <strong>Replace <code>.dark-mode</code> toggle code</strong> with
-                        <code>data-bs-theme</code> attribute writes.
-                      </li>
-                      <li>
-                        <strong>Audit jQuery calls.</strong> Either remove them (use the data API)
-                        or import plugin classes directly.
-                      </li>
-                      <li>
-                        <strong>Swap the third-party plugins</strong> using the
-                        <a href="#third-party-plugin-replacements">replacement table</a> above. Do
-                        this one widget at a time — it’s the longest step, and each swap is
-                        independently testable.
-                      </li>
-                      <li>
-                        <strong>Test responsive breakpoints</strong> — Bootstrap 5 added
-                        <code>xxl</code>. If you use breakpoint-specific utilities, double-check the
-                        new scale.
-                      </li>
-                      <li>
-                        <strong>Re-test print views</strong> — as in v3, printing leaves out the
-                        header, sidebar and footer and gives the content the full sheet;
-                        <code>data-lte-print=&quot;plain&quot;</code> drops the printed link targets
-                        and button outlines for pages that print as documents, and
-                        <code>data-lte-print=&quot;app&quot;</code> prints the whole layout instead.
-                        If you had custom print CSS, verify it still works.
-                      </li>
-                    </ol>
-                    <h5 id="help-and-discussion">Help and discussion</h5>
-                    <ul>
-                      <li>
-                        Migration questions:
-                        <a href="https://github.com/ColorlibHQ/AdminLTE/discussions"
-                          >GitHub Discussions</a
-                        >
-                      </li>
-                      <li>
-                        Found something we missed?
-                        <a href="https://github.com/ColorlibHQ/AdminLTE/issues">Open an issue</a>
-                        tagged <code>migration</code>.
-                      </li>
-                    </ul>
-                  </div>
+            <div class="card">
+              <div class="card-body prose lte-docs">
+                <p>
+                  AdminLTE 5 moves from Bootstrap 5 to Bootstrap 6. AdminLTE’s own parts changed
+                  little: the shell has the same structure, the JavaScript has the same attributes,
+                  events and methods. Almost all of the work is Bootstrap’s, and it is markup work:
+                  class names, a few components with new HTML, and scripts that are now modules.
+                </p>
+                <div class="callout theme-warning">
+                  <p>
+                    <strong>Do not migrate a production app yet.</strong> AdminLTE 5 is an alpha on
+                    <code>bootstrap@6.0.0-alpha.2</code>, and both can still rename things. AdminLTE
+                    4 stays maintained for as long as Bootstrap 5 is. Use this page to see what an
+                    upgrade involves and to try it on a branch.
+                  </p>
                 </div>
+                <p>
+                  Bootstrap’s own
+                  <a href="https://getbootstrap.com/docs/6.0/guides/migration/">migration guide</a>
+                  is the full reference for its changes. This page covers what touches an AdminLTE
+                  page.
+                </p>
+                <h2 id="what-changes">What changes</h2>
+                <div class="table-responsive" tabindex="0">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Area</th>
+                        <th>AdminLTE 4</th>
+                        <th>AdminLTE 5</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>Bootstrap</td>
+                        <td>5.3</td>
+                        <td>6.0.0-alpha.2, pinned exactly</td>
+                      </tr>
+                      <tr>
+                        <td>Install</td>
+                        <td><code>npm install admin-lte</code></td>
+                        <td><code>npm install admin-lte@next</code></td>
+                      </tr>
+                      <tr>
+                        <td>Scripts</td>
+                        <td>Classic scripts; Popper and OverlayScrollbars as well</td>
+                        <td>ES modules only; neither library is needed</td>
+                      </tr>
+                      <tr>
+                        <td>Stylesheets</td>
+                        <td>
+                          <code>adminlte.css</code>, plus <code>adminlte.rtl.css</code> for right to
+                          left
+                        </td>
+                        <td>
+                          One <code>adminlte.css</code> for both directions, and the opt-in
+                          <code>adminlte-extras.css</code>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>Colour</td>
+                        <td>
+                          A class per component and colour: <code>card-primary</code>,
+                          <code>callout-info</code>, <code>text-bg-*</code>
+                        </td>
+                        <td>One theme class on the element: <code>theme-primary</code></td>
+                      </tr>
+                      <tr>
+                        <td>Responsive classes</td>
+                        <td>Infix: <code>col-md-6</code>, <code>sidebar-expand-lg</code></td>
+                        <td>Prefix: <code>md:col-6</code>, <code>lg:sidebar-expand</code></td>
+                      </tr>
+                      <tr>
+                        <td>Colour mode</td>
+                        <td>Two sets of values, switched by <code>data-bs-theme</code></td>
+                        <td>
+                          One set of <code>light-dark()</code> values;
+                          <code>data-bs-theme</code> sets <code>color-scheme</code>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>Sass</td>
+                        <td><code>@import</code>, and <code>$lte-*</code> variables</td>
+                        <td><code>@use … with ()</code>, and token maps</td>
+                      </tr>
+                      <tr>
+                        <td>Browsers</td>
+                        <td>Bootstrap 5’s range</td>
+                        <td>Chrome and Edge 138, Firefox 147, Safari 26 or later</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <h2 id="1-stylesheets-and-scripts">1. Stylesheets and scripts</h2>
+                <pre
+                  class="astro-code dark-plus"
+                  style="background-color: #1e1e1e; color: #d4d4d4; overflow-x: auto"
+                  tabindex="0"
+                  data-language="html"
+                ><code><span class="line"><span style="color:#6A9955">&lt;!-- AdminLTE 4 --&gt;</span></span>
+<span class="line"><span style="color:#808080">&lt;</span><span style="color:#569CD6">link</span><span style="color:#9CDCFE"> rel</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;stylesheet&quot;</span><span style="color:#9CDCFE"> href</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;…/overlayscrollbars.min.css&quot;</span><span style="color:#808080"> /&gt;</span></span>
+<span class="line"><span style="color:#808080">&lt;</span><span style="color:#569CD6">link</span><span style="color:#9CDCFE"> rel</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;stylesheet&quot;</span><span style="color:#9CDCFE"> href</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;…/adminlte.min.css&quot;</span><span style="color:#808080"> /&gt;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#808080">&lt;</span><span style="color:#569CD6">script</span><span style="color:#9CDCFE"> src</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;…/popper.min.js&quot;</span><span style="color:#808080">&gt;&lt;/</span><span style="color:#569CD6">script</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">&lt;</span><span style="color:#569CD6">script</span><span style="color:#9CDCFE"> src</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;…/bootstrap.min.js&quot;</span><span style="color:#808080">&gt;&lt;/</span><span style="color:#569CD6">script</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">&lt;</span><span style="color:#569CD6">script</span><span style="color:#9CDCFE"> src</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;…/overlayscrollbars.browser.es6.min.js&quot;</span><span style="color:#808080">&gt;&lt;/</span><span style="color:#569CD6">script</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">&lt;</span><span style="color:#569CD6">script</span><span style="color:#9CDCFE"> src</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;…/adminlte.min.js&quot;</span><span style="color:#808080">&gt;&lt;/</span><span style="color:#569CD6">script</span><span style="color:#808080">&gt;</span></span></code></pre>
+                <pre
+                  class="astro-code dark-plus"
+                  style="background-color: #1e1e1e; color: #d4d4d4; overflow-x: auto"
+                  tabindex="0"
+                  data-language="html"
+                ><code><span class="line"><span style="color:#6A9955">&lt;!-- AdminLTE 5 --&gt;</span></span>
+<span class="line"><span style="color:#808080">&lt;</span><span style="color:#569CD6">link</span><span style="color:#9CDCFE"> rel</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;stylesheet&quot;</span><span style="color:#9CDCFE"> href</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;https://cdn.jsdelivr.net/npm/admin-lte@5.0.0-alpha.1/dist/css/adminlte.min.css&quot;</span><span style="color:#808080"> /&gt;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#808080">&lt;</span><span style="color:#569CD6">script</span><span style="color:#9CDCFE"> type</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;module&quot;</span><span style="color:#9CDCFE"> src</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js&quot;</span><span style="color:#808080">&gt;&lt;/</span><span style="color:#569CD6">script</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">&lt;</span><span style="color:#569CD6">script</span><span style="color:#9CDCFE"> type</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;module&quot;</span><span style="color:#9CDCFE"> src</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;https://cdn.jsdelivr.net/npm/admin-lte@5.0.0-alpha.1/dist/js/adminlte.min.js&quot;</span><span style="color:#808080">&gt;&lt;/</span><span style="color:#569CD6">script</span><span style="color:#808080">&gt;</span></span></code></pre>
+                <ul>
+                  <li>
+                    Both scripts need <code>type=&quot;module&quot;</code>. Neither creates a
+                    global, so inline code that used <code>bootstrap.Modal</code> or the
+                    <code>adminlte</code> global has to <code>import</code> what it needs instead.
+                  </li>
+                  <li>
+                    Bootstrap’s bundle includes Floating UI, which replaces Popper. Remove the
+                    Popper tag.
+                  </li>
+                  <li>
+                    The sidebar scrolls natively. Remove OverlayScrollbars and the script that
+                    started it.
+                  </li>
+                  <li>
+                    Remove <code>adminlte.rtl.css</code>. A right-to-left page loads the same
+                    stylesheet and sets <code>dir=&quot;rtl&quot;</code>; see
+                    <a href="rtl.html">RTL Support</a>.
+                  </li>
+                  <li>
+                    If a page uses Bootstrap’s carousel, stepper, date picker, one-time-code input
+                    or password strength meter, add <code>adminlte-extras.css</code> after
+                    <code>adminlte.css</code>.
+                  </li>
+                </ul>
+                <h2 id="2-the-shell">2. The shell</h2>
+                <p>
+                  The structure is the same: <code>.app-wrapper</code> holding
+                  <code>.app-header</code>, <code>.app-sidebar</code>, <code>.app-main</code> and
+                  <code>.app-footer</code>. The utility classes that coloured it are gone, because
+                  each part now has its own surface.
+                </p>
+                <div class="table-responsive" tabindex="0">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Where</th>
+                        <th>AdminLTE 4</th>
+                        <th>AdminLTE 5</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><code>&lt;body&gt;</code></td>
+                        <td><code>layout-fixed sidebar-expand-lg bg-body-tertiary</code></td>
+                        <td><code>layout-fixed lg:sidebar-expand</code></td>
+                      </tr>
+                      <tr>
+                        <td>Header</td>
+                        <td><code>app-header navbar navbar-expand bg-body</code></td>
+                        <td><code>app-header navbar navbar-expand</code></td>
+                      </tr>
+                      <tr>
+                        <td>Header lists</td>
+                        <td><code>navbar-nav</code></td>
+                        <td><code>nav navbar-nav</code></td>
+                      </tr>
+                      <tr>
+                        <td>Sidebar</td>
+                        <td>
+                          <code>app-sidebar bg-body-secondary shadow</code> with
+                          <code>data-bs-theme=&quot;dark&quot;</code>
+                        </td>
+                        <td><code>app-sidebar</code></td>
+                      </tr>
+                      <tr>
+                        <td>Page title</td>
+                        <td><code>&lt;h3 class=&quot;mb-0&quot;&gt;</code></td>
+                        <td><code>&lt;h1 class=&quot;app-content-title&quot;&gt;</code></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <ul>
+                  <li>
+                    <code>sidebar-expand-lg</code> still works, so this rename can wait.
+                    <code>lg</code> is now 1024px (it was 992px), and <code>xxl</code> is now
+                    <code>2xl</code>.
+                  </li>
+                  <li>
+                    The sidebar follows the page’s colour mode. For the dark sidebar AdminLTE 4 had
+                    by default, keep <code>data-bs-theme=&quot;dark&quot;</code> on the
+                    <code>&lt;aside&gt;</code>.
+                  </li>
+                  <li>
+                    <code>layout-fixed</code>, <code>fixed-header</code>, <code>fixed-footer</code>,
+                    <code>sidebar-mini</code>, <code>sidebar-collapse</code>,
+                    <code>sidebar-without-hover</code> and <code>compact-mode</code> are unchanged.
+                  </li>
+                  <li>
+                    Header menus are Bootstrap menus now. Their markup changed; see step 4 and
+                    <a href="components/main-header.html">Main Header</a>.
+                  </li>
+                </ul>
+                <h2 id="3-colour-theme-classes">3. Colour: theme classes</h2>
+                <p>
+                  Bootstrap 6 has no <code>btn-primary</code>, <code>alert-danger</code> or
+                  <code>text-bg-success</code>. A component is coloured by adding a theme class to
+                  it: <code>theme-primary</code>, <code>theme-secondary</code>,
+                  <code>theme-success</code>, <code>theme-danger</code>, <code>theme-warning</code>,
+                  <code>theme-info</code>, <code>theme-accent</code> or <code>theme-inverse</code>.
+                  AdminLTE’s components follow the same rule, and their per-colour classes are gone.
+                </p>
+                <div class="table-responsive" tabindex="0">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Component</th>
+                        <th>AdminLTE 4</th>
+                        <th>AdminLTE 5</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>Card with a filled header</td>
+                        <td><code>card card-primary</code></td>
+                        <td><code>card theme-primary</code></td>
+                      </tr>
+                      <tr>
+                        <td>Card with an accent line</td>
+                        <td><code>card card-primary card-outline</code></td>
+                        <td><code>card card-outline theme-primary</code></td>
+                      </tr>
+                      <tr>
+                        <td>Card tool button</td>
+                        <td><code>btn btn-tool</code></td>
+                        <td><code>btn-icon btn-sm btn-tool</code></td>
+                      </tr>
+                      <tr>
+                        <td>Small box</td>
+                        <td><code>small-box text-bg-primary</code></td>
+                        <td>
+                          <code>small-box theme-primary</code>, or
+                          <code>small-box small-box-solid theme-primary</code> for the filled tile
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>Info box</td>
+                        <td><code>text-bg-info</code> on <code>.info-box-icon</code></td>
+                        <td>
+                          <code>info-box theme-info</code> on the box; add
+                          <code>info-box-solid</code> to fill it
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>Callout</td>
+                        <td><code>callout callout-info</code></td>
+                        <td><code>callout theme-info</code></td>
+                      </tr>
+                      <tr>
+                        <td>Ribbon</td>
+                        <td><code>ribbon text-bg-primary</code></td>
+                        <td><code>ribbon theme-primary</code></td>
+                      </tr>
+                      <tr>
+                        <td>Timeline marker</td>
+                        <td>
+                          <code>timeline-icon bi bi-envelope text-bg-primary</code> on one
+                          <code>&lt;i&gt;</code>
+                        </td>
+                        <td>
+                          <code>&lt;span class=&quot;timeline-icon theme-primary&quot;&gt;</code>
+                          around the icon
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>Direct chat</td>
+                        <td><code>direct-chat direct-chat-primary</code></td>
+                        <td>
+                          <code>direct-chat</code>; a theme class on
+                          <code>.direct-chat-messages</code> changes the bubbles
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>Profile banner</td>
+                        <td><code>widget-user-header text-bg-primary</code></td>
+                        <td><code>widget-user-header theme-primary</code></td>
+                      </tr>
+                      <tr>
+                        <td>Toast</td>
+                        <td><code>toast toast-success</code></td>
+                        <td><code>toast theme-success</code></td>
+                      </tr>
+                      <tr>
+                        <td>Badge</td>
+                        <td><code>badge text-bg-danger</code></td>
+                        <td><code>badge theme-danger</code></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p>
+                  The theme class goes on the element that shows the colour. On a wrapper it does
+                  nothing for most components, and on a card it fills the header, which is rarely
+                  what a wrapper was for.
+                </p>
+                <p>
+                  A small box changed more than its colour. The default is now a quiet card with a
+                  tinted icon; the filled tile is opt-in:
+                </p>
+                <pre
+                  class="astro-code dark-plus"
+                  style="background-color: #1e1e1e; color: #d4d4d4; overflow-x: auto"
+                  tabindex="0"
+                  data-language="html"
+                ><code><span class="line"><span style="color:#6A9955">&lt;!-- AdminLTE 4 --&gt;</span></span>
+<span class="line"><span style="color:#808080">&lt;</span><span style="color:#569CD6">div</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;small-box text-bg-primary&quot;</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">  &lt;</span><span style="color:#569CD6">div</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;inner&quot;</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">    &lt;</span><span style="color:#569CD6">h3</span><span style="color:#808080">&gt;</span><span style="color:#D4D4D4">150</span><span style="color:#808080">&lt;/</span><span style="color:#569CD6">h3</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">    &lt;</span><span style="color:#569CD6">p</span><span style="color:#808080">&gt;</span><span style="color:#D4D4D4">New orders</span><span style="color:#808080">&lt;/</span><span style="color:#569CD6">p</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">  &lt;/</span><span style="color:#569CD6">div</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">  &lt;</span><span style="color:#569CD6">svg</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;small-box-icon&quot;</span><span style="color:#9CDCFE"> aria-hidden</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;true&quot;</span><span style="color:#808080">&gt;</span><span style="color:#D4D4D4">…</span><span style="color:#808080">&lt;/</span><span style="color:#569CD6">svg</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">  &lt;</span><span style="color:#569CD6">a</span><span style="color:#9CDCFE"> href</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;#&quot;</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;small-box-footer link-light&quot;</span><span style="color:#808080">&gt;</span><span style="color:#D4D4D4">More info</span><span style="color:#808080">&lt;/</span><span style="color:#569CD6">a</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">&lt;/</span><span style="color:#569CD6">div</span><span style="color:#808080">&gt;</span></span></code></pre>
+                <pre
+                  class="astro-code dark-plus"
+                  style="background-color: #1e1e1e; color: #d4d4d4; overflow-x: auto"
+                  tabindex="0"
+                  data-language="html"
+                ><code><span class="line"><span style="color:#6A9955">&lt;!-- AdminLTE 5 --&gt;</span></span>
+<span class="line"><span style="color:#808080">&lt;</span><span style="color:#569CD6">div</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;small-box small-box-solid theme-primary&quot;</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">  &lt;</span><span style="color:#569CD6">div</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;inner&quot;</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">    &lt;</span><span style="color:#569CD6">p</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;small-box-label&quot;</span><span style="color:#808080">&gt;</span><span style="color:#D4D4D4">New orders</span><span style="color:#808080">&lt;/</span><span style="color:#569CD6">p</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">    &lt;</span><span style="color:#569CD6">div</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;small-box-value&quot;</span><span style="color:#808080">&gt;</span><span style="color:#D4D4D4">150</span><span style="color:#808080">&lt;/</span><span style="color:#569CD6">div</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">  &lt;/</span><span style="color:#569CD6">div</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">  &lt;</span><span style="color:#569CD6">span</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;small-box-icon&quot;</span><span style="color:#9CDCFE"> aria-hidden</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;true&quot;</span><span style="color:#808080">&gt;&lt;</span><span style="color:#569CD6">i</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;bi bi-bag&quot;</span><span style="color:#808080">&gt;&lt;/</span><span style="color:#569CD6">i</span><span style="color:#808080">&gt;&lt;/</span><span style="color:#569CD6">span</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">  &lt;</span><span style="color:#569CD6">a</span><span style="color:#9CDCFE"> href</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;#&quot;</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;small-box-footer&quot;</span><span style="color:#808080">&gt;</span><span style="color:#D4D4D4">More info</span><span style="color:#808080">&lt;/</span><span style="color:#569CD6">a</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">&lt;/</span><span style="color:#569CD6">div</span><span style="color:#808080">&gt;</span></span></code></pre>
+                <p>
+                  The old <code>&lt;h3&gt;</code> and <code>&lt;p&gt;</code> inside
+                  <code>.inner</code> still work.
+                </p>
+                <h2 id="4-bootstrap-6-markup">4. Bootstrap 6 markup</h2>
+                <p>These are the Bootstrap changes that appear on nearly every dashboard page.</p>
+                <div class="table-responsive" tabindex="0">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Bootstrap 5</th>
+                        <th>Bootstrap 6</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>
+                          <code>col-md-6</code>, <code>d-none d-lg-block</code>, <code>g-md-3</code>
+                        </td>
+                        <td>
+                          <code>md:col-6</code>, <code>d-none lg:d-block</code>, <code>md:g-3</code>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td><code>btn btn-primary</code></td>
+                        <td><code>btn-solid theme-primary</code></td>
+                      </tr>
+                      <tr>
+                        <td><code>btn btn-outline-secondary btn-sm</code></td>
+                        <td><code>btn-outline theme-secondary btn-sm</code></td>
+                      </tr>
+                      <tr>
+                        <td><code>alert alert-warning</code></td>
+                        <td><code>alert theme-warning</code></td>
+                      </tr>
+                      <tr>
+                        <td><code>text-primary</code>, <code>text-danger</code></td>
+                        <td><code>fg-primary</code>, <code>fg-danger</code></td>
+                      </tr>
+                      <tr>
+                        <td><code>text-muted</code>, <code>text-secondary</code></td>
+                        <td>
+                          <code>fg-secondary</code>, or one of the neutral steps
+                          <code>fg-1</code> to <code>fg-4</code>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td><code>text-bg-primary</code> on a plain element</td>
+                        <td><code>bg-primary fg-contrast-primary</code></td>
+                      </tr>
+                      <tr>
+                        <td><code>bg-body-secondary</code>, <code>bg-body-tertiary</code></td>
+                        <td>The neutral surfaces <code>bg-1</code> to <code>bg-4</code></td>
+                      </tr>
+                      <tr>
+                        <td><code>fs-1</code> … <code>fs-6</code></td>
+                        <td>
+                          <code>fs-4xl</code>, <code>fs-3xl</code>, <code>fs-2xl</code>,
+                          <code>fs-xl</code>, <code>fs-lg</code>, <code>fs-md</code>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td><code>form-select</code></td>
+                        <td><code>form-control</code> on the <code>&lt;select&gt;</code></td>
+                      </tr>
+                      <tr>
+                        <td>
+                          <code>dropdown-menu</code>, <code>dropdown-item</code>,
+                          <code>data-bs-toggle=&quot;dropdown&quot;</code>
+                        </td>
+                        <td>
+                          <code>menu</code>, <code>menu-item</code>,
+                          <code>data-bs-toggle=&quot;menu&quot;</code>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td><code>modal</code>, <code>data-bs-toggle=&quot;modal&quot;</code></td>
+                        <td><code>dialog</code>, <code>data-bs-toggle=&quot;dialog&quot;</code></td>
+                      </tr>
+                      <tr>
+                        <td>
+                          <code>offcanvas</code>, <code>data-bs-toggle=&quot;offcanvas&quot;</code>
+                        </td>
+                        <td><code>drawer</code>, <code>data-bs-toggle=&quot;drawer&quot;</code></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p>
+                  The <code>.btn</code> base class is no longer needed beside a variant:
+                  <code>btn-solid</code>, <code>btn-outline</code>, <code>btn-subtle</code>,
+                  <code>btn-text</code>, <code>btn-link</code> and <code>btn-icon</code> each carry
+                  the base styles themselves. <code>.btn</code> alone is still there, for a button
+                  without a variant.
+                </p>
+                <h3 id="spacing">Spacing</h3>
+                <p>
+                  The spacing scale has more, smaller steps, so the same number is a smaller space:
+                </p>
+                <div class="table-responsive" tabindex="0">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Bootstrap 5</th>
+                        <th>Size</th>
+                        <th>Bootstrap 6</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><code>p-2</code></td>
+                        <td>0.5rem</td>
+                        <td><code>p-3</code></td>
+                      </tr>
+                      <tr>
+                        <td><code>p-3</code></td>
+                        <td>1rem</td>
+                        <td><code>p-5</code></td>
+                      </tr>
+                      <tr>
+                        <td><code>p-4</code></td>
+                        <td>1.5rem</td>
+                        <td><code>p-7</code></td>
+                      </tr>
+                      <tr>
+                        <td><code>p-5</code></td>
+                        <td>3rem</td>
+                        <td><code>p-12</code></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p>
+                  The same applies to margins and to gutters (<code>g-3</code> becomes
+                  <code>g-5</code>).
+                </p>
+                <h3 id="menus">Menus</h3>
+                <p>
+                  A dropdown is now a menu. The <code>.dropdown</code> wrapper and
+                  <code>.dropdown-toggle</code> are gone, the list is a plain
+                  <code>&lt;div&gt;</code>, and the toggle and the menu are siblings:
+                </p>
+                <pre
+                  class="astro-code dark-plus"
+                  style="background-color: #1e1e1e; color: #d4d4d4; overflow-x: auto"
+                  tabindex="0"
+                  data-language="html"
+                ><code><span class="line"><span style="color:#6A9955">&lt;!-- Bootstrap 5 --&gt;</span></span>
+<span class="line"><span style="color:#808080">&lt;</span><span style="color:#569CD6">li</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;nav-item dropdown&quot;</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">  &lt;</span><span style="color:#569CD6">a</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;nav-link&quot;</span><span style="color:#9CDCFE"> data-bs-toggle</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;dropdown&quot;</span><span style="color:#9CDCFE"> href</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;#&quot;</span><span style="color:#808080">&gt;</span><span style="color:#D4D4D4">Account</span><span style="color:#808080">&lt;/</span><span style="color:#569CD6">a</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">  &lt;</span><span style="color:#569CD6">ul</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;dropdown-menu dropdown-menu-end&quot;</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">    &lt;</span><span style="color:#569CD6">li</span><span style="color:#808080">&gt;&lt;</span><span style="color:#569CD6">a</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;dropdown-item&quot;</span><span style="color:#9CDCFE"> href</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;#&quot;</span><span style="color:#808080">&gt;</span><span style="color:#D4D4D4">Profile</span><span style="color:#808080">&lt;/</span><span style="color:#569CD6">a</span><span style="color:#808080">&gt;&lt;/</span><span style="color:#569CD6">li</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">    &lt;</span><span style="color:#569CD6">li</span><span style="color:#808080">&gt;&lt;</span><span style="color:#569CD6">hr</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;dropdown-divider&quot;</span><span style="color:#808080"> /&gt;&lt;/</span><span style="color:#569CD6">li</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">    &lt;</span><span style="color:#569CD6">li</span><span style="color:#808080">&gt;&lt;</span><span style="color:#569CD6">a</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;dropdown-item&quot;</span><span style="color:#9CDCFE"> href</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;#&quot;</span><span style="color:#808080">&gt;</span><span style="color:#D4D4D4">Sign out</span><span style="color:#808080">&lt;/</span><span style="color:#569CD6">a</span><span style="color:#808080">&gt;&lt;/</span><span style="color:#569CD6">li</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">  &lt;/</span><span style="color:#569CD6">ul</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">&lt;/</span><span style="color:#569CD6">li</span><span style="color:#808080">&gt;</span></span></code></pre>
+                <pre
+                  class="astro-code dark-plus"
+                  style="background-color: #1e1e1e; color: #d4d4d4; overflow-x: auto"
+                  tabindex="0"
+                  data-language="html"
+                ><code><span class="line"><span style="color:#6A9955">&lt;!-- Bootstrap 6 --&gt;</span></span>
+<span class="line"><span style="color:#808080">&lt;</span><span style="color:#569CD6">li</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;nav-item&quot;</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">  &lt;</span><span style="color:#569CD6">button</span><span style="color:#9CDCFE"> type</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;button&quot;</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;nav-link&quot;</span><span style="color:#9CDCFE"> data-bs-toggle</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;menu&quot;</span><span style="color:#9CDCFE"> data-bs-placement</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;bottom-end&quot;</span><span style="color:#9CDCFE"> aria-expanded</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;false&quot;</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#D4D4D4">    Account</span></span>
+<span class="line"><span style="color:#808080">  &lt;/</span><span style="color:#569CD6">button</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">  &lt;</span><span style="color:#569CD6">div</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;menu&quot;</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">    &lt;</span><span style="color:#569CD6">a</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;menu-item&quot;</span><span style="color:#9CDCFE"> href</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;#&quot;</span><span style="color:#808080">&gt;</span><span style="color:#D4D4D4">Profile</span><span style="color:#808080">&lt;/</span><span style="color:#569CD6">a</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">    &lt;</span><span style="color:#569CD6">hr</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;menu-divider&quot;</span><span style="color:#808080"> /&gt;</span></span>
+<span class="line"><span style="color:#808080">    &lt;</span><span style="color:#569CD6">a</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;menu-item&quot;</span><span style="color:#9CDCFE"> href</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;#&quot;</span><span style="color:#808080">&gt;</span><span style="color:#D4D4D4">Sign out</span><span style="color:#808080">&lt;/</span><span style="color:#569CD6">a</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">  &lt;/</span><span style="color:#569CD6">div</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">&lt;/</span><span style="color:#569CD6">li</span><span style="color:#808080">&gt;</span></span></code></pre>
+                <h3 id="forms">Forms</h3>
+                <p>
+                  A checkbox or radio takes its class directly, inside a
+                  <code>.form-field</code> that lays out the control and its label. A switch keeps a
+                  wrapper.
+                </p>
+                <pre
+                  class="astro-code dark-plus"
+                  style="background-color: #1e1e1e; color: #d4d4d4; overflow-x: auto"
+                  tabindex="0"
+                  data-language="html"
+                ><code><span class="line"><span style="color:#6A9955">&lt;!-- Bootstrap 5 --&gt;</span></span>
+<span class="line"><span style="color:#808080">&lt;</span><span style="color:#569CD6">div</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;form-check&quot;</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">  &lt;</span><span style="color:#569CD6">input</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;form-check-input&quot;</span><span style="color:#9CDCFE"> type</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;checkbox&quot;</span><span style="color:#9CDCFE"> id</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;remember&quot;</span><span style="color:#808080"> /&gt;</span></span>
+<span class="line"><span style="color:#808080">  &lt;</span><span style="color:#569CD6">label</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;form-check-label&quot;</span><span style="color:#9CDCFE"> for</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;remember&quot;</span><span style="color:#808080">&gt;</span><span style="color:#D4D4D4">Remember me</span><span style="color:#808080">&lt;/</span><span style="color:#569CD6">label</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">&lt;/</span><span style="color:#569CD6">div</span><span style="color:#808080">&gt;</span></span></code></pre>
+                <pre
+                  class="astro-code dark-plus"
+                  style="background-color: #1e1e1e; color: #d4d4d4; overflow-x: auto"
+                  tabindex="0"
+                  data-language="html"
+                ><code><span class="line"><span style="color:#6A9955">&lt;!-- Bootstrap 6 --&gt;</span></span>
+<span class="line"><span style="color:#808080">&lt;</span><span style="color:#569CD6">div</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;form-field&quot;</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">  &lt;</span><span style="color:#569CD6">input</span><span style="color:#9CDCFE"> type</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;checkbox&quot;</span><span style="color:#9CDCFE"> id</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;remember&quot;</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;check&quot;</span><span style="color:#808080"> /&gt;</span></span>
+<span class="line"><span style="color:#808080">  &lt;</span><span style="color:#569CD6">label</span><span style="color:#9CDCFE"> for</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;remember&quot;</span><span style="color:#808080">&gt;</span><span style="color:#D4D4D4">Remember me</span><span style="color:#808080">&lt;/</span><span style="color:#569CD6">label</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">&lt;/</span><span style="color:#569CD6">div</span><span style="color:#808080">&gt;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#808080">&lt;</span><span style="color:#569CD6">div</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;form-field&quot;</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">  &lt;</span><span style="color:#569CD6">div</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;switch&quot;</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">    &lt;</span><span style="color:#569CD6">input</span><span style="color:#9CDCFE"> type</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;checkbox&quot;</span><span style="color:#9CDCFE"> id</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;alerts&quot;</span><span style="color:#9CDCFE"> role</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;switch&quot;</span><span style="color:#9CDCFE"> switch</span><span style="color:#808080"> /&gt;</span></span>
+<span class="line"><span style="color:#808080">  &lt;/</span><span style="color:#569CD6">div</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">  &lt;</span><span style="color:#569CD6">label</span><span style="color:#9CDCFE"> for</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;alerts&quot;</span><span style="color:#808080">&gt;</span><span style="color:#D4D4D4">Email alerts</span><span style="color:#808080">&lt;/</span><span style="color:#569CD6">label</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">&lt;/</span><span style="color:#569CD6">div</span><span style="color:#808080">&gt;</span></span></code></pre>
+                <p>
+                  In a floating label the <code>&lt;label&gt;</code> now comes before the input.
+                </p>
+                <h3 id="dialogs-and-accordions">Dialogs and accordions</h3>
+                <p>
+                  Both use native elements. A modal is one <code>&lt;dialog&gt;</code>, without the
+                  <code>.modal-dialog</code> and <code>.modal-content</code> wrappers:
+                </p>
+                <pre
+                  class="astro-code dark-plus"
+                  style="background-color: #1e1e1e; color: #d4d4d4; overflow-x: auto"
+                  tabindex="0"
+                  data-language="html"
+                ><code><span class="line"><span style="color:#808080">&lt;</span><span style="color:#569CD6">button</span><span style="color:#9CDCFE"> type</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;button&quot;</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;btn-solid theme-primary&quot;</span><span style="color:#9CDCFE"> data-bs-toggle</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;dialog&quot;</span><span style="color:#9CDCFE"> data-bs-target</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;#confirm&quot;</span><span style="color:#808080">&gt;</span><span style="color:#D4D4D4">Delete</span><span style="color:#808080">&lt;/</span><span style="color:#569CD6">button</span><span style="color:#808080">&gt;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#808080">&lt;</span><span style="color:#569CD6">dialog</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;dialog&quot;</span><span style="color:#9CDCFE"> id</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;confirm&quot;</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">  &lt;</span><span style="color:#569CD6">div</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;dialog-header&quot;</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">    &lt;</span><span style="color:#569CD6">h2</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;dialog-title&quot;</span><span style="color:#808080">&gt;</span><span style="color:#D4D4D4">Delete this order?</span><span style="color:#808080">&lt;/</span><span style="color:#569CD6">h2</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">    &lt;</span><span style="color:#569CD6">button</span><span style="color:#9CDCFE"> type</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;button&quot;</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;btn-close&quot;</span><span style="color:#9CDCFE"> data-bs-dismiss</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;dialog&quot;</span><span style="color:#9CDCFE"> aria-label</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;Close&quot;</span><span style="color:#808080">&gt;&lt;/</span><span style="color:#569CD6">button</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">  &lt;/</span><span style="color:#569CD6">div</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">  &lt;</span><span style="color:#569CD6">div</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;dialog-body&quot;</span><span style="color:#808080">&gt;</span><span style="color:#D4D4D4">This cannot be undone.</span><span style="color:#808080">&lt;/</span><span style="color:#569CD6">div</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">  &lt;</span><span style="color:#569CD6">div</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;dialog-footer&quot;</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">    &lt;</span><span style="color:#569CD6">button</span><span style="color:#9CDCFE"> type</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;button&quot;</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;btn-outline theme-secondary&quot;</span><span style="color:#9CDCFE"> data-bs-dismiss</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;dialog&quot;</span><span style="color:#808080">&gt;</span><span style="color:#D4D4D4">Cancel</span><span style="color:#808080">&lt;/</span><span style="color:#569CD6">button</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">    &lt;</span><span style="color:#569CD6">button</span><span style="color:#9CDCFE"> type</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;button&quot;</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;btn-solid theme-danger&quot;</span><span style="color:#808080">&gt;</span><span style="color:#D4D4D4">Delete</span><span style="color:#808080">&lt;/</span><span style="color:#569CD6">button</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">  &lt;/</span><span style="color:#569CD6">div</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">&lt;/</span><span style="color:#569CD6">dialog</span><span style="color:#808080">&gt;</span></span></code></pre>
+                <p>
+                  An accordion item is a <code>&lt;details&gt;</code> element, and items that share
+                  a <code>name</code> close each other:
+                </p>
+                <pre
+                  class="astro-code dark-plus"
+                  style="background-color: #1e1e1e; color: #d4d4d4; overflow-x: auto"
+                  tabindex="0"
+                  data-language="html"
+                ><code><span class="line"><span style="color:#808080">&lt;</span><span style="color:#569CD6">div</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;accordion&quot;</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">  &lt;</span><span style="color:#569CD6">details</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;accordion-item&quot;</span><span style="color:#9CDCFE"> name</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;faq&quot;</span><span style="color:#9CDCFE"> open</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">    &lt;</span><span style="color:#569CD6">summary</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;accordion-header&quot;</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#D4D4D4">      How do I reset my password?</span></span>
+<span class="line"><span style="color:#808080">      &lt;</span><span style="color:#569CD6">svg</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;accordion-icon&quot;</span><span style="color:#9CDCFE"> xmlns</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;http://www.w3.org/2000/svg&quot;</span><span style="color:#9CDCFE"> viewBox</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;0 0 16 16&quot;</span><span style="color:#9CDCFE"> fill</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;none&quot;</span><span style="color:#9CDCFE"> stroke</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;currentColor&quot;</span><span style="color:#9CDCFE"> stroke-linecap</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;round&quot;</span><span style="color:#9CDCFE"> stroke-linejoin</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;round&quot;</span><span style="color:#808080">&gt;&lt;</span><span style="color:#569CD6">path</span><span style="color:#9CDCFE"> d</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;m2 5 6 6 6-6&quot;</span><span style="color:#808080"> /&gt;&lt;/</span><span style="color:#569CD6">svg</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">    &lt;/</span><span style="color:#569CD6">summary</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">    &lt;</span><span style="color:#569CD6">div</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;accordion-body&quot;</span><span style="color:#808080">&gt;</span><span style="color:#D4D4D4">Use the link on the sign-in page.</span><span style="color:#808080">&lt;/</span><span style="color:#569CD6">div</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">  &lt;/</span><span style="color:#569CD6">details</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">&lt;/</span><span style="color:#569CD6">div</span><span style="color:#808080">&gt;</span></span></code></pre>
+                <p>
+                  An off-canvas panel is a <code>&lt;dialog class=&quot;drawer&quot;&gt;</code> in
+                  the same way.
+                </p>
+                <h3 id="breadcrumbs">Breadcrumbs</h3>
+                <p>
+                  Links take <code>.breadcrumb-link</code>, and the separators are elements of their
+                  own:
+                </p>
+                <pre
+                  class="astro-code dark-plus"
+                  style="background-color: #1e1e1e; color: #d4d4d4; overflow-x: auto"
+                  tabindex="0"
+                  data-language="html"
+                ><code><span class="line"><span style="color:#808080">&lt;</span><span style="color:#569CD6">ol</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;breadcrumb&quot;</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">  &lt;</span><span style="color:#569CD6">li</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;breadcrumb-item&quot;</span><span style="color:#808080">&gt;&lt;</span><span style="color:#569CD6">a</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;breadcrumb-link&quot;</span><span style="color:#9CDCFE"> href</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;#&quot;</span><span style="color:#808080">&gt;</span><span style="color:#D4D4D4">Home</span><span style="color:#808080">&lt;/</span><span style="color:#569CD6">a</span><span style="color:#808080">&gt;&lt;/</span><span style="color:#569CD6">li</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">  &lt;</span><span style="color:#569CD6">li</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;breadcrumb-divider&quot;</span><span style="color:#808080">&gt;&lt;/</span><span style="color:#569CD6">li</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">  &lt;</span><span style="color:#569CD6">li</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;breadcrumb-item&quot;</span><span style="color:#9CDCFE"> aria-current</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;page&quot;</span><span style="color:#808080">&gt;&lt;</span><span style="color:#569CD6">a</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;breadcrumb-link active&quot;</span><span style="color:#9CDCFE"> href</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;#&quot;</span><span style="color:#808080">&gt;</span><span style="color:#D4D4D4">Orders</span><span style="color:#808080">&lt;/</span><span style="color:#569CD6">a</span><span style="color:#808080">&gt;&lt;/</span><span style="color:#569CD6">li</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">&lt;/</span><span style="color:#569CD6">ol</span><span style="color:#808080">&gt;</span></span></code></pre>
+                <h3 id="utilities-are-no-longer-important">
+                  Utilities are no longer <code>!important</code>
+                </h3>
+                <p>
+                  Bootstrap 6 puts its CSS in cascade layers, and utilities are the last layer. They
+                  still beat every component, but they no longer beat everything: a rule in your own
+                  stylesheet, outside any layer, now wins over a utility class. See
+                  <a href="customization.html#cascade-layers">Customization</a>.
+                </p>
+                <h2 id="5-javascript">5. JavaScript</h2>
+                <p>
+                  The plugins kept their names, their <code>data-lte-*</code> attributes, their
+                  events and their methods. What changed is how the file is loaded.
+                </p>
+                <div class="table-responsive" tabindex="0">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Use</th>
+                        <th>AdminLTE 4</th>
+                        <th>AdminLTE 5</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>Files</td>
+                        <td>
+                          <code>adminlte.js</code> (classic script) and <code>adminlte.esm.js</code>
+                        </td>
+                        <td><code>adminlte.js</code>, an ES module</td>
+                      </tr>
+                      <tr>
+                        <td>From a page</td>
+                        <td>
+                          <code>&lt;script src&gt;</code>, then the <code>adminlte</code> global
+                        </td>
+                        <td>
+                          <code>&lt;script type=&quot;module&quot;&gt;</code>, then
+                          <code>import</code>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>From a bundler</td>
+                        <td><code>import { PushMenu } from &quot;admin-lte&quot;</code></td>
+                        <td>The same</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <pre
+                  class="astro-code dark-plus"
+                  style="background-color: #1e1e1e; color: #d4d4d4; overflow-x: auto"
+                  tabindex="0"
+                  data-language="html"
+                ><code><span class="line"><span style="color:#808080">&lt;</span><span style="color:#569CD6">script</span><span style="color:#9CDCFE"> type</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;module&quot;</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#C586C0">  import</span><span style="color:#D4D4D4"> { </span><span style="color:#9CDCFE">PushMenu</span><span style="color:#D4D4D4"> } </span><span style="color:#C586C0">from</span><span style="color:#CE9178"> &quot;https://cdn.jsdelivr.net/npm/admin-lte@5.0.0-alpha.1/dist/js/adminlte.min.js&quot;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#9CDCFE">  PushMenu</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">getOrCreateInstance</span><span style="color:#D4D4D4">(</span><span style="color:#9CDCFE">document</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">querySelector</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">&quot;.app-sidebar&quot;</span><span style="color:#D4D4D4">)).</span><span style="color:#DCDCAA">collapse</span><span style="color:#D4D4D4">()</span></span>
+<span class="line"><span style="color:#808080">&lt;/</span><span style="color:#569CD6">script</span><span style="color:#808080">&gt;</span></span></code></pre>
+                <p>Two details changed with Bootstrap:</p>
+                <ul>
+                  <li>
+                    The accessibility module manages focus for Bootstrap’s menus
+                    (<code>data-bs-toggle=&quot;menu&quot;</code>), where it used to look for
+                    dropdowns.
+                  </li>
+                  <li>
+                    A colour mode switcher built from menu items is marked with
+                    <code>.selected</code> on the current choice. Other toggles still get
+                    <code>.active</code>. See <a href="color-mode.html">Color Mode</a>.
+                  </li>
+                </ul>
+                <p>
+                  The stored preferences keep their keys (<code>lte-theme</code> and
+                  <code>lte.sidebar.state</code>), so a visitor’s colour mode and sidebar state
+                  carry over.
+                </p>
+                <h2 id="6-sass">6. Sass</h2>
+                <p>
+                  Bootstrap 6 is written for Sass modules, and so is AdminLTE 5.
+                  <code>@import</code> no longer works, and most <code>$lte-*</code> variables
+                  became custom properties, set through a map for each part.
+                </p>
+                <pre
+                  class="astro-code dark-plus"
+                  style="background-color: #1e1e1e; color: #d4d4d4; overflow-x: auto"
+                  tabindex="0"
+                  data-language="scss"
+                ><code><span class="line"><span style="color:#6A9955">// AdminLTE 4</span></span>
+<span class="line"><span style="color:#9CDCFE">$lte-sidebar-width</span><span style="color:#D4D4D4">: </span><span style="color:#B5CEA8">280px</span><span style="color:#D4D4D4">;</span></span>
+<span class="line"><span style="color:#C586C0">@import</span><span style="color:#CE9178"> &quot;admin-lte/src/scss/adminlte&quot;</span><span style="color:#D4D4D4">;</span></span></code></pre>
+                <pre
+                  class="astro-code dark-plus"
+                  style="background-color: #1e1e1e; color: #d4d4d4; overflow-x: auto"
+                  tabindex="0"
+                  data-language="scss"
+                ><code><span class="line"><span style="color:#6A9955">// AdminLTE 5</span></span>
+<span class="line"><span style="color:#C586C0">@use</span><span style="color:#CE9178"> &quot;admin-lte/src/scss/adminlte&quot;</span><span style="color:#C586C0"> with</span><span style="color:#D4D4D4"> (</span></span>
+<span class="line"><span style="color:#9CDCFE">  $lte-root-tokens</span><span style="color:#D4D4D4">: (</span></span>
+<span class="line"><span style="color:#9CDCFE">    --lte-sidebar-width</span><span style="color:#D4D4D4">: </span><span style="color:#B5CEA8">17.5rem</span><span style="color:#D4D4D4">,</span></span>
+<span class="line"><span style="color:#D4D4D4">  )</span></span>
+<span class="line"><span style="color:#D4D4D4">);</span></span></code></pre>
+                <div class="table-responsive" tabindex="0">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>AdminLTE 4 variable</th>
+                        <th>AdminLTE 5 token</th>
+                        <th>Map</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><code>$lte-sidebar-width</code></td>
+                        <td><code>--lte-sidebar-width</code></td>
+                        <td><code>$lte-root-tokens</code></td>
+                      </tr>
+                      <tr>
+                        <td><code>$lte-app-header-height</code></td>
+                        <td><code>--lte-header-height</code></td>
+                        <td><code>$lte-root-tokens</code></td>
+                      </tr>
+                      <tr>
+                        <td><code>$lte-content-padding-x</code></td>
+                        <td><code>--lte-content-padding-x</code></td>
+                        <td><code>$lte-root-tokens</code></td>
+                      </tr>
+                      <tr>
+                        <td><code>$lte-transition-speed</code>, <code>$lte-transition-fn</code></td>
+                        <td>
+                          <code>--lte-transition-duration</code>,
+                          <code>--lte-transition-timing</code>
+                        </td>
+                        <td><code>$lte-root-tokens</code></td>
+                      </tr>
+                      <tr>
+                        <td>
+                          <code>$lte-sidebar-padding-x</code>, <code>$lte-sidebar-padding-y</code>
+                        </td>
+                        <td>
+                          <code>--lte-sidebar-padding-x</code>, <code>--lte-sidebar-padding-y</code>
+                        </td>
+                        <td><code>$lte-sidebar-tokens</code></td>
+                      </tr>
+                      <tr>
+                        <td><code>$lte-sidebar-color</code>, <code>$lte-sidebar-hover-bg</code></td>
+                        <td>
+                          <code>--lte-sidebar-link-color</code>,
+                          <code>--lte-sidebar-link-hover-bg</code>
+                        </td>
+                        <td><code>$lte-sidebar-tokens</code></td>
+                      </tr>
+                      <tr>
+                        <td>
+                          <code>$lte-sidebar-menu-active-bg</code>,
+                          <code>$lte-sidebar-menu-active-color</code>
+                        </td>
+                        <td>
+                          <code>--lte-sidebar-link-active-bg</code>,
+                          <code>--lte-sidebar-link-active-color</code>
+                        </td>
+                        <td><code>$lte-sidebar-tokens</code></td>
+                      </tr>
+                      <tr>
+                        <td><code>$lte-search-field-width</code></td>
+                        <td><code>--lte-search-width</code></td>
+                        <td><code>$lte-search-tokens</code></td>
+                      </tr>
+                      <tr>
+                        <td><code>$lte-sidebar-breakpoint</code></td>
+                        <td>
+                          None. The breakpoint is the class on <code>&lt;body&gt;</code>:
+                          <code>lg:sidebar-expand</code>.
+                        </td>
+                        <td></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p>
+                  Because they are custom properties, most of them no longer need a Sass build at
+                  all: set them in a stylesheet. <a href="customization.html">Customization</a> has
+                  the full list and the rules for overriding.
+                </p>
+                <h2 id="not-in-the-alpha">Not in the alpha</h2>
+                <p>
+                  These parts of AdminLTE 4 have no equivalent in 5.0.0-alpha.1. Some will return in
+                  a later alpha; some were replaced by Bootstrap 6.
+                </p>
+                <div class="table-responsive" tabindex="0">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>AdminLTE 4</th>
+                        <th>In AdminLTE 5</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>
+                          <code>adminlte-colors.css</code>, <code>adminlte-colors-v3.css</code> and
+                          <code>data-lte-primary</code>
+                        </td>
+                        <td>
+                          Not ported yet. Bootstrap 6 ships full colour ramps and an
+                          <code>accent</code> theme in the main stylesheet.
+                        </td>
+                      </tr>
+                      <tr>
+                        <td><code>adminlte-select2.css</code></td>
+                        <td>Not ported yet.</td>
+                      </tr>
+                      <tr>
+                        <td>
+                          <code>adminlte.rtl.css</code> and the other <code>.rtl.css</code> files
+                        </td>
+                        <td>Gone. One stylesheet serves both directions.</td>
+                      </tr>
+                      <tr>
+                        <td><code>adminlte.esm.js</code>, and the classic-script build</td>
+                        <td>Gone. <code>adminlte.js</code> is the ES module.</td>
+                      </tr>
+                      <tr>
+                        <td><code>toast-{color}</code></td>
+                        <td>Use <code>toast theme-{color}</code>.</td>
+                      </tr>
+                      <tr>
+                        <td>
+                          <code>callout-{color}</code>, <code>card-{color}</code>,
+                          <code>direct-chat-{color}</code>
+                        </td>
+                        <td>Use a theme class.</td>
+                      </tr>
+                      <tr>
+                        <td><code>dropdown-menu-lg</code>, <code>dropdown-menu-xl</code></td>
+                        <td><code>menu-lg</code>, <code>menu-xl</code></td>
+                      </tr>
+                      <tr>
+                        <td>
+                          <code>dropdown-hover</code>, <code>dropdown-submenu</code>,
+                          <code>user-menu</code>
+                        </td>
+                        <td>
+                          Gone. The account menu is built from <code>.menu-profile</code> and menu
+                          items.
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>
+                          <code>nav-indent</code>, <code>nav-compact</code> on the sidebar menu
+                        </td>
+                        <td>
+                          Gone. Nested levels are always indented; for a tighter menu use
+                          <code>compact-mode</code>.
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>
+                          <code>btn-tool-custom</code>, <code>info-box-more</code>,
+                          <code>.progress.vertical</code>
+                        </td>
+                        <td>Gone.</td>
+                      </tr>
+                      <tr>
+                        <td>Bootstrap’s print utilities (<code>d-print-none</code>)</td>
+                        <td>
+                          Bootstrap 6.0.0-alpha.2 does not generate their replacements. Use an
+                          <code>@media print</code> rule.
+                        </td>
+                      </tr>
+                      <tr>
+                        <td>Demo and documentation pages</td>
+                        <td>
+                          35 pages are not converted yet: 28 demo pages, among them the mailbox, the
+                          calendar, the charts, the data tables, the form wizard and the extra
+                          dashboards, and 7 documentation pages.
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <h2 id="a-working-order">A working order</h2>
+                <ol>
+                  <li>
+                    Create a branch and install <code>admin-lte@next</code> with
+                    <code>bootstrap@6.0.0-alpha.2</code>.
+                  </li>
+                  <li>
+                    Change the stylesheets and scripts (step 1). The page will load, unstyled in
+                    places.
+                  </li>
+                  <li>
+                    Fix the shell: body classes, header, sidebar (step 2). Compare with the
+                    <a href="../starter.html">starter page</a>.
+                  </li>
+                  <li>
+                    Search the templates for <code>btn btn-</code>, <code>text-bg-</code>,
+                    <code>dropdown</code>, <code>modal</code>, <code>form-check</code>,
+                    <code>form-select</code> and the responsive infixes (<code>-sm-</code>,
+                    <code>-md-</code>, <code>-lg-</code>, <code>-xl-</code>, <code>-xxl-</code>),
+                    and convert them (steps 3 and 4).
+                  </li>
+                  <li>
+                    Check the spacing utilities. This is the change that is easiest to miss, because
+                    the old classes still exist and only look tighter.
+                  </li>
+                  <li>Port the Sass overrides, if there are any (step 6).</li>
+                  <li>Test in both colour modes and, if you support it, right to left.</li>
+                </ol>
+                <p>
+                  Questions and reports are welcome in the
+                  <a href="https://github.com/ColorlibHQ/AdminLTE/discussions">GitHub discussions</a
+                  >.
+                </p>
               </div>
             </div>
           </div>
+          <!--end::Container-->
         </div>
+        <!--end::App Content-->
       </main>
+      <!--end::App Main-->
       <!--begin::Footer-->
       <footer class="app-footer">
         <!--begin::To the end-->
@@ -1420,6 +1653,8 @@
       </footer>
       <!--end::Footer-->
     </div>
+    <!--end::App Wrapper-->
+    <!--begin::Script-->
     <!--begin::Required Plugin(Bootstrap 6)-->
     <!-- Bootstrap 6 ships as ES modules only. The bundle includes Floating UI and
      wires up every data-bs-* attribute on its own; nothing is put on window. -->
@@ -1436,5 +1671,8 @@
     <!--end::Required Plugin(AdminLTE)-->
 
     <!--email_on-->
+
+    <!--end::Script-->
   </body>
+  <!--end::Body-->
 </html>

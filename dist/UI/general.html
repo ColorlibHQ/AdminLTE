@@ -3,7 +3,7 @@
   <!--begin::Head-->
   <head>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-    <title>AdminLTE 4 | General UI Elements</title>
+    <title>AdminLTE 5 | General UI</title>
 
     <!--begin::Theme Init (prevents flash of incorrect theme on load, #6043)-->
     <script>
@@ -54,7 +54,7 @@
     <!--end::Accessibility Meta Tags-->
 
     <!--begin::Primary Meta Tags-->
-    <meta name="title" content="AdminLTE 4 | General UI Elements" />
+    <meta name="title" content="AdminLTE 5 | General UI" />
     <meta name="author" content="ColorlibHQ" />
     <meta
       name="description"
@@ -97,7 +97,7 @@
   </head>
   <!--end::Head-->
   <!--begin::Body-->
-  <body class="layout-fixed sidebar-expand-lg bg-body-tertiary">
+  <body class="layout-fixed fixed-header lg:sidebar-expand">
     <!--begin::App Wrapper-->
     <div class="app-wrapper">
       <!--begin::Header-->
@@ -131,7 +131,7 @@
             class="navbar-search d-none xl:d-block ms-4"
             role="search"
             aria-label="Site"
-            action="../pages/search-results.html"
+            action="#"
           >
             <label for="navbar-search-input" class="visually-hidden">Search</label>
             <input
@@ -151,11 +151,7 @@
           <!--begin::End Navbar Links-->
           <ul class="nav navbar-nav ms-auto">
             <!--begin::Search (small screens: the field above is hidden, so link to the search page)-->
-            <li class="nav-item xl:d-none">
-              <a class="nav-link" href="../pages/search-results.html" aria-label="Search">
-                <i class="bi bi-search" aria-hidden="true"></i>
-              </a>
-            </li>
+
             <!--end::Search-->
 
             <!--begin::Notifications Menu-->
@@ -172,7 +168,7 @@
                 <span class="navbar-badge badge theme-danger">3</span>
               </button>
               <div class="menu menu-xl">
-                <h6 class="menu-header">Notifications</h6>
+                <div class="menu-header fw-medium">Notifications</div>
                 <a href="#" class="menu-item menu-item-unread">
                   <span class="avatar avatar-sm avatar-subtle theme-success" aria-hidden="true">
                     <i class="bi bi-bag-check"></i>
@@ -432,10 +428,11 @@
             >
               <li class="nav-item">
                 <a href="#" class="nav-link">
-                  <i class="nav-icon bi bi-speedometer"></i>
+                  <i class="nav-icon bi bi-speedometer" aria-hidden="true"></i>
                   <p>
                     Dashboard
-                    <i class="nav-arrow bi bi-chevron-right"></i>
+
+                    <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
                   </p>
                 </a>
                 <ul class="nav nav-treeview">
@@ -444,36 +441,23 @@
                       <p>Dashboard v1</p>
                     </a>
                   </li>
-                  <li class="nav-item">
-                    <a href="../index2.html" class="nav-link">
-                      <p>Dashboard v2</p>
-                    </a>
-                  </li>
-                  <li class="nav-item">
-                    <a href="../index3.html" class="nav-link">
-                      <p>Dashboard v3</p>
-                    </a>
-                  </li>
                 </ul>
               </li>
+
               <li class="nav-item">
                 <a href="../starter.html" class="nav-link">
-                  <i class="nav-icon bi bi-file-earmark"></i>
+                  <i class="nav-icon bi bi-file-earmark" aria-hidden="true"></i>
                   <p>Starter Page</p>
                 </a>
               </li>
-              <li class="nav-item">
-                <a href="../generate/theme.html" class="nav-link">
-                  <i class="nav-icon bi bi-palette"></i>
-                  <p>Theme Generate</p>
-                </a>
-              </li>
+
               <li class="nav-item">
                 <a href="#" class="nav-link">
-                  <i class="nav-icon bi bi-box-seam-fill"></i>
+                  <i class="nav-icon bi bi-box-seam-fill" aria-hidden="true"></i>
                   <p>
                     Widgets
-                    <i class="nav-arrow bi bi-chevron-right"></i>
+
+                    <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
                   </p>
                 </a>
                 <ul class="nav nav-treeview">
@@ -482,16 +466,19 @@
                       <p>Small Box</p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../widgets/info-box.html" class="nav-link">
-                      <p>info Box</p>
+                      <p>Info Box</p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../widgets/cards.html" class="nav-link">
                       <p>Cards</p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../widgets/social.html" class="nav-link">
                       <p>Social &amp; Post</p>
@@ -499,13 +486,15 @@
                   </li>
                 </ul>
               </li>
+
               <li class="nav-item">
                 <a href="#" class="nav-link">
-                  <i class="nav-icon bi bi-clipboard-fill"></i>
+                  <i class="nav-icon bi bi-clipboard-fill" aria-hidden="true"></i>
                   <p>
                     Layout Options
+
                     <span class="nav-badge badge">12</span>
-                    <i class="nav-arrow bi bi-chevron-right"></i>
+                    <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
                   </p>
                 </a>
                 <ul class="nav nav-treeview">
@@ -514,56 +503,82 @@
                       <p>Default Sidebar</p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../layout/fixed-sidebar.html" class="nav-link">
                       <p>Fixed Sidebar</p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../layout/fixed-header.html" class="nav-link">
                       <p>Fixed Header</p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../layout/fixed-footer.html" class="nav-link">
                       <p>Fixed Footer</p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../layout/fixed-complete.html" class="nav-link">
                       <p>Fixed Complete</p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../layout/layout-custom-area.html" class="nav-link">
-                      <p>Layout <small>+ Custom Area </small></p>
+                      <p>
+                        Layout
+                        <small>+ Custom Area</small>
+                      </p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../layout/sidebar-mini.html" class="nav-link">
                       <p>Sidebar Mini</p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../layout/collapsed-sidebar.html" class="nav-link">
-                      <p>Sidebar Mini <small>+ Collapsed</small></p>
+                      <p>
+                        Sidebar Mini
+                        <small>+ Collapsed</small>
+                      </p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../layout/collapsed-sidebar-without-hover.html" class="nav-link">
-                      <p>Sidebar Mini <small>+ Collapsed + No Hover</small></p>
+                      <p>
+                        Sidebar Mini
+                        <small>+ Collapsed + No Hover</small>
+                      </p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../layout/logo-switch.html" class="nav-link">
-                      <p>Sidebar Mini <small>+ Logo Switch</small></p>
+                      <p>
+                        Sidebar Mini
+                        <small>+ Logo Switch</small>
+                      </p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../layout/top-nav.html" class="nav-link">
-                      <p>Top Nav <small>+ No Sidebar</small></p>
+                      <p>
+                        Top Nav
+                        <small>+ No Sidebar</small>
+                      </p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../layout/layout-rtl.html" class="nav-link">
                       <p>Layout RTL</p>
@@ -571,64 +586,38 @@
                   </li>
                 </ul>
               </li>
+
               <li class="nav-item menu-open">
                 <a href="#" class="nav-link active">
-                  <i class="nav-icon bi bi-tree-fill"></i>
+                  <i class="nav-icon bi bi-tree-fill" aria-hidden="true"></i>
                   <p>
                     UI Elements
-                    <i class="nav-arrow bi bi-chevron-right"></i>
+
+                    <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
                   </p>
                 </a>
                 <ul class="nav nav-treeview">
                   <li class="nav-item">
-                    <a href="../UI/general.html" class="nav-link active">
+                    <a href="../UI/general.html" class="nav-link active" aria-current="page">
                       <p>General</p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../UI/icons.html" class="nav-link">
                       <p>Icons</p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../UI/timeline.html" class="nav-link">
                       <p>Timeline</p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../UI/ribbons.html" class="nav-link">
                       <p>Ribbons</p>
-                    </a>
-                  </li>
-                  <li class="nav-item">
-                    <a href="../UI/colors.html" class="nav-link">
-                      <p>Colors</p>
-                    </a>
-                  </li>
-                </ul>
-              </li>
-              <li class="nav-item">
-                <a href="#" class="nav-link">
-                  <i class="nav-icon bi bi-envelope"></i>
-                  <p>
-                    Mailbox
-                    <i class="nav-arrow bi bi-chevron-right"></i>
-                  </p>
-                </a>
-                <ul class="nav nav-treeview">
-                  <li class="nav-item">
-                    <a href="../mailbox/inbox.html" class="nav-link">
-                      <p>Inbox</p>
-                    </a>
-                  </li>
-                  <li class="nav-item">
-                    <a href="../mailbox/read.html" class="nav-link">
-                      <p>Read Message</p>
-                    </a>
-                  </li>
-                  <li class="nav-item">
-                    <a href="../mailbox/compose.html" class="nav-link">
-                      <p>Compose</p>
                     </a>
                   </li>
                 </ul>
@@ -636,10 +625,11 @@
 
               <li class="nav-item">
                 <a href="#" class="nav-link">
-                  <i class="nav-icon bi bi-pencil-square"></i>
+                  <i class="nav-icon bi bi-pencil-square" aria-hidden="true"></i>
                   <p>
                     Forms
-                    <i class="nav-arrow bi bi-chevron-right"></i>
+
+                    <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
                   </p>
                 </a>
                 <ul class="nav nav-treeview">
@@ -648,39 +638,16 @@
                       <p>Elements</p>
                     </a>
                   </li>
-                  <li class="nav-item">
-                    <a href="../forms/layout.html" class="nav-link">
-                      <p>Layout</p>
-                    </a>
-                  </li>
-                  <li class="nav-item">
-                    <a href="../forms/validation.html" class="nav-link">
-                      <p>Validation</p>
-                    </a>
-                  </li>
-                  <li class="nav-item">
-                    <a href="../forms/wizard.html" class="nav-link">
-                      <p>Wizard</p>
-                    </a>
-                  </li>
-                  <li class="nav-item">
-                    <a href="../forms/advanced.html" class="nav-link">
-                      <p>Advanced Elements</p>
-                    </a>
-                  </li>
-                  <li class="nav-item">
-                    <a href="../forms/editors.html" class="nav-link">
-                      <p>Editors</p>
-                    </a>
-                  </li>
                 </ul>
               </li>
+
               <li class="nav-item">
                 <a href="#" class="nav-link">
-                  <i class="nav-icon bi bi-table"></i>
+                  <i class="nav-icon bi bi-table" aria-hidden="true"></i>
                   <p>
                     Tables
-                    <i class="nav-arrow bi bi-chevron-right"></i>
+
+                    <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
                   </p>
                 </a>
                 <ul class="nav nav-treeview">
@@ -689,105 +656,27 @@
                       <p>Simple Tables</p>
                     </a>
                   </li>
-                  <li class="nav-item">
-                    <a href="../tables/data.html" class="nav-link">
-                      <p>Data Tables</p>
-                    </a>
-                  </li>
-                </ul>
-              </li>
-              <li class="nav-item">
-                <a href="#" class="nav-link">
-                  <i class="nav-icon bi bi-graph-up"></i>
-                  <p>
-                    Charts
-                    <i class="nav-arrow bi bi-chevron-right"></i>
-                  </p>
-                </a>
-                <ul class="nav nav-treeview">
-                  <li class="nav-item">
-                    <a href="../charts/chartjs.html" class="nav-link">
-                      <p>Chart.js</p>
-                    </a>
-                  </li>
                 </ul>
               </li>
 
-              <li class="nav-header">PAGES</li>
+              <li class="nav-header">Pages</li>
+
               <li class="nav-item">
                 <a href="#" class="nav-link">
-                  <i class="nav-icon bi bi-file-earmark-text"></i>
+                  <i class="nav-icon bi bi-file-earmark-text" aria-hidden="true"></i>
                   <p>
                     Pages
-                    <i class="nav-arrow bi bi-chevron-right"></i>
+
+                    <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
                   </p>
                 </a>
                 <ul class="nav nav-treeview">
-                  <li class="nav-item">
-                    <a href="../pages/profile.html" class="nav-link">
-                      <p>Profile</p>
-                    </a>
-                  </li>
-                  <li class="nav-item">
-                    <a href="../pages/settings.html" class="nav-link">
-                      <p>Settings</p>
-                    </a>
-                  </li>
-                  <li class="nav-item">
-                    <a href="../pages/invoice.html" class="nav-link">
-                      <p>Invoice</p>
-                    </a>
-                  </li>
-                  <li class="nav-item">
-                    <a href="../pages/calendar.html" class="nav-link">
-                      <p>Calendar</p>
-                    </a>
-                  </li>
-                  <li class="nav-item">
-                    <a href="../pages/kanban.html" class="nav-link">
-                      <p>Kanban</p>
-                    </a>
-                  </li>
-                  <li class="nav-item">
-                    <a href="../pages/chat.html" class="nav-link">
-                      <p>Chat</p>
-                    </a>
-                  </li>
-                  <li class="nav-item">
-                    <a href="../pages/file-manager.html" class="nav-link">
-                      <p>File Manager</p>
-                    </a>
-                  </li>
-                  <li class="nav-item">
-                    <a href="../pages/projects.html" class="nav-link">
-                      <p>Projects</p>
-                    </a>
-                  </li>
-                  <li class="nav-item">
-                    <a href="../pages/gallery.html" class="nav-link">
-                      <p>Gallery</p>
-                    </a>
-                  </li>
-                  <li class="nav-item">
-                    <a href="../pages/search-results.html" class="nav-link">
-                      <p>Search Results</p>
-                    </a>
-                  </li>
-                  <li class="nav-item">
-                    <a href="../pages/pricing.html" class="nav-link">
-                      <p>Pricing</p>
-                    </a>
-                  </li>
-                  <li class="nav-item">
-                    <a href="../pages/faq.html" class="nav-link">
-                      <p>FAQ</p>
-                    </a>
-                  </li>
                   <li class="nav-item">
                     <a href="#" class="nav-link">
                       <p>
                         Error
-                        <i class="nav-arrow bi bi-chevron-right"></i>
+
+                        <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
                       </p>
                     </a>
                     <ul class="nav nav-treeview">
@@ -796,11 +685,13 @@
                           <p>404</p>
                         </a>
                       </li>
+
                       <li class="nav-item">
                         <a href="../pages/500.html" class="nav-link">
                           <p>500</p>
                         </a>
                       </li>
+
                       <li class="nav-item">
                         <a href="../pages/maintenance.html" class="nav-link">
                           <p>Maintenance</p>
@@ -810,29 +701,25 @@
                   </li>
                 </ul>
               </li>
-              <li class="nav-item">
-                <a href="../users.html" class="nav-link">
-                  <i class="nav-icon bi bi-people"></i>
-                  <p>Users</p>
-                </a>
-              </li>
 
-              <li class="nav-header">EXAMPLES</li>
+              <li class="nav-header">Examples</li>
+
               <li class="nav-item">
                 <a href="#" class="nav-link">
-                  <i class="nav-icon bi bi-box-arrow-in-right"></i>
+                  <i class="nav-icon bi bi-box-arrow-in-right" aria-hidden="true"></i>
                   <p>
                     Auth
-                    <i class="nav-arrow bi bi-chevron-right"></i>
+
+                    <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
                   </p>
                 </a>
                 <ul class="nav nav-treeview">
                   <li class="nav-item">
                     <a href="#" class="nav-link">
-                      <i class="nav-icon bi bi-box-arrow-in-right"></i>
                       <p>
                         Version 1
-                        <i class="nav-arrow bi bi-chevron-right"></i>
+
+                        <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
                       </p>
                     </a>
                     <ul class="nav nav-treeview">
@@ -841,11 +728,13 @@
                           <p>Login</p>
                         </a>
                       </li>
+
                       <li class="nav-item">
                         <a href="../examples/register.html" class="nav-link">
                           <p>Register</p>
                         </a>
                       </li>
+
                       <li class="nav-item">
                         <a href="../examples/forgot-password.html" class="nav-link">
                           <p>Forgot Password</p>
@@ -853,12 +742,13 @@
                       </li>
                     </ul>
                   </li>
+
                   <li class="nav-item">
                     <a href="#" class="nav-link">
-                      <i class="nav-icon bi bi-box-arrow-in-right"></i>
                       <p>
                         Version 2
-                        <i class="nav-arrow bi bi-chevron-right"></i>
+
+                        <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
                       </p>
                     </a>
                     <ul class="nav nav-treeview">
@@ -867,6 +757,7 @@
                           <p>Login</p>
                         </a>
                       </li>
+
                       <li class="nav-item">
                         <a href="../examples/register-v2.html" class="nav-link">
                           <p>Register</p>
@@ -874,6 +765,7 @@
                       </li>
                     </ul>
                   </li>
+
                   <li class="nav-item">
                     <a href="../examples/lockscreen.html" class="nav-link">
                       <p>Lockscreen</p>
@@ -882,19 +774,22 @@
                 </ul>
               </li>
 
-              <li class="nav-header">MULTI LEVEL EXAMPLE</li>
+              <li class="nav-header">Multi level example</li>
+
               <li class="nav-item">
                 <a href="#" class="nav-link">
-                  <i class="nav-icon bi bi-layers"></i>
+                  <i class="nav-icon bi bi-layers" aria-hidden="true"></i>
                   <p>Level 1</p>
                 </a>
               </li>
+
               <li class="nav-item">
                 <a href="#" class="nav-link">
-                  <i class="nav-icon bi bi-layers"></i>
+                  <i class="nav-icon bi bi-layers" aria-hidden="true"></i>
                   <p>
                     Level 1
-                    <i class="nav-arrow bi bi-chevron-right"></i>
+
+                    <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
                   </p>
                 </a>
                 <ul class="nav nav-treeview">
@@ -903,11 +798,13 @@
                       <p>Level 2</p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="#" class="nav-link">
                       <p>
                         Level 2
-                        <i class="nav-arrow bi bi-chevron-right"></i>
+
+                        <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
                       </p>
                     </a>
                     <ul class="nav nav-treeview">
@@ -916,11 +813,13 @@
                           <p>Level 3</p>
                         </a>
                       </li>
+
                       <li class="nav-item">
                         <a href="#" class="nav-link">
                           <p>Level 3</p>
                         </a>
                       </li>
+
                       <li class="nav-item">
                         <a href="#" class="nav-link">
                           <p>Level 3</p>
@@ -928,6 +827,7 @@
                       </li>
                     </ul>
                   </li>
+
                   <li class="nav-item">
                     <a href="#" class="nav-link">
                       <p>Level 2</p>
@@ -935,29 +835,36 @@
                   </li>
                 </ul>
               </li>
+
               <li class="nav-item">
                 <a href="#" class="nav-link">
-                  <i class="nav-icon bi bi-layers"></i>
+                  <i class="nav-icon bi bi-layers" aria-hidden="true"></i>
                   <p>Level 1</p>
                 </a>
               </li>
 
-              <li class="nav-header">LABELS</li>
+              <li class="nav-header">Labels</li>
+
               <li class="nav-item">
                 <a href="#" class="nav-link">
                   <span class="nav-icon"><span class="status-dot theme-danger"></span></span>
+
                   <p>Important</p>
                 </a>
               </li>
+
               <li class="nav-item">
                 <a href="#" class="nav-link">
                   <span class="nav-icon"><span class="status-dot theme-warning"></span></span>
+
                   <p>Warning</p>
                 </a>
               </li>
+
               <li class="nav-item">
                 <a href="#" class="nav-link">
                   <span class="nav-icon"><span class="status-dot theme-info"></span></span>
+
                   <p>Informational</p>
                 </a>
               </li>
@@ -982,1643 +889,1156 @@
         <div class="app-content-header">
           <!--begin::Container-->
           <div class="container-fluid">
-            <!--begin::Row-->
-            <div class="row">
-              <div class="col-sm-6">
-                <h1 class="mb-0 fs-3">General UI Elements</h1>
-              </div>
-              <div class="col-sm-6">
+            <div class="d-flex flex-wrap align-items-end justify-content-between gap-4">
+              <div>
                 <nav aria-label="breadcrumb">
-                  <ol class="breadcrumb float-sm-end">
-                    <li class="breadcrumb-item"><a href="#">Home</a></li>
-                    <li class="breadcrumb-item active" aria-current="page">General UI Elements</li>
+                  <ol class="breadcrumb">
+                    <li class="breadcrumb-item">
+                      <a class="breadcrumb-link" href="#">Home</a>
+                    </li>
+                    <li class="breadcrumb-divider"></li>
+
+                    <li class="breadcrumb-item">
+                      <a class="breadcrumb-link" href="#">UI Elements</a>
+                    </li>
+                    <li class="breadcrumb-divider"></li>
+
+                    <li class="breadcrumb-item" aria-current="page">
+                      <a class="breadcrumb-link active" href="#">General UI</a>
+                    </li>
                   </ol>
                 </nav>
+                <h1 class="app-content-title">General UI</h1>
               </div>
             </div>
-            <!--end::Row-->
           </div>
           <!--end::Container-->
         </div>
         <!--end::App Content Header-->
+
         <!--begin::App Content-->
         <div class="app-content">
           <!--begin::Container-->
           <div class="container-fluid">
-            <!--begin::Row-->
-            <div class="row g-4">
-              <!--begin::Col-->
+            <div class="callout theme-info mb-7">
+              <p>
+                These are Bootstrap 6 components, as AdminLTE ships them. Colour comes from one
+                family of classes, <code>.theme-primary</code> to <code>.theme-inverse</code>, on
+                the component itself. The components that open and close need no code: a
+                <code>data-bs-toggle</code>
+                attribute is enough.
+              </p>
+            </div>
+
+            <div class="row g-5">
+              <!--begin::Buttons-->
               <div class="col-12">
-                <div class="callout callout-info">
-                  For detailed documentation of Components visit
-                  <a
-                    href="https://getbootstrap.com/docs/5.3/components/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="callout-link"
-                  >
-                    Bootstrap Components
-                  </a>
+                <div class="card">
+                  <div class="card-header">
+                    <h2 class="card-title">Buttons</h2>
+                  </div>
+                  <div class="card-body vstack gap-5">
+                    <div>
+                      <p class="fs-sm fg-3 mb-3"><code>.btn-solid</code></p>
+                      <div class="d-flex flex-wrap gap-3">
+                        <button type="button" class="btn-solid theme-primary">
+                          <span class="text-capitalize">primary</span></button
+                        ><button type="button" class="btn-solid theme-secondary">
+                          <span class="text-capitalize">secondary</span></button
+                        ><button type="button" class="btn-solid theme-success">
+                          <span class="text-capitalize">success</span></button
+                        ><button type="button" class="btn-solid theme-danger">
+                          <span class="text-capitalize">danger</span></button
+                        ><button type="button" class="btn-solid theme-warning">
+                          <span class="text-capitalize">warning</span></button
+                        ><button type="button" class="btn-solid theme-info">
+                          <span class="text-capitalize">info</span></button
+                        ><button type="button" class="btn-solid theme-accent">
+                          <span class="text-capitalize">accent</span></button
+                        ><button type="button" class="btn-solid theme-inverse">
+                          <span class="text-capitalize">inverse</span>
+                        </button>
+                      </div>
+                    </div>
+                    <div>
+                      <p class="fs-sm fg-3 mb-3"><code>.btn-outline</code></p>
+                      <div class="d-flex flex-wrap gap-3">
+                        <button type="button" class="btn-outline theme-primary">
+                          <span class="text-capitalize">primary</span></button
+                        ><button type="button" class="btn-outline theme-secondary">
+                          <span class="text-capitalize">secondary</span></button
+                        ><button type="button" class="btn-outline theme-success">
+                          <span class="text-capitalize">success</span></button
+                        ><button type="button" class="btn-outline theme-danger">
+                          <span class="text-capitalize">danger</span></button
+                        ><button type="button" class="btn-outline theme-warning">
+                          <span class="text-capitalize">warning</span></button
+                        ><button type="button" class="btn-outline theme-info">
+                          <span class="text-capitalize">info</span></button
+                        ><button type="button" class="btn-outline theme-accent">
+                          <span class="text-capitalize">accent</span></button
+                        ><button type="button" class="btn-outline theme-inverse">
+                          <span class="text-capitalize">inverse</span>
+                        </button>
+                      </div>
+                    </div>
+                    <div>
+                      <p class="fs-sm fg-3 mb-3"><code>.btn-subtle</code></p>
+                      <div class="d-flex flex-wrap gap-3">
+                        <button type="button" class="btn-subtle theme-primary">
+                          <span class="text-capitalize">primary</span></button
+                        ><button type="button" class="btn-subtle theme-secondary">
+                          <span class="text-capitalize">secondary</span></button
+                        ><button type="button" class="btn-subtle theme-success">
+                          <span class="text-capitalize">success</span></button
+                        ><button type="button" class="btn-subtle theme-danger">
+                          <span class="text-capitalize">danger</span></button
+                        ><button type="button" class="btn-subtle theme-warning">
+                          <span class="text-capitalize">warning</span></button
+                        ><button type="button" class="btn-subtle theme-info">
+                          <span class="text-capitalize">info</span></button
+                        ><button type="button" class="btn-subtle theme-accent">
+                          <span class="text-capitalize">accent</span></button
+                        ><button type="button" class="btn-subtle theme-inverse">
+                          <span class="text-capitalize">inverse</span>
+                        </button>
+                      </div>
+                    </div>
+                    <div>
+                      <p class="fs-sm fg-3 mb-3"><code>.btn-text</code></p>
+                      <div class="d-flex flex-wrap gap-3">
+                        <button type="button" class="btn-text theme-primary">
+                          <span class="text-capitalize">primary</span></button
+                        ><button type="button" class="btn-text theme-secondary">
+                          <span class="text-capitalize">secondary</span></button
+                        ><button type="button" class="btn-text theme-success">
+                          <span class="text-capitalize">success</span></button
+                        ><button type="button" class="btn-text theme-danger">
+                          <span class="text-capitalize">danger</span></button
+                        ><button type="button" class="btn-text theme-warning">
+                          <span class="text-capitalize">warning</span></button
+                        ><button type="button" class="btn-text theme-info">
+                          <span class="text-capitalize">info</span></button
+                        ><button type="button" class="btn-text theme-accent">
+                          <span class="text-capitalize">accent</span></button
+                        ><button type="button" class="btn-text theme-inverse">
+                          <span class="text-capitalize">inverse</span>
+                        </button>
+                      </div>
+                    </div>
+                    <div class="row g-5">
+                      <div class="col-12 lg:col-4">
+                        <p class="fs-sm fg-3 mb-3">Sizes</p>
+                        <div class="d-flex flex-wrap align-items-center gap-3">
+                          <button type="button" class="btn-solid theme-primary btn-sm">
+                            Small
+                          </button>
+                          <button type="button" class="btn-solid theme-primary">Default</button>
+                          <button type="button" class="btn-solid theme-primary btn-lg">
+                            Large
+                          </button>
+                        </div>
+                      </div>
+                      <div class="col-12 lg:col-4">
+                        <p class="fs-sm fg-3 mb-3">With an icon, icon only, disabled</p>
+                        <div class="d-flex flex-wrap align-items-center gap-3">
+                          <button type="button" class="btn-solid theme-primary">
+                            <i class="bi bi-download" aria-hidden="true"></i>
+                            Export
+                          </button>
+                          <button
+                            type="button"
+                            class="btn-outline theme-secondary btn-icon"
+                            aria-label="Edit"
+                          >
+                            <i class="bi bi-pencil" aria-hidden="true"></i>
+                          </button>
+                          <button type="button" class="btn-icon" aria-label="More">
+                            <i class="bi bi-three-dots" aria-hidden="true"></i>
+                          </button>
+                          <button type="button" class="btn-solid theme-primary" disabled>
+                            Disabled
+                          </button>
+                        </div>
+                      </div>
+                      <div class="col-12 lg:col-4">
+                        <p class="fs-sm fg-3 mb-3">Group</p>
+                        <div class="btn-group" role="group" aria-label="Period">
+                          <button type="button" class="btn-outline theme-secondary">Day</button>
+                          <button
+                            type="button"
+                            class="btn-outline theme-secondary active"
+                            aria-pressed="true"
+                          >
+                            Week
+                          </button>
+                          <button type="button" class="btn-outline theme-secondary">Month</button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
                 </div>
               </div>
-              <!--end::Col-->
-              <!--begin::Col-->
-              <div class="col-md-6">
-                <!--begin::Accordion-->
-                <div class="card card-primary card-outline mb-4">
-                  <!--begin::Header-->
+              <!--end::Buttons-->
+
+              <!--begin::Badges and chips-->
+              <div class="col-12 xl:col-6">
+                <div class="card card-fill">
                   <div class="card-header">
-                    <div class="card-title">Accordion</div>
+                    <h2 class="card-title">Badges and chips</h2>
                   </div>
-                  <!--end::Header-->
-                  <!--begin::Body-->
-                  <div class="card-body">
-                    <div class="accordion" id="accordionExample">
-                      <div class="accordion-item">
-                        <h2 class="accordion-header">
-                          <button
-                            class="accordion-button"
-                            type="button"
-                            data-bs-toggle="collapse"
-                            data-bs-target="#collapseOne"
-                            aria-expanded="true"
-                            aria-controls="collapseOne"
-                          >
-                            Accordion Item #1
-                          </button>
-                        </h2>
-                        <div
-                          id="collapseOne"
-                          class="accordion-collapse collapse show"
-                          data-bs-parent="#accordionExample"
-                        >
-                          <div class="accordion-body">
-                            <strong>This is the first item's accordion body.</strong> It is shown by
-                            default, until the collapse plugin adds the appropriate classes that we
-                            use to style each element. These classes control the overall appearance,
-                            as well as the showing and hiding via CSS transitions. You can modify
-                            any of this with custom CSS or overriding our default variables. It's
-                            also worth noting that just about any HTML can go within the
-                            <code>.accordion-body</code>, though the transition does limit overflow.
-                          </div>
-                        </div>
-                      </div>
-                      <div class="accordion-item">
-                        <h2 class="accordion-header">
-                          <button
-                            class="accordion-button collapsed"
-                            type="button"
-                            data-bs-toggle="collapse"
-                            data-bs-target="#collapseTwo"
-                            aria-expanded="false"
-                            aria-controls="collapseTwo"
-                          >
-                            Accordion Item #2
-                          </button>
-                        </h2>
-                        <div
-                          id="collapseTwo"
-                          class="accordion-collapse collapse"
-                          data-bs-parent="#accordionExample"
-                        >
-                          <div class="accordion-body">
-                            <strong>This is the second item's accordion body.</strong> It is hidden
-                            by default, until the collapse plugin adds the appropriate classes that
-                            we use to style each element. These classes control the overall
-                            appearance, as well as the showing and hiding via CSS transitions. You
-                            can modify any of this with custom CSS or overriding our default
-                            variables. It's also worth noting that just about any HTML can go within
-                            the <code>.accordion-body</code>, though the transition does limit
-                            overflow.
-                          </div>
-                        </div>
-                      </div>
-                      <div class="accordion-item">
-                        <h2 class="accordion-header">
-                          <button
-                            class="accordion-button collapsed"
-                            type="button"
-                            data-bs-toggle="collapse"
-                            data-bs-target="#collapseThree"
-                            aria-expanded="false"
-                            aria-controls="collapseThree"
-                          >
-                            Accordion Item #3
-                          </button>
-                        </h2>
-                        <div
-                          id="collapseThree"
-                          class="accordion-collapse collapse"
-                          data-bs-parent="#accordionExample"
-                        >
-                          <div class="accordion-body">
-                            <strong>This is the third item's accordion body.</strong> It is hidden
-                            by default, until the collapse plugin adds the appropriate classes that
-                            we use to style each element. These classes control the overall
-                            appearance, as well as the showing and hiding via CSS transitions. You
-                            can modify any of this with custom CSS or overriding our default
-                            variables. It's also worth noting that just about any HTML can go within
-                            the <code>.accordion-body</code>, though the transition does limit
-                            overflow.
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <!--end::Body-->
-                </div>
-                <!--end::Accordion-->
-                <!--begin::Alert-->
-                <div class="card card-success card-outline mb-4">
-                  <!--begin::Header-->
-                  <div class="card-header">
-                    <div class="card-title">Alert</div>
-                  </div>
-                  <!--end::Header-->
-                  <!--begin::Body-->
-                  <div class="card-body">
-                    <div class="alert alert-primary" role="alert">
-                      A simple primary alert with
-                      <a href="#" class="alert-link">an example link</a>. Give it a click if you
-                      like.
-                    </div>
-                    <div class="alert alert-secondary" role="alert">
-                      A simple secondary alert with
-                      <a href="#" class="alert-link">an example link</a>. Give it a click if you
-                      like.
-                    </div>
-                    <div class="alert alert-success" role="alert">
-                      A simple success alert with
-                      <a href="#" class="alert-link">an example link</a>. Give it a click if you
-                      like.
-                    </div>
-                    <div class="alert alert-danger" role="alert">
-                      A simple danger alert with <a href="#" class="alert-link">an example link</a>.
-                      Give it a click if you like.
-                    </div>
-                    <div class="alert alert-warning" role="alert">
-                      A simple warning alert with
-                      <a href="#" class="alert-link">an example link</a>. Give it a click if you
-                      like.
-                    </div>
-                    <div class="alert alert-info" role="alert">
-                      A simple info alert with <a href="#" class="alert-link">an example link</a>.
-                      Give it a click if you like.
-                    </div>
-                    <div class="alert alert-light" role="alert">
-                      A simple light alert with <a href="#" class="alert-link">an example link</a>.
-                      Give it a click if you like.
-                    </div>
-                    <div class="alert alert-dark" role="alert">
-                      A simple dark alert with <a href="#" class="alert-link">an example link</a>.
-                      Give it a click if you like.
-                    </div>
-                  </div>
-                  <!--end::Body-->
-                </div>
-                <!--end::Alert-->
-                <!--begin::Badge-->
-                <div class="card card-warning card-outline mb-4">
-                  <!--begin::Header-->
-                  <div class="card-header">
-                    <div class="card-title">Badge</div>
-                  </div>
-                  <!--end::Header-->
-                  <!--begin::Body-->
-                  <div class="card-body">
-                    <h1>Example heading <span class="badge bg-secondary">New</span></h1>
-                    <h2>Example heading <span class="badge bg-secondary">New</span></h2>
-                    <h3>Example heading <span class="badge bg-secondary">New</span></h3>
-                    <h4>Example heading <span class="badge bg-secondary">New</span></h4>
-                    <h5>Example heading <span class="badge bg-secondary">New</span></h5>
-                    <h6>Example heading <span class="badge bg-secondary">New</span></h6>
-                    <hr />
-                    <button type="button" class="btn btn-primary">
-                      Notifications <span class="badge text-bg-secondary">4</span>
-                    </button>
-                    <hr />
-                    <button type="button" class="btn btn-primary position-relative">
-                      Inbox
-                      <span
-                        class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
+                  <div class="card-body vstack gap-5">
+                    <div class="d-flex flex-wrap gap-3">
+                      <span class="badge theme-primary"
+                        ><span class="text-capitalize">primary</span></span
+                      ><span class="badge theme-secondary"
+                        ><span class="text-capitalize">secondary</span></span
+                      ><span class="badge theme-success"
+                        ><span class="text-capitalize">success</span></span
+                      ><span class="badge theme-danger"
+                        ><span class="text-capitalize">danger</span></span
+                      ><span class="badge theme-warning"
+                        ><span class="text-capitalize">warning</span></span
+                      ><span class="badge theme-info"
+                        ><span class="text-capitalize">info</span></span
+                      ><span class="badge theme-accent"
+                        ><span class="text-capitalize">accent</span></span
+                      ><span class="badge theme-inverse"
+                        ><span class="text-capitalize">inverse</span></span
                       >
-                        99+
-                        <span class="visually-hidden">unread messages</span>
-                      </span>
-                    </button>
-                    <hr />
-                    <button type="button" class="btn btn-primary position-relative">
-                      Profile
-                      <span
-                        class="position-absolute top-0 start-100 translate-middle p-2 bg-danger border border-light rounded-circle"
-                      >
-                        <span class="visually-hidden">New alerts</span>
-                      </span>
-                    </button>
-                    <hr />
-                    <span class="badge text-bg-primary">Primary</span>
-                    <span class="badge text-bg-secondary">Secondary</span>
-                    <span class="badge text-bg-success">Success</span>
-                    <span class="badge text-bg-danger">Danger</span>
-                    <span class="badge text-bg-warning">Warning</span>
-                    <span class="badge text-bg-info">Info</span>
-                    <span class="badge text-bg-light">Light</span>
-                    <span class="badge text-bg-dark">Dark</span>
-                    <hr />
-                    <span class="badge rounded-pill text-bg-primary">Primary</span>
-                    <span class="badge rounded-pill text-bg-secondary">Secondary</span>
-                    <span class="badge rounded-pill text-bg-success">Success</span>
-                    <span class="badge rounded-pill text-bg-danger">Danger</span>
-                    <span class="badge rounded-pill text-bg-warning">Warning</span>
-                    <span class="badge rounded-pill text-bg-info">Info</span>
-                    <span class="badge rounded-pill text-bg-light">Light</span>
-                    <span class="badge rounded-pill text-bg-dark">Dark</span>
-                  </div>
-                  <!--end::Body-->
-                </div>
-                <!--end::Badge-->
-                <!--begin::Button-->
-                <div class="card card-danger card-outline mb-4">
-                  <!--begin::Header-->
-                  <div class="card-header">
-                    <div class="card-title">Button</div>
-                  </div>
-                  <!--end::Header-->
-                  <!--begin::Body-->
-                  <div class="card-body">
-                    <button type="button" class="btn btn-primary mb-2">Primary</button>
-                    <button type="button" class="btn btn-secondary mb-2">Secondary</button>
-                    <button type="button" class="btn btn-success mb-2">Success</button>
-                    <button type="button" class="btn btn-danger mb-2">Danger</button>
-                    <button type="button" class="btn btn-warning mb-2">Warning</button>
-                    <button type="button" class="btn btn-info mb-2">Info</button>
-                    <button type="button" class="btn btn-light mb-2">Light</button>
-                    <button type="button" class="btn btn-dark mb-2">Dark</button>
-                    <button type="button" class="btn btn-link mb-2">Link</button>
-                    <hr />
-                    <button type="button" class="btn btn-primary mb-2" disabled>
-                      Primary (disabled)
-                    </button>
-                    <button type="button" class="btn btn-secondary mb-2" disabled>
-                      Secondary (disabled)
-                    </button>
-                    <button type="button" class="btn btn-success mb-2" disabled>
-                      Success (disabled)
-                    </button>
-                    <button type="button" class="btn btn-danger mb-2" disabled>
-                      Danger (disabled)
-                    </button>
-                    <button type="button" class="btn btn-warning mb-2" disabled>
-                      Warning (disabled)
-                    </button>
-                    <button type="button" class="btn btn-info mb-2" disabled>
-                      Info (disabled)
-                    </button>
-                    <hr />
-                    <button type="button" class="btn btn-outline-primary mb-2">Primary</button>
-                    <button type="button" class="btn btn-outline-secondary mb-2">Secondary</button>
-                    <button type="button" class="btn btn-outline-success mb-2">Success</button>
-                    <button type="button" class="btn btn-outline-danger mb-2">Danger</button>
-                    <button type="button" class="btn btn-outline-dark mb-2">Dark</button>
-                    <p class="fs-7 text-body-secondary mt-2 mb-2">
-                      The warning, info and light outlines draw their text in a light colour, which
-                      drops below the 4.5:1 contrast minimum on a light surface. Put them on a dark
-                      one:
-                    </p>
-                    <div class="bg-dark rounded p-3 mb-2">
-                      <button type="button" class="btn btn-outline-warning mb-2">Warning</button>
-                      <button type="button" class="btn btn-outline-info mb-2">Info</button>
-                      <button type="button" class="btn btn-outline-light mb-2">Light</button>
                     </div>
-                    <hr />
-                    <button type="button" class="btn btn-primary btn-lg">Large button</button>
-                    <button type="button" class="btn btn-warning btn-sm">Small button</button>
-                    <button
-                      type="button"
-                      class="btn btn-danger"
-                      style="
-                        --bs-btn-padding-y: 0.25rem;
-                        --bs-btn-padding-x: 0.5rem;
-                        --bs-btn-font-size: 0.75rem;
-                      "
-                    >
-                      Custom button
-                    </button>
+                    <div class="d-flex flex-wrap gap-3">
+                      <span class="badge badge-subtle theme-primary"
+                        ><span class="text-capitalize">primary</span></span
+                      ><span class="badge badge-subtle theme-secondary"
+                        ><span class="text-capitalize">secondary</span></span
+                      ><span class="badge badge-subtle theme-success"
+                        ><span class="text-capitalize">success</span></span
+                      ><span class="badge badge-subtle theme-danger"
+                        ><span class="text-capitalize">danger</span></span
+                      ><span class="badge badge-subtle theme-warning"
+                        ><span class="text-capitalize">warning</span></span
+                      ><span class="badge badge-subtle theme-info"
+                        ><span class="text-capitalize">info</span></span
+                      ><span class="badge badge-subtle theme-accent"
+                        ><span class="text-capitalize">accent</span></span
+                      ><span class="badge badge-subtle theme-inverse"
+                        ><span class="text-capitalize">inverse</span></span
+                      >
+                    </div>
+                    <div class="d-flex flex-wrap gap-3">
+                      <span class="badge badge-outline theme-primary"
+                        ><span class="text-capitalize">primary</span></span
+                      ><span class="badge badge-outline theme-secondary"
+                        ><span class="text-capitalize">secondary</span></span
+                      ><span class="badge badge-outline theme-success"
+                        ><span class="text-capitalize">success</span></span
+                      ><span class="badge badge-outline theme-danger"
+                        ><span class="text-capitalize">danger</span></span
+                      ><span class="badge badge-outline theme-warning"
+                        ><span class="text-capitalize">warning</span></span
+                      ><span class="badge badge-outline theme-info"
+                        ><span class="text-capitalize">info</span></span
+                      ><span class="badge badge-outline theme-accent"
+                        ><span class="text-capitalize">accent</span></span
+                      ><span class="badge badge-outline theme-inverse"
+                        ><span class="text-capitalize">inverse</span></span
+                      >
+                    </div>
+                    <div class="d-flex flex-wrap align-items-center gap-3">
+                      <span class="chip">Basic chip</span>
+                      <span class="chip">
+                        <img
+                          src="../assets/img/user3-128x128.jpg"
+                          class="chip-img"
+                          width="16"
+                          height="16"
+                          alt=""
+                        />
+                        Elizabeth
+                      </span>
+                      <span class="chip">
+                        <span class="chip-icon"><i class="bi bi-tag" aria-hidden="true"></i></span>
+                        Billing
+                      </span>
+                      <button type="button" class="chip theme-success">Action chip</button>
+                      <a class="chip theme-primary" href="#">Link chip</a>
+                    </div>
                   </div>
-                  <!--end::Body-->
+                  <div class="card-footer fs-sm fg-3">
+                    <code>.badge</code>, <code>.badge-subtle</code>, <code>.badge-outline</code> and
+                    <code>.chip</code>
+                  </div>
                 </div>
-                <!--end::Button-->
-                <!--begin::Nav Tabs-->
-                <div class="card card-primary card-outline mb-4">
-                  <!--begin::Header-->
+              </div>
+              <!--end::Badges and chips-->
+
+              <!--begin::Avatars-->
+              <div class="col-12 xl:col-6">
+                <div class="card card-fill">
                   <div class="card-header">
-                    <div class="card-title">Nav Tabs &amp; Pills</div>
+                    <h2 class="card-title">Avatars</h2>
                   </div>
-                  <!--end::Header-->
-                  <!--begin::Body-->
+                  <div class="card-body vstack gap-5">
+                    <div class="d-flex flex-wrap align-items-center gap-4">
+                      <span class="avatar avatar-xs">
+                        <img
+                          class="avatar-img"
+                          src="../assets/img/user3-128x128.jpg"
+                          alt="Elizabeth Pierce"
+                        /> </span
+                      ><span class="avatar avatar-sm">
+                        <img
+                          class="avatar-img"
+                          src="../assets/img/user3-128x128.jpg"
+                          alt="Elizabeth Pierce"
+                        /> </span
+                      ><span class="avatar">
+                        <img
+                          class="avatar-img"
+                          src="../assets/img/user3-128x128.jpg"
+                          alt="Elizabeth Pierce"
+                        /> </span
+                      ><span class="avatar avatar-lg">
+                        <img
+                          class="avatar-img"
+                          src="../assets/img/user3-128x128.jpg"
+                          alt="Elizabeth Pierce"
+                        /> </span
+                      ><span class="avatar avatar-xl">
+                        <img
+                          class="avatar-img"
+                          src="../assets/img/user3-128x128.jpg"
+                          alt="Elizabeth Pierce"
+                        />
+                      </span>
+                    </div>
+                    <div class="d-flex flex-wrap align-items-center gap-4">
+                      <span class="avatar">EP</span>
+                      <span class="avatar theme-primary">JB</span>
+                      <span class="avatar theme-success">NC</span>
+                      <span class="avatar avatar-subtle theme-warning">AJ</span>
+                      <span class="avatar avatar-subtle theme-danger" aria-hidden="true">
+                        <i class="bi bi-bell"></i>
+                      </span>
+                    </div>
+                    <div class="d-flex flex-wrap align-items-center gap-6">
+                      <div class="d-flex flex-wrap gap-4">
+                        <span class="avatar">
+                          <img
+                            class="avatar-img"
+                            src="../assets/img/user3-128x128.jpg"
+                            alt="Elizabeth Pierce"
+                          />
+                          <span
+                            class="avatar-status status-online"
+                            role="img"
+                            aria-label="Online"
+                          ></span> </span
+                        ><span class="avatar">
+                          <img
+                            class="avatar-img"
+                            src="../assets/img/user1-128x128.jpg"
+                            alt="Jonathan Burke"
+                          />
+                          <span
+                            class="avatar-status status-busy"
+                            role="img"
+                            aria-label="Busy"
+                          ></span> </span
+                        ><span class="avatar">
+                          <img
+                            class="avatar-img"
+                            src="../assets/img/user7-128x128.jpg"
+                            alt="Nadia Carmichael"
+                          />
+                          <span
+                            class="avatar-status status-away"
+                            role="img"
+                            aria-label="Away"
+                          ></span> </span
+                        ><span class="avatar">
+                          <img
+                            class="avatar-img"
+                            src="../assets/img/user6-128x128.jpg"
+                            alt="Adam Jones"
+                          />
+                          <span
+                            class="avatar-status status-offline"
+                            role="img"
+                            aria-label="Offline"
+                          ></span>
+                        </span>
+                      </div>
+                      <div class="avatar-stack">
+                        <span class="avatar">
+                          <img
+                            class="avatar-img"
+                            src="../assets/img/user3-128x128.jpg"
+                            alt="Elizabeth Pierce"
+                          /> </span
+                        ><span class="avatar">
+                          <img
+                            class="avatar-img"
+                            src="../assets/img/user1-128x128.jpg"
+                            alt="Jonathan Burke"
+                          /> </span
+                        ><span class="avatar">
+                          <img
+                            class="avatar-img"
+                            src="../assets/img/user7-128x128.jpg"
+                            alt="Nadia Carmichael"
+                          /> </span
+                        ><span class="avatar">
+                          <img
+                            class="avatar-img"
+                            src="../assets/img/user6-128x128.jpg"
+                            alt="Adam Jones"
+                          />
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="card-footer fs-sm fg-3">
+                    <code>.avatar</code> with an image, initials or an icon;
+                    <code>.avatar-status</code> and <code>.avatar-stack</code>
+                  </div>
+                </div>
+              </div>
+              <!--end::Avatars-->
+
+              <!--begin::Alerts-->
+              <div class="col-12 xl:col-6">
+                <div class="card card-fill">
+                  <div class="card-header">
+                    <h2 class="card-title">Alerts</h2>
+                  </div>
+                  <div class="card-body vstack gap-4">
+                    <div class="alert align-items-center theme-success" role="alert">
+                      <i class="bi flex-shrink-0 bi-check-circle" aria-hidden="true"></i>
+                      <p>Your changes were saved.</p>
+                      <button
+                        type="button"
+                        class="btn-close ms-auto"
+                        data-bs-dismiss="alert"
+                        aria-label="Close"
+                      ></button>
+                    </div>
+                    <div class="alert align-items-center theme-info" role="alert">
+                      <i class="bi flex-shrink-0 bi-info-circle" aria-hidden="true"></i>
+                      <p>A new version is ready to install.</p>
+                      <button
+                        type="button"
+                        class="btn-close ms-auto"
+                        data-bs-dismiss="alert"
+                        aria-label="Close"
+                      ></button>
+                    </div>
+                    <div class="alert align-items-center theme-warning" role="alert">
+                      <i class="bi flex-shrink-0 bi-exclamation-triangle" aria-hidden="true"></i>
+                      <p>Your trial ends in three days.</p>
+                      <button
+                        type="button"
+                        class="btn-close ms-auto"
+                        data-bs-dismiss="alert"
+                        aria-label="Close"
+                      ></button>
+                    </div>
+                    <div class="alert align-items-center theme-danger" role="alert">
+                      <i class="bi flex-shrink-0 bi-x-octagon" aria-hidden="true"></i>
+                      <p>The payment could not be taken.</p>
+                      <button
+                        type="button"
+                        class="btn-close ms-auto"
+                        data-bs-dismiss="alert"
+                        aria-label="Close"
+                      ></button>
+                    </div>
+                  </div>
+                  <div class="card-footer fs-sm fg-3">
+                    <code>.alert.theme-*</code>. The close button needs only
+                    <code>data-bs-dismiss="alert"</code>.
+                  </div>
+                </div>
+              </div>
+              <!--end::Alerts-->
+
+              <!--begin::Callouts-->
+              <div class="col-12 xl:col-6">
+                <div class="card card-fill">
+                  <div class="card-header">
+                    <h2 class="card-title">Callouts</h2>
+                  </div>
+                  <div class="card-body vstack gap-4">
+                    <div class="callout theme-info">
+                      <h3 class="callout-title">Good to know</h3>
+                      <p>
+                        A callout is part of the page. It does not go away, so use it for advice and
+                        not for news.
+                      </p>
+                    </div>
+                    <div class="callout theme-warning">
+                      <h3 class="callout-title">Before you start</h3>
+                      <p>
+                        Back up the database. The migration cannot be
+                        <a href="#" class="callout-link">undone</a>.
+                      </p>
+                    </div>
+                    <div class="callout theme-danger">
+                      <p>Deleting a workspace removes its files for every member.</p>
+                    </div>
+                  </div>
+                  <div class="card-footer fs-sm fg-3">
+                    <code>.callout.theme-*</code> is AdminLTE's own, with an optional
+                    <code>.callout-title</code>.
+                  </div>
+                </div>
+              </div>
+              <!--end::Callouts-->
+
+              <!--begin::Accordion-->
+              <div class="col-12 xl:col-6">
+                <div class="card card-fill">
+                  <div class="card-header">
+                    <h2 class="card-title">Accordion</h2>
+                  </div>
                   <div class="card-body">
-                    <ul class="nav nav-tabs" id="demoTab" role="tablist">
+                    <div class="accordion">
+                      <details class="accordion-item" name="generalAccordion" open>
+                        <summary class="accordion-header">
+                          Does it need JavaScript?
+                          <svg
+                            class="accordion-icon"
+                            xmlns="http://www.w3.org/2000/svg"
+                            viewBox="0 0 16 16"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                          >
+                            <path d="m2 5 6 6 6-6"></path>
+                          </svg>
+                        </summary>
+                        <div class="accordion-body">
+                          No. Each item is a native details element, and the shared name attribute
+                          closes the others when one opens.
+                        </div>
+                      </details>
+                      <details class="accordion-item" name="generalAccordion">
+                        <summary class="accordion-header">
+                          Can more than one be open?
+                          <svg
+                            class="accordion-icon"
+                            xmlns="http://www.w3.org/2000/svg"
+                            viewBox="0 0 16 16"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                          >
+                            <path d="m2 5 6 6 6-6"></path>
+                          </svg>
+                        </summary>
+                        <div class="accordion-body">
+                          Yes. Leave out the name attribute and every item opens and closes on its
+                          own.
+                        </div>
+                      </details>
+                      <details class="accordion-item" name="generalAccordion">
+                        <summary class="accordion-header">
+                          Can it take a colour?
+                          <svg
+                            class="accordion-icon"
+                            xmlns="http://www.w3.org/2000/svg"
+                            viewBox="0 0 16 16"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                          >
+                            <path d="m2 5 6 6 6-6"></path>
+                          </svg>
+                        </summary>
+                        <div class="accordion-body">
+                          Add a theme class to .accordion and the open item is tinted with it.
+                        </div>
+                      </details>
+                    </div>
+                  </div>
+                  <div class="card-footer fs-sm fg-3">
+                    <code>&lt;details class="accordion-item"&gt;</code> in an
+                    <code>.accordion</code>
+                  </div>
+                </div>
+              </div>
+              <!--end::Accordion-->
+
+              <!--begin::Tabs-->
+              <div class="col-12 xl:col-6">
+                <div class="card card-fill">
+                  <div class="card-header">
+                    <h2 class="card-title">Tabs</h2>
+                  </div>
+                  <div class="card-body">
+                    <ul class="nav nav-tabs mb-4" role="tablist">
                       <li class="nav-item" role="presentation">
                         <button
                           class="nav-link active"
-                          id="demo-home-tab"
+                          id="tab-overview"
                           data-bs-toggle="tab"
-                          data-bs-target="#demo-home"
+                          data-bs-target="#pane-overview"
                           type="button"
                           role="tab"
-                          aria-controls="demo-home"
+                          aria-controls="pane-overview"
                           aria-selected="true"
                         >
-                          Home
+                          Overview
                         </button>
                       </li>
                       <li class="nav-item" role="presentation">
                         <button
                           class="nav-link"
-                          id="demo-profile-tab"
+                          id="tab-activity"
                           data-bs-toggle="tab"
-                          data-bs-target="#demo-profile"
+                          data-bs-target="#pane-activity"
                           type="button"
                           role="tab"
-                          aria-controls="demo-profile"
+                          aria-controls="pane-activity"
                           aria-selected="false"
                         >
-                          Profile
+                          Activity
                         </button>
                       </li>
                       <li class="nav-item" role="presentation">
                         <button
                           class="nav-link"
-                          id="demo-settings-tab"
+                          id="tab-settings"
                           data-bs-toggle="tab"
-                          data-bs-target="#demo-settings"
+                          data-bs-target="#pane-settings"
                           type="button"
                           role="tab"
-                          aria-controls="demo-settings"
+                          aria-controls="pane-settings"
                           aria-selected="false"
                         >
                           Settings
                         </button>
                       </li>
                     </ul>
-                    <div class="tab-content border border-top-0 p-3 mb-4">
+                    <div class="tab-content mb-6">
                       <div
-                        class="tab-pane fade show active"
-                        id="demo-home"
+                        class="tab-pane show active"
+                        id="pane-overview"
                         role="tabpanel"
-                        aria-labelledby="demo-home-tab"
+                        aria-labelledby="tab-overview"
                         tabindex="0"
                       >
-                        Tab panes are plain Bootstrap 5 — AdminLTE only styles the surrounding card.
-                      </div>
-                      <div
-                        class="tab-pane fade"
-                        id="demo-profile"
-                        role="tabpanel"
-                        aria-labelledby="demo-profile-tab"
-                        tabindex="0"
-                      >
-                        Give every trigger a <code>data-bs-target</code> and the matching pane an
-                        <code>id</code>.
-                      </div>
-                      <div
-                        class="tab-pane fade"
-                        id="demo-settings"
-                        role="tabpanel"
-                        aria-labelledby="demo-settings-tab"
-                        tabindex="0"
-                      >
-                        Use <code>&lt;button&gt;</code> triggers rather than links: they are
-                        focusable without a href and need no <code>preventDefault</code>.
-                      </div>
-                    </div>
-
-                    <ul class="nav nav-pills" id="demoPill" role="tablist">
-                      <li class="nav-item" role="presentation">
-                        <button
-                          class="nav-link active"
-                          id="demo-pill-one-tab"
-                          data-bs-toggle="pill"
-                          data-bs-target="#demo-pill-one"
-                          type="button"
-                          role="tab"
-                          aria-controls="demo-pill-one"
-                          aria-selected="true"
-                        >
-                          Active
-                        </button>
-                      </li>
-                      <li class="nav-item" role="presentation">
-                        <button
-                          class="nav-link"
-                          id="demo-pill-two-tab"
-                          data-bs-toggle="pill"
-                          data-bs-target="#demo-pill-two"
-                          type="button"
-                          role="tab"
-                          aria-controls="demo-pill-two"
-                          aria-selected="false"
-                        >
-                          Link
-                        </button>
-                      </li>
-                      <li class="nav-item" role="presentation">
-                        <button
-                          class="nav-link"
-                          type="button"
-                          role="tab"
-                          disabled
-                          aria-selected="false"
-                        >
-                          Disabled
-                        </button>
-                      </li>
-                    </ul>
-                    <div class="tab-content pt-3">
-                      <div
-                        class="tab-pane fade show active"
-                        id="demo-pill-one"
-                        role="tabpanel"
-                        aria-labelledby="demo-pill-one-tab"
-                        tabindex="0"
-                      >
-                        Pills use the same markup with
-                        <code>data-bs-toggle="pill"</code>.
-                      </div>
-                      <div
-                        class="tab-pane fade"
-                        id="demo-pill-two"
-                        role="tabpanel"
-                        aria-labelledby="demo-pill-two-tab"
-                        tabindex="0"
-                      >
-                        Add <code>.flex-column</code> to the list for a vertical pill nav.
-                      </div>
-                    </div>
-                  </div>
-                  <!--end::Body-->
-                </div>
-                <!--end::Nav Tabs-->
-                <!--begin::Modal-->
-                <div class="card card-success card-outline mb-4">
-                  <!--begin::Header-->
-                  <div class="card-header">
-                    <div class="card-title">Modal</div>
-                  </div>
-                  <!--end::Header-->
-                  <!--begin::Body-->
-                  <div class="card-body">
-                    <button
-                      type="button"
-                      class="btn btn-primary me-1"
-                      data-bs-toggle="modal"
-                      data-bs-target="#demoModalDefault"
-                    >
-                      Default
-                    </button>
-                    <button
-                      type="button"
-                      class="btn btn-secondary me-1"
-                      data-bs-toggle="modal"
-                      data-bs-target="#demoModalScrollable"
-                    >
-                      Scrollable
-                    </button>
-                    <button
-                      type="button"
-                      class="btn btn-secondary"
-                      data-bs-toggle="modal"
-                      data-bs-target="#demoModalFullscreen"
-                    >
-                      Fullscreen below lg
-                    </button>
-
-                    <div
-                      class="modal fade"
-                      id="demoModalDefault"
-                      tabindex="-1"
-                      aria-labelledby="demoModalDefaultLabel"
-                      aria-hidden="true"
-                    >
-                      <div class="modal-dialog modal-dialog-centered">
-                        <div class="modal-content">
-                          <div class="modal-header">
-                            <h1 class="modal-title fs-5" id="demoModalDefaultLabel">
-                              Centered modal
-                            </h1>
-                            <button
-                              type="button"
-                              class="btn-close"
-                              data-bs-dismiss="modal"
-                              aria-label="Close"
-                            ></button>
-                          </div>
-                          <div class="modal-body">
-                            <p class="mb-0">
-                              <code>.modal-dialog-centered</code> vertically centres the dialog in
-                              the viewport.
-                            </p>
-                          </div>
-                          <div class="modal-footer">
-                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
-                              Close
-                            </button>
-                            <button type="button" class="btn btn-primary">Save changes</button>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-
-                    <div
-                      class="modal fade"
-                      id="demoModalScrollable"
-                      tabindex="-1"
-                      aria-labelledby="demoModalScrollableLabel"
-                      aria-hidden="true"
-                    >
-                      <div class="modal-dialog modal-dialog-scrollable">
-                        <div class="modal-content">
-                          <div class="modal-header">
-                            <h1 class="modal-title fs-5" id="demoModalScrollableLabel">
-                              Scrollable body
-                            </h1>
-                            <button
-                              type="button"
-                              class="btn-close"
-                              data-bs-dismiss="modal"
-                              aria-label="Close"
-                            ></button>
-                          </div>
-                          <div class="modal-body">
-                            <p>
-                              With <code>.modal-dialog-scrollable</code> the body scrolls instead of
-                              the page, so the header and footer stay put.
-                            </p>
-                            <p>
-                              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer
-                              posuere erat a ante.
-                            </p>
-                            <p>
-                              Cras mattis consectetur purus sit amet fermentum. Cras justo odio,
-                              dapibus ac facilisis in.
-                            </p>
-                            <p>
-                              Aenean lacinia bibendum nulla sed consectetur. Praesent commodo cursus
-                              magna.
-                            </p>
-                            <p class="mb-0">
-                              Donec ullamcorper nulla non metus auctor fringilla. Nullam quis risus
-                              eget urna mollis.
-                            </p>
-                          </div>
-                          <div class="modal-footer">
-                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
-                              Close
-                            </button>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-
-                    <div
-                      class="modal fade"
-                      id="demoModalFullscreen"
-                      tabindex="-1"
-                      aria-labelledby="demoModalFullscreenLabel"
-                      aria-hidden="true"
-                    >
-                      <div class="modal-dialog modal-fullscreen-lg-down">
-                        <div class="modal-content">
-                          <div class="modal-header">
-                            <h1 class="modal-title fs-5" id="demoModalFullscreenLabel">
-                              Fullscreen below lg
-                            </h1>
-                            <button
-                              type="button"
-                              class="btn-close"
-                              data-bs-dismiss="modal"
-                              aria-label="Close"
-                            ></button>
-                          </div>
-                          <div class="modal-body">
-                            <p class="mb-0">
-                              <code>.modal-fullscreen-lg-down</code> fills the screen on phones and
-                              tablets, then falls back to a regular dialog from the
-                              <code>lg</code> breakpoint up — a good default for dense admin forms.
-                            </p>
-                          </div>
-                          <div class="modal-footer">
-                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
-                              Close
-                            </button>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <!--end::Body-->
-                </div>
-                <!--end::Modal-->
-                <!--begin::Offcanvas-->
-                <div class="card card-info card-outline mb-4">
-                  <!--begin::Header-->
-                  <div class="card-header">
-                    <div class="card-title">Offcanvas</div>
-                  </div>
-                  <!--end::Header-->
-                  <!--begin::Body-->
-                  <div class="card-body">
-                    <p>
-                      Offcanvas panels are useful for filters and detail views that would otherwise
-                      crowd a dashboard. They are separate from the AdminLTE sidebar, which has its
-                      own
-                      <code>PushMenu</code> plugin.
-                    </p>
-                    <button
-                      type="button"
-                      class="btn btn-primary me-1"
-                      data-bs-toggle="offcanvas"
-                      data-bs-target="#demoOffcanvasEnd"
-                      aria-controls="demoOffcanvasEnd"
-                    >
-                      From the end
-                    </button>
-                    <button
-                      type="button"
-                      class="btn btn-secondary"
-                      data-bs-toggle="offcanvas"
-                      data-bs-target="#demoOffcanvasBottom"
-                      aria-controls="demoOffcanvasBottom"
-                    >
-                      From the bottom
-                    </button>
-
-                    <div
-                      class="offcanvas offcanvas-end"
-                      tabindex="-1"
-                      id="demoOffcanvasEnd"
-                      aria-labelledby="demoOffcanvasEndLabel"
-                    >
-                      <div class="offcanvas-header">
-                        <h5 class="offcanvas-title" id="demoOffcanvasEndLabel">Filters</h5>
-                        <button
-                          type="button"
-                          class="btn-close"
-                          data-bs-dismiss="offcanvas"
-                          aria-label="Close"
-                        ></button>
-                      </div>
-                      <div class="offcanvas-body">
-                        <div class="mb-3">
-                          <label for="demoOffcanvasStatus" class="form-label"> Status </label>
-                          <select class="form-select" id="demoOffcanvasStatus">
-                            <option selected>Any</option>
-                            <option>Open</option>
-                            <option>Closed</option>
-                          </select>
-                        </div>
-                        <div class="form-check">
-                          <input
-                            class="form-check-input"
-                            type="checkbox"
-                            id="demoOffcanvasArchived"
-                          />
-                          <label class="form-check-label" for="demoOffcanvasArchived">
-                            Include archived
-                          </label>
-                        </div>
-                      </div>
-                    </div>
-
-                    <div
-                      class="offcanvas offcanvas-bottom"
-                      tabindex="-1"
-                      id="demoOffcanvasBottom"
-                      aria-labelledby="demoOffcanvasBottomLabel"
-                    >
-                      <div class="offcanvas-header">
-                        <h5 class="offcanvas-title" id="demoOffcanvasBottomLabel">
-                          Bottom placement
-                        </h5>
-                        <button
-                          type="button"
-                          class="btn-close"
-                          data-bs-dismiss="offcanvas"
-                          aria-label="Close"
-                        ></button>
-                      </div>
-                      <div class="offcanvas-body">
                         <p class="mb-0">
-                          Placement classes are
-                          <code>.offcanvas-start</code>, <code>.offcanvas-end</code>,
-                          <code>.offcanvas-top</code> and <code>.offcanvas-bottom</code>.
+                          Tabs switch between panels that belong together. The first panel is shown
+                          when the page loads.
                         </p>
                       </div>
+                      <div
+                        class="tab-pane"
+                        id="pane-activity"
+                        role="tabpanel"
+                        aria-labelledby="tab-activity"
+                        tabindex="0"
+                      >
+                        <p class="mb-0">
+                          Each tab is a button that names the panel it controls, so a keyboard and a
+                          screen reader can follow it.
+                        </p>
+                      </div>
+                      <div
+                        class="tab-pane"
+                        id="pane-settings"
+                        role="tabpanel"
+                        aria-labelledby="tab-settings"
+                        tabindex="0"
+                      >
+                        <p class="mb-0">Swap .nav-tabs for .nav-pills and nothing else changes.</p>
+                      </div>
                     </div>
+                    <ul class="nav nav-pills" aria-label="Pills">
+                      <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="#">Active</a>
+                      </li>
+                      <li class="nav-item"><a class="nav-link" href="#">Link</a></li>
+                      <li class="nav-item"><a class="nav-link" href="#">Another</a></li>
+                      <li class="nav-item">
+                        <a class="nav-link disabled" aria-disabled="true">Disabled</a>
+                      </li>
+                    </ul>
                   </div>
-                  <!--end::Body-->
+                  <div class="card-footer fs-sm fg-3">
+                    <code>.nav.nav-tabs</code> with <code>data-bs-toggle="tab"</code>, and
+                    <code>.nav.nav-pills</code>
+                  </div>
                 </div>
-                <!--end::Offcanvas-->
               </div>
-              <!--end::Col-->
-              <!--begin::Col-->
-              <div class="col-md-6">
-                <!--begin::Button Group-->
-                <div class="card card-info card-outline mb-4">
-                  <!--begin::Header-->
+              <!--end::Tabs-->
+
+              <!--begin::Overlays-->
+              <div class="col-12 xl:col-6">
+                <div class="card card-fill">
                   <div class="card-header">
-                    <div class="card-title">Button Group</div>
+                    <h2 class="card-title">Dialog, drawer, menu, tooltip and popover</h2>
                   </div>
-                  <!--end::Header-->
-                  <!--begin::Body-->
                   <div class="card-body">
-                    <div class="btn-group mb-2" role="group" aria-label="Basic example">
-                      <button type="button" class="btn btn-primary">Left</button>
-                      <button type="button" class="btn btn-primary">Middle</button>
-                      <button type="button" class="btn btn-primary">Right</button>
-                    </div>
-                    <div
-                      class="btn-group mb-2"
-                      role="group"
-                      aria-label="Basic mixed styles example"
-                    >
-                      <button type="button" class="btn btn-danger">Left</button>
-                      <button type="button" class="btn btn-warning">Middle</button>
-                      <button type="button" class="btn btn-success">Right</button>
-                    </div>
-                    <div class="btn-group mb-2" role="group" aria-label="Basic outlined example">
-                      <button type="button" class="btn btn-outline-primary">Left</button>
-                      <button type="button" class="btn btn-outline-primary">Middle</button>
-                      <button type="button" class="btn btn-outline-primary">Right</button>
-                    </div>
-                    <hr />
-                    <div
-                      class="btn-group mb-2"
-                      role="group"
-                      aria-label="Basic checkbox toggle button group"
-                    >
-                      <input type="checkbox" class="btn-check" id="btncheck1" autocomplete="off" />
-                      <label class="btn btn-outline-primary" for="btncheck1">Checkbox 1</label>
-
-                      <input type="checkbox" class="btn-check" id="btncheck2" autocomplete="off" />
-                      <label class="btn btn-outline-primary" for="btncheck2">Checkbox 2</label>
-
-                      <input type="checkbox" class="btn-check" id="btncheck3" autocomplete="off" />
-                      <label class="btn btn-outline-primary" for="btncheck3">Checkbox 3</label>
-                    </div>
-                    <div
-                      class="btn-group mb-2"
-                      role="group"
-                      aria-label="Basic radio toggle button group"
-                    >
-                      <input
-                        type="radio"
-                        class="btn-check"
-                        name="btnradio"
-                        id="btnradio1"
-                        autocomplete="off"
-                        checked
-                      />
-                      <label class="btn btn-outline-primary" for="btnradio1">Radio 1</label>
-
-                      <input
-                        type="radio"
-                        class="btn-check"
-                        name="btnradio"
-                        id="btnradio2"
-                        autocomplete="off"
-                      />
-                      <label class="btn btn-outline-primary" for="btnradio2">Radio 2</label>
-
-                      <input
-                        type="radio"
-                        class="btn-check"
-                        name="btnradio"
-                        id="btnradio3"
-                        autocomplete="off"
-                      />
-                      <label class="btn btn-outline-primary" for="btnradio3">Radio 3</label>
-                    </div>
-                    <hr />
-                    <div
-                      class="btn-group mb-2"
-                      role="group"
-                      aria-label="Button group with nested dropdown"
-                    >
-                      <button type="button" class="btn btn-primary">1</button>
-                      <button type="button" class="btn btn-primary">2</button>
-                      <div class="btn-group" role="group">
+                    <div class="d-flex flex-wrap gap-3">
+                      <button
+                        type="button"
+                        class="btn-solid theme-primary"
+                        data-bs-toggle="dialog"
+                        data-bs-target="#generalDialog"
+                      >
+                        Open a dialog
+                      </button>
+                      <button
+                        type="button"
+                        class="btn-outline theme-secondary"
+                        data-bs-toggle="drawer"
+                        data-bs-target="#generalDrawer"
+                      >
+                        Open a drawer
+                      </button>
+                      <div>
                         <button
                           type="button"
-                          class="btn btn-primary dropdown-toggle"
-                          data-bs-toggle="dropdown"
+                          class="btn-outline theme-secondary"
+                          data-bs-toggle="menu"
                           aria-expanded="false"
                         >
-                          Dropdown
+                          Open a menu
+                          <i class="bi bi-chevron-down" aria-hidden="true"></i>
                         </button>
-                        <ul class="dropdown-menu">
-                          <li>
-                            <a class="dropdown-item" href="#">Dropdown link</a>
+                        <div class="menu">
+                          <div class="menu-header fw-medium">Order #4821</div>
+                          <a class="menu-item" href="#">View</a>
+                          <a class="menu-item" href="#">Duplicate</a>
+                          <hr class="menu-divider" />
+                          <a class="menu-item theme-danger" href="#">Delete</a>
+                        </div>
+                      </div>
+                      <button
+                        type="button"
+                        class="btn-outline theme-secondary"
+                        data-bs-toggle="tooltip"
+                        data-bs-title="Shown on hover and on focus"
+                      >
+                        Tooltip
+                      </button>
+                      <button
+                        type="button"
+                        class="btn-outline theme-secondary"
+                        data-bs-toggle="popover"
+                        data-bs-title="Popover"
+                        data-bs-content="Opens on a click, and can hold a sentence or two."
+                      >
+                        Popover
+                      </button>
+                    </div>
+
+                    <!--begin::Dialog-->
+                    <dialog class="dialog" id="generalDialog" aria-labelledby="generalDialogLabel">
+                      <div class="dialog-header">
+                        <h2 class="dialog-title" id="generalDialogLabel">Archive this project?</h2>
+                        <button
+                          type="button"
+                          class="btn-close"
+                          data-bs-dismiss="dialog"
+                          aria-label="Close"
+                        ></button>
+                      </div>
+                      <div class="dialog-body">
+                        <p class="mb-0">
+                          The project leaves the list and stops sending notifications. You can bring
+                          it back from the archive at any time.
+                        </p>
+                      </div>
+                      <div class="dialog-footer">
+                        <button
+                          type="button"
+                          class="btn-outline theme-secondary"
+                          data-bs-dismiss="dialog"
+                        >
+                          Cancel
+                        </button>
+                        <button
+                          type="button"
+                          class="btn-solid theme-primary"
+                          data-bs-dismiss="dialog"
+                        >
+                          Archive
+                        </button>
+                      </div>
+                    </dialog>
+                    <!--end::Dialog-->
+
+                    <!--begin::Drawer-->
+                    <dialog
+                      class="drawer drawer-end"
+                      id="generalDrawer"
+                      aria-labelledby="generalDrawerLabel"
+                    >
+                      <div class="drawer-header">
+                        <h2 class="drawer-title h5" id="generalDrawerLabel">Filters</h2>
+                        <button
+                          type="button"
+                          class="btn-close"
+                          data-bs-dismiss="drawer"
+                          aria-label="Close"
+                        ></button>
+                      </div>
+                      <div class="drawer-body">
+                        <p class="mb-0">
+                          A drawer slides in from an edge of the window. Use it for filters,
+                          details, or a form that should not take the user away from the page.
+                        </p>
+                      </div>
+                    </dialog>
+                    <!--end::Drawer-->
+                  </div>
+                  <div class="card-footer fs-sm fg-3">
+                    A dialog and a drawer are both native <code>&lt;dialog&gt;</code> elements:
+                    <code>.dialog</code> and <code>.drawer</code>.
+                  </div>
+                </div>
+              </div>
+              <!--end::Overlays-->
+
+              <!--begin::Toasts-->
+              <div class="col-12 xl:col-6">
+                <div class="card card-fill">
+                  <div class="card-header">
+                    <h2 class="card-title">Toasts</h2>
+                  </div>
+                  <div class="card-body">
+                    <div class="toast-container position-static mb-5">
+                      <div
+                        class="toast show"
+                        role="status"
+                        aria-live="polite"
+                        aria-atomic="true"
+                        data-bs-autohide="false"
+                      >
+                        <div class="toast-header">
+                          <i class="bi bi-bag-check me-2" aria-hidden="true"></i>
+                          <strong class="me-auto">Orders</strong>
+                          <small class="fg-3">2 min ago</small>
+                          <button
+                            type="button"
+                            class="btn-close"
+                            data-bs-dismiss="toast"
+                            aria-label="Close"
+                          ></button>
+                        </div>
+                        <div class="toast-body">Order #4821 was paid.</div>
+                      </div>
+                      <div
+                        class="toast theme-success show"
+                        role="status"
+                        aria-live="polite"
+                        aria-atomic="true"
+                        data-bs-autohide="false"
+                      >
+                        <div class="toast-body">A toast with a theme class and no header.</div>
+                      </div>
+                    </div>
+                    <button type="button" class="btn-solid theme-primary" id="generalToastButton">
+                      Show a toast
+                    </button>
+                  </div>
+                  <div class="card-footer fs-sm fg-3">
+                    <code>.toast</code>, shown with <code>Toast.show()</code>. The button on this
+                    page calls it from a few lines of script.
+                  </div>
+                </div>
+              </div>
+              <!--end::Toasts-->
+
+              <!--begin::Progress-->
+              <div class="col-12 xl:col-6">
+                <div class="card card-fill">
+                  <div class="card-header">
+                    <h2 class="card-title">Progress</h2>
+                  </div>
+                  <div class="card-body">
+                    <div class="vstack gap-4 mb-6">
+                      <div
+                        class="progress"
+                        role="progressbar"
+                        aria-label="Default size"
+                        aria-valuenow="60"
+                        aria-valuemin="0"
+                        aria-valuemax="100"
+                      >
+                        <div class="progress-bar" style="width: 60%">60%</div>
+                      </div>
+                      <div
+                        class="progress progress-sm theme-success"
+                        role="progressbar"
+                        aria-label="Small"
+                        aria-valuenow="45"
+                        aria-valuemin="0"
+                        aria-valuemax="100"
+                      >
+                        <div class="progress-bar" style="width: 45%"></div>
+                      </div>
+                      <div
+                        class="progress progress-xs theme-warning"
+                        role="progressbar"
+                        aria-label="Extra small"
+                        aria-valuenow="75"
+                        aria-valuemin="0"
+                        aria-valuemax="100"
+                      >
+                        <div class="progress-bar" style="width: 75%"></div>
+                      </div>
+                      <div
+                        class="progress progress-xxs theme-danger"
+                        role="progressbar"
+                        aria-label="Hairline"
+                        aria-valuenow="30"
+                        aria-valuemin="0"
+                        aria-valuemax="100"
+                      >
+                        <div class="progress-bar" style="width: 30%"></div>
+                      </div>
+                    </div>
+                    <div class="progress-group">
+                      <div class="progress-group-header">
+                        <span>Direct</span>
+                        <span class="progress-group-value">$18,350</span>
+                      </div>
+                      <div
+                        class="progress progress-xs theme-primary"
+                        role="progressbar"
+                        aria-label="Direct"
+                        aria-valuenow="72"
+                        aria-valuemin="0"
+                        aria-valuemax="100"
+                      >
+                        <div class="progress-bar" style="width: 72%"></div>
+                      </div>
+                    </div>
+                    <div class="progress-group">
+                      <div class="progress-group-header">
+                        <span>Search</span>
+                        <span class="progress-group-value">$12,100</span>
+                      </div>
+                      <div
+                        class="progress progress-xs theme-success"
+                        role="progressbar"
+                        aria-label="Search"
+                        aria-valuenow="48"
+                        aria-valuemin="0"
+                        aria-valuemax="100"
+                      >
+                        <div class="progress-bar" style="width: 48%"></div>
+                      </div>
+                    </div>
+                    <div class="progress-group">
+                      <div class="progress-group-header">
+                        <span>Social</span>
+                        <span class="progress-group-value">$6,420</span>
+                      </div>
+                      <div
+                        class="progress progress-xs theme-warning"
+                        role="progressbar"
+                        aria-label="Social"
+                        aria-valuenow="26"
+                        aria-valuemin="0"
+                        aria-valuemax="100"
+                      >
+                        <div class="progress-bar" style="width: 26%"></div>
+                      </div>
+                    </div>
+                    <div class="progress-group">
+                      <div class="progress-group-header">
+                        <span>Email</span>
+                        <span class="progress-group-value">$2,980</span>
+                      </div>
+                      <div
+                        class="progress progress-xs theme-danger"
+                        role="progressbar"
+                        aria-label="Email"
+                        aria-valuenow="12"
+                        aria-valuemin="0"
+                        aria-valuemax="100"
+                      >
+                        <div class="progress-bar" style="width: 12%"></div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="card-footer fs-sm fg-3">
+                    <code>.progress</code> with AdminLTE's <code>.progress-sm</code>,
+                    <code>.progress-xs</code> and <code>.progress-xxs</code>, and
+                    <code>.progress-group</code> for a labelled row
+                  </div>
+                </div>
+              </div>
+              <!--end::Progress-->
+
+              <!--begin::List group-->
+              <div class="col-12 xl:col-6">
+                <div class="card card-fill">
+                  <div class="card-header">
+                    <h2 class="card-title">List group</h2>
+                  </div>
+                  <div class="card-body">
+                    <div class="row g-5">
+                      <div class="col-12 md:col-6">
+                        <ul class="list-group">
+                          <li
+                            class="list-group-item d-flex justify-content-between align-items-center"
+                          >
+                            Inbox
+                            <span class="badge theme-primary">14</span>
                           </li>
-                          <li>
-                            <a class="dropdown-item" href="#">Dropdown link</a>
+                          <li
+                            class="list-group-item d-flex justify-content-between align-items-center"
+                          >
+                            Drafts
+                            <span class="badge badge-subtle theme-secondary">2</span>
+                          </li>
+                          <li
+                            class="list-group-item d-flex justify-content-between align-items-center"
+                          >
+                            Sent
+                            <span class="badge badge-subtle theme-secondary">128</span>
                           </li>
                         </ul>
                       </div>
-                    </div>
-                  </div>
-                  <!--end::Body-->
-                </div>
-                <!--end::Button Group-->
-                <!--begin::Collapse-->
-                <div class="card card-primary card-outline mb-4">
-                  <!--begin::Header-->
-                  <div class="card-header">
-                    <div class="card-title">Collapse</div>
-                  </div>
-                  <!--end::Header-->
-                  <!--begin::Body-->
-                  <div class="card-body">
-                    <p class="d-inline-flex gap-1">
-                      <a
-                        class="btn btn-primary"
-                        data-bs-toggle="collapse"
-                        href="#collapseExample"
-                        role="button"
-                        aria-expanded="false"
-                        aria-controls="collapseExample"
-                      >
-                        Link with href
-                      </a>
-                      <button
-                        class="btn btn-success"
-                        type="button"
-                        data-bs-toggle="collapse"
-                        data-bs-target="#collapseExample"
-                        aria-expanded="false"
-                        aria-controls="collapseExample"
-                      >
-                        Button with data-bs-target
-                      </button>
-                    </p>
-                    <div class="collapse" id="collapseExample">
-                      <div class="card card-body">
-                        Some placeholder content for the collapse component. This panel is hidden by
-                        default but revealed when the user activates the relevant trigger.
-                      </div>
-                    </div>
-                  </div>
-                  <!--end::Body-->
-                </div>
-                <!--end::Collapse-->
-                <!--begin::Dropdowns-->
-                <div class="card card-success card-outline mb-4">
-                  <!--begin::Header-->
-                  <div class="card-header">
-                    <div class="card-title">Dropdowns</div>
-                  </div>
-                  <!--end::Header-->
-                  <!--begin::Body-->
-                  <div class="card-body">
-                    <div class="btn-group">
-                      <button
-                        type="button"
-                        class="btn btn-primary dropdown-toggle"
-                        data-bs-toggle="dropdown"
-                        aria-expanded="false"
-                      >
-                        Primary
-                      </button>
-                      <ul class="dropdown-menu">
-                        <li><a class="dropdown-item" href="#">Action</a></li>
-                        <li>
-                          <a class="dropdown-item" href="#">Another action</a>
-                        </li>
-                        <li>
-                          <a class="dropdown-item" href="#">Something else here</a>
-                        </li>
-                        <li>
-                          <hr class="dropdown-divider" />
-                        </li>
-                        <li>
-                          <a class="dropdown-item" href="#">Separated link</a>
-                        </li>
-                      </ul>
-                    </div>
-                    <div class="btn-group">
-                      <button
-                        type="button"
-                        class="btn btn-secondary dropdown-toggle"
-                        data-bs-toggle="dropdown"
-                        aria-expanded="false"
-                      >
-                        Secondary
-                      </button>
-                      <ul class="dropdown-menu">
-                        <li><a class="dropdown-item" href="#">Action</a></li>
-                        <li>
-                          <a class="dropdown-item" href="#">Another action</a>
-                        </li>
-                        <li>
-                          <a class="dropdown-item" href="#">Something else here</a>
-                        </li>
-                        <li>
-                          <hr class="dropdown-divider" />
-                        </li>
-                        <li>
-                          <a class="dropdown-item" href="#">Separated link</a>
-                        </li>
-                      </ul>
-                    </div>
-                    <hr />
-                    <div class="btn-group">
-                      <button type="button" class="btn btn-danger">Danger Split</button>
-                      <button
-                        type="button"
-                        class="btn btn-danger dropdown-toggle dropdown-toggle-split"
-                        data-bs-toggle="dropdown"
-                        aria-expanded="false"
-                      >
-                        <span class="visually-hidden">Toggle Dropdown</span>
-                      </button>
-                      <ul class="dropdown-menu">
-                        <li><a class="dropdown-item" href="#">Action</a></li>
-                        <li>
-                          <a class="dropdown-item" href="#">Another action</a>
-                        </li>
-                        <li>
-                          <a class="dropdown-item" href="#">Something else here</a>
-                        </li>
-                        <li>
-                          <hr class="dropdown-divider" />
-                        </li>
-                        <li>
-                          <a class="dropdown-item" href="#">Separated link</a>
-                        </li>
-                      </ul>
-                    </div>
-                    <div class="btn-group">
-                      <button type="button" class="btn btn-warning">Warning Split</button>
-                      <button
-                        type="button"
-                        class="btn btn-warning dropdown-toggle dropdown-toggle-split"
-                        data-bs-toggle="dropdown"
-                        aria-expanded="false"
-                      >
-                        <span class="visually-hidden">Toggle Dropdown</span>
-                      </button>
-                      <ul class="dropdown-menu">
-                        <li><a class="dropdown-item" href="#">Action</a></li>
-                        <li>
-                          <a class="dropdown-item" href="#">Another action</a>
-                        </li>
-                        <li>
-                          <a class="dropdown-item" href="#">Something else here</a>
-                        </li>
-                        <li>
-                          <hr class="dropdown-divider" />
-                        </li>
-                        <li>
-                          <a class="dropdown-item" href="#">Separated link</a>
-                        </li>
-                      </ul>
-                    </div>
-                  </div>
-                  <!--end::Body-->
-                </div>
-                <!--end::Dropdowns-->
-                <!--begin::List Group-->
-                <div class="card card-warning card-outline mb-4">
-                  <!--begin::Header-->
-                  <div class="card-header">
-                    <div class="card-title">List Group</div>
-                  </div>
-                  <!--end::Header-->
-                  <!--begin::Body-->
-                  <div class="card-body">
-                    <div class="list-group">
-                      <a
-                        href="#"
-                        class="list-group-item list-group-item-action active"
-                        aria-current="true"
-                      >
-                        The current link item
-                      </a>
-                      <a href="#" class="list-group-item list-group-item-action"
-                        >A second link item</a
-                      >
-                      <a href="#" class="list-group-item list-group-item-action"
-                        >A third link item</a
-                      >
-                      <a href="#" class="list-group-item list-group-item-action"
-                        >A fourth link item</a
-                      >
-                      <a
-                        class="list-group-item list-group-item-action disabled"
-                        aria-disabled="true"
-                        >A disabled link item</a
-                      >
-                    </div>
-                  </div>
-                  <!--end::Body-->
-                </div>
-                <!--end::List Group-->
-                <!--begin::Navbar-->
-                <div class="card card-danger card-outline mb-4">
-                  <!--begin::Header-->
-                  <div class="card-header">
-                    <div class="card-title">Navbar</div>
-                  </div>
-                  <!--end::Header-->
-                  <!--begin::Body-->
-                  <div class="card-body">
-                    <nav class="navbar navbar-expand-lg bg-body-tertiary">
-                      <div class="container-fluid">
-                        <a class="navbar-brand" href="#">Navbar</a>
-                        <button
-                          class="navbar-toggler"
-                          type="button"
-                          data-bs-toggle="collapse"
-                          data-bs-target="#navbarSupportedContent"
-                          aria-controls="navbarSupportedContent"
-                          aria-expanded="false"
-                          aria-label="Toggle navigation"
-                        >
-                          <span class="navbar-toggler-icon"></span>
-                        </button>
-                        <div class="collapse navbar-collapse" id="navbarSupportedContent">
-                          <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-                            <li class="nav-item">
-                              <a class="nav-link active" aria-current="page" href="#">Home</a>
-                            </li>
-                            <li class="nav-item">
-                              <a class="nav-link" href="#">Link</a>
-                            </li>
-                            <li class="nav-item dropdown">
-                              <a
-                                class="nav-link dropdown-toggle"
-                                href="#"
-                                role="button"
-                                data-bs-toggle="dropdown"
-                                aria-expanded="false"
-                              >
-                                Dropdown
-                              </a>
-                              <ul class="dropdown-menu">
-                                <li>
-                                  <a class="dropdown-item" href="#">Action</a>
-                                </li>
-                                <li>
-                                  <a class="dropdown-item" href="#">Another action</a>
-                                </li>
-                                <li>
-                                  <hr class="dropdown-divider" />
-                                </li>
-                                <li>
-                                  <a class="dropdown-item" href="#">Something else here</a>
-                                </li>
-                              </ul>
-                            </li>
-                            <li class="nav-item">
-                              <a class="nav-link disabled" aria-disabled="true">Disabled</a>
-                            </li>
-                          </ul>
-                          <form class="d-flex" role="search">
-                            <input
-                              class="form-control me-2"
-                              type="search"
-                              placeholder="Search"
-                              aria-label="Search"
-                            />
-                            <button class="btn btn-outline-success" type="submit">Search</button>
-                          </form>
+                      <div class="col-12 md:col-6">
+                        <div class="list-group">
+                          <a
+                            href="#"
+                            class="list-group-item list-group-item-action active"
+                            aria-current="true"
+                            >Profile</a
+                          >
+                          <a href="#" class="list-group-item list-group-item-action">Billing</a>
+                          <a href="#" class="list-group-item list-group-item-action"
+                            >Notifications</a
+                          >
                         </div>
                       </div>
-                    </nav>
+                    </div>
                   </div>
-                  <!--end::Body-->
+                  <div class="card-footer fs-sm fg-3">
+                    <code>.list-group</code>; add <code>.list-group-item-action</code> to items that
+                    are links
+                  </div>
                 </div>
-                <!--end::Navbar-->
-                <!--begin::Pagination-->
-                <div class="card card-info card-outline mb-4">
-                  <!--begin::Header-->
-                  <div class="card-header">
-                    <div class="card-title">Pagination</div>
-                  </div>
-                  <!--end::Header-->
-                  <!--begin::Body-->
-                  <div class="card-body">
-                    <nav aria-label="Page navigation example">
-                      <ul class="pagination">
-                        <li class="page-item">
-                          <a class="page-link" href="#">Previous</a>
-                        </li>
-                        <li class="page-item">
-                          <a class="page-link" href="#">1</a>
-                        </li>
-                        <li class="page-item">
-                          <a class="page-link" href="#">2</a>
-                        </li>
-                        <li class="page-item">
-                          <a class="page-link" href="#">3</a>
-                        </li>
-                        <li class="page-item">
-                          <a class="page-link" href="#">Next</a>
-                        </li>
-                      </ul>
-                    </nav>
-                    <hr />
-                    <nav aria-label="Page navigation example">
-                      <ul class="pagination">
-                        <li class="page-item">
-                          <a class="page-link" href="#" aria-label="Previous">
-                            <span aria-hidden="true">&laquo;</span>
-                          </a>
-                        </li>
-                        <li class="page-item">
-                          <a class="page-link" href="#">1</a>
-                        </li>
-                        <li class="page-item">
-                          <a class="page-link" href="#">2</a>
-                        </li>
-                        <li class="page-item">
-                          <a class="page-link" href="#">3</a>
-                        </li>
-                        <li class="page-item">
-                          <a class="page-link" href="#" aria-label="Next">
-                            <span aria-hidden="true">&raquo;</span>
-                          </a>
-                        </li>
-                      </ul>
-                    </nav>
-                    <hr />
-                    <nav aria-label="...">
-                      <ul class="pagination">
-                        <li class="page-item disabled">
-                          <a class="page-link">Previous</a>
-                        </li>
-                        <li class="page-item active" aria-current="page">
-                          <a class="page-link" href="#">1</a>
-                        </li>
-                        <li class="page-item">
-                          <a class="page-link" href="#">2</a>
-                        </li>
-                        <li class="page-item">
-                          <a class="page-link" href="#">3</a>
-                        </li>
-                        <li class="page-item">
-                          <a class="page-link" href="#">Next</a>
-                        </li>
-                      </ul>
-                    </nav>
-                  </div>
-                  <!--end::Body-->
-                </div>
-                <!--end::Pagination-->
-                <!--begin::Placeholder-->
-                <div class="card card-secondary card-outline mb-4">
-                  <!--begin::Header-->
-                  <div class="card-header">
-                    <div class="card-title">Placeholder</div>
-                  </div>
-                  <!--end::Header-->
-                  <!--begin::Body-->
-                  <div class="card-body">
-                    <div class="card" aria-hidden="true">
-                      <div class="card-body">
-                        <h5 class="card-title placeholder-glow">
-                          <span class="placeholder col-6"></span>
-                        </h5>
-                        <p class="card-text placeholder-glow">
-                          <span class="placeholder col-7"></span>
-                          <span class="placeholder col-4"></span>
-                          <span class="placeholder col-4"></span>
-                          <span class="placeholder col-6"></span>
-                          <span class="placeholder col-8"></span>
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                  <!--end::Body-->
-                </div>
-                <!--end::Placeholder-->
-                <!--begin::Progress-->
-                <div class="card card-primary card-outline mb-4">
-                  <!--begin::Header-->
-                  <div class="card-header">
-                    <div class="card-title">Progress</div>
-                  </div>
-                  <!--end::Header-->
-                  <!--begin::Body-->
-                  <div class="card-body">
-                    <div
-                      class="progress mb-2"
-                      role="progressbar"
-                      aria-label="Success example"
-                      aria-valuenow="25"
-                      aria-valuemin="0"
-                      aria-valuemax="100"
-                    >
-                      <div
-                        class="progress-bar bg-success"
-                        style="width: 25%; border-radius: 0.375rem"
-                      ></div>
-                    </div>
-                    <div
-                      class="progress mb-2"
-                      role="progressbar"
-                      aria-label="Default striped example"
-                      aria-valuenow="10"
-                      aria-valuemin="0"
-                      aria-valuemax="100"
-                    >
-                      <div class="progress-bar" style="width: 10%; border-radius: 0.375rem"></div>
-                    </div>
-                    <div
-                      class="progress mb-2"
-                      role="progressbar"
-                      aria-label="Info striped example"
-                      aria-valuenow="50"
-                      aria-valuemin="0"
-                      aria-valuemax="100"
-                    >
-                      <div
-                        class="progress-bar progress-bar-striped bg-info"
-                        style="width: 50%; border-radius: 0.375rem"
-                      ></div>
-                    </div>
-                    <div
-                      class="progress mb-2"
-                      role="progressbar"
-                      aria-label="Warning striped example"
-                      aria-valuenow="75"
-                      aria-valuemin="0"
-                      aria-valuemax="100"
-                    >
-                      <div
-                        class="progress-bar progress-bar-striped progress-bar-animated bg-warning"
-                        style="width: 75%; border-radius: 0.375rem"
-                      ></div>
-                    </div>
-                    <div
-                      class="progress mb-2"
-                      role="progressbar"
-                      aria-label="Danger striped example"
-                      aria-valuenow="100"
-                      aria-valuemin="0"
-                      aria-valuemax="100"
-                    >
-                      <div
-                        class="progress-bar progress-bar-striped progress-bar-animated bg-danger"
-                        style="width: 100%; border-radius: 0.375rem"
-                      ></div>
-                    </div>
-                  </div>
-                  <!--end::Body-->
-                </div>
-                <!--end::Progress-->
-                <!--begin::Toast-->
-                <div class="card card-primary card-outline mb-4">
-                  <!--begin::Header-->
-                  <div class="card-header">
-                    <div class="card-title">Toast</div>
-                  </div>
-                  <!--end::Header-->
-                  <!--begin::Body-->
-                  <div class="card-body">
-                    <button
-                      type="button"
-                      class="btn btn-primary mb-2"
-                      data-bs-toggle="toast"
-                      data-bs-target="toastDefault"
-                    >
-                      Show default toast
-                    </button>
-                    <hr />
-                    <button
-                      type="button"
-                      class="btn btn-primary mb-2"
-                      data-bs-toggle="toast"
-                      data-bs-target="toastPrimary"
-                    >
-                      Show primary toast
-                    </button>
-                    <button
-                      type="button"
-                      class="btn btn-secondary mb-2"
-                      data-bs-toggle="toast"
-                      data-bs-target="toastSecondary"
-                    >
-                      Show secondary toast
-                    </button>
-                    <button
-                      type="button"
-                      class="btn btn-success mb-2"
-                      data-bs-toggle="toast"
-                      data-bs-target="toastSuccess"
-                    >
-                      Show success toast
-                    </button>
-                    <button
-                      type="button"
-                      class="btn btn-danger mb-2"
-                      data-bs-toggle="toast"
-                      data-bs-target="toastDanger"
-                    >
-                      Show danger toast
-                    </button>
-                    <button
-                      type="button"
-                      class="btn btn-warning mb-2"
-                      data-bs-toggle="toast"
-                      data-bs-target="toastWarning"
-                    >
-                      Show warning toast
-                    </button>
-                    <button
-                      type="button"
-                      class="btn btn-info mb-2"
-                      data-bs-toggle="toast"
-                      data-bs-target="toastInfo"
-                    >
-                      Show info toast
-                    </button>
-                    <button
-                      type="button"
-                      class="btn btn-light mb-2"
-                      data-bs-toggle="toast"
-                      data-bs-target="toastLight"
-                    >
-                      Show light toast
-                    </button>
-                    <button
-                      type="button"
-                      class="btn btn-dark mb-2"
-                      data-bs-toggle="toast"
-                      data-bs-target="toastDark"
-                    >
-                      Show dark toast
-                    </button>
-                    <div class="toast-container position-fixed bottom-0 end-0 p-3">
-                      <div
-                        id="toastDefault"
-                        class="toast"
-                        role="alert"
-                        aria-live="assertive"
-                        aria-atomic="true"
-                      >
-                        <div class="toast-header">
-                          <i class="bi bi-circle me-2"></i>
-                          <strong class="me-auto">Bootstrap</strong>
-                          <small>11 mins ago</small>
-                          <button
-                            type="button"
-                            class="btn-close"
-                            data-bs-dismiss="toast"
-                            aria-label="Close"
-                          ></button>
-                        </div>
-                        <div class="toast-body">Hello, world! This is a toast message.</div>
-                      </div>
-                      <div
-                        id="toastPrimary"
-                        class="toast toast-primary"
-                        role="alert"
-                        aria-live="assertive"
-                        aria-atomic="true"
-                      >
-                        <div class="toast-header">
-                          <i class="bi bi-circle me-2"></i>
-                          <strong class="me-auto">Bootstrap</strong>
-                          <small>11 mins ago</small>
-                          <button
-                            type="button"
-                            class="btn-close"
-                            data-bs-dismiss="toast"
-                            aria-label="Close"
-                          ></button>
-                        </div>
-                        <div class="toast-body">Hello, world! This is a toast message.</div>
-                      </div>
-                      <div
-                        id="toastSecondary"
-                        class="toast toast-secondary"
-                        role="alert"
-                        aria-live="assertive"
-                        aria-atomic="true"
-                      >
-                        <div class="toast-header">
-                          <i class="bi bi-circle me-2"></i>
-                          <strong class="me-auto">Bootstrap</strong>
-                          <small>11 mins ago</small>
-                          <button
-                            type="button"
-                            class="btn-close"
-                            data-bs-dismiss="toast"
-                            aria-label="Close"
-                          ></button>
-                        </div>
-                        <div class="toast-body">Hello, world! This is a toast message.</div>
-                      </div>
-                      <div
-                        id="toastSuccess"
-                        class="toast toast-success"
-                        role="alert"
-                        aria-live="assertive"
-                        aria-atomic="true"
-                      >
-                        <div class="toast-header">
-                          <i class="bi bi-circle me-2"></i>
-                          <strong class="me-auto">Bootstrap</strong>
-                          <small>11 mins ago</small>
-                          <button
-                            type="button"
-                            class="btn-close"
-                            data-bs-dismiss="toast"
-                            aria-label="Close"
-                          ></button>
-                        </div>
-                        <div class="toast-body">Hello, world! This is a toast message.</div>
-                      </div>
-                      <div
-                        id="toastDanger"
-                        class="toast toast-danger"
-                        role="alert"
-                        aria-live="assertive"
-                        aria-atomic="true"
-                      >
-                        <div class="toast-header">
-                          <i class="bi bi-circle me-2"></i>
-                          <strong class="me-auto">Bootstrap</strong>
-                          <small>11 mins ago</small>
-                          <button
-                            type="button"
-                            class="btn-close"
-                            data-bs-dismiss="toast"
-                            aria-label="Close"
-                          ></button>
-                        </div>
-                        <div class="toast-body">Hello, world! This is a toast message.</div>
-                      </div>
-                      <div
-                        id="toastWarning"
-                        class="toast toast-warning"
-                        role="alert"
-                        aria-live="assertive"
-                        aria-atomic="true"
-                      >
-                        <div class="toast-header">
-                          <i class="bi bi-circle me-2"></i>
-                          <strong class="me-auto">Bootstrap</strong>
-                          <small>11 mins ago</small>
-                          <button
-                            type="button"
-                            class="btn-close"
-                            data-bs-dismiss="toast"
-                            aria-label="Close"
-                          ></button>
-                        </div>
-                        <div class="toast-body">Hello, world! This is a toast message.</div>
-                      </div>
-                      <div
-                        id="toastInfo"
-                        class="toast toast-info"
-                        role="alert"
-                        aria-live="assertive"
-                        aria-atomic="true"
-                      >
-                        <div class="toast-header">
-                          <i class="bi bi-circle me-2"></i>
-                          <strong class="me-auto">Bootstrap</strong>
-                          <small>11 mins ago</small>
-                          <button
-                            type="button"
-                            class="btn-close"
-                            data-bs-dismiss="toast"
-                            aria-label="Close"
-                          ></button>
-                        </div>
-                        <div class="toast-body">Hello, world! This is a toast message.</div>
-                      </div>
-                      <div
-                        id="toastLight"
-                        class="toast toast-light"
-                        role="alert"
-                        aria-live="assertive"
-                        aria-atomic="true"
-                      >
-                        <div class="toast-header">
-                          <i class="bi bi-circle me-2"></i>
-                          <strong class="me-auto">Bootstrap</strong>
-                          <small>11 mins ago</small>
-                          <button
-                            type="button"
-                            class="btn-close"
-                            data-bs-dismiss="toast"
-                            aria-label="Close"
-                          ></button>
-                        </div>
-                        <div class="toast-body">Hello, world! This is a toast message.</div>
-                      </div>
-                      <div
-                        id="toastDark"
-                        class="toast toast-dark"
-                        role="alert"
-                        aria-live="assertive"
-                        aria-atomic="true"
-                      >
-                        <div class="toast-header">
-                          <i class="bi bi-circle me-2"></i>
-                          <strong class="me-auto">Bootstrap</strong>
-                          <small>11 mins ago</small>
-                          <button
-                            type="button"
-                            class="btn-close"
-                            data-bs-dismiss="toast"
-                            aria-label="Close"
-                          ></button>
-                        </div>
-                        <div class="toast-body">Hello, world! This is a toast message.</div>
-                      </div>
-                    </div>
-                  </div>
-                  <!--end::Body-->
-                </div>
-                <!--end::Toast-->
-                <!--begin::Tooltip-->
-                <div class="card card-primary card-outline mb-4">
-                  <!--begin::Header-->
-                  <div class="card-header">
-                    <div class="card-title">Tooltip</div>
-                  </div>
-                  <!--end::Header-->
-                  <!--begin::Body-->
-                  <div class="card-body">
-                    <p class="muted">
-                      Placeholder text to demonstrate some
-                      <a href="#" data-bs-toggle="tooltip" data-bs-title="Default tooltip"
-                        >inline links</a
-                      >
-                      with tooltips. This is now just filler, no killer. Content placed here just to
-                      mimic the presence of
-                      <a href="#" data-bs-toggle="tooltip" data-bs-title="Another tooltip"
-                        >real text</a
-                      >. And all that just to give you an idea of how tooltips would look when used
-                      in real-world situations. So hopefully you've now seen how
-                      <a href="#" data-bs-toggle="tooltip" data-bs-title="Another one here too"
-                        >these tooltips on links</a
-                      >
-                      can work in practice, once you use them on
-                      <a href="#" data-bs-toggle="tooltip" data-bs-title="The last tip!"
-                        >your own</a
-                      >
-                      site or project.
-                    </p>
-                  </div>
-                  <!--end::Body-->
-                </div>
-                <!--end::Toast-->
-                <!--begin::Spinner-->
-                <div class="card card-success card-outline mb-4">
-                  <!--begin::Header-->
-                  <div class="card-header">
-                    <div class="card-title">Spinner</div>
-                  </div>
-                  <!--end::Header-->
-                  <!--begin::Body-->
-                  <div class="card-body">
-                    <div class="spinner-border text-primary" role="status">
-                      <span class="visually-hidden">Loading...</span>
-                    </div>
-                    <div class="spinner-border text-body-secondary" role="status">
-                      <span class="visually-hidden">Loading...</span>
-                    </div>
-                    <div class="spinner-border text-success" role="status">
-                      <span class="visually-hidden">Loading...</span>
-                    </div>
-                    <div class="spinner-border text-danger" role="status">
-                      <span class="visually-hidden">Loading...</span>
-                    </div>
-                    <div class="spinner-border text-warning" role="status">
-                      <span class="visually-hidden">Loading...</span>
-                    </div>
-                    <div class="spinner-border text-info" role="status">
-                      <span class="visually-hidden">Loading...</span>
-                    </div>
-                    <div class="spinner-border text-light" role="status">
-                      <span class="visually-hidden">Loading...</span>
-                    </div>
-                    <div class="spinner-border text-dark" role="status">
-                      <span class="visually-hidden">Loading...</span>
-                    </div>
-                  </div>
-                  <!--end::Body-->
-                </div>
-                <!--end::Spinner-->
               </div>
-              <!--end::Col-->
+              <!--end::List group-->
+
+              <!--begin::Loading states-->
+              <div class="col-12 xl:col-6">
+                <div class="card card-fill">
+                  <div class="card-header">
+                    <h2 class="card-title">Loading states</h2>
+                  </div>
+                  <div class="card-body vstack gap-6">
+                    <div class="d-flex flex-wrap align-items-center gap-5">
+                      <div class="spinner-border fg-primary" role="status">
+                        <span class="visually-hidden">Loading…</span>
+                      </div>
+                      <div class="spinner-grow fg-success" role="status">
+                        <span class="visually-hidden">Loading…</span>
+                      </div>
+                      <button class="btn-solid theme-primary" type="button" disabled>
+                        <span class="spinner-border spinner-sm" aria-hidden="true"></span>
+                        <span role="status">Saving…</span>
+                      </button>
+                    </div>
+                    <div class="placeholder-glow" aria-hidden="true">
+                      <span class="placeholder d-block rounded-3 mb-3" style="width: 40%"></span>
+                      <span class="placeholder d-block rounded-3 mb-3" style="width: 90%"></span>
+                      <span class="placeholder d-block rounded-3" style="width: 70%"></span>
+                    </div>
+                  </div>
+                  <div class="card-footer fs-sm fg-3">
+                    <code>.spinner-border</code>, <code>.spinner-grow</code> and
+                    <code>.placeholder</code> in a <code>.placeholder-glow</code>
+                  </div>
+                </div>
+              </div>
+              <!--end::Loading states-->
+
+              <!--begin::Pagination-->
+              <div class="col-12 xl:col-6">
+                <div class="card card-fill">
+                  <div class="card-header">
+                    <h2 class="card-title">Pagination</h2>
+                  </div>
+                  <div class="card-body vstack gap-5">
+                    <nav aria-label="Example pages">
+                      <ul class="pagination mb-0">
+                        <li class="page-item"><a class="page-link" href="#">Previous</a></li>
+                        <li class="page-item"><a class="page-link" href="#">1</a></li>
+                        <li class="page-item">
+                          <a class="page-link active" href="#" aria-current="page">2</a>
+                        </li>
+                        <li class="page-item"><a class="page-link" href="#">3</a></li>
+                        <li class="page-item"><a class="page-link" href="#">Next</a></li>
+                      </ul>
+                    </nav>
+                    <nav aria-label="Example pages, small">
+                      <ul class="pagination pagination-sm mb-0">
+                        <li class="page-item">
+                          <a class="page-link" href="#" aria-label="Previous page"
+                            ><i class="bi bi-chevron-left" aria-hidden="true"></i
+                          ></a>
+                        </li>
+                        <li class="page-item">
+                          <a class="page-link active" href="#" aria-current="page">1</a>
+                        </li>
+                        <li class="page-item"><a class="page-link" href="#">2</a></li>
+                        <li class="page-item"><a class="page-link" href="#">3</a></li>
+                        <li class="page-item">
+                          <a class="page-link" href="#" aria-label="Next page"
+                            ><i class="bi bi-chevron-right" aria-hidden="true"></i
+                          ></a>
+                        </li>
+                      </ul>
+                    </nav>
+                  </div>
+                  <div class="card-footer fs-sm fg-3">
+                    <code>.pagination</code>, <code>.pagination-sm</code> and
+                    <code>.pagination-lg</code>
+                  </div>
+                </div>
+              </div>
+              <!--end::Pagination-->
             </div>
-            <!--end::Row-->
+
+            <div class="toast-container position-fixed bottom-0 end-0 p-5">
+              <div
+                class="toast"
+                id="generalToast"
+                role="status"
+                aria-live="polite"
+                aria-atomic="true"
+              >
+                <div class="toast-header">
+                  <i class="bi bi-check-circle me-2" aria-hidden="true"></i>
+                  <strong class="me-auto">Saved</strong>
+                  <small class="fg-3">just now</small>
+                  <button
+                    type="button"
+                    class="btn-close"
+                    data-bs-dismiss="toast"
+                    aria-label="Close"
+                  ></button>
+                </div>
+                <div class="toast-body">Your changes were saved.</div>
+              </div>
+            </div>
           </div>
           <!--end::Container-->
         </div>
@@ -2654,27 +2074,15 @@
     <script type="module" src="../js/adminlte.js"></script>
     <!--end::Required Plugin(AdminLTE)-->
 
-    <!--begin::Bootstrap Tooltips-->
-    <script>
-      const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]');
-      tooltipTriggerList.forEach((tooltipTriggerEl) => {
-        new bootstrap.Tooltip(tooltipTriggerEl);
+    <script type="module">
+      import { Toast } from 'https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js';
+
+      const toast = document.querySelector('#generalToast');
+
+      document.querySelector('#generalToastButton')?.addEventListener('click', () => {
+        Toast.getOrCreateInstance(toast).show();
       });
     </script>
-    <!--end::Bootstrap Tooltips-->
-    <!--begin::Bootstrap Toasts-->
-    <script>
-      const toastTriggerList = document.querySelectorAll('[data-bs-toggle="toast"]');
-      toastTriggerList.forEach((btn) => {
-        btn.addEventListener('click', (event) => {
-          event.preventDefault();
-          const toastEle = document.getElementById(btn.getAttribute('data-bs-target'));
-          const toastBootstrap = bootstrap.Toast.getOrCreateInstance(toastEle);
-          toastBootstrap.show();
-        });
-      });
-    </script>
-    <!--end::Bootstrap Toasts-->
     <!--end::Script-->
   </body>
   <!--end::Body-->

@@ -1176,30 +1176,38 @@ class AccessibilityManager {
         document.body.append(this.liveRegion);
     }
     addSkipLinks() {
+        const targets = this.ensureSkipTargets();
         if (document.querySelector('.skip-links')) {
-            this.ensureSkipTargets();
             return;
         }
+        const labels = [
+            ['main', 'Skip to main content'],
+            ['navigation', 'Skip to navigation']
+        ];
         const skipLinksContainer = document.createElement('div');
         skipLinksContainer.className = 'skip-links';
-        const skipToMain = document.createElement('a');
-        skipToMain.href = '#main';
-        skipToMain.className = 'skip-link';
-        skipToMain.textContent = 'Skip to main content';
-        const skipToNav = document.createElement('a');
-        skipToNav.href = '#navigation';
-        skipToNav.className = 'skip-link';
-        skipToNav.textContent = 'Skip to navigation';
-        skipLinksContainer.append(skipToMain);
-        skipLinksContainer.append(skipToNav);
+        for (const [name, label] of labels) {
+            const targetId = targets.get(name);
+            if (!targetId) {
+                continue;
+            }
+            const skipLink = document.createElement('a');
+            skipLink.href = `#${targetId}`;
+            skipLink.className = 'skip-link';
+            skipLink.textContent = label;
+            skipLinksContainer.append(skipLink);
+        }
+        if (skipLinksContainer.childElementCount === 0) {
+            return;
+        }
         document.body.insertBefore(skipLinksContainer, document.body.firstChild);
-        this.ensureSkipTargets();
     }
     ensureSkipTargets() {
         const targets = [
             ['main', 'main, [role="main"]'],
             ['navigation', 'nav, [role="navigation"]']
         ];
+        const found = new Map();
         for (const [id, fallbackSelector] of targets) {
             const target = document.getElementById(id) ?? document.querySelector(fallbackSelector);
             if (!target) {
@@ -1211,7 +1219,9 @@ class AccessibilityManager {
             if (!target.hasAttribute('tabindex')) {
                 target.setAttribute('tabindex', '-1');
             }
+            found.set(id, target.id);
         }
+        return found;
     }
     initFocusManagement() {
         document.addEventListener('keydown', (event) => {
@@ -1313,10 +1323,10 @@ class AccessibilityManager {
                 mutation.addedNodes.forEach((node) => {
                     if (node.nodeType === Node.ELEMENT_NODE) {
                         const element = node;
-                        if (element.matches('.alert-danger, .invalid-feedback, .error')) {
+                        if (element.matches('.alert.theme-danger, .invalid-feedback, .error')) {
                             this.announce(element.textContent || 'Error occurred', 'assertive');
                         }
-                        if (element.matches('.alert-success, .success')) {
+                        if (element.matches('.alert.theme-success, .success')) {
                             this.announce(element.textContent || 'Success', 'polite');
                         }
                     }
@@ -1387,6 +1397,9 @@ class AccessibilityManager {
             }
         });
     }
+    findFieldWrapper(input) {
+        return input.closest('.input-group, .form-adorn, .form-floating, .switch, .combobox-control, .form-range');
+    }
     findOwnFeedback(input, generatedId) {
         const isFeedback = (element) => element instanceof HTMLElement &&
             element.id !== generatedId &&
@@ -1398,7 +1411,7 @@ class AccessibilityManager {
                 return described;
             }
         }
-        const containers = [input.parentElement, input.closest('.input-group, .form-check')?.parentElement];
+        const containers = [input.parentElement, this.findFieldWrapper(input)?.parentElement];
         for (const container of containers) {
             const children = container ? Array.from(container.children) : [];
             const feedback = children.find(child => isFeedback(child));
@@ -1406,7 +1419,8 @@ class AccessibilityManager {
                 return feedback;
             }
         }
-        return null;
+        const inField = input.closest('.form-field')?.querySelector('.invalid-feedback, .invalid-tooltip') ?? null;
+        return isFeedback(inField) ? inField : null;
     }
     clearFormError(input) {
         if (input.dataset.lteInvalid !== undefined) {
@@ -1448,7 +1462,8 @@ class AccessibilityManager {
             errorElement.id = errorId;
             errorElement.className = 'invalid-feedback';
             errorElement.setAttribute('role', 'alert');
-            input.parentNode?.append(errorElement);
+            const host = this.findFieldWrapper(input)?.parentNode ?? input.parentNode;
+            host?.append(errorElement);
         }
         errorElement.textContent = input.validationMessage;
         const describedBy = (input.getAttribute('aria-describedby') || '').split(/\s+/).filter(Boolean);

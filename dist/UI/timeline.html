@@ -3,7 +3,7 @@
   <!--begin::Head-->
   <head>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-    <title>AdminLTE 4 | Timeline Elements</title>
+    <title>AdminLTE 5 | Timeline</title>
 
     <!--begin::Theme Init (prevents flash of incorrect theme on load, #6043)-->
     <script>
@@ -54,7 +54,7 @@
     <!--end::Accessibility Meta Tags-->
 
     <!--begin::Primary Meta Tags-->
-    <meta name="title" content="AdminLTE 4 | Timeline Elements" />
+    <meta name="title" content="AdminLTE 5 | Timeline" />
     <meta name="author" content="ColorlibHQ" />
     <meta
       name="description"
@@ -97,7 +97,7 @@
   </head>
   <!--end::Head-->
   <!--begin::Body-->
-  <body class="layout-fixed sidebar-expand-lg bg-body-tertiary">
+  <body class="layout-fixed fixed-header lg:sidebar-expand">
     <!--begin::App Wrapper-->
     <div class="app-wrapper">
       <!--begin::Header-->
@@ -131,7 +131,7 @@
             class="navbar-search d-none xl:d-block ms-4"
             role="search"
             aria-label="Site"
-            action="../pages/search-results.html"
+            action="#"
           >
             <label for="navbar-search-input" class="visually-hidden">Search</label>
             <input
@@ -151,11 +151,7 @@
           <!--begin::End Navbar Links-->
           <ul class="nav navbar-nav ms-auto">
             <!--begin::Search (small screens: the field above is hidden, so link to the search page)-->
-            <li class="nav-item xl:d-none">
-              <a class="nav-link" href="../pages/search-results.html" aria-label="Search">
-                <i class="bi bi-search" aria-hidden="true"></i>
-              </a>
-            </li>
+
             <!--end::Search-->
 
             <!--begin::Notifications Menu-->
@@ -172,7 +168,7 @@
                 <span class="navbar-badge badge theme-danger">3</span>
               </button>
               <div class="menu menu-xl">
-                <h6 class="menu-header">Notifications</h6>
+                <div class="menu-header fw-medium">Notifications</div>
                 <a href="#" class="menu-item menu-item-unread">
                   <span class="avatar avatar-sm avatar-subtle theme-success" aria-hidden="true">
                     <i class="bi bi-bag-check"></i>
@@ -432,10 +428,11 @@
             >
               <li class="nav-item">
                 <a href="#" class="nav-link">
-                  <i class="nav-icon bi bi-speedometer"></i>
+                  <i class="nav-icon bi bi-speedometer" aria-hidden="true"></i>
                   <p>
                     Dashboard
-                    <i class="nav-arrow bi bi-chevron-right"></i>
+
+                    <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
                   </p>
                 </a>
                 <ul class="nav nav-treeview">
@@ -444,36 +441,23 @@
                       <p>Dashboard v1</p>
                     </a>
                   </li>
-                  <li class="nav-item">
-                    <a href="../index2.html" class="nav-link">
-                      <p>Dashboard v2</p>
-                    </a>
-                  </li>
-                  <li class="nav-item">
-                    <a href="../index3.html" class="nav-link">
-                      <p>Dashboard v3</p>
-                    </a>
-                  </li>
                 </ul>
               </li>
+
               <li class="nav-item">
                 <a href="../starter.html" class="nav-link">
-                  <i class="nav-icon bi bi-file-earmark"></i>
+                  <i class="nav-icon bi bi-file-earmark" aria-hidden="true"></i>
                   <p>Starter Page</p>
                 </a>
               </li>
-              <li class="nav-item">
-                <a href="../generate/theme.html" class="nav-link">
-                  <i class="nav-icon bi bi-palette"></i>
-                  <p>Theme Generate</p>
-                </a>
-              </li>
+
               <li class="nav-item">
                 <a href="#" class="nav-link">
-                  <i class="nav-icon bi bi-box-seam-fill"></i>
+                  <i class="nav-icon bi bi-box-seam-fill" aria-hidden="true"></i>
                   <p>
                     Widgets
-                    <i class="nav-arrow bi bi-chevron-right"></i>
+
+                    <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
                   </p>
                 </a>
                 <ul class="nav nav-treeview">
@@ -482,16 +466,19 @@
                       <p>Small Box</p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../widgets/info-box.html" class="nav-link">
-                      <p>info Box</p>
+                      <p>Info Box</p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../widgets/cards.html" class="nav-link">
                       <p>Cards</p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../widgets/social.html" class="nav-link">
                       <p>Social &amp; Post</p>
@@ -499,13 +486,15 @@
                   </li>
                 </ul>
               </li>
+
               <li class="nav-item">
                 <a href="#" class="nav-link">
-                  <i class="nav-icon bi bi-clipboard-fill"></i>
+                  <i class="nav-icon bi bi-clipboard-fill" aria-hidden="true"></i>
                   <p>
                     Layout Options
+
                     <span class="nav-badge badge">12</span>
-                    <i class="nav-arrow bi bi-chevron-right"></i>
+                    <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
                   </p>
                 </a>
                 <ul class="nav nav-treeview">
@@ -514,56 +503,82 @@
                       <p>Default Sidebar</p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../layout/fixed-sidebar.html" class="nav-link">
                       <p>Fixed Sidebar</p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../layout/fixed-header.html" class="nav-link">
                       <p>Fixed Header</p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../layout/fixed-footer.html" class="nav-link">
                       <p>Fixed Footer</p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../layout/fixed-complete.html" class="nav-link">
                       <p>Fixed Complete</p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../layout/layout-custom-area.html" class="nav-link">
-                      <p>Layout <small>+ Custom Area </small></p>
+                      <p>
+                        Layout
+                        <small>+ Custom Area</small>
+                      </p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../layout/sidebar-mini.html" class="nav-link">
                       <p>Sidebar Mini</p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../layout/collapsed-sidebar.html" class="nav-link">
-                      <p>Sidebar Mini <small>+ Collapsed</small></p>
+                      <p>
+                        Sidebar Mini
+                        <small>+ Collapsed</small>
+                      </p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../layout/collapsed-sidebar-without-hover.html" class="nav-link">
-                      <p>Sidebar Mini <small>+ Collapsed + No Hover</small></p>
+                      <p>
+                        Sidebar Mini
+                        <small>+ Collapsed + No Hover</small>
+                      </p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../layout/logo-switch.html" class="nav-link">
-                      <p>Sidebar Mini <small>+ Logo Switch</small></p>
+                      <p>
+                        Sidebar Mini
+                        <small>+ Logo Switch</small>
+                      </p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../layout/top-nav.html" class="nav-link">
-                      <p>Top Nav <small>+ No Sidebar</small></p>
+                      <p>
+                        Top Nav
+                        <small>+ No Sidebar</small>
+                      </p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../layout/layout-rtl.html" class="nav-link">
                       <p>Layout RTL</p>
@@ -571,12 +586,14 @@
                   </li>
                 </ul>
               </li>
+
               <li class="nav-item menu-open">
                 <a href="#" class="nav-link active">
-                  <i class="nav-icon bi bi-tree-fill"></i>
+                  <i class="nav-icon bi bi-tree-fill" aria-hidden="true"></i>
                   <p>
                     UI Elements
-                    <i class="nav-arrow bi bi-chevron-right"></i>
+
+                    <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
                   </p>
                 </a>
                 <ul class="nav nav-treeview">
@@ -585,50 +602,22 @@
                       <p>General</p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../UI/icons.html" class="nav-link">
                       <p>Icons</p>
                     </a>
                   </li>
+
                   <li class="nav-item">
-                    <a href="../UI/timeline.html" class="nav-link active">
+                    <a href="../UI/timeline.html" class="nav-link active" aria-current="page">
                       <p>Timeline</p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../UI/ribbons.html" class="nav-link">
                       <p>Ribbons</p>
-                    </a>
-                  </li>
-                  <li class="nav-item">
-                    <a href="../UI/colors.html" class="nav-link">
-                      <p>Colors</p>
-                    </a>
-                  </li>
-                </ul>
-              </li>
-              <li class="nav-item">
-                <a href="#" class="nav-link">
-                  <i class="nav-icon bi bi-envelope"></i>
-                  <p>
-                    Mailbox
-                    <i class="nav-arrow bi bi-chevron-right"></i>
-                  </p>
-                </a>
-                <ul class="nav nav-treeview">
-                  <li class="nav-item">
-                    <a href="../mailbox/inbox.html" class="nav-link">
-                      <p>Inbox</p>
-                    </a>
-                  </li>
-                  <li class="nav-item">
-                    <a href="../mailbox/read.html" class="nav-link">
-                      <p>Read Message</p>
-                    </a>
-                  </li>
-                  <li class="nav-item">
-                    <a href="../mailbox/compose.html" class="nav-link">
-                      <p>Compose</p>
                     </a>
                   </li>
                 </ul>
@@ -636,10 +625,11 @@
 
               <li class="nav-item">
                 <a href="#" class="nav-link">
-                  <i class="nav-icon bi bi-pencil-square"></i>
+                  <i class="nav-icon bi bi-pencil-square" aria-hidden="true"></i>
                   <p>
                     Forms
-                    <i class="nav-arrow bi bi-chevron-right"></i>
+
+                    <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
                   </p>
                 </a>
                 <ul class="nav nav-treeview">
@@ -648,39 +638,16 @@
                       <p>Elements</p>
                     </a>
                   </li>
-                  <li class="nav-item">
-                    <a href="../forms/layout.html" class="nav-link">
-                      <p>Layout</p>
-                    </a>
-                  </li>
-                  <li class="nav-item">
-                    <a href="../forms/validation.html" class="nav-link">
-                      <p>Validation</p>
-                    </a>
-                  </li>
-                  <li class="nav-item">
-                    <a href="../forms/wizard.html" class="nav-link">
-                      <p>Wizard</p>
-                    </a>
-                  </li>
-                  <li class="nav-item">
-                    <a href="../forms/advanced.html" class="nav-link">
-                      <p>Advanced Elements</p>
-                    </a>
-                  </li>
-                  <li class="nav-item">
-                    <a href="../forms/editors.html" class="nav-link">
-                      <p>Editors</p>
-                    </a>
-                  </li>
                 </ul>
               </li>
+
               <li class="nav-item">
                 <a href="#" class="nav-link">
-                  <i class="nav-icon bi bi-table"></i>
+                  <i class="nav-icon bi bi-table" aria-hidden="true"></i>
                   <p>
                     Tables
-                    <i class="nav-arrow bi bi-chevron-right"></i>
+
+                    <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
                   </p>
                 </a>
                 <ul class="nav nav-treeview">
@@ -689,105 +656,27 @@
                       <p>Simple Tables</p>
                     </a>
                   </li>
-                  <li class="nav-item">
-                    <a href="../tables/data.html" class="nav-link">
-                      <p>Data Tables</p>
-                    </a>
-                  </li>
-                </ul>
-              </li>
-              <li class="nav-item">
-                <a href="#" class="nav-link">
-                  <i class="nav-icon bi bi-graph-up"></i>
-                  <p>
-                    Charts
-                    <i class="nav-arrow bi bi-chevron-right"></i>
-                  </p>
-                </a>
-                <ul class="nav nav-treeview">
-                  <li class="nav-item">
-                    <a href="../charts/chartjs.html" class="nav-link">
-                      <p>Chart.js</p>
-                    </a>
-                  </li>
                 </ul>
               </li>
 
-              <li class="nav-header">PAGES</li>
+              <li class="nav-header">Pages</li>
+
               <li class="nav-item">
                 <a href="#" class="nav-link">
-                  <i class="nav-icon bi bi-file-earmark-text"></i>
+                  <i class="nav-icon bi bi-file-earmark-text" aria-hidden="true"></i>
                   <p>
                     Pages
-                    <i class="nav-arrow bi bi-chevron-right"></i>
+
+                    <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
                   </p>
                 </a>
                 <ul class="nav nav-treeview">
-                  <li class="nav-item">
-                    <a href="../pages/profile.html" class="nav-link">
-                      <p>Profile</p>
-                    </a>
-                  </li>
-                  <li class="nav-item">
-                    <a href="../pages/settings.html" class="nav-link">
-                      <p>Settings</p>
-                    </a>
-                  </li>
-                  <li class="nav-item">
-                    <a href="../pages/invoice.html" class="nav-link">
-                      <p>Invoice</p>
-                    </a>
-                  </li>
-                  <li class="nav-item">
-                    <a href="../pages/calendar.html" class="nav-link">
-                      <p>Calendar</p>
-                    </a>
-                  </li>
-                  <li class="nav-item">
-                    <a href="../pages/kanban.html" class="nav-link">
-                      <p>Kanban</p>
-                    </a>
-                  </li>
-                  <li class="nav-item">
-                    <a href="../pages/chat.html" class="nav-link">
-                      <p>Chat</p>
-                    </a>
-                  </li>
-                  <li class="nav-item">
-                    <a href="../pages/file-manager.html" class="nav-link">
-                      <p>File Manager</p>
-                    </a>
-                  </li>
-                  <li class="nav-item">
-                    <a href="../pages/projects.html" class="nav-link">
-                      <p>Projects</p>
-                    </a>
-                  </li>
-                  <li class="nav-item">
-                    <a href="../pages/gallery.html" class="nav-link">
-                      <p>Gallery</p>
-                    </a>
-                  </li>
-                  <li class="nav-item">
-                    <a href="../pages/search-results.html" class="nav-link">
-                      <p>Search Results</p>
-                    </a>
-                  </li>
-                  <li class="nav-item">
-                    <a href="../pages/pricing.html" class="nav-link">
-                      <p>Pricing</p>
-                    </a>
-                  </li>
-                  <li class="nav-item">
-                    <a href="../pages/faq.html" class="nav-link">
-                      <p>FAQ</p>
-                    </a>
-                  </li>
                   <li class="nav-item">
                     <a href="#" class="nav-link">
                       <p>
                         Error
-                        <i class="nav-arrow bi bi-chevron-right"></i>
+
+                        <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
                       </p>
                     </a>
                     <ul class="nav nav-treeview">
@@ -796,11 +685,13 @@
                           <p>404</p>
                         </a>
                       </li>
+
                       <li class="nav-item">
                         <a href="../pages/500.html" class="nav-link">
                           <p>500</p>
                         </a>
                       </li>
+
                       <li class="nav-item">
                         <a href="../pages/maintenance.html" class="nav-link">
                           <p>Maintenance</p>
@@ -810,29 +701,25 @@
                   </li>
                 </ul>
               </li>
-              <li class="nav-item">
-                <a href="../users.html" class="nav-link">
-                  <i class="nav-icon bi bi-people"></i>
-                  <p>Users</p>
-                </a>
-              </li>
 
-              <li class="nav-header">EXAMPLES</li>
+              <li class="nav-header">Examples</li>
+
               <li class="nav-item">
                 <a href="#" class="nav-link">
-                  <i class="nav-icon bi bi-box-arrow-in-right"></i>
+                  <i class="nav-icon bi bi-box-arrow-in-right" aria-hidden="true"></i>
                   <p>
                     Auth
-                    <i class="nav-arrow bi bi-chevron-right"></i>
+
+                    <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
                   </p>
                 </a>
                 <ul class="nav nav-treeview">
                   <li class="nav-item">
                     <a href="#" class="nav-link">
-                      <i class="nav-icon bi bi-box-arrow-in-right"></i>
                       <p>
                         Version 1
-                        <i class="nav-arrow bi bi-chevron-right"></i>
+
+                        <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
                       </p>
                     </a>
                     <ul class="nav nav-treeview">
@@ -841,11 +728,13 @@
                           <p>Login</p>
                         </a>
                       </li>
+
                       <li class="nav-item">
                         <a href="../examples/register.html" class="nav-link">
                           <p>Register</p>
                         </a>
                       </li>
+
                       <li class="nav-item">
                         <a href="../examples/forgot-password.html" class="nav-link">
                           <p>Forgot Password</p>
@@ -853,12 +742,13 @@
                       </li>
                     </ul>
                   </li>
+
                   <li class="nav-item">
                     <a href="#" class="nav-link">
-                      <i class="nav-icon bi bi-box-arrow-in-right"></i>
                       <p>
                         Version 2
-                        <i class="nav-arrow bi bi-chevron-right"></i>
+
+                        <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
                       </p>
                     </a>
                     <ul class="nav nav-treeview">
@@ -867,6 +757,7 @@
                           <p>Login</p>
                         </a>
                       </li>
+
                       <li class="nav-item">
                         <a href="../examples/register-v2.html" class="nav-link">
                           <p>Register</p>
@@ -874,6 +765,7 @@
                       </li>
                     </ul>
                   </li>
+
                   <li class="nav-item">
                     <a href="../examples/lockscreen.html" class="nav-link">
                       <p>Lockscreen</p>
@@ -882,19 +774,22 @@
                 </ul>
               </li>
 
-              <li class="nav-header">MULTI LEVEL EXAMPLE</li>
+              <li class="nav-header">Multi level example</li>
+
               <li class="nav-item">
                 <a href="#" class="nav-link">
-                  <i class="nav-icon bi bi-layers"></i>
+                  <i class="nav-icon bi bi-layers" aria-hidden="true"></i>
                   <p>Level 1</p>
                 </a>
               </li>
+
               <li class="nav-item">
                 <a href="#" class="nav-link">
-                  <i class="nav-icon bi bi-layers"></i>
+                  <i class="nav-icon bi bi-layers" aria-hidden="true"></i>
                   <p>
                     Level 1
-                    <i class="nav-arrow bi bi-chevron-right"></i>
+
+                    <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
                   </p>
                 </a>
                 <ul class="nav nav-treeview">
@@ -903,11 +798,13 @@
                       <p>Level 2</p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="#" class="nav-link">
                       <p>
                         Level 2
-                        <i class="nav-arrow bi bi-chevron-right"></i>
+
+                        <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
                       </p>
                     </a>
                     <ul class="nav nav-treeview">
@@ -916,11 +813,13 @@
                           <p>Level 3</p>
                         </a>
                       </li>
+
                       <li class="nav-item">
                         <a href="#" class="nav-link">
                           <p>Level 3</p>
                         </a>
                       </li>
+
                       <li class="nav-item">
                         <a href="#" class="nav-link">
                           <p>Level 3</p>
@@ -928,6 +827,7 @@
                       </li>
                     </ul>
                   </li>
+
                   <li class="nav-item">
                     <a href="#" class="nav-link">
                       <p>Level 2</p>
@@ -935,29 +835,36 @@
                   </li>
                 </ul>
               </li>
+
               <li class="nav-item">
                 <a href="#" class="nav-link">
-                  <i class="nav-icon bi bi-layers"></i>
+                  <i class="nav-icon bi bi-layers" aria-hidden="true"></i>
                   <p>Level 1</p>
                 </a>
               </li>
 
-              <li class="nav-header">LABELS</li>
+              <li class="nav-header">Labels</li>
+
               <li class="nav-item">
                 <a href="#" class="nav-link">
                   <span class="nav-icon"><span class="status-dot theme-danger"></span></span>
+
                   <p>Important</p>
                 </a>
               </li>
+
               <li class="nav-item">
                 <a href="#" class="nav-link">
                   <span class="nav-icon"><span class="status-dot theme-warning"></span></span>
+
                   <p>Warning</p>
                 </a>
               </li>
+
               <li class="nav-item">
                 <a href="#" class="nav-link">
                   <span class="nav-icon"><span class="status-dot theme-info"></span></span>
+
                   <p>Informational</p>
                 </a>
               </li>
@@ -982,141 +889,247 @@
         <div class="app-content-header">
           <!--begin::Container-->
           <div class="container-fluid">
-            <!--begin::Row-->
-            <div class="row">
-              <div class="col-sm-6">
-                <h1 class="mb-0 fs-3">Timeline</h1>
-              </div>
-              <div class="col-sm-6">
+            <div class="d-flex flex-wrap align-items-end justify-content-between gap-4">
+              <div>
                 <nav aria-label="breadcrumb">
-                  <ol class="breadcrumb float-sm-end">
-                    <li class="breadcrumb-item"><a href="#">Home</a></li>
-                    <li class="breadcrumb-item active" aria-current="page">Timeline</li>
+                  <ol class="breadcrumb">
+                    <li class="breadcrumb-item">
+                      <a class="breadcrumb-link" href="#">Home</a>
+                    </li>
+                    <li class="breadcrumb-divider"></li>
+
+                    <li class="breadcrumb-item">
+                      <a class="breadcrumb-link" href="#">UI Elements</a>
+                    </li>
+                    <li class="breadcrumb-divider"></li>
+
+                    <li class="breadcrumb-item" aria-current="page">
+                      <a class="breadcrumb-link active" href="#">Timeline</a>
+                    </li>
                   </ol>
                 </nav>
+                <h1 class="app-content-title">Timeline</h1>
               </div>
             </div>
-            <!--end::Row-->
           </div>
           <!--end::Container-->
         </div>
         <!--end::App Content Header-->
+
         <!--begin::App Content-->
         <div class="app-content">
           <!--begin::Container-->
           <div class="container-fluid">
-            <!-- Timelime example  -->
-            <div class="row">
-              <div class="col-md-12">
-                <!-- The time line -->
+            <div class="row g-5">
+              <div class="col-12 xl:col-8">
+                <!--begin::Timeline-->
                 <div class="timeline">
-                  <!-- timeline time label -->
+                  <!--begin::Time label-->
                   <div class="time-label">
-                    <span class="text-bg-danger">10 Feb. 2023</span>
+                    <span>10 Feb 2026</span>
                   </div>
-                  <!-- /.timeline-label -->
-                  <!-- timeline item -->
+                  <!--end::Time label-->
+                  <!--begin::Timeline item-->
                   <div>
-                    <i class="timeline-icon bi bi-envelope text-bg-primary"> </i>
+                    <span class="timeline-icon theme-primary">
+                      <i class="bi bi-envelope" aria-hidden="true"></i>
+                    </span>
                     <div class="timeline-item">
-                      <span class="time"> <i class="bi bi-clock-fill"></i> 12:05 </span>
-                      <h3 class="timeline-header">
+                      <span class="time">12:05</span>
+                      <h2 class="timeline-header">
                         <a href="#">Support Team</a> sent you an email
-                      </h3>
-
+                      </h2>
                       <div class="timeline-body">
-                        Etsy doostang zoodles disqus groupon greplin oooj voxy zoodles, weebly ning
-                        heekya handango imeem plugg dopplr jibjab, movity jajah plickers sifteo
-                        edmodo ifttt zimbra. Babblely odeo kaboodle quora plaxo ideeli hulu weebly
-                        balihoo...
+                        <p>
+                          Your request to raise the monthly export limit has been approved. The new
+                          limit applies from the next billing period, and nothing has to change on
+                          your side.
+                        </p>
                       </div>
                       <div class="timeline-footer">
-                        <a class="btn btn-primary btn-sm">Read more</a>
-                        <a class="btn btn-danger btn-sm">Delete</a>
+                        <a href="#" class="btn-solid theme-primary btn-sm">Read more</a>
+                        <a href="#" class="btn-outline theme-secondary btn-sm">Archive</a>
                       </div>
                     </div>
                   </div>
-                  <!-- END timeline item -->
-                  <!-- timeline item -->
+                  <!--end::Timeline item-->
+                  <!--begin::Timeline item-->
                   <div>
-                    <i class="timeline-icon bi bi-person text-bg-success"> </i>
+                    <span class="timeline-icon theme-success">
+                      <i class="bi bi-person-check" aria-hidden="true"></i>
+                    </span>
                     <div class="timeline-item">
-                      <span class="time"> <i class="bi bi-clock-fill"></i> 5 mins ago </span>
-                      <h3 class="timeline-header no-border">
-                        <a href="#">Sarah Young</a> accepted your friend request
-                      </h3>
+                      <span class="time">11:40</span>
+                      <h2 class="timeline-header">
+                        <a href="#">Sarah Young</a> accepted your invitation
+                      </h2>
                     </div>
                   </div>
-                  <!-- END timeline item -->
-                  <!-- timeline item -->
+                  <!--end::Timeline item-->
+                  <!--begin::Timeline item-->
                   <div>
-                    <i class="timeline-icon bi bi-chat-text-fill text-bg-warning"> </i>
+                    <span class="timeline-icon theme-warning">
+                      <i class="bi bi-chat-text" aria-hidden="true"></i>
+                    </span>
                     <div class="timeline-item">
-                      <span class="time"> <i class="bi bi-clock-fill"></i> 27 mins ago </span>
-                      <h3 class="timeline-header">
+                      <span class="time">11:18</span>
+                      <h2 class="timeline-header">
                         <a href="#">Jay White</a> commented on your post
-                      </h3>
+                      </h2>
                       <div class="timeline-body">
-                        Take me to your leader! Switzerland is small and neutral! We are more like
-                        Germany, ambitious and misunderstood!
+                        <p>
+                          The second chart reads much better without the extra axis. Could the table
+                          under it use the same month order?
+                        </p>
                       </div>
                       <div class="timeline-footer">
-                        <a class="btn btn-warning btn-sm">View comment</a>
+                        <a href="#" class="btn-outline theme-secondary btn-sm">View comment</a>
                       </div>
                     </div>
                   </div>
-                  <!-- END timeline item -->
-                  <!-- timeline time label -->
+                  <!--end::Timeline item-->
+                  <!--begin::Time label-->
                   <div class="time-label">
-                    <span class="text-bg-success">3 Jan. 2023</span>
+                    <span>3 Feb 2026</span>
                   </div>
-                  <!-- /.timeline-label -->
-                  <!-- timeline item -->
+                  <!--end::Time label-->
+                  <!--begin::Timeline item-->
                   <div>
-                    <i class="timeline-icon bi bi-camera text-bg-primary"> </i>
+                    <span class="timeline-icon theme-info">
+                      <i class="bi bi-camera" aria-hidden="true"></i>
+                    </span>
                     <div class="timeline-item">
-                      <span class="time"> <i class="bi bi-clock-fill"></i> 2 days ago </span>
-                      <h3 class="timeline-header"><a href="#">Mina Lee</a> uploaded new photos</h3>
+                      <span class="time">16:32</span>
+                      <h2 class="timeline-header"><a href="#">Mina Lee</a> uploaded four photos</h2>
                       <div class="timeline-body">
-                        <img src="../assets/img/user1-128x128.jpg" alt="..." />
-                        <img src="../assets/img/user1-128x128.jpg" alt="..." />
-                        <img src="../assets/img/user1-128x128.jpg" alt="..." />
-                        <img src="../assets/img/user1-128x128.jpg" alt="..." />
-                      </div>
-                    </div>
-                  </div>
-                  <!-- END timeline item -->
-                  <!-- timeline item -->
-                  <div>
-                    <i class="timeline-icon bi bi-camera-film text-bg-info"></i>
-
-                    <div class="timeline-item">
-                      <span class="time"> <i class="bi bi-clock-fill"></i> 5 days ago </span>
-
-                      <h3 class="timeline-header"><a href="#">Mr. Doe</a> shared a video</h3>
-
-                      <div class="timeline-body">
-                        <div class="ratio ratio-16x9">
-                          <iframe
-                            src="https://www.youtube.com/embed/tMWkeBIohBs"
-                            allowfullscreen
-                          ></iframe>
+                        <div class="d-flex flex-wrap gap-3">
+                          <img
+                            src="../assets/img/photo1.png"
+                            alt=""
+                            class="rounded-5 object-fit-cover"
+                            width="96"
+                            height="72"
+                            loading="lazy"
+                          /><img
+                            src="../assets/img/photo2.png"
+                            alt=""
+                            class="rounded-5 object-fit-cover"
+                            width="96"
+                            height="72"
+                            loading="lazy"
+                          /><img
+                            src="../assets/img/photo3.jpg"
+                            alt=""
+                            class="rounded-5 object-fit-cover"
+                            width="96"
+                            height="72"
+                            loading="lazy"
+                          /><img
+                            src="../assets/img/photo4.jpg"
+                            alt=""
+                            class="rounded-5 object-fit-cover"
+                            width="96"
+                            height="72"
+                            loading="lazy"
+                          />
                         </div>
                       </div>
+                    </div>
+                  </div>
+                  <!--end::Timeline item-->
+                  <!--begin::Timeline item-->
+                  <div>
+                    <span class="timeline-icon theme-danger">
+                      <i class="bi bi-exclamation-triangle" aria-hidden="true"></i>
+                    </span>
+                    <div class="timeline-item">
+                      <span class="time">09:15</span>
+                      <h2 class="timeline-header">
+                        <a href="#">Billing</a> could not charge the card on file
+                      </h2>
+                      <div class="timeline-body">
+                        <p>
+                          The card ending in 4242 was declined. The next attempt is in three days.
+                        </p>
+                      </div>
                       <div class="timeline-footer">
-                        <a href="#" class="btn btn-sm text-bg-warning"> See comments </a>
+                        <a href="#" class="btn-solid theme-danger btn-sm">Update card</a>
                       </div>
                     </div>
                   </div>
-                  <!-- END timeline item -->
+                  <!--end::Timeline item-->
+                  <!--begin::Timeline end-->
                   <div>
-                    <i class="timeline-icon bi bi-clock-fill text-bg-secondary"> </i>
+                    <span class="timeline-icon">
+                      <i class="bi bi-clock" aria-hidden="true"></i>
+                    </span>
+                  </div>
+                  <!--end::Timeline end-->
+                </div>
+                <!--end::Timeline-->
+              </div>
+              <div class="col-12 xl:col-4">
+                <!--begin::Timeline in a card-->
+                <div class="card">
+                  <div class="card-header">
+                    <h2 class="card-title">In a card</h2>
+                  </div>
+                  <div class="card-body">
+                    <p class="fs-sm fg-3">
+                      On a card, add <code>.timeline-inverse</code>: the markers are ringed in the
+                      card's colour and the items step back a shade.
+                    </p>
+                    <div class="timeline timeline-inverse">
+                      <div>
+                        <span class="timeline-icon theme-success">
+                          <i class="bi bi-bag-check" aria-hidden="true"></i>
+                        </span>
+                        <div class="timeline-item">
+                          <span class="time">3 min</span>
+                          <h3 class="timeline-header">
+                            <a href="#">Lena Fischer</a> paid for order #4821
+                          </h3>
+                        </div>
+                      </div>
+                      <div>
+                        <span class="timeline-icon theme-primary">
+                          <i class="bi bi-person-plus" aria-hidden="true"></i>
+                        </span>
+                        <div class="timeline-item">
+                          <span class="time">1 h</span>
+                          <h3 class="timeline-header">
+                            <a href="#">Marcus Bell</a> created an account
+                          </h3>
+                        </div>
+                      </div>
+                      <div>
+                        <span class="timeline-icon theme-danger">
+                          <i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i>
+                        </span>
+                        <div class="timeline-item">
+                          <span class="time">4 h</span>
+                          <h3 class="timeline-header">
+                            <a href="#">Hannah Okafor</a> was refunded for order #4817
+                          </h3>
+                        </div>
+                      </div>
+                      <div>
+                        <span class="timeline-icon theme-secondary">
+                          <i class="bi bi-box-seam" aria-hidden="true"></i>
+                        </span>
+                        <div class="timeline-item">
+                          <span class="time">2 d</span>
+                          <h3 class="timeline-header">
+                            <a href="#">Warehouse</a> restocked 3 products
+                          </h3>
+                        </div>
+                      </div>
+                    </div>
                   </div>
                 </div>
+                <!--end::Timeline in a card-->
               </div>
-              <!-- /.col -->
             </div>
-            <!-- /.row -->
           </div>
           <!--end::Container-->
         </div>

@@ -3,7 +3,7 @@
   <!--begin::Head-->
   <head>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-    <title>Browser Support | AdminLTE 4</title>
+    <title>AdminLTE 5 | Browser Support</title>
 
     <!--begin::Theme Init (prevents flash of incorrect theme on load, #6043)-->
     <script>
@@ -54,7 +54,7 @@
     <!--end::Accessibility Meta Tags-->
 
     <!--begin::Primary Meta Tags-->
-    <meta name="title" content="Browser Support | AdminLTE 4" />
+    <meta name="title" content="AdminLTE 5 | Browser Support" />
     <meta name="author" content="ColorlibHQ" />
     <meta
       name="description"
@@ -96,10 +96,55 @@
     <!--end::Required Plugin(AdminLTE)-->
 
     <!--email_off-->
+
+    <style>
+      .lte-docs {
+        max-width: none;
+        padding: var(--bs-spacer-7);
+        margin-inline: 0;
+      }
+      .lte-docs > :where(p, ul, ol, dl, h2, h3, h4, blockquote, .callout) {
+        max-width: 48rem;
+      }
+      .lte-docs :where(h2, h3, h4):not([class]) {
+        font-weight: var(--bs-font-weight-semibold);
+        letter-spacing: -0.01em;
+      }
+      .lte-docs :where(h2):not([class]) {
+        font-size: 1.25rem;
+      }
+      .lte-docs :where(h3):not([class]) {
+        font-size: 1.0625rem;
+      }
+      .lte-docs :where(h4):not([class]) {
+        font-size: var(--bs-font-size-md);
+      }
+      .lte-docs :where(:not(pre) > code) {
+        color: var(--bs-fg-body);
+        background-color: var(--bs-bg-2);
+        border-radius: var(--bs-radius-3);
+        padding: 0.125em 0.375em;
+      }
+      .lte-docs :where(pre) {
+        padding: var(--bs-spacer-5);
+        font-size: var(--bs-font-size-sm);
+        border: var(--bs-border-width) solid var(--bs-border-color);
+        border-radius: var(--bs-radius-5);
+        line-height: 1.6;
+      }
+      .lte-docs :where(table) {
+        font-size: var(--bs-font-size-sm);
+      }
+      .lte-docs :where(th) {
+        font-weight: var(--bs-font-weight-semibold);
+        white-space: nowrap;
+        background-color: var(--bs-bg-1);
+      }
+    </style>
   </head>
   <!--end::Head-->
   <!--begin::Body-->
-  <body class="layout-fixed sidebar-expand-lg bg-body-tertiary docs-page">
+  <body class="layout-fixed fixed-header lg:sidebar-expand">
     <!--begin::App Wrapper-->
     <div class="app-wrapper">
       <!--begin::Header-->
@@ -133,7 +178,7 @@
             class="navbar-search d-none xl:d-block ms-4"
             role="search"
             aria-label="Site"
-            action="../pages/search-results.html"
+            action="#"
           >
             <label for="navbar-search-input" class="visually-hidden">Search</label>
             <input
@@ -153,11 +198,7 @@
           <!--begin::End Navbar Links-->
           <ul class="nav navbar-nav ms-auto">
             <!--begin::Search (small screens: the field above is hidden, so link to the search page)-->
-            <li class="nav-item xl:d-none">
-              <a class="nav-link" href="../pages/search-results.html" aria-label="Search">
-                <i class="bi bi-search" aria-hidden="true"></i>
-              </a>
-            </li>
+
             <!--end::Search-->
 
             <!--begin::Notifications Menu-->
@@ -174,7 +215,7 @@
                 <span class="navbar-badge badge theme-danger">3</span>
               </button>
               <div class="menu menu-xl">
-                <h6 class="menu-header">Notifications</h6>
+                <div class="menu-header fw-medium">Notifications</div>
                 <a href="#" class="menu-item menu-item-unread">
                   <span class="avatar avatar-sm avatar-subtle theme-success" aria-hidden="true">
                     <i class="bi bi-bag-check"></i>
@@ -428,71 +469,68 @@
               data-accordion="false"
               id="docs-navigation"
             >
-              <li class="nav-header">START HERE</li>
+              <li class="nav-header">Start here</li>
+
               <li class="nav-item">
                 <a href="../docs/introduction.html" class="nav-link">
-                  <i class="nav-icon bi bi-download"></i>
+                  <i class="nav-icon bi bi-download" aria-hidden="true"></i>
                   <p>Installation</p>
                 </a>
               </li>
+
               <li class="nav-item">
                 <a href="../docs/getting-started.html" class="nav-link">
-                  <i class="nav-icon bi bi-rocket-takeoff"></i>
+                  <i class="nav-icon bi bi-rocket-takeoff" aria-hidden="true"></i>
                   <p>Getting Started</p>
                 </a>
               </li>
 
-              <li class="nav-header">FOUNDATIONS</li>
+              <li class="nav-item">
+                <a href="../docs/migration.html" class="nav-link">
+                  <i class="nav-icon bi bi-arrow-up-right-square" aria-hidden="true"></i>
+                  <p>Migration from v4</p>
+                </a>
+              </li>
+
+              <li class="nav-header">Foundations</li>
+
               <li class="nav-item">
                 <a href="../docs/layout.html" class="nav-link">
-                  <i class="nav-icon bi bi-grip-horizontal"></i>
-                  <p>Layout Classes</p>
+                  <i class="nav-icon bi bi-grip-horizontal" aria-hidden="true"></i>
+                  <p>Layout</p>
                 </a>
               </li>
-              <li class="nav-item">
-                <a href="../docs/layout-blueprint.html" class="nav-link">
-                  <i class="nav-icon bi bi-diagram-3"></i>
-                  <p>Layout Blueprint</p>
-                </a>
-              </li>
+
               <li class="nav-item">
                 <a href="../docs/customization.html" class="nav-link">
-                  <i class="nav-icon bi bi-palette"></i>
+                  <i class="nav-icon bi bi-palette" aria-hidden="true"></i>
                   <p>Customization</p>
                 </a>
               </li>
+
               <li class="nav-item">
                 <a href="../docs/color-mode.html" class="nav-link">
-                  <i class="nav-icon bi bi-star-half"></i>
+                  <i class="nav-icon bi bi-star-half" aria-hidden="true"></i>
                   <p>Color Mode</p>
                 </a>
               </li>
-              <li class="nav-item">
-                <a href="../docs/colors.html" class="nav-link">
-                  <i class="nav-icon bi bi-palette"></i>
-                  <p>Colors</p>
-                </a>
-              </li>
+
               <li class="nav-item">
                 <a href="../docs/rtl.html" class="nav-link">
-                  <i class="nav-icon bi bi-text-paragraph"></i>
+                  <i class="nav-icon bi bi-text-paragraph" aria-hidden="true"></i>
                   <p>RTL Support</p>
                 </a>
               </li>
 
-              <li class="nav-header">BUILDING</li>
-              <li class="nav-item">
-                <a href="../docs/recipes.html" class="nav-link">
-                  <i class="nav-icon bi bi-clipboard-check"></i>
-                  <p>Recipes</p>
-                </a>
-              </li>
+              <li class="nav-header">Building</li>
+
               <li class="nav-item">
                 <a href="#" class="nav-link">
-                  <i class="nav-icon bi bi-ui-checks-grid"></i>
+                  <i class="nav-icon bi bi-ui-checks-grid" aria-hidden="true"></i>
                   <p>
                     Components
-                    <i class="nav-arrow bi bi-chevron-right"></i>
+
+                    <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
                   </p>
                 </a>
                 <ul class="nav nav-treeview">
@@ -501,16 +539,19 @@
                       <p>Main Header</p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../docs/components/main-sidebar.html" class="nav-link">
                       <p>Main Sidebar</p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../docs/components/card.html" class="nav-link">
                       <p>Card</p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../docs/components/miscellaneous.html" class="nav-link">
                       <p>Miscellaneous</p>
@@ -518,12 +559,14 @@
                   </li>
                 </ul>
               </li>
+
               <li class="nav-item">
                 <a href="#" class="nav-link">
-                  <i class="nav-icon bi bi-filetype-js"></i>
+                  <i class="nav-icon bi bi-filetype-js" aria-hidden="true"></i>
                   <p>
                     JavaScript Plugins
-                    <i class="nav-arrow bi bi-chevron-right"></i>
+
+                    <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
                   </p>
                 </a>
                 <ul class="nav nav-treeview">
@@ -532,41 +575,49 @@
                       <p>Overview</p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../docs/javascript/layout.html" class="nav-link">
                       <p>Layout</p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../docs/javascript/pushmenu.html" class="nav-link">
                       <p>PushMenu</p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../docs/javascript/treeview.html" class="nav-link">
                       <p>Treeview</p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../docs/javascript/card-widget.html" class="nav-link">
                       <p>Card Widget</p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../docs/javascript/direct-chat.html" class="nav-link">
                       <p>Direct Chat</p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../docs/javascript/fullscreen.html" class="nav-link">
                       <p>Fullscreen</p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../docs/javascript/sidebar-search.html" class="nav-link">
                       <p>Sidebar Search</p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../docs/javascript/accessibility.html" class="nav-link">
                       <p>Accessibility</p>
@@ -574,62 +625,36 @@
                   </li>
                 </ul>
               </li>
-              <li class="nav-item">
-                <a href="../docs/integrations.html" class="nav-link">
-                  <i class="nav-icon bi bi-puzzle"></i>
-                  <p>Integrations</p>
-                </a>
-              </li>
 
-              <li class="nav-header">SHIPPING</li>
+              <li class="nav-header">Shipping</li>
+
               <li class="nav-item">
-                <a href="../docs/migration.html" class="nav-link">
-                  <i class="nav-icon bi bi-arrow-up-right-square"></i>
-                  <p>Migration from v3</p>
-                </a>
-              </li>
-              <li class="nav-item">
-                <a href="../docs/deployment.html" class="nav-link">
-                  <i class="nav-icon bi bi-cloud-upload"></i>
-                  <p>Deployment</p>
-                </a>
-              </li>
-              <li class="nav-item">
-                <a href="../docs/browser-support.html" class="nav-link active">
-                  <i class="nav-icon bi bi-browser-chrome"></i>
+                <a href="../docs/browser-support.html" class="nav-link active" aria-current="page">
+                  <i class="nav-icon bi bi-browser-chrome" aria-hidden="true"></i>
                   <p>Browser Support</p>
                 </a>
               </li>
 
-              <li class="nav-header">RESOURCES</li>
-              <li class="nav-item">
-                <a href="../docs/faq.html" class="nav-link">
-                  <i class="nav-icon bi bi-question-circle"></i>
-                  <p>FAQ</p>
-                </a>
-              </li>
-              <li class="nav-item">
-                <a href="../docs/how-to-contribute.html" class="nav-link">
-                  <i class="nav-icon bi bi-people"></i>
-                  <p>Contributing</p>
-                </a>
-              </li>
+              <li class="nav-header">Resources</li>
+
               <li class="nav-item">
                 <a href="../docs/license.html" class="nav-link">
-                  <i class="nav-icon bi bi-patch-check"></i>
+                  <i class="nav-icon bi bi-patch-check" aria-hidden="true"></i>
                   <p>License</p>
                 </a>
               </li>
+
               <li class="nav-item">
                 <a
                   href="https://github.com/ColorlibHQ/AdminLTE"
+                  class="nav-link"
                   target="_blank"
                   rel="noopener"
-                  class="nav-link"
                 >
-                  <i class="nav-icon bi bi-github"></i>
+                  <i class="nav-icon bi bi-github" aria-hidden="true"></i>
                   <p>
                     GitHub
+
                     <i class="bi bi-box-arrow-up-right ms-1" aria-hidden="true"></i>
                   </p>
                 </a>
@@ -655,74 +680,164 @@
         <div class="app-content-header">
           <!--begin::Container-->
           <div class="container-fluid">
-            <!--begin::Row-->
-            <div class="row">
-              <div class="col-sm-6">
-                <h1 class="mb-0 fs-3">Browser Support</h1>
-              </div>
-              <div class="col-sm-6">
+            <div class="d-flex flex-wrap align-items-end justify-content-between gap-4">
+              <div>
                 <nav aria-label="breadcrumb">
-                  <ol class="breadcrumb float-sm-end">
-                    <li class="breadcrumb-item"><a href="#">Docs</a></li>
-                    <li class="breadcrumb-item active" aria-current="page">Browser Support</li>
+                  <ol class="breadcrumb">
+                    <li class="breadcrumb-item">
+                      <a class="breadcrumb-link" href="#">Docs</a>
+                    </li>
+                    <li class="breadcrumb-divider"></li>
+
+                    <li class="breadcrumb-item" aria-current="page">
+                      <a class="breadcrumb-link active" href="#">Browser Support</a>
+                    </li>
                   </ol>
                 </nav>
+                <h1 class="app-content-title">Browser Support</h1>
               </div>
             </div>
-            <!--end::Row-->
           </div>
           <!--end::Container-->
         </div>
         <!--end::App Content Header-->
+
         <!--begin::App Content-->
         <div class="app-content">
           <!--begin::Container-->
           <div class="container-fluid">
-            <div class="row">
-              <div class="col-12">
-                <div class="card">
-                  <div class="card-body">
-                    <p>AdminLTE comes with the same browser support as Bootstrap 5.</p>
-                    <blockquote>
-                      <h5 id="excerpt-from-bootstraps-official-documentation">
-                        Excerpt from Bootstrap’s official Documentation!
-                      </h5>
-                      <p>
-                        Bootstrap supports the <strong>latest, stable releases</strong> of all major
-                        browsers and platforms.
-                      </p>
-                      <p>
-                        For more details
-                        <a
-                          href="https://getbootstrap.com/docs/5.0/getting-started/browsers-devices/#supported-browsers"
-                          >look here</a
-                        >.
-                      </p>
-                    </blockquote>
-                    <p>
-                      You can find our supported range of browsers and their versions in
-                      <a href="https://github.com/ColorlibHQ/AdminLTE/blob/master/.browserslistrc"
-                        >our .browserslistrc file</a
-                      >:
-                    </p>
-                    <pre
-                      class="astro-code dark-plus"
-                      style="background-color: #1e1e1e; color: #d4d4d4; overflow-x: auto"
-                      tabindex="0"
-                      data-language="plaintext"
-                    ><code><span class="line"><span># https://github.com/browserslist/browserslist#readme</span></span>
-<span class="line"><span></span></span>
-<span class="line"><span>&gt;= 0.5%</span></span>
-<span class="line"><span>last 2 major versions</span></span>
-<span class="line"><span>not dead</span></span>
-<span class="line"><span>Chrome &gt;= 60</span></span>
-<span class="line"><span>Firefox &gt;= 60</span></span>
-<span class="line"><span>Firefox ESR</span></span>
-<span class="line"><span>iOS &gt;= 12</span></span>
-<span class="line"><span>Safari &gt;= 12</span></span>
-<span class="line"><span>not Explorer &lt;= 11</span></span></code></pre>
-                  </div>
+            <div class="card">
+              <div class="card-body prose lte-docs">
+                <p>AdminLTE 5 supports the browsers Bootstrap 6 supports, and no others.</p>
+                <div class="table-responsive" tabindex="0">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Browser</th>
+                        <th>Minimum version</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>Chrome</td>
+                        <td>138</td>
+                      </tr>
+                      <tr>
+                        <td>Edge</td>
+                        <td>138</td>
+                      </tr>
+                      <tr>
+                        <td>Firefox</td>
+                        <td>147</td>
+                      </tr>
+                      <tr>
+                        <td>Safari (macOS)</td>
+                        <td>26</td>
+                      </tr>
+                      <tr>
+                        <td>Safari (iOS and iPadOS)</td>
+                        <td>26</td>
+                      </tr>
+                    </tbody>
+                  </table>
                 </div>
+                <p>
+                  Browsers built on the same engines, such as Brave, Opera and Vivaldi, work at the
+                  equivalent engine version.
+                </p>
+                <h2 id="why-the-floor-is-this-high">Why the floor is this high</h2>
+                <p>
+                  Bootstrap 6 is built on features that older browsers do not have, and it ships no
+                  fallbacks for them. AdminLTE 5 uses the same features.
+                </p>
+                <div class="table-responsive" tabindex="0">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Feature</th>
+                        <th>Used for</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><code>light-dark()</code></td>
+                        <td>
+                          Every colour, in both colour modes. This sets the floor: below it, colours
+                          do not resolve.
+                        </td>
+                      </tr>
+                      <tr>
+                        <td><code>oklch()</code> and <code>color-mix()</code></td>
+                        <td>The colour ramps and the theme variants.</td>
+                      </tr>
+                      <tr>
+                        <td>Cascade layers (<code>@layer</code>)</td>
+                        <td>The order in which Bootstrap, AdminLTE and your own CSS apply.</td>
+                      </tr>
+                      <tr>
+                        <td>Container queries</td>
+                        <td>
+                          Components that respond to their own width. AdminLTE’s small box is one.
+                        </td>
+                      </tr>
+                      <tr>
+                        <td><code>:has()</code></td>
+                        <td>Forms and other styling that depends on what an element contains.</td>
+                      </tr>
+                      <tr>
+                        <td>The native <code>&lt;dialog&gt;</code> element</td>
+                        <td>Dialogs and drawers.</td>
+                      </tr>
+                      <tr>
+                        <td><code>&lt;details name=&quot;…&quot;&gt;</code></td>
+                        <td>Accordions in which one item closes the others.</td>
+                      </tr>
+                      <tr>
+                        <td>Logical properties and <code>:dir()</code></td>
+                        <td>Right-to-left support from one stylesheet.</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p>
+                  In a browser below the floor the page does not degrade gracefully: colours are
+                  missing and the layout breaks. If you have to support older browsers, use AdminLTE
+                  4, which is built on Bootstrap 5 and stays maintained for as long as Bootstrap 5
+                  is.
+                </p>
+                <h2 id="the-browserslist-query">The browserslist query</h2>
+                <p>
+                  The range is in <code>.browserslistrc</code> at the root of the repository, and it
+                  is Bootstrap 6’s own:
+                </p>
+                <pre
+                  class="astro-code dark-plus"
+                  style="background-color: #1e1e1e; color: #d4d4d4; overflow-x: auto"
+                  tabindex="0"
+                  data-language="text"
+                ><code><span class="line"><span>last 2 major versions</span></span>
+<span class="line"><span>not dead</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Chrome &gt;= 138</span></span>
+<span class="line"><span>Edge &gt;= 138</span></span>
+<span class="line"><span>Firefox &gt;= 147</span></span>
+<span class="line"><span>iOS &gt;= 26</span></span>
+<span class="line"><span>Safari &gt;= 26</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>not and_uc &gt; 0</span></span>
+<span class="line"><span>not and_qq &gt; 0</span></span>
+<span class="line"><span>not kaios &gt; 0</span></span>
+<span class="line"><span>not op_mini all</span></span></code></pre>
+                <p>
+                  Browserslist joins these lines with OR. The <code>&gt;=</code> lines do not narrow
+                  “last 2 major versions”; they add every version above each floor, and those floors
+                  are the real minimums.
+                </p>
+                <h2 id="javascript">JavaScript</h2>
+                <p>
+                  <code>adminlte.js</code> is an ES module compiled to ES2022, with no polyfills.
+                  Every browser in the table above runs it as it is.
+                </p>
               </div>
             </div>
           </div>
@@ -761,6 +876,7 @@
     <!--end::Required Plugin(AdminLTE)-->
 
     <!--email_on-->
+
     <!--end::Script-->
   </body>
   <!--end::Body-->

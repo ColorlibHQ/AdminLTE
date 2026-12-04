@@ -3,7 +3,7 @@
   <!--begin::Head-->
   <head>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-    <title>AdminLTE 4 | Top Nav Layout</title>
+    <title>AdminLTE 5 | Top Nav</title>
 
     <!--begin::Theme Init (prevents flash of incorrect theme on load, #6043)-->
     <script>
@@ -54,7 +54,7 @@
     <!--end::Accessibility Meta Tags-->
 
     <!--begin::Primary Meta Tags-->
-    <meta name="title" content="AdminLTE 4 | Top Nav Layout" />
+    <meta name="title" content="AdminLTE 5 | Top Nav" />
     <meta name="author" content="ColorlibHQ" />
     <meta
       name="description"
@@ -97,115 +97,100 @@
   </head>
   <!--end::Head-->
   <!--
-    Top-nav layout: there is NO <aside class="app-sidebar"> on this page, so the
-    app-wrapper grid's sidebar column (grid-template-columns: auto 1fr) collapses
-    to zero width on its own — header, main, and footer span the full viewport.
-    The primary navigation lives in the app-header as a plain Bootstrap
-    navbar-expand-lg (Collapse + toggler on mobile). No PushMenu, and therefore
-    no sidebar-expand-* class on <body>.
+    Top navigation: this page has no <aside class="app-sidebar">, so the sidebar
+    column of the .app-wrapper grid is empty and the header, the main area and
+    the footer take the full width. The navigation is a Bootstrap navbar in
+    the header. Below the lg breakpoint it moves into a drawer. There is no
+    PushMenu here, and so no sidebar-expand class on <body>.
   -->
   <!--begin::Body-->
-  <body class="bg-body-tertiary">
+  <body class="fixed-header">
     <!--begin::App Wrapper-->
     <div class="app-wrapper">
       <!--begin::Header-->
-      <nav class="app-header navbar navbar-expand-lg bg-body">
+      <nav class="app-header navbar lg:navbar-expand" aria-label="Main navigation">
         <!--begin::Container-->
         <div class="container-fluid">
           <!--begin::Brand-->
-          <a href="../index.html" class="navbar-brand d-flex align-items-center">
-            <img
-              src="../assets/img/AdminLTELogo.png"
-              alt="AdminLTE Logo"
-              width="30"
-              height="30"
-              class="opacity-75 shadow me-2"
-            />
-            <span class="fw-light">AdminLTE 4</span>
+          <a href="../index.html" class="navbar-brand d-flex align-items-center gap-3">
+            <img src="../assets/img/AdminLTELogo.png" alt="" width="28" height="28" />
+            <span>AdminLTE 5</span>
           </a>
           <!--end::Brand-->
-          <!--begin::Toggler (plain Bootstrap collapse, not PushMenu)-->
+          <!--begin::Toggler-->
           <button
-            class="navbar-toggler"
+            class="btn-icon navbar-toggler"
             type="button"
-            data-bs-toggle="collapse"
-            data-bs-target="#topNavMenu"
-            aria-controls="topNavMenu"
-            aria-expanded="false"
-            aria-label="Toggle navigation"
+            data-bs-toggle="drawer"
+            data-bs-target="#topNavDrawer"
+            aria-controls="topNavDrawer"
+            aria-label="Open the menu"
           >
-            <span class="navbar-toggler-icon"></span>
+            <span class="navbar-toggler-icon" aria-hidden="true"></span>
           </button>
           <!--end::Toggler-->
-          <!--begin::Collapsible Menu-->
-          <div class="collapse navbar-collapse" id="topNavMenu">
-            <ul class="navbar-nav">
-              <li class="nav-item">
-                <a class="nav-link active" aria-current="page" href="#">Home</a>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link" href="../starter.html">Starter</a>
-              </li>
-              <li class="nav-item dropdown">
-                <a
-                  class="nav-link dropdown-toggle"
-                  href="#"
-                  role="button"
-                  data-bs-toggle="dropdown"
-                  aria-expanded="false"
-                  >Pages</a
-                >
-                <ul class="dropdown-menu">
-                  <li>
-                    <a class="dropdown-item" href="../pages/profile.html">Profile</a>
-                  </li>
-                  <li>
-                    <a class="dropdown-item" href="../pages/invoice.html">Invoice</a>
-                  </li>
-                  <li>
-                    <a class="dropdown-item" href="../pages/calendar.html">Calendar</a>
-                  </li>
-                  <li><hr class="dropdown-divider" /></li>
-                  <li>
-                    <a class="dropdown-item" href="../pages/faq.html">FAQ</a>
-                  </li>
-                </ul>
-              </li>
-              <li class="nav-item dropdown">
-                <a
-                  class="nav-link dropdown-toggle"
-                  href="#"
-                  role="button"
-                  data-bs-toggle="dropdown"
-                  aria-expanded="false"
-                  >Forms</a
-                >
-                <ul class="dropdown-menu">
-                  <li>
-                    <a class="dropdown-item" href="../forms/elements.html">Elements</a>
-                  </li>
-                  <li>
-                    <a class="dropdown-item" href="../forms/advanced.html">Advanced Elements</a>
-                  </li>
-                  <li>
-                    <a class="dropdown-item" href="../forms/editors.html">Editors</a>
-                  </li>
-                  <li>
-                    <a class="dropdown-item" href="../forms/validation.html">Validation</a>
-                  </li>
-                </ul>
-              </li>
-            </ul>
-            <ul class="navbar-nav ms-auto">
-              <li class="nav-item">
-                <a class="nav-link" href="../docs/introduction.html">
-                  <i class="bi bi-book me-1" aria-hidden="true"></i>
-                  Documentation
-                </a>
-              </li>
-            </ul>
-          </div>
-          <!--end::Collapsible Menu-->
+          <!--begin::Menu (a drawer below lg, part of the bar from lg up)-->
+          <dialog class="drawer drawer-end" id="topNavDrawer" aria-labelledby="topNavDrawerLabel">
+            <div class="drawer-header">
+              <h2 class="drawer-title h5" id="topNavDrawerLabel">Menu</h2>
+              <button
+                type="button"
+                class="btn-close"
+                data-bs-dismiss="drawer"
+                aria-label="Close"
+              ></button>
+            </div>
+            <div class="drawer-body">
+              <ul class="navbar-nav">
+                <li class="nav-item">
+                  <a class="nav-link active" aria-current="page" href="top-nav.html">Home</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../starter.html">Starter</a>
+                </li>
+                <li class="nav-item">
+                  <button
+                    class="nav-link"
+                    type="button"
+                    data-bs-toggle="menu"
+                    aria-expanded="false"
+                  >
+                    Widgets
+                  </button>
+                  <div class="menu">
+                    <a class="menu-item" href="../widgets/small-box.html">Small Box</a
+                    ><a class="menu-item" href="../widgets/info-box.html">Info Box</a
+                    ><a class="menu-item" href="../widgets/cards.html">Cards</a
+                    ><a class="menu-item" href="../widgets/social.html">Social &amp; Post</a>
+                  </div>
+                </li>
+                <li class="nav-item">
+                  <button
+                    class="nav-link"
+                    type="button"
+                    data-bs-toggle="menu"
+                    aria-expanded="false"
+                  >
+                    Layouts
+                  </button>
+                  <div class="menu">
+                    <a class="menu-item" href="fixed-complete.html">Fixed Complete</a
+                    ><a class="menu-item" href="sidebar-mini.html">Sidebar Mini</a
+                    ><a class="menu-item" href="layout-rtl.html">Layout RTL</a>
+                  </div>
+                </li>
+              </ul>
+              <ul class="navbar-nav lg:ms-auto">
+                <li class="nav-item">
+                  <a class="nav-link" href="../docs/introduction.html">
+                    <i class="bi bi-book" aria-hidden="true"></i>
+                    <span>Documentation</span>
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </dialog>
+          <!--end::Menu-->
         </div>
         <!--end::Container-->
       </nav>
@@ -216,22 +201,22 @@
         <div class="app-content-header">
           <!--begin::Container-->
           <div class="container-fluid">
-            <!--begin::Row-->
-            <div class="row">
-              <div class="col-sm-6">
-                <h1 class="mb-0 fs-3">Top Nav Layout</h1>
-              </div>
-              <div class="col-sm-6">
-                <nav aria-label="breadcrumb">
-                  <ol class="breadcrumb float-sm-end">
-                    <li class="breadcrumb-item"><a href="#">Home</a></li>
-                    <li class="breadcrumb-item"><a href="#">Layout</a></li>
-                    <li class="breadcrumb-item active" aria-current="page">Top Nav</li>
-                  </ol>
-                </nav>
-              </div>
-            </div>
-            <!--end::Row-->
+            <nav aria-label="breadcrumb">
+              <ol class="breadcrumb">
+                <li class="breadcrumb-item">
+                  <a class="breadcrumb-link" href="#">Home</a>
+                </li>
+                <li class="breadcrumb-divider"></li>
+                <li class="breadcrumb-item">
+                  <a class="breadcrumb-link" href="#">Layout Options</a>
+                </li>
+                <li class="breadcrumb-divider"></li>
+                <li class="breadcrumb-item" aria-current="page">
+                  <a class="breadcrumb-link active" href="#">Top Nav</a>
+                </li>
+              </ol>
+            </nav>
+            <h1 class="app-content-title">Top Nav</h1>
           </div>
           <!--end::Container-->
         </div>
@@ -240,85 +225,109 @@
         <div class="app-content">
           <!--begin::Container-->
           <div class="container-fluid">
-            <div class="row g-4">
-              <div class="col-12">
-                <div class="callout callout-info">
-                  A horizontal layout for apps with a handful of top-level sections: the sidebar is
-                  gone and the main navigation moves into the header. Resize the window below the
-                  <code>lg</code> breakpoint to see the menu collapse behind the toggler.
+            <!--begin::Layout notes-->
+            <div class="card mb-7">
+              <div class="card-header">
+                <h2 class="card-title">How this layout is made</h2>
+              </div>
+              <div class="card-body">
+                <p>
+                  This page has no sidebar. Leave out
+                  <code>&lt;aside class="app-sidebar"&gt;</code> and the header, the main area and
+                  the footer take the full width; no class is needed for it.
+                </p>
+                <p class="mb-0">
+                  The navigation is a Bootstrap navbar in the header:
+                  <code>.app-header.navbar.lg:navbar-expand</code>. Below the
+                  <code>lg</code> breakpoint its links move into a drawer that the button in the
+                  header opens.
+                </p>
+              </div>
+              <div class="table-responsive border-top">
+                <table class="table align-middle">
+                  <thead>
+                    <tr>
+                      <th scope="col">Class on <code>&lt;body&gt;</code></th>
+                      <th scope="col">What it does</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="text-nowrap"><code>fixed-header</code></td>
+                      <td>The header stays at the top of the window.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <!--end::Layout notes-->
+
+            <!--begin::Content to scroll-->
+            <h2 class="fs-md fw-semibold mb-2">Content to scroll</h2>
+            <p class="fs-sm fg-3 mb-4">Placeholder cards, so the page is longer than the window.</p>
+            <div class="row g-5" aria-hidden="true">
+              <div class="col-12 md:col-6 xl:col-4">
+                <div class="card">
+                  <div class="card-body">
+                    <span class="placeholder d-block rounded-3 mb-5" style="width: 45%"></span
+                    ><span class="placeholder d-block rounded-3 mb-3" style="width: 92%"></span
+                    ><span class="placeholder d-block rounded-3 mb-3" style="width: 84%"></span
+                    ><span class="placeholder d-block rounded-3 mb-3" style="width: 68%"></span>
+                  </div>
                 </div>
               </div>
-
-              <div class="col-md-6">
-                <div class="card card-primary card-outline mb-4">
-                  <div class="card-header">
-                    <div class="card-title">How this layout works</div>
-                  </div>
+              <div class="col-12 md:col-6 xl:col-4">
+                <div class="card">
                   <div class="card-body">
-                    <p>
-                      Three small differences from the default demo pages &mdash; no extra CSS or
-                      layout class required:
-                    </p>
-                    <ul class="mb-0">
-                      <li class="mb-2">
-                        The <code>&lt;aside class="app-sidebar"&gt;</code> element is omitted. The
-                        <code>app-wrapper</code> grid sizes its sidebar column with
-                        <code>auto</code>, so an empty column collapses to zero width and the
-                        content spans the full viewport.
-                      </li>
-                      <li class="mb-2">
-                        The header keeps the <code>app-header</code> class but becomes a regular
-                        Bootstrap <code>navbar-expand-lg</code> with a toggler and a
-                        <code>.navbar-collapse</code> menu &mdash; AdminLTE's PushMenu isn't used at
-                        all.
-                      </li>
-                      <li>
-                        The <code>sidebar-expand-*</code> class is dropped from
-                        <code>&lt;body&gt;</code>, since there is no sidebar to expand.
-                      </li>
-                    </ul>
+                    <span class="placeholder d-block rounded-3 mb-5" style="width: 45%"></span
+                    ><span class="placeholder d-block rounded-3 mb-3" style="width: 92%"></span
+                    ><span class="placeholder d-block rounded-3 mb-3" style="width: 84%"></span
+                    ><span class="placeholder d-block rounded-3 mb-3" style="width: 68%"></span>
                   </div>
                 </div>
               </div>
-
-              <div class="col-md-6">
-                <div class="card card-success card-outline mb-4">
-                  <div class="card-header">
-                    <div class="card-title">Everything else stays the same</div>
-                  </div>
+              <div class="col-12 md:col-6 xl:col-4">
+                <div class="card">
                   <div class="card-body">
-                    <p>
-                      Cards, the content header, breadcrumbs, the footer, and the light/dark color
-                      modes all behave exactly as they do on the sidebar pages &mdash; this card is
-                      unmodified AdminLTE markup.
-                    </p>
-                    <p class="mb-2">Monthly report generation</p>
-                    <div
-                      class="progress mb-3"
-                      role="progressbar"
-                      aria-label="Monthly report generation"
-                      aria-valuenow="72"
-                      aria-valuemin="0"
-                      aria-valuemax="100"
-                    >
-                      <div class="progress-bar" style="width: 72%">72%</div>
-                    </div>
-                    <p class="mb-2">Storage used</p>
-                    <div
-                      class="progress mb-3"
-                      role="progressbar"
-                      aria-label="Storage used"
-                      aria-valuenow="45"
-                      aria-valuemin="0"
-                      aria-valuemax="100"
-                    >
-                      <div class="progress-bar text-bg-success" style="width: 45%">45%</div>
-                    </div>
-                    <a href="../index.html" class="btn btn-primary"> Back to the sidebar layout </a>
+                    <span class="placeholder d-block rounded-3 mb-5" style="width: 45%"></span
+                    ><span class="placeholder d-block rounded-3 mb-3" style="width: 92%"></span
+                    ><span class="placeholder d-block rounded-3 mb-3" style="width: 84%"></span
+                    ><span class="placeholder d-block rounded-3 mb-3" style="width: 68%"></span>
+                  </div>
+                </div>
+              </div>
+              <div class="col-12 md:col-6 xl:col-4">
+                <div class="card">
+                  <div class="card-body">
+                    <span class="placeholder d-block rounded-3 mb-5" style="width: 45%"></span
+                    ><span class="placeholder d-block rounded-3 mb-3" style="width: 92%"></span
+                    ><span class="placeholder d-block rounded-3 mb-3" style="width: 84%"></span
+                    ><span class="placeholder d-block rounded-3 mb-3" style="width: 68%"></span>
+                  </div>
+                </div>
+              </div>
+              <div class="col-12 md:col-6 xl:col-4">
+                <div class="card">
+                  <div class="card-body">
+                    <span class="placeholder d-block rounded-3 mb-5" style="width: 45%"></span
+                    ><span class="placeholder d-block rounded-3 mb-3" style="width: 92%"></span
+                    ><span class="placeholder d-block rounded-3 mb-3" style="width: 84%"></span
+                    ><span class="placeholder d-block rounded-3 mb-3" style="width: 68%"></span>
+                  </div>
+                </div>
+              </div>
+              <div class="col-12 md:col-6 xl:col-4">
+                <div class="card">
+                  <div class="card-body">
+                    <span class="placeholder d-block rounded-3 mb-5" style="width: 45%"></span
+                    ><span class="placeholder d-block rounded-3 mb-3" style="width: 92%"></span
+                    ><span class="placeholder d-block rounded-3 mb-3" style="width: 84%"></span
+                    ><span class="placeholder d-block rounded-3 mb-3" style="width: 68%"></span>
                   </div>
                 </div>
               </div>
             </div>
+            <!--end::Content to scroll-->
           </div>
           <!--end::Container-->
         </div>

@@ -3,7 +3,7 @@
   <!--begin::Head-->
   <head>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-    <title>AdminLTE 4 | Lockscreen</title>
+    <title>AdminLTE 5 | Lock screen</title>
 
     <!--begin::Theme Init (prevents flash of incorrect theme on load, #6043)-->
     <script>
@@ -54,7 +54,7 @@
     <!--end::Accessibility Meta Tags-->
 
     <!--begin::Primary Meta Tags-->
-    <meta name="title" content="AdminLTE 4 | Lockscreen" />
+    <meta name="title" content="AdminLTE 5 | Lock screen" />
     <meta name="author" content="ColorlibHQ" />
     <meta
       name="description"
@@ -97,55 +97,48 @@
   </head>
   <!--end::Head-->
   <!--begin::Body-->
-  <body class="lockscreen bg-body-secondary">
+  <body class="lockscreen">
     <main class="lockscreen-wrapper">
       <h1 class="lockscreen-logo">
-        <a href="../index2.html"><b>Admin</b>LTE</a>
+        <a href="../index.html"><b>Admin</b>LTE</a>
       </h1>
 
+      <div class="lockscreen-image">
+        <img src="../assets/img/user1-128x128.jpg" alt="" />
+      </div>
       <div class="lockscreen-name">John Doe</div>
 
-      <div class="lockscreen-item">
-        <div class="lockscreen-image">
-          <img src="../assets/img/user1-128x128.jpg" alt="John Doe" />
+      <!--begin::Form-->
+      <form class="lockscreen-credentials" action="../index.html" method="post">
+        <label for="lockscreenPassword" class="visually-hidden">Password</label>
+        <div class="form-control form-adorn form-adorn-end">
+          <button type="submit" class="btn-icon theme-primary" aria-label="Unlock">
+            <i class="bi bi-arrow-right" aria-hidden="true"></i>
+          </button>
+          <input
+            id="lockscreenPassword"
+            type="password"
+            class="form-ghost"
+            autocomplete="current-password"
+            placeholder="Password"
+            required
+          />
         </div>
+      </form>
+      <!--end::Form-->
 
-        <form class="lockscreen-credentials">
-          <label class="visually-hidden" for="lockscreenPassword">Password</label>
-          <div class="input-group">
-            <input
-              id="lockscreenPassword"
-              type="password"
-              class="form-control shadow-none"
-              placeholder="password"
-            />
-            <div class="input-group-text border-0 bg-transparent px-1">
-              <button type="button" class="btn shadow-none" aria-label="Sign in">
-                <i class="bi bi-box-arrow-right text-body-secondary"></i>
-              </button>
-            </div>
-          </div>
-        </form>
-      </div>
+      <p class="fs-sm fg-3 mb-1">Enter your password to pick up where you left off.</p>
+      <p class="fs-sm mb-0">
+        <a href="login.html">Sign in as someone else</a>
+      </p>
 
-      <div class="help-block text-center">Enter your password to retrieve your session</div>
-      <div class="text-center">
-        <a href="login.html" class="text-decoration-none">Or sign in as a different user</a>
-      </div>
-      <div class="lockscreen-footer text-center">
-        Copyright © 2014-2026 &nbsp;
-        <b
-          ><a
-            href="https://adminlte.io"
-            class="link-primary link-offset-2 link-underline-opacity-25 link-underline-opacity-100-hover"
-            >AdminLTE.io</a
-          ></b
-        >
-        <br />
-        All rights reserved
+      <div class="lockscreen-footer">
+        Copyright &copy; 2014-2026
+        <a href="https://adminlte.io">AdminLTE.io</a>. All rights reserved.
       </div>
     </main>
 
+    <!--begin::Script-->
     <!--begin::Required Plugin(Bootstrap 6)-->
     <!-- Bootstrap 6 ships as ES modules only. The bundle includes Floating UI and
      wires up every data-bs-* attribute on its own; nothing is put on window. -->
@@ -160,6 +153,8 @@
      data-lte-* attributes are wired up as soon as it loads. -->
     <script type="module" src="../js/adminlte.js"></script>
     <!--end::Required Plugin(AdminLTE)-->
+
+    <!--end::Script-->
   </body>
   <!--end::Body-->
 </html>

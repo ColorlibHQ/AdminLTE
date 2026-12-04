@@ -1,8 +1,9 @@
 <!doctype html>
 <html lang="en">
+  <!--begin::Head-->
   <head>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-    <title>Customization &amp; Theming | AdminLTE 4</title>
+    <title>AdminLTE 5 | Customization</title>
 
     <!--begin::Theme Init (prevents flash of incorrect theme on load, #6043)-->
     <script>
@@ -53,7 +54,7 @@
     <!--end::Accessibility Meta Tags-->
 
     <!--begin::Primary Meta Tags-->
-    <meta name="title" content="Customization &amp; Theming | AdminLTE 4" />
+    <meta name="title" content="AdminLTE 5 | Customization" />
     <meta name="author" content="ColorlibHQ" />
     <meta
       name="description"
@@ -95,8 +96,56 @@
     <!--end::Required Plugin(AdminLTE)-->
 
     <!--email_off-->
+
+    <style>
+      .lte-docs {
+        max-width: none;
+        padding: var(--bs-spacer-7);
+        margin-inline: 0;
+      }
+      .lte-docs > :where(p, ul, ol, dl, h2, h3, h4, blockquote, .callout) {
+        max-width: 48rem;
+      }
+      .lte-docs :where(h2, h3, h4):not([class]) {
+        font-weight: var(--bs-font-weight-semibold);
+        letter-spacing: -0.01em;
+      }
+      .lte-docs :where(h2):not([class]) {
+        font-size: 1.25rem;
+      }
+      .lte-docs :where(h3):not([class]) {
+        font-size: 1.0625rem;
+      }
+      .lte-docs :where(h4):not([class]) {
+        font-size: var(--bs-font-size-md);
+      }
+      .lte-docs :where(:not(pre) > code) {
+        color: var(--bs-fg-body);
+        background-color: var(--bs-bg-2);
+        border-radius: var(--bs-radius-3);
+        padding: 0.125em 0.375em;
+      }
+      .lte-docs :where(pre) {
+        padding: var(--bs-spacer-5);
+        font-size: var(--bs-font-size-sm);
+        border: var(--bs-border-width) solid var(--bs-border-color);
+        border-radius: var(--bs-radius-5);
+        line-height: 1.6;
+      }
+      .lte-docs :where(table) {
+        font-size: var(--bs-font-size-sm);
+      }
+      .lte-docs :where(th) {
+        font-weight: var(--bs-font-weight-semibold);
+        white-space: nowrap;
+        background-color: var(--bs-bg-1);
+      }
+    </style>
   </head>
-  <body class="layout-fixed sidebar-expand-lg bg-body-tertiary docs-page">
+  <!--end::Head-->
+  <!--begin::Body-->
+  <body class="layout-fixed fixed-header lg:sidebar-expand">
+    <!--begin::App Wrapper-->
     <div class="app-wrapper">
       <!--begin::Header-->
       <nav class="app-header navbar navbar-expand" aria-label="Top bar">
@@ -129,7 +178,7 @@
             class="navbar-search d-none xl:d-block ms-4"
             role="search"
             aria-label="Site"
-            action="../pages/search-results.html"
+            action="#"
           >
             <label for="navbar-search-input" class="visually-hidden">Search</label>
             <input
@@ -149,11 +198,7 @@
           <!--begin::End Navbar Links-->
           <ul class="nav navbar-nav ms-auto">
             <!--begin::Search (small screens: the field above is hidden, so link to the search page)-->
-            <li class="nav-item xl:d-none">
-              <a class="nav-link" href="../pages/search-results.html" aria-label="Search">
-                <i class="bi bi-search" aria-hidden="true"></i>
-              </a>
-            </li>
+
             <!--end::Search-->
 
             <!--begin::Notifications Menu-->
@@ -170,7 +215,7 @@
                 <span class="navbar-badge badge theme-danger">3</span>
               </button>
               <div class="menu menu-xl">
-                <h6 class="menu-header">Notifications</h6>
+                <div class="menu-header fw-medium">Notifications</div>
                 <a href="#" class="menu-item menu-item-unread">
                   <span class="avatar avatar-sm avatar-subtle theme-success" aria-hidden="true">
                     <i class="bi bi-bag-check"></i>
@@ -424,71 +469,68 @@
               data-accordion="false"
               id="docs-navigation"
             >
-              <li class="nav-header">START HERE</li>
+              <li class="nav-header">Start here</li>
+
               <li class="nav-item">
                 <a href="../docs/introduction.html" class="nav-link">
-                  <i class="nav-icon bi bi-download"></i>
+                  <i class="nav-icon bi bi-download" aria-hidden="true"></i>
                   <p>Installation</p>
                 </a>
               </li>
+
               <li class="nav-item">
                 <a href="../docs/getting-started.html" class="nav-link">
-                  <i class="nav-icon bi bi-rocket-takeoff"></i>
+                  <i class="nav-icon bi bi-rocket-takeoff" aria-hidden="true"></i>
                   <p>Getting Started</p>
                 </a>
               </li>
 
-              <li class="nav-header">FOUNDATIONS</li>
+              <li class="nav-item">
+                <a href="../docs/migration.html" class="nav-link">
+                  <i class="nav-icon bi bi-arrow-up-right-square" aria-hidden="true"></i>
+                  <p>Migration from v4</p>
+                </a>
+              </li>
+
+              <li class="nav-header">Foundations</li>
+
               <li class="nav-item">
                 <a href="../docs/layout.html" class="nav-link">
-                  <i class="nav-icon bi bi-grip-horizontal"></i>
-                  <p>Layout Classes</p>
+                  <i class="nav-icon bi bi-grip-horizontal" aria-hidden="true"></i>
+                  <p>Layout</p>
                 </a>
               </li>
+
               <li class="nav-item">
-                <a href="../docs/layout-blueprint.html" class="nav-link">
-                  <i class="nav-icon bi bi-diagram-3"></i>
-                  <p>Layout Blueprint</p>
-                </a>
-              </li>
-              <li class="nav-item">
-                <a href="../docs/customization.html" class="nav-link active">
-                  <i class="nav-icon bi bi-palette"></i>
+                <a href="../docs/customization.html" class="nav-link active" aria-current="page">
+                  <i class="nav-icon bi bi-palette" aria-hidden="true"></i>
                   <p>Customization</p>
                 </a>
               </li>
+
               <li class="nav-item">
                 <a href="../docs/color-mode.html" class="nav-link">
-                  <i class="nav-icon bi bi-star-half"></i>
+                  <i class="nav-icon bi bi-star-half" aria-hidden="true"></i>
                   <p>Color Mode</p>
                 </a>
               </li>
-              <li class="nav-item">
-                <a href="../docs/colors.html" class="nav-link">
-                  <i class="nav-icon bi bi-palette"></i>
-                  <p>Colors</p>
-                </a>
-              </li>
+
               <li class="nav-item">
                 <a href="../docs/rtl.html" class="nav-link">
-                  <i class="nav-icon bi bi-text-paragraph"></i>
+                  <i class="nav-icon bi bi-text-paragraph" aria-hidden="true"></i>
                   <p>RTL Support</p>
                 </a>
               </li>
 
-              <li class="nav-header">BUILDING</li>
-              <li class="nav-item">
-                <a href="../docs/recipes.html" class="nav-link">
-                  <i class="nav-icon bi bi-clipboard-check"></i>
-                  <p>Recipes</p>
-                </a>
-              </li>
+              <li class="nav-header">Building</li>
+
               <li class="nav-item">
                 <a href="#" class="nav-link">
-                  <i class="nav-icon bi bi-ui-checks-grid"></i>
+                  <i class="nav-icon bi bi-ui-checks-grid" aria-hidden="true"></i>
                   <p>
                     Components
-                    <i class="nav-arrow bi bi-chevron-right"></i>
+
+                    <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
                   </p>
                 </a>
                 <ul class="nav nav-treeview">
@@ -497,16 +539,19 @@
                       <p>Main Header</p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../docs/components/main-sidebar.html" class="nav-link">
                       <p>Main Sidebar</p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../docs/components/card.html" class="nav-link">
                       <p>Card</p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../docs/components/miscellaneous.html" class="nav-link">
                       <p>Miscellaneous</p>
@@ -514,12 +559,14 @@
                   </li>
                 </ul>
               </li>
+
               <li class="nav-item">
                 <a href="#" class="nav-link">
-                  <i class="nav-icon bi bi-filetype-js"></i>
+                  <i class="nav-icon bi bi-filetype-js" aria-hidden="true"></i>
                   <p>
                     JavaScript Plugins
-                    <i class="nav-arrow bi bi-chevron-right"></i>
+
+                    <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
                   </p>
                 </a>
                 <ul class="nav nav-treeview">
@@ -528,41 +575,49 @@
                       <p>Overview</p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../docs/javascript/layout.html" class="nav-link">
                       <p>Layout</p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../docs/javascript/pushmenu.html" class="nav-link">
                       <p>PushMenu</p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../docs/javascript/treeview.html" class="nav-link">
                       <p>Treeview</p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../docs/javascript/card-widget.html" class="nav-link">
                       <p>Card Widget</p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../docs/javascript/direct-chat.html" class="nav-link">
                       <p>Direct Chat</p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../docs/javascript/fullscreen.html" class="nav-link">
                       <p>Fullscreen</p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../docs/javascript/sidebar-search.html" class="nav-link">
                       <p>Sidebar Search</p>
                     </a>
                   </li>
+
                   <li class="nav-item">
                     <a href="../docs/javascript/accessibility.html" class="nav-link">
                       <p>Accessibility</p>
@@ -570,62 +625,36 @@
                   </li>
                 </ul>
               </li>
-              <li class="nav-item">
-                <a href="../docs/integrations.html" class="nav-link">
-                  <i class="nav-icon bi bi-puzzle"></i>
-                  <p>Integrations</p>
-                </a>
-              </li>
 
-              <li class="nav-header">SHIPPING</li>
-              <li class="nav-item">
-                <a href="../docs/migration.html" class="nav-link">
-                  <i class="nav-icon bi bi-arrow-up-right-square"></i>
-                  <p>Migration from v3</p>
-                </a>
-              </li>
-              <li class="nav-item">
-                <a href="../docs/deployment.html" class="nav-link">
-                  <i class="nav-icon bi bi-cloud-upload"></i>
-                  <p>Deployment</p>
-                </a>
-              </li>
+              <li class="nav-header">Shipping</li>
+
               <li class="nav-item">
                 <a href="../docs/browser-support.html" class="nav-link">
-                  <i class="nav-icon bi bi-browser-chrome"></i>
+                  <i class="nav-icon bi bi-browser-chrome" aria-hidden="true"></i>
                   <p>Browser Support</p>
                 </a>
               </li>
 
-              <li class="nav-header">RESOURCES</li>
-              <li class="nav-item">
-                <a href="../docs/faq.html" class="nav-link">
-                  <i class="nav-icon bi bi-question-circle"></i>
-                  <p>FAQ</p>
-                </a>
-              </li>
-              <li class="nav-item">
-                <a href="../docs/how-to-contribute.html" class="nav-link">
-                  <i class="nav-icon bi bi-people"></i>
-                  <p>Contributing</p>
-                </a>
-              </li>
+              <li class="nav-header">Resources</li>
+
               <li class="nav-item">
                 <a href="../docs/license.html" class="nav-link">
-                  <i class="nav-icon bi bi-patch-check"></i>
+                  <i class="nav-icon bi bi-patch-check" aria-hidden="true"></i>
                   <p>License</p>
                 </a>
               </li>
+
               <li class="nav-item">
                 <a
                   href="https://github.com/ColorlibHQ/AdminLTE"
+                  class="nav-link"
                   target="_blank"
                   rel="noopener"
-                  class="nav-link"
                 >
-                  <i class="nav-icon bi bi-github"></i>
+                  <i class="nav-icon bi bi-github" aria-hidden="true"></i>
                   <p>
                     GitHub
+
                     <i class="bi bi-box-arrow-up-right ms-1" aria-hidden="true"></i>
                   </p>
                 </a>
@@ -645,373 +674,516 @@
         <!--end::Sidebar Footer-->
       </aside>
       <!--end::Sidebar (docs mode)-->
+      <!--begin::App Main-->
       <main class="app-main">
+        <!--begin::App Content Header-->
         <div class="app-content-header">
+          <!--begin::Container-->
           <div class="container-fluid">
-            <div class="row">
-              <div class="col-sm-6">
-                <h1 class="mb-0 fs-3">Customization &amp; Theming</h1>
-              </div>
-              <div class="col-sm-6">
+            <div class="d-flex flex-wrap align-items-end justify-content-between gap-4">
+              <div>
                 <nav aria-label="breadcrumb">
-                  <ol class="breadcrumb float-sm-end">
-                    <li class="breadcrumb-item"><a href="#">Docs</a></li>
-                    <li class="breadcrumb-item active" aria-current="page">Customization</li>
+                  <ol class="breadcrumb">
+                    <li class="breadcrumb-item">
+                      <a class="breadcrumb-link" href="#">Docs</a>
+                    </li>
+                    <li class="breadcrumb-divider"></li>
+
+                    <li class="breadcrumb-item" aria-current="page">
+                      <a class="breadcrumb-link active" href="#">Customization</a>
+                    </li>
                   </ol>
                 </nav>
+                <h1 class="app-content-title">Customization</h1>
               </div>
             </div>
           </div>
+          <!--end::Container-->
         </div>
+        <!--end::App Content Header-->
+
+        <!--begin::App Content-->
         <div class="app-content">
+          <!--begin::Container-->
           <div class="container-fluid">
-            <div class="row">
-              <div class="col-12">
-                <div class="card">
-                  <div class="card-body">
-                    <p>
-                      AdminLTE inherits Bootstrap 5.3’s CSS-custom-properties theming model and adds
-                      its own layer of SCSS variables on top. You can customize the look two ways:
-                    </p>
-                    <ol>
-                      <li>
-                        <strong>CSS custom properties</strong> — quick, no build step, works on
-                        prebuilt CSS.
-                      </li>
-                      <li>
-                        <strong>SCSS variables</strong> — slower (requires a build), but lets you
-                        change anything including grid breakpoints and sidebar width.
-                      </li>
-                    </ol>
-                    <h5 id="quick-wins-with-css-variables">Quick wins with CSS variables</h5>
-                    <p>
-                      Bootstrap and AdminLTE expose dozens of CSS custom properties on
-                      <code>:root</code>. Override them in your own stylesheet to retheme without
-                      rebuilding:
-                    </p>
-                    <pre
-                      class="astro-code dark-plus"
-                      style="background-color: #1e1e1e; color: #d4d4d4; overflow-x: auto"
-                      tabindex="0"
-                      data-language="css"
-                    ><code><span class="line"><span style="color:#D7BA7D">:root</span><span style="color:#D4D4D4">,</span></span>
-<span class="line"><span style="color:#D4D4D4">[</span><span style="color:#9CDCFE">data-bs-theme</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;light&quot;</span><span style="color:#D4D4D4">] {</span></span>
-<span class="line"><span style="color:#9CDCFE">  --bs-primary</span><span style="color:#D4D4D4">: </span><span style="color:#CE9178">#6610f2</span><span style="color:#D4D4D4">;        </span><span style="color:#6A9955">/* swap Bootstrap&#39;s blue for purple */</span></span>
-<span class="line"><span style="color:#9CDCFE">  --bs-primary-rgb</span><span style="color:#D4D4D4">: </span><span style="color:#B5CEA8">102</span><span style="color:#D4D4D4">, </span><span style="color:#B5CEA8">16</span><span style="color:#D4D4D4">, </span><span style="color:#B5CEA8">242</span><span style="color:#D4D4D4">;</span></span>
-<span class="line"><span style="color:#9CDCFE">  --bs-body-bg</span><span style="color:#D4D4D4">: </span><span style="color:#CE9178">#f3f4f6</span><span style="color:#D4D4D4">;</span></span>
+            <div class="card">
+              <div class="card-body prose lte-docs">
+                <p>
+                  Almost every size and colour in AdminLTE 5 is a CSS custom property. You can
+                  change them in a stylesheet of your own, with no build, or set them when you
+                  compile the Sass. This page covers both, and the one rule that decides which of
+                  two competing declarations wins.
+                </p>
+                <h2 id="without-a-build">Without a build</h2>
+                <p>
+                  Load a stylesheet of your own after <code>adminlte.css</code> and set the
+                  properties there.
+                </p>
+                <pre
+                  class="astro-code dark-plus"
+                  style="background-color: #1e1e1e; color: #d4d4d4; overflow-x: auto"
+                  tabindex="0"
+                  data-language="html"
+                ><code><span class="line"><span style="color:#808080">&lt;</span><span style="color:#569CD6">link</span><span style="color:#9CDCFE"> rel</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;stylesheet&quot;</span><span style="color:#9CDCFE"> href</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;https://cdn.jsdelivr.net/npm/admin-lte@5.0.0-alpha.1/dist/css/adminlte.min.css&quot;</span><span style="color:#808080"> /&gt;</span></span>
+<span class="line"><span style="color:#808080">&lt;</span><span style="color:#569CD6">link</span><span style="color:#9CDCFE"> rel</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;stylesheet&quot;</span><span style="color:#9CDCFE"> href</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;app.css&quot;</span><span style="color:#808080"> /&gt;</span></span></code></pre>
+                <pre
+                  class="astro-code dark-plus"
+                  style="background-color: #1e1e1e; color: #d4d4d4; overflow-x: auto"
+                  tabindex="0"
+                  data-language="css"
+                ><code><span class="line"><span style="color:#6A9955">/* app.css */</span></span>
+<span class="line"><span style="color:#D7BA7D">:root</span><span style="color:#D4D4D4"> {</span></span>
+<span class="line"><span style="color:#9CDCFE">  --lte-sidebar-width</span><span style="color:#D4D4D4">: </span><span style="color:#B5CEA8">18rem</span><span style="color:#D4D4D4">;</span></span>
+<span class="line"><span style="color:#9CDCFE">  --lte-header-height</span><span style="color:#D4D4D4">: </span><span style="color:#B5CEA8">4rem</span><span style="color:#D4D4D4">;</span></span>
 <span class="line"><span style="color:#D4D4D4">}</span></span>
 <span class="line"></span>
-<span class="line"><span style="color:#D4D4D4">[</span><span style="color:#9CDCFE">data-bs-theme</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;dark&quot;</span><span style="color:#D4D4D4">] {</span></span>
-<span class="line"><span style="color:#9CDCFE">  --bs-body-bg</span><span style="color:#D4D4D4">: </span><span style="color:#CE9178">#14171c</span><span style="color:#D4D4D4">;        </span><span style="color:#6A9955">/* darker than Bootstrap&#39;s default */</span></span>
-<span class="line"><span style="color:#9CDCFE">  --bs-body-color</span><span style="color:#D4D4D4">: </span><span style="color:#CE9178">#e9ecef</span><span style="color:#D4D4D4">;</span></span>
+<span class="line"><span style="color:#D7BA7D">.app-sidebar</span><span style="color:#D4D4D4"> {</span></span>
+<span class="line"><span style="color:#9CDCFE">  --lte-sidebar-link-active-bg</span><span style="color:#D4D4D4">: </span><span style="color:#DCDCAA">var</span><span style="color:#D4D4D4">(</span><span style="color:#9CDCFE">--bs-accent-bg-subtle</span><span style="color:#D4D4D4">);</span></span>
+<span class="line"><span style="color:#9CDCFE">  --lte-sidebar-link-active-color</span><span style="color:#D4D4D4">: </span><span style="color:#DCDCAA">var</span><span style="color:#D4D4D4">(</span><span style="color:#9CDCFE">--bs-accent-fg-emphasis</span><span style="color:#D4D4D4">);</span></span>
 <span class="line"><span style="color:#D4D4D4">}</span></span></code></pre>
-                    <p>
-                      Components built on <code>var(--bs-primary)</code> (most of AdminLTE’s chrome)
-                      pick this up automatically.
-                    </p>
-                    <h6 id="common-variables-worth-knowing">Common variables worth knowing</h6>
-                    <div class="table-responsive" tabindex="0">
-                      <table>
-                        <thead>
-                          <tr>
-                            <th>Variable</th>
-                            <th>Default</th>
-                            <th>What it controls</th>
-                          </tr>
-                        </thead>
-                        <tbody>
-                          <tr>
-                            <td><code>--bs-primary</code></td>
-                            <td><code>#0d6efd</code></td>
-                            <td>Brand colour, used in active sidebar items, primary buttons</td>
-                          </tr>
-                          <tr>
-                            <td><code>--bs-body-bg</code></td>
-                            <td><code>#fff</code> (light) / <code>#212529</code> (dark)</td>
-                            <td>Page background</td>
-                          </tr>
-                          <tr>
-                            <td><code>--bs-body-color</code></td>
-                            <td><code>#212529</code></td>
-                            <td>Default text colour</td>
-                          </tr>
-                          <tr>
-                            <td><code>--bs-border-color</code></td>
-                            <td><code>#dee2e6</code></td>
-                            <td>All hairline borders</td>
-                          </tr>
-                          <tr>
-                            <td><code>--bs-border-radius</code></td>
-                            <td><code>.375rem</code></td>
-                            <td>Default radius for cards, buttons, inputs</td>
-                          </tr>
-                          <tr>
-                            <td><code>--bs-border-radius-lg</code></td>
-                            <td><code>.5rem</code></td>
-                            <td>Larger radius, used for modals</td>
-                          </tr>
-                          <tr>
-                            <td><code>--bs-font-sans-serif</code></td>
-                            <td><code>system-ui, ...</code></td>
-                            <td>Default font stack</td>
-                          </tr>
-                        </tbody>
-                      </table>
-                    </div>
-                    <p>
-                      For the full list, see
-                      <a href="https://getbootstrap.com/docs/5.3/customize/css-variables/"
-                        >Bootstrap CSS variables</a
-                      >.
-                    </p>
-                    <p>
-                      Need more than Bootstrap’s eight theme colours — a navy sidebar, a teal widget
-                      row, your brand’s blue as a first-class <code>.text-bg-brand</code>? That is
-                      what the opt-in <a href="colors.html">extended palette</a> is for: twelve
-                      designed colours plus a one-line Sass hook (<code>$lte-palette-custom</code>)
-                      for your own, in a separate stylesheet so it costs nothing unless you load it.
-                    </p>
-                    <h5 id="scss-variables">SCSS variables</h5>
-                    <p>
-                      If you’re building from source (cloned the repo or installed via npm + your
-                      own bundler), edit
-                      <a
-                        href="https://github.com/ColorlibHQ/AdminLTE/blob/master/src/scss/_variables.scss"
-                        ><code>src/scss/_variables.scss</code></a
-                      >
-                      and recompile.
-                    </p>
-                    <p>The most-overridden variables, with their defaults:</p>
-                    <pre
-                      class="astro-code dark-plus"
-                      style="background-color: #1e1e1e; color: #d4d4d4; overflow-x: auto"
-                      tabindex="0"
-                      data-language="scss"
-                    ><code><span class="line"><span style="color:#6A9955">// Sidebar</span></span>
-<span class="line"><span style="color:#9CDCFE">$lte-sidebar-width</span><span style="color:#D4D4D4">:          </span><span style="color:#B5CEA8">250px</span><span style="color:#D4D4D4">;       </span><span style="color:#6A9955">// collapse to mini at ~70px</span></span>
-<span class="line"><span style="color:#9CDCFE">$lte-sidebar-breakpoint</span><span style="color:#D4D4D4">:     lg;          </span><span style="color:#6A9955">// breakpoint at which sidebar starts off-canvas</span></span>
-<span class="line"><span style="color:#9CDCFE">$lte-sidebar-padding-x</span><span style="color:#D4D4D4">:      </span><span style="color:#B5CEA8">.5rem</span><span style="color:#D4D4D4">;</span></span>
-<span class="line"><span style="color:#9CDCFE">$lte-sidebar-padding-y</span><span style="color:#D4D4D4">:      </span><span style="color:#B5CEA8">.5rem</span><span style="color:#D4D4D4">;</span></span>
-<span class="line"></span>
-<span class="line"><span style="color:#6A9955">// Sidebar colours (light theme)</span></span>
-<span class="line"><span style="color:#9CDCFE">$lte-sidebar-color</span><span style="color:#D4D4D4">:          </span><span style="color:#9CDCFE">$gray-800</span><span style="color:#D4D4D4">;</span></span>
-<span class="line"><span style="color:#9CDCFE">$lte-sidebar-hover-bg</span><span style="color:#D4D4D4">:       </span><span style="color:#DCDCAA">rgba</span><span style="color:#D4D4D4">(</span><span style="color:#9CDCFE">$black</span><span style="color:#D4D4D4">, </span><span style="color:#B5CEA8">.1</span><span style="color:#D4D4D4">);</span></span>
-<span class="line"><span style="color:#9CDCFE">$lte-sidebar-active-color</span><span style="color:#D4D4D4">:   </span><span style="color:#9CDCFE">$black</span><span style="color:#D4D4D4">;</span></span>
-<span class="line"><span style="color:#9CDCFE">$lte-sidebar-menu-active-bg</span><span style="color:#D4D4D4">: </span><span style="color:#DCDCAA">rgba</span><span style="color:#D4D4D4">(</span><span style="color:#9CDCFE">$black</span><span style="color:#D4D4D4">, </span><span style="color:#B5CEA8">.1</span><span style="color:#D4D4D4">);</span></span>
-<span class="line"></span>
-<span class="line"><span style="color:#6A9955">// Header</span></span>
-<span class="line"><span style="color:#9CDCFE">$lte-app-header-height</span><span style="color:#D4D4D4">:      </span><span style="color:#9CDCFE">$nav-link-height</span><span style="color:#D4D4D4"> + (</span><span style="color:#9CDCFE">$lte-app-header-link-padding-y</span><span style="color:#D4D4D4"> * </span><span style="color:#B5CEA8">2</span><span style="color:#D4D4D4">);</span></span>
-<span class="line"><span style="color:#9CDCFE">$lte-app-header-bottom-border-color</span><span style="color:#D4D4D4">: </span><span style="color:#DCDCAA">var</span><span style="color:#D4D4D4">(</span><span style="color:#9CDCFE">--#{$prefix}border-color</span><span style="color:#D4D4D4">);</span></span>
-<span class="line"></span>
-<span class="line"><span style="color:#6A9955">// Transitions</span></span>
-<span class="line"><span style="color:#9CDCFE">$lte-transition-speed</span><span style="color:#D4D4D4">:       </span><span style="color:#B5CEA8">.3s</span><span style="color:#D4D4D4">;</span></span>
-<span class="line"><span style="color:#9CDCFE">$lte-transition-fn</span><span style="color:#D4D4D4">:          </span><span style="color:#CE9178">ease-in-out</span><span style="color:#D4D4D4">;</span></span></code></pre>
-                    <p>
-                      AdminLTE changes about ten Bootstrap defaults in
-                      <a
-                        href="https://github.com/ColorlibHQ/AdminLTE/blob/master/src/scss/_bootstrap-overrides.scss"
-                        ><code>src/scss/_bootstrap-overrides.scss</code></a
-                      >; every other Bootstrap variable (button colours, spacing scale, breakpoints)
-                      keeps its stock default. All values use <code>!default</code>, so override
-                      them in your own SCSS file <em>before</em> the import:
-                    </p>
-                    <pre
-                      class="astro-code dark-plus"
-                      style="background-color: #1e1e1e; color: #d4d4d4; overflow-x: auto"
-                      tabindex="0"
-                      data-language="scss"
-                    ><code><span class="line"><span style="color:#6A9955">// my-theme.scss</span></span>
-<span class="line"></span>
-<span class="line"><span style="color:#6A9955">// 1. Your overrides FIRST</span></span>
-<span class="line"><span style="color:#9CDCFE">$primary</span><span style="color:#D4D4D4">:                </span><span style="color:#CE9178">#6610f2</span><span style="color:#D4D4D4">;</span></span>
-<span class="line"><span style="color:#9CDCFE">$lte-sidebar-width</span><span style="color:#D4D4D4">:      </span><span style="color:#B5CEA8">280px</span><span style="color:#D4D4D4">;</span></span>
-<span class="line"><span style="color:#9CDCFE">$border-radius</span><span style="color:#D4D4D4">:          </span><span style="color:#B5CEA8">.25rem</span><span style="color:#D4D4D4">;</span></span>
-<span class="line"></span>
-<span class="line"><span style="color:#6A9955">// 2. Then import AdminLTE (which imports Bootstrap)</span></span>
-<span class="line"><span style="color:#C586C0">@import</span><span style="color:#CE9178"> &quot;node_modules/admin-lte/src/scss/adminlte&quot;</span><span style="color:#D4D4D4">;</span></span></code></pre>
-                    <blockquote>
-                      <p>
-                        <strong>Note:</strong> compiling the Sass source requires
-                        <code>bootstrap</code> to be installed — it is a peer dependency of
-                        <code>admin-lte</code> since 4.1 (npm installs it automatically alongside).
-                        Make sure your Sass compiler can resolve bare
-                        <code>bootstrap/...</code> imports by adding <code>node_modules</code> to
-                        its load paths, e.g. <code>sass --load-path=node_modules</code> or, in Vite,
-                        <code
-                          >css: { preprocessorOptions: { scss: { loadPaths:
-                          [&quot;node_modules&quot;] } } }</code
-                        >.
-                      </p>
-                    </blockquote>
-                    <h5 id="recompiling-scss">Recompiling SCSS</h5>
-                    <p>If you cloned the repo, the build pipeline is already wired:</p>
-                    <pre
-                      class="astro-code dark-plus"
-                      style="background-color: #1e1e1e; color: #d4d4d4; overflow-x: auto"
-                      tabindex="0"
-                      data-language="bash"
-                    ><code><span class="line"><span style="color:#DCDCAA">npm</span><span style="color:#CE9178"> install</span></span>
-<span class="line"><span style="color:#DCDCAA">npm</span><span style="color:#CE9178"> run</span><span style="color:#CE9178"> css</span><span style="color:#6A9955">           # one-off build → dist/css/</span></span>
-<span class="line"><span style="color:#DCDCAA">npm</span><span style="color:#CE9178"> run</span><span style="color:#CE9178"> watch-css-main</span><span style="color:#6A9955">  # rebuild on save during development</span></span></code></pre>
-                    <p>
-                      For a project that uses AdminLTE as a dependency, point your bundler at
-                      <code>node_modules/admin-lte/src/scss/adminlte.scss</code>. Examples:
-                    </p>
-                    <pre
-                      class="astro-code dark-plus"
-                      style="background-color: #1e1e1e; color: #d4d4d4; overflow-x: auto"
-                      tabindex="0"
-                      data-language="js"
-                    ><code><span class="line"><span style="color:#6A9955">// Vite / Rollup / Webpack</span></span>
-<span class="line"><span style="color:#C586C0">import</span><span style="color:#CE9178"> &quot;admin-lte/src/scss/adminlte.scss&quot;</span></span></code></pre>
-                    <h5 id="custom-sidebar-branding">Custom sidebar branding</h5>
-                    <p>
-                      The <code>.sidebar-brand</code> element accepts text, an image, or both.
-                      Markup:
-                    </p>
-                    <pre
-                      class="astro-code dark-plus"
-                      style="background-color: #1e1e1e; color: #d4d4d4; overflow-x: auto"
-                      tabindex="0"
-                      data-language="html"
-                    ><code><span class="line"><span style="color:#808080">&lt;</span><span style="color:#569CD6">div</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;sidebar-brand&quot;</span><span style="color:#808080">&gt;</span></span>
-<span class="line"><span style="color:#808080">  &lt;</span><span style="color:#569CD6">a</span><span style="color:#9CDCFE"> href</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;/&quot;</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;brand-link&quot;</span><span style="color:#808080">&gt;</span></span>
-<span class="line"><span style="color:#808080">    &lt;</span><span style="color:#569CD6">img</span><span style="color:#9CDCFE"> src</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;/assets/logo.svg&quot;</span><span style="color:#9CDCFE"> alt</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;Logo&quot;</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;brand-image opacity-75 shadow&quot;</span><span style="color:#808080"> /&gt;</span></span>
-<span class="line"><span style="color:#808080">    &lt;</span><span style="color:#569CD6">span</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;brand-text fw-light&quot;</span><span style="color:#808080">&gt;</span><span style="color:#D4D4D4">My Dashboard</span><span style="color:#808080">&lt;/</span><span style="color:#569CD6">span</span><span style="color:#808080">&gt;</span></span>
-<span class="line"><span style="color:#808080">  &lt;/</span><span style="color:#569CD6">a</span><span style="color:#808080">&gt;</span></span>
-<span class="line"><span style="color:#808080">&lt;/</span><span style="color:#569CD6">div</span><span style="color:#808080">&gt;</span></span></code></pre>
-                    <p>
-                      To swap the logo when the sidebar collapses to its mini state, AdminLTE
-                      provides a built-in pattern — see the
-                      <a href="../layout/logo-switch.html">Logo Switch layout demo</a> for the
-                      markup.
-                    </p>
-                    <h5 id="dark-mode-customization">Dark mode customization</h5>
-                    <p>
-                      AdminLTE follows Bootstrap 5.3’s <code>data-bs-theme</code> attribute system.
-                      To customize dark-mode colours, scope your variables under
-                      <code>[data-bs-theme=&quot;dark&quot;]</code>:
-                    </p>
-                    <pre
-                      class="astro-code dark-plus"
-                      style="background-color: #1e1e1e; color: #d4d4d4; overflow-x: auto"
-                      tabindex="0"
-                      data-language="css"
-                    ><code><span class="line"><span style="color:#D4D4D4">[</span><span style="color:#9CDCFE">data-bs-theme</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;dark&quot;</span><span style="color:#D4D4D4">] {</span></span>
-<span class="line"><span style="color:#9CDCFE">  --bs-primary</span><span style="color:#D4D4D4">: </span><span style="color:#CE9178">#4dabf7</span><span style="color:#D4D4D4">;          </span><span style="color:#6A9955">/* lighter primary for dark backgrounds */</span></span>
-<span class="line"><span style="color:#9CDCFE">  --lte-sidebar-color</span><span style="color:#D4D4D4">: </span><span style="color:#CE9178">#e9ecef</span><span style="color:#D4D4D4">;</span></span>
-<span class="line"><span style="color:#9CDCFE">  --lte-sidebar-active-color</span><span style="color:#D4D4D4">: </span><span style="color:#CE9178">#fff</span><span style="color:#D4D4D4">;</span></span>
+                <p>Two prefixes are in play:</p>
+                <ul>
+                  <li><code>--lte-*</code> properties are AdminLTE’s.</li>
+                  <li>
+                    <code>--bs-*</code> properties are Bootstrap’s. Bootstrap’s own documentation
+                    writes them the same way.
+                  </li>
+                </ul>
+                <h3 id="where-a-property-is-set-matters">Where a property is set matters</h3>
+                <p>
+                  A property is declared on the element it belongs to. Set it on that element, or on
+                  something inside it. A value set higher up is overwritten by the component’s own
+                  declaration and has no effect.
+                </p>
+                <div class="table-responsive" tabindex="0">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Properties</th>
+                        <th>Declared on</th>
+                        <th>Set them on</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>
+                          The shell’s sizes: <code>--lte-header-height</code>,
+                          <code>--lte-sidebar-width</code>, <code>--lte-content-padding-x</code>,
+                          <code>--lte-content-padding-y</code>, <code>--lte-app-bg</code>,
+                          <code>--lte-transition-*</code>, <code>--lte-z-*</code>
+                        </td>
+                        <td><code>:root</code></td>
+                        <td><code>:root</code>, or any element to change one region</td>
+                      </tr>
+                      <tr>
+                        <td><code>--lte-header-*</code></td>
+                        <td><code>.app-header</code></td>
+                        <td><code>.app-header</code></td>
+                      </tr>
+                      <tr>
+                        <td><code>--lte-search-*</code></td>
+                        <td><code>.navbar-search</code></td>
+                        <td><code>.navbar-search</code></td>
+                      </tr>
+                      <tr>
+                        <td><code>--lte-sidebar-*</code></td>
+                        <td><code>.app-sidebar</code></td>
+                        <td><code>.app-sidebar</code></td>
+                      </tr>
+                      <tr>
+                        <td>
+                          <code>--lte-content-header-*</code>, <code>--lte-content-title-*</code>,
+                          <code>--lte-content-area-*</code>
+                        </td>
+                        <td><code>.app-main</code></td>
+                        <td><code>.app-main</code></td>
+                      </tr>
+                      <tr>
+                        <td><code>--lte-footer-*</code></td>
+                        <td><code>.app-footer</code></td>
+                        <td><code>.app-footer</code></td>
+                      </tr>
+                      <tr>
+                        <td><code>--lte-card-*</code></td>
+                        <td><code>.card</code></td>
+                        <td><code>.card</code></td>
+                      </tr>
+                      <tr>
+                        <td>
+                          <code>--lte-small-box-*</code>, <code>--lte-info-box-*</code>,
+                          <code>--lte-callout-*</code>, <code>--lte-timeline-*</code>,
+                          <code>--lte-direct-chat-*</code>
+                        </td>
+                        <td>The component</td>
+                        <td>The component’s class</td>
+                      </tr>
+                      <tr>
+                        <td>
+                          Bootstrap’s global tokens: <code>--bs-body-font-family</code>,
+                          <code>--bs-border-color</code>, <code>--bs-primary-bg</code> and the rest
+                        </td>
+                        <td><code>:root</code></td>
+                        <td><code>:root</code></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p>
+                  Each component page lists its properties:
+                  <a href="components/main-header.html">Main Header</a>,
+                  <a href="components/main-sidebar.html">Main Sidebar</a>,
+                  <a href="components/card.html">Card</a>,
+                  <a href="components/miscellaneous.html">Miscellaneous</a>. The shell’s sizes are
+                  on the <a href="layout.html#sizes">Layout</a> page.
+                </p>
+                <h3 id="change-the-primary-colour">Change the primary colour</h3>
+                <p>
+                  A theme colour is nine properties, and components read them through the theme
+                  class. To make <code>primary</code> indigo, point them at Bootstrap’s indigo ramp:
+                </p>
+                <pre
+                  class="astro-code dark-plus"
+                  style="background-color: #1e1e1e; color: #d4d4d4; overflow-x: auto"
+                  tabindex="0"
+                  data-language="css"
+                ><code><span class="line"><span style="color:#D7BA7D">:root</span><span style="color:#D4D4D4"> {</span></span>
+<span class="line"><span style="color:#9CDCFE">  --bs-primary-base</span><span style="color:#D4D4D4">: </span><span style="color:#DCDCAA">var</span><span style="color:#D4D4D4">(</span><span style="color:#9CDCFE">--bs-indigo-500</span><span style="color:#D4D4D4">);</span></span>
+<span class="line"><span style="color:#9CDCFE">  --bs-primary-fg</span><span style="color:#D4D4D4">: light-dark(</span><span style="color:#DCDCAA">var</span><span style="color:#D4D4D4">(</span><span style="color:#9CDCFE">--bs-indigo-700</span><span style="color:#D4D4D4">), </span><span style="color:#DCDCAA">var</span><span style="color:#D4D4D4">(</span><span style="color:#9CDCFE">--bs-indigo-400</span><span style="color:#D4D4D4">));</span></span>
+<span class="line"><span style="color:#9CDCFE">  --bs-primary-fg-emphasis</span><span style="color:#D4D4D4">: light-dark(</span><span style="color:#DCDCAA">var</span><span style="color:#D4D4D4">(</span><span style="color:#9CDCFE">--bs-indigo-800</span><span style="color:#D4D4D4">), </span><span style="color:#DCDCAA">var</span><span style="color:#D4D4D4">(</span><span style="color:#9CDCFE">--bs-indigo-200</span><span style="color:#D4D4D4">));</span></span>
+<span class="line"><span style="color:#9CDCFE">  --bs-primary-bg</span><span style="color:#D4D4D4">: </span><span style="color:#DCDCAA">var</span><span style="color:#D4D4D4">(</span><span style="color:#9CDCFE">--bs-indigo-600</span><span style="color:#D4D4D4">);</span></span>
+<span class="line"><span style="color:#9CDCFE">  --bs-primary-bg-subtle</span><span style="color:#D4D4D4">: light-dark(</span><span style="color:#DCDCAA">var</span><span style="color:#D4D4D4">(</span><span style="color:#9CDCFE">--bs-indigo-100</span><span style="color:#D4D4D4">), </span><span style="color:#DCDCAA">var</span><span style="color:#D4D4D4">(</span><span style="color:#9CDCFE">--bs-indigo-900</span><span style="color:#D4D4D4">));</span></span>
+<span class="line"><span style="color:#9CDCFE">  --bs-primary-bg-muted</span><span style="color:#D4D4D4">: light-dark(</span><span style="color:#DCDCAA">var</span><span style="color:#D4D4D4">(</span><span style="color:#9CDCFE">--bs-indigo-200</span><span style="color:#D4D4D4">), </span><span style="color:#DCDCAA">var</span><span style="color:#D4D4D4">(</span><span style="color:#9CDCFE">--bs-indigo-800</span><span style="color:#D4D4D4">));</span></span>
+<span class="line"><span style="color:#9CDCFE">  --bs-primary-border</span><span style="color:#D4D4D4">: light-dark(</span><span style="color:#DCDCAA">var</span><span style="color:#D4D4D4">(</span><span style="color:#9CDCFE">--bs-indigo-300</span><span style="color:#D4D4D4">), </span><span style="color:#DCDCAA">var</span><span style="color:#D4D4D4">(</span><span style="color:#9CDCFE">--bs-indigo-600</span><span style="color:#D4D4D4">));</span></span>
+<span class="line"><span style="color:#9CDCFE">  --bs-primary-focus-ring</span><span style="color:#D4D4D4">: light-dark(</span></span>
+<span class="line"><span style="color:#DCDCAA">    color-mix</span><span style="color:#D4D4D4">(</span><span style="color:#9CDCFE">in</span><span style="color:#9CDCFE"> oklch</span><span style="color:#D4D4D4">, </span><span style="color:#DCDCAA">var</span><span style="color:#D4D4D4">(</span><span style="color:#9CDCFE">--bs-indigo-500</span><span style="color:#D4D4D4">) </span><span style="color:#B5CEA8">50%</span><span style="color:#D4D4D4">, </span><span style="color:#DCDCAA">var</span><span style="color:#D4D4D4">(</span><span style="color:#9CDCFE">--bs-bg-body</span><span style="color:#D4D4D4">)),</span></span>
+<span class="line"><span style="color:#DCDCAA">    color-mix</span><span style="color:#D4D4D4">(</span><span style="color:#9CDCFE">in</span><span style="color:#9CDCFE"> oklch</span><span style="color:#D4D4D4">, </span><span style="color:#DCDCAA">var</span><span style="color:#D4D4D4">(</span><span style="color:#9CDCFE">--bs-indigo-500</span><span style="color:#D4D4D4">) </span><span style="color:#B5CEA8">75%</span><span style="color:#D4D4D4">, </span><span style="color:#DCDCAA">var</span><span style="color:#D4D4D4">(</span><span style="color:#9CDCFE">--bs-bg-body</span><span style="color:#D4D4D4">))</span></span>
+<span class="line"><span style="color:#D4D4D4">  );</span></span>
+<span class="line"><span style="color:#9CDCFE">  --bs-primary-contrast</span><span style="color:#D4D4D4">: </span><span style="color:#DCDCAA">var</span><span style="color:#D4D4D4">(</span><span style="color:#9CDCFE">--bs-white</span><span style="color:#D4D4D4">);</span></span>
+<span class="line"><span style="color:#9CDCFE">  --bs-link-color</span><span style="color:#D4D4D4">: light-dark(</span><span style="color:#DCDCAA">var</span><span style="color:#D4D4D4">(</span><span style="color:#9CDCFE">--bs-indigo-600</span><span style="color:#D4D4D4">), </span><span style="color:#DCDCAA">var</span><span style="color:#D4D4D4">(</span><span style="color:#9CDCFE">--bs-indigo-400</span><span style="color:#D4D4D4">));</span></span>
 <span class="line"><span style="color:#D4D4D4">}</span></span></code></pre>
-                    <p>
-                      The <a href="color-mode.html">Color Mode</a> page covers the toggle markup and
-                      JavaScript that switches the attribute.
-                    </p>
-                    <h5 id="custom-sidebar-colour-scheme">Custom sidebar colour scheme</h5>
-                    <p>
-                      AdminLTE ships its sidebar styled for light mode, but the demos apply
-                      <code>data-bs-theme=&quot;dark&quot;</code> on <code>.app-sidebar</code> to
-                      get the dark sidebar variant against a light page. You can mix and match:
-                    </p>
-                    <pre
-                      class="astro-code dark-plus"
-                      style="background-color: #1e1e1e; color: #d4d4d4; overflow-x: auto"
-                      tabindex="0"
-                      data-language="html"
-                    ><code><span class="line"><span style="color:#6A9955">&lt;!-- Light page, dark sidebar (the demo pattern) --&gt;</span></span>
-<span class="line"><span style="color:#808080">&lt;</span><span style="color:#569CD6">body</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;bg-body-tertiary&quot;</span><span style="color:#808080">&gt;</span></span>
-<span class="line"><span style="color:#808080">  &lt;</span><span style="color:#569CD6">aside</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;app-sidebar bg-body-secondary shadow&quot;</span><span style="color:#9CDCFE"> data-bs-theme</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;dark&quot;</span><span style="color:#808080">&gt;</span></span>
-<span class="line"><span style="color:#D4D4D4">    ...</span></span>
-<span class="line"><span style="color:#808080">  &lt;/</span><span style="color:#569CD6">aside</span><span style="color:#808080">&gt;</span></span>
-<span class="line"><span style="color:#808080">&lt;/</span><span style="color:#569CD6">body</span><span style="color:#808080">&gt;</span></span></code></pre>
-                    <pre
-                      class="astro-code dark-plus"
-                      style="background-color: #1e1e1e; color: #d4d4d4; overflow-x: auto"
-                      tabindex="0"
-                      data-language="html"
-                    ><code><span class="line"><span style="color:#6A9955">&lt;!-- Light page, light sidebar --&gt;</span></span>
-<span class="line"><span style="color:#808080">&lt;</span><span style="color:#569CD6">body</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;bg-body-tertiary&quot;</span><span style="color:#808080">&gt;</span></span>
-<span class="line"><span style="color:#808080">  &lt;</span><span style="color:#569CD6">aside</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;app-sidebar bg-body shadow border-end&quot;</span><span style="color:#808080">&gt;</span></span>
-<span class="line"><span style="color:#D4D4D4">    ...</span></span>
-<span class="line"><span style="color:#808080">  &lt;/</span><span style="color:#569CD6">aside</span><span style="color:#808080">&gt;</span></span>
-<span class="line"><span style="color:#808080">&lt;/</span><span style="color:#569CD6">body</span><span style="color:#808080">&gt;</span></span></code></pre>
-                    <h5 id="compact-mode">Compact mode</h5>
-                    <p>
-                      Add <code>.compact-mode</code> to <code>.app-wrapper</code> (or anywhere up
-                      the tree) to reduce padding throughout the layout — handy for data-dense
-                      dashboards. The dimensions for compact mode come from the
-                      <code>*-compact</code> variables in <code>_variables.scss</code>.
-                    </p>
-                    <pre
-                      class="astro-code dark-plus"
-                      style="background-color: #1e1e1e; color: #d4d4d4; overflow-x: auto"
-                      tabindex="0"
-                      data-language="html"
-                    ><code><span class="line"><span style="color:#808080">&lt;</span><span style="color:#569CD6">div</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;app-wrapper compact-mode&quot;</span><span style="color:#808080">&gt;</span></span>
-<span class="line"><span style="color:#6A9955">  &lt;!-- header, sidebar, main content with tighter spacing --&gt;</span></span>
-<span class="line"><span style="color:#808080">&lt;/</span><span style="color:#569CD6">div</span><span style="color:#808080">&gt;</span></span></code></pre>
-                    <h5 id="when-to-recompile-vs-override-at-runtime">
-                      When to recompile vs. override at runtime
-                    </h5>
-                    <div class="table-responsive" tabindex="0">
-                      <table>
-                        <thead>
-                          <tr>
-                            <th>Customization</th>
-                            <th>CSS variables</th>
-                            <th>SCSS rebuild</th>
-                          </tr>
-                        </thead>
-                        <tbody>
-                          <tr>
-                            <td>Brand colours</td>
-                            <td>✅</td>
-                            <td>✅</td>
-                          </tr>
-                          <tr>
-                            <td>Body / text colours</td>
-                            <td>✅</td>
-                            <td>✅</td>
-                          </tr>
-                          <tr>
-                            <td>Border radius</td>
-                            <td>✅</td>
-                            <td>✅</td>
-                          </tr>
-                          <tr>
-                            <td>Sidebar width</td>
-                            <td>❌ (not a CSS var)</td>
-                            <td>✅</td>
-                          </tr>
-                          <tr>
-                            <td>Breakpoint changes</td>
-                            <td>❌</td>
-                            <td>✅</td>
-                          </tr>
-                          <tr>
-                            <td>Spacing scale</td>
-                            <td>❌</td>
-                            <td>✅</td>
-                          </tr>
-                          <tr>
-                            <td>Font sizes</td>
-                            <td>partial</td>
-                            <td>✅ (full control)</td>
-                          </tr>
-                        </tbody>
-                      </table>
-                    </div>
-                    <p>
-                      Use CSS variables for everything you can — it survives AdminLTE upgrades
-                      without merge conflicts. Reserve SCSS overrides for structural changes
-                      (sidebar width, breakpoints) that CSS variables don’t cover.
-                    </p>
-                  </div>
+                <p>
+                  <code>light-dark(a, b)</code> gives <code>a</code> in light mode and
+                  <code>b</code> in dark mode, so one declaration covers both. Check the contrast of
+                  the pairs you choose: <code>contrast</code> is the text on <code>bg</code>, and
+                  <code>fg</code> is coloured text on the page and on <code>bg-subtle</code>.
+                  AdminLTE moves Bootstrap’s defaults for primary, success, danger, warning and info
+                  along their ramps so that each pair reaches 4.5:1.
+                </p>
+                <h3 id="a-sidebar-that-is-always-dark">A sidebar that is always dark</h3>
+                <p>
+                  The sidebar follows the page’s colour mode. Force a mode on it with Bootstrap’s
+                  attribute:
+                </p>
+                <pre
+                  class="astro-code dark-plus"
+                  style="background-color: #1e1e1e; color: #d4d4d4; overflow-x: auto"
+                  tabindex="0"
+                  data-language="html"
+                ><code><span class="line"><span style="color:#808080">&lt;</span><span style="color:#569CD6">aside</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;app-sidebar&quot;</span><span style="color:#9CDCFE"> data-bs-theme</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;dark&quot;</span><span style="color:#808080">&gt;</span><span style="color:#D4D4D4">…</span><span style="color:#808080">&lt;/</span><span style="color:#569CD6">aside</span><span style="color:#808080">&gt;</span></span></code></pre>
+                <h3 id="compact-mode">Compact mode</h3>
+                <p>
+                  <code>compact-mode</code> on <code>&lt;body&gt;</code> shortens the header,
+                  tightens the menu and reduces the padding round the content. It only changes
+                  properties, so each one can still be set by hand.
+                </p>
+                <h2 id="cascade-layers">Cascade layers</h2>
+                <p>
+                  Bootstrap 6 puts all of its CSS in cascade layers, and AdminLTE puts its own in
+                  the same ones. The order is:
+                </p>
+                <pre
+                  class="astro-code dark-plus"
+                  style="background-color: #1e1e1e; color: #d4d4d4; overflow-x: auto"
+                  tabindex="0"
+                  data-language="css"
+                ><code><span class="line"><span style="color:#C586C0">@layer</span><span style="color:#9CDCFE"> colors</span><span style="color:#D4D4D4">, </span><span style="color:#9CDCFE">config</span><span style="color:#D4D4D4">, </span><span style="color:#9CDCFE">root</span><span style="color:#D4D4D4">, </span><span style="color:#9CDCFE">reboot</span><span style="color:#D4D4D4">, </span><span style="color:#9CDCFE">layout</span><span style="color:#D4D4D4">, </span><span style="color:#9CDCFE">content</span><span style="color:#D4D4D4">, </span><span style="color:#9CDCFE">forms</span><span style="color:#D4D4D4">, </span><span style="color:#9CDCFE">components</span><span style="color:#D4D4D4">, </span><span style="color:#9CDCFE">custom</span><span style="color:#D4D4D4">, </span><span style="color:#9CDCFE">helpers</span><span style="color:#D4D4D4">, </span><span style="color:#9CDCFE">utilities</span><span style="color:#D4D4D4">;</span></span></code></pre>
+                <p>
+                  AdminLTE’s shell and components are in <code>components</code>; its
+                  <code>:root</code> properties are in <code>root</code>.
+                </p>
+                <p>
+                  The rule that follows from this:
+                  <strong
+                    >CSS outside any layer beats CSS inside a layer, whatever the selectors
+                    are.</strong
+                  >
+                  That makes overriding simple, and it has one consequence to know about. (The
+                  exception is a declaration marked <code>!important</code> inside a layer. AdminLTE
+                  has a few, for printing and for a maximized card.)
+                </p>
+                <ul>
+                  <li>
+                    A rule in your own stylesheet wins over AdminLTE and Bootstrap without
+                    <code>!important</code> and without a longer selector.
+                    <code>.card { border-radius: 0 }</code> is enough.
+                  </li>
+                  <li>
+                    It also wins over utility classes. Utilities are no longer
+                    <code>!important</code>; they win because <code>utilities</code> is the last
+                    layer. If you write <code>.stat { padding: 2rem }</code> outside a layer,
+                    <code>class=&quot;stat p-3&quot;</code> keeps the 2rem.
+                  </li>
+                </ul>
+                <p>
+                  When you want your component styles to stay below the utilities, as Bootstrap’s
+                  are, put them in the layer Bootstrap reserves for that:
+                </p>
+                <pre
+                  class="astro-code dark-plus"
+                  style="background-color: #1e1e1e; color: #d4d4d4; overflow-x: auto"
+                  tabindex="0"
+                  data-language="css"
+                ><code><span class="line"><span style="color:#C586C0">@layer</span><span style="color:#9CDCFE"> custom</span><span style="color:#D4D4D4"> {</span></span>
+<span class="line"><span style="color:#D7BA7D">  .stat</span><span style="color:#D4D4D4"> {</span></span>
+<span class="line"><span style="color:#9CDCFE">    padding</span><span style="color:#D4D4D4">: </span><span style="color:#B5CEA8">2rem</span><span style="color:#D4D4D4">;</span></span>
+<span class="line"><span style="color:#D4D4D4">  }</span></span>
+<span class="line"><span style="color:#D4D4D4">}</span></span></code></pre>
+                <h2 id="with-sass">With Sass</h2>
+                <p>
+                  AdminLTE 5 is written for Sass modules. Load it with <code>@use</code>, and pass
+                  your changes in <code>with ()</code>:
+                </p>
+                <pre
+                  class="astro-code dark-plus"
+                  style="background-color: #1e1e1e; color: #d4d4d4; overflow-x: auto"
+                  tabindex="0"
+                  data-language="scss"
+                ><code><span class="line"><span style="color:#C586C0">@use</span><span style="color:#CE9178"> &quot;admin-lte/src/scss/adminlte&quot;</span><span style="color:#C586C0"> with</span><span style="color:#D4D4D4"> (</span></span>
+<span class="line"><span style="color:#9CDCFE">  $lte-root-tokens</span><span style="color:#D4D4D4">: (</span></span>
+<span class="line"><span style="color:#9CDCFE">    --lte-sidebar-width</span><span style="color:#D4D4D4">: </span><span style="color:#B5CEA8">18rem</span><span style="color:#D4D4D4">,</span></span>
+<span class="line"><span style="color:#9CDCFE">    --lte-header-height</span><span style="color:#D4D4D4">: </span><span style="color:#B5CEA8">4rem</span><span style="color:#D4D4D4">,</span></span>
+<span class="line"><span style="color:#D4D4D4">  ),</span></span>
+<span class="line"><span style="color:#9CDCFE">  $lte-sidebar-tokens</span><span style="color:#D4D4D4">: (</span></span>
+<span class="line"><span style="color:#9CDCFE">    --lte-sidebar-link-active-bg</span><span style="color:#D4D4D4">: </span><span style="color:#DCDCAA">var</span><span style="color:#D4D4D4">(</span><span style="color:#9CDCFE">--accent-bg-subtle</span><span style="color:#D4D4D4">),</span></span>
+<span class="line"><span style="color:#D4D4D4">  )</span></span>
+<span class="line"><span style="color:#D4D4D4">);</span></span></code></pre>
+                <pre
+                  class="astro-code dark-plus"
+                  style="background-color: #1e1e1e; color: #d4d4d4; overflow-x: auto"
+                  tabindex="0"
+                  data-language="bash"
+                ><code><span class="line"><span style="color:#DCDCAA">npm</span><span style="color:#CE9178"> install</span><span style="color:#CE9178"> admin-lte@next</span><span style="color:#CE9178"> bootstrap@6.0.0-alpha.2</span><span style="color:#CE9178"> sass</span></span>
+<span class="line"><span style="color:#DCDCAA">npx</span><span style="color:#CE9178"> sass</span><span style="color:#569CD6"> --load-path=node_modules</span><span style="color:#CE9178"> app.scss</span><span style="color:#CE9178"> app.css</span></span></code></pre>
+                <p><code>@import</code> does not work with Bootstrap 6. Dart Sass is required.</p>
+                <h3 id="token-maps">Token maps</h3>
+                <p>
+                  Each part of AdminLTE has one map. You pass only the keys you want to change; the
+                  rest keep their defaults.
+                </p>
+                <div class="table-responsive" tabindex="0">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Map</th>
+                        <th>Part</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><code>$lte-root-tokens</code></td>
+                        <td>The shell’s sizes, transitions and z-index</td>
+                      </tr>
+                      <tr>
+                        <td><code>$lte-header-tokens</code>, <code>$lte-search-tokens</code></td>
+                        <td>The header and its search field</td>
+                      </tr>
+                      <tr>
+                        <td><code>$lte-sidebar-tokens</code></td>
+                        <td>The sidebar and its menu</td>
+                      </tr>
+                      <tr>
+                        <td><code>$lte-main-tokens</code></td>
+                        <td>The page header and the content areas</td>
+                      </tr>
+                      <tr>
+                        <td><code>$lte-footer-tokens</code></td>
+                        <td>The footer</td>
+                      </tr>
+                      <tr>
+                        <td><code>$lte-card-tokens</code></td>
+                        <td>Card title, tools and accent line</td>
+                      </tr>
+                      <tr>
+                        <td>
+                          <code>$lte-small-box-tokens</code>, <code>$lte-info-box-tokens</code>
+                        </td>
+                        <td>The two stat boxes</td>
+                      </tr>
+                      <tr>
+                        <td>
+                          <code>$lte-callout-tokens</code>, <code>$lte-timeline-tokens</code>,
+                          <code>$lte-ribbon-tokens</code>
+                        </td>
+                        <td>Callout, timeline, ribbon</td>
+                      </tr>
+                      <tr>
+                        <td>
+                          <code>$lte-direct-chat-tokens</code>, <code>$lte-widget-tokens</code>
+                        </td>
+                        <td>Direct chat, the profile and post widgets</td>
+                      </tr>
+                      <tr>
+                        <td><code>$lte-auth-tokens</code></td>
+                        <td>The sign-in pages</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <h3 id="bootstraps-configuration">Bootstrap’s configuration</h3>
+                <p>
+                  AdminLTE forwards Bootstrap, so Bootstrap’s own variables and maps go in the same
+                  <code>with ()</code>: <code>$radius</code>, <code>$spacer</code>,
+                  <code>$root-tokens</code>, <code>$theme-colors</code>, each component’s
+                  <code>$*-tokens</code> map, and the rest.
+                </p>
+                <pre
+                  class="astro-code dark-plus"
+                  style="background-color: #1e1e1e; color: #d4d4d4; overflow-x: auto"
+                  tabindex="0"
+                  data-language="scss"
+                ><code><span class="line"><span style="color:#C586C0">@use</span><span style="color:#CE9178"> &quot;admin-lte/src/scss/adminlte&quot;</span><span style="color:#C586C0"> with</span><span style="color:#D4D4D4"> (</span></span>
+<span class="line"><span style="color:#9CDCFE">  $radius</span><span style="color:#D4D4D4">: </span><span style="color:#B5CEA8">.375rem</span><span style="color:#D4D4D4">,</span></span>
+<span class="line"><span style="color:#9CDCFE">  $root-tokens</span><span style="color:#D4D4D4">: (</span></span>
+<span class="line"><span style="color:#9CDCFE">    --body-font-family</span><span style="color:#D4D4D4">: </span><span style="color:#CE9178">&quot;Inter, system-ui, sans-serif&quot;</span><span style="color:#D4D4D4">,</span></span>
+<span class="line"><span style="color:#9CDCFE">    --link-color</span><span style="color:#D4D4D4">: </span><span style="color:#DCDCAA">light-dark</span><span style="color:#D4D4D4">(</span><span style="color:#DCDCAA">var</span><span style="color:#D4D4D4">(</span><span style="color:#9CDCFE">--blue-600</span><span style="color:#D4D4D4">), </span><span style="color:#DCDCAA">var</span><span style="color:#D4D4D4">(</span><span style="color:#9CDCFE">--blue-400</span><span style="color:#D4D4D4">)),</span></span>
+<span class="line"><span style="color:#D4D4D4">  )</span></span>
+<span class="line"><span style="color:#D4D4D4">);</span></span></code></pre>
+                <p>
+                  AdminLTE sets three of Bootstrap’s maps itself, and passing your own replaces what
+                  AdminLTE set:
+                </p>
+                <div class="table-responsive" tabindex="0">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Map</th>
+                        <th>What AdminLTE sets</th>
+                        <th>If you pass it</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><code>$root-tokens</code></td>
+                        <td>The body font (Source Sans 3) and <code>--link-color</code></td>
+                        <td>
+                          List <code>--link-color</code> again, as above, to keep the link colour
+                          that passes contrast.
+                        </td>
+                      </tr>
+                      <tr>
+                        <td><code>$theme-colors</code></td>
+                        <td>Primary, success, danger, warning and info, adjusted to reach 4.5:1</td>
+                        <td>
+                          You get Bootstrap’s defaults for every theme you do not list. Bootstrap
+                          merges this map one level deep, so a theme you do list needs all nine
+                          keys.
+                        </td>
+                      </tr>
+                      <tr>
+                        <td><code>$card-tokens</code></td>
+                        <td>A transparent card header with the body’s inline padding</td>
+                        <td>List the three <code>--card-cap-*</code> keys again to keep it.</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p>
+                  The values AdminLTE passes are in <code>src/scss/_bootstrap.scss</code>; copy from
+                  there.
+                </p>
+                <h3 id="the---bs--prefix">The <code>--bs-</code> prefix</h3>
+                <p>
+                  In Sass, Bootstrap’s properties are written without a prefix:
+                  <code>--body-font-family</code>, <code>var(--spacer-5)</code>. Bootstrap adds
+                  <code>--bs-</code> afterwards, in a PostCSS step, and AdminLTE’s build does the
+                  same. Sass alone does not.
+                </p>
+                <p>So if you compile the Sass yourself, do one of two things:</p>
+                <ul>
+                  <li>
+                    Run the same step. Your CSS then matches the prebuilt files, Bootstrap’s
+                    documentation and any snippet you copy.
+                  </li>
+                  <li>
+                    Skip it, and write the names without the prefix everywhere in your own CSS.
+                  </li>
+                </ul>
+                <pre
+                  class="astro-code dark-plus"
+                  style="background-color: #1e1e1e; color: #d4d4d4; overflow-x: auto"
+                  tabindex="0"
+                  data-language="js"
+                ><code><span class="line"><span style="color:#6A9955">// postcss.config.mjs</span></span>
+<span class="line"><span style="color:#C586C0">import</span><span style="color:#9CDCFE"> postcssPrefixCustomProperties</span><span style="color:#C586C0"> from</span><span style="color:#CE9178"> &quot;postcss-prefix-custom-properties&quot;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#C586C0">export</span><span style="color:#C586C0"> default</span><span style="color:#D4D4D4"> {</span></span>
+<span class="line"><span style="color:#9CDCFE">  plugins:</span><span style="color:#D4D4D4"> [</span></span>
+<span class="line"><span style="color:#DCDCAA">    postcssPrefixCustomProperties</span><span style="color:#D4D4D4">({</span></span>
+<span class="line"><span style="color:#9CDCFE">      prefix:</span><span style="color:#CE9178"> &quot;bs-&quot;</span><span style="color:#D4D4D4">,</span></span>
+<span class="line"><span style="color:#9CDCFE">      ignore:</span><span style="color:#D4D4D4"> [</span><span style="color:#D16969">/</span><span style="color:#DCDCAA">^</span><span style="color:#D16969">--bs-/</span><span style="color:#D4D4D4">,</span><span style="color:#D16969"> /</span><span style="color:#DCDCAA">^</span><span style="color:#D16969">--lte-/</span><span style="color:#D4D4D4">]</span></span>
+<span class="line"><span style="color:#D4D4D4">    })</span></span>
+<span class="line"><span style="color:#D4D4D4">  ]</span></span>
+<span class="line"><span style="color:#D4D4D4">}</span></span></code></pre>
+                <p>
+                  AdminLTE’s own properties are written <code>--lte-*</code> in the source and are
+                  left alone.
+                </p>
+                <h3 id="the-extras">The extras</h3>
+                <p>
+                  <code>adminlte-extras.scss</code> holds the five Bootstrap components that the
+                  main file leaves out. Compile it as a second file, or load a single one of them
+                  from Bootstrap in your own entry point:
+                </p>
+                <pre
+                  class="astro-code dark-plus"
+                  style="background-color: #1e1e1e; color: #d4d4d4; overflow-x: auto"
+                  tabindex="0"
+                  data-language="scss"
+                ><code><span class="line"><span style="color:#C586C0">@use</span><span style="color:#CE9178"> &quot;admin-lte/src/scss/adminlte&quot;</span><span style="color:#D4D4D4">;</span></span>
+<span class="line"><span style="color:#C586C0">@use</span><span style="color:#CE9178"> &quot;bootstrap/scss/carousel&quot;</span><span style="color:#D4D4D4">;</span></span></code></pre>
+                <h2 id="which-to-use">Which to use</h2>
+                <div class="table-responsive" tabindex="0">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>You want to</th>
+                        <th>Use</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>Change a size, a colour or a font</td>
+                        <td>A stylesheet of your own. No build.</td>
+                      </tr>
+                      <tr>
+                        <td>Change one region only</td>
+                        <td>The same, on that region’s selector.</td>
+                      </tr>
+                      <tr>
+                        <td>
+                          Change Bootstrap’s breakpoints, grid, spacing scale or which utilities
+                          exist
+                        </td>
+                        <td>Sass.</td>
+                      </tr>
+                      <tr>
+                        <td>Ship less CSS by leaving parts out</td>
+                        <td>
+                          Sass, with your own entry point modelled on
+                          <code>src/scss/adminlte.scss</code> and <code>_bootstrap.scss</code>.
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
                 </div>
               </div>
             </div>
           </div>
+          <!--end::Container-->
         </div>
+        <!--end::App Content-->
       </main>
+      <!--end::App Main-->
       <!--begin::Footer-->
       <footer class="app-footer">
         <!--begin::To the end-->
@@ -1024,6 +1196,8 @@
       </footer>
       <!--end::Footer-->
     </div>
+    <!--end::App Wrapper-->
+    <!--begin::Script-->
     <!--begin::Required Plugin(Bootstrap 6)-->
     <!-- Bootstrap 6 ships as ES modules only. The bundle includes Floating UI and
      wires up every data-bs-* attribute on its own; nothing is put on window. -->
@@ -1040,5 +1214,8 @@
     <!--end::Required Plugin(AdminLTE)-->
 
     <!--email_on-->
+
+    <!--end::Script-->
   </body>
+  <!--end::Body-->
 </html>
