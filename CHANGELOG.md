@@ -5,7 +5,7 @@ All notable changes to AdminLTE will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [5.0.0-alpha.1] - Unreleased
+## [5.0.0-alpha.1] - 2026-12-04
 
 > The first preview of AdminLTE 5, built on Bootstrap 6.0.0-alpha.2. It is an alpha on top of an alpha: class names, tokens and markup can still change before 5.0.0, and it is not meant for production. Install it with `npm install admin-lte@next`. AdminLTE 4 stays on Bootstrap 5 and keeps getting fixes for as long as Bootstrap 5 does; the entries under "Unreleased" below belong to that line.
 
@@ -27,6 +27,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **`adminlte-extras.css`**, an opt-in second stylesheet with the Bootstrap 6 components most dashboards never load: password strength, one-time-code input, datepicker, carousel and stepper. Load it after `adminlte.css`. Leaving them out keeps `adminlte.min.css` under 60 kB gzipped with all of Bootstrap's other components and all of AdminLTE's.
 - **Callouts** take a title (`.callout-title`).
 - **Demo pages for what Bootstrap 6 adds:** combobox with chips, range with a value bubble, drawer, avatars, chips, rows that stack in a narrow container, theme classes on table rows.
+- **Pages for the extras.** Advanced Elements shows Bootstrap 6's date picker (single dates, ranges with presets, several dates, a calendar in the page), a searchable combobox, options with descriptions, free-entry tags, the one-time-code input and the password strength meter. Wizard is a four-step form on Bootstrap's stepper that checks each step before moving on. Two new auth pages use the same parts: two-step verification and reset password.
 - **Layout pages that explain themselves.** Each layout page lists the classes on `<body>` that make it and what each one does.
 - **Documentation for AdminLTE 5.** The 23 documentation pages in the alpha are rewritten for Bootstrap 6, and "Migration from v4" lists what changes from 4.x, step by step.
 
@@ -37,7 +38,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Not in this alpha yet
 
-- 35 of the 4.x demo and documentation pages have not been converted and are not in the build: the two alternative dashboards, the mailbox, the page examples (profile, invoice, calendar, kanban, chat and others), the charts, data tables, the advanced form pages, the theme generator and seven documentation pages. The sidebar lists only the pages that exist.
+- 33 of the 4.x demo and documentation pages have not been converted and are not in the build: the two alternative dashboards, the mailbox, the page examples (profile, invoice, calendar, kanban, chat and others), the charts, data tables, three form pages (layout, validation, editors), the theme generator and seven documentation pages. The sidebar lists only the pages that exist.
 
 ## [Unreleased]
 
