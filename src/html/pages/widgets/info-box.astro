@@ -1,415 +1,127 @@
 ---
-import Head from "@components/_head.astro"
-import Footer from "@components/dashboard/_footer.astro"
-import Topbar from "@components/dashboard/_topbar.astro"
-import Sidenav from "@components/dashboard/_sidenav.astro"
-import Scripts from "@components/_scripts.astro"
+import Page from "@components/_page.astro"
 
-const title = "AdminLTE 4 | Widgets - Info Box"
-const path = "../../../dist"
-const mainPage = "widgets"
-const page = "info-box";
+const boxes = [
+  { theme: "info", icon: "bi-cpu", label: "CPU load", value: "10", unit: "%" },
+  { theme: "danger", icon: "bi-hand-thumbs-up", label: "Likes", value: "41,410", unit: "" },
+  { theme: "success", icon: "bi-cart-check", label: "Sales", value: "760", unit: "" },
+  { theme: "warning", icon: "bi-people", label: "New members", value: "2,000", unit: "" }
+]
+
+const progress = [
+  { theme: "primary", icon: "bi-bookmark", label: "Bookmarks", value: "41,410", percent: 70, note: "70% of the monthly goal" },
+  { theme: "success", icon: "bi-download", label: "Downloads", value: "114,381", percent: 82, note: "82% more than last month" },
+  { theme: "warning", icon: "bi-calendar-event", label: "Events", value: "41", percent: 35, note: "35% of seats taken" },
+  { theme: "danger", icon: "bi-chat-dots", label: "Unanswered", value: "93", percent: 58, note: "58% older than a day" }
+]
+
+const themes = [
+  { name: "primary", icon: "bi-bookmark", label: "Bookmarks", value: "41,410", percent: 70 },
+  { name: "secondary", icon: "bi-archive", label: "Archived", value: "1,204", percent: 24 },
+  { name: "success", icon: "bi-download", label: "Downloads", value: "114,381", percent: 82 },
+  { name: "danger", icon: "bi-chat-dots", label: "Unanswered", value: "93", percent: 58 },
+  { name: "warning", icon: "bi-calendar-event", label: "Events", value: "41", percent: 35 },
+  { name: "info", icon: "bi-envelope", label: "Messages", value: "1,410", percent: 46 },
+  { name: "accent", icon: "bi-megaphone", label: "Campaigns", value: "7", percent: 64 },
+  { name: "inverse", icon: "bi-hdd-network", label: "API calls", value: "1.2M", percent: 91 }
+]
 ---
 
-<!DOCTYPE html>
-<html lang="en">
-  <!--begin::Head-->
-  <head>
-    <Head title={title} path={path} />
-  </head>
-  <!--end::Head-->
-  <!--begin::Body-->
-  <body class="layout-fixed sidebar-expand-lg bg-body-tertiary">
-    <!--begin::App Wrapper-->
-    <div class="app-wrapper">
-      <Topbar path={path} />
-      <Sidenav path={path} mainPage={mainPage} page={page} />
-      <!--begin::App Main-->
-      <main class="app-main">
-        <!--begin::App Content Header-->
-        <div class="app-content-header">
-          <!--begin::Container-->
-          <div class="container-fluid">
-            <!--begin::Row-->
-            <div class="row">
-              <div class="col-sm-6">
-                <h1 class="mb-0 fs-3">Info Box</h1>
-              </div>
-              <div class="col-sm-6">
-                <nav aria-label="breadcrumb">
-                  <ol class="breadcrumb float-sm-end">
-                    <li class="breadcrumb-item"><a href="#">Home</a></li>
-                    <li class="breadcrumb-item active" aria-current="page">
-                      Info Box
-                    </li>
-                  </ol>
-                </nav>
-              </div>
-            </div>
-            <!--end::Row-->
+<Page title="Info Box" crumbs={["Home", "Widgets"]}>
+  <!--begin::Default-->
+  <h2 class="fs-md fw-semibold mb-2">Default</h2>
+  <p class="fs-sm fg-3 mb-4">
+    An icon beside a label and a figure. A theme class on
+    <code>.info-box</code> tints the icon.
+  </p>
+  <!--begin::Row-->
+  <div class="row g-5 mb-7">
+    {boxes.map(box => (
+      <div class="col-12 sm:col-6 xl:col-3">
+        <div class:list={["info-box", `theme-${box.theme}`]}>
+          <span class="info-box-icon" aria-hidden="true">
+            <i class:list={["bi", box.icon]}></i>
+          </span>
+          <div class="info-box-content">
+            <span class="info-box-text">{box.label}</span>
+            <span class="info-box-number">{box.value}{box.unit && <small>{box.unit}</small>}</span>
           </div>
-          <!--end::Container-->
         </div>
-        <!--end::App Content Header-->
-        <!--begin::App Content-->
-        <div class="app-content">
-          <!--begin::Container-->
-          <div class="container-fluid">
-            <h5 class="mb-2">Info Box</h5>
-            <!--begin::Row-->
-            <div class="row">
-              <div class="col-12 col-sm-6 col-md-3">
-                <div class="info-box">
-                  <span class="info-box-icon text-bg-primary shadow-sm">
-                    <i class="bi bi-gear-fill"></i>
-                  </span>
+      </div>
+    ))}
+  </div>
+  <!--end::Row-->
+  <!--end::Default-->
 
-                  <div class="info-box-content">
-                    <span class="info-box-text">CPU Traffic</span>
-                    <span class="info-box-number">
-                      10
-                      <small>%</small>
-                    </span>
-                  </div>
-                  <!-- /.info-box-content -->
-                </div>
-                <!-- /.info-box -->
-              </div>
-              <!-- /.col -->
-
-              <div class="col-12 col-sm-6 col-md-3">
-                <div class="info-box">
-                  <span class="info-box-icon text-bg-success shadow-sm">
-                    <i class="bi bi-cart-fill"></i>
-                  </span>
-
-                  <div class="info-box-content">
-                    <span class="info-box-text">Sales</span>
-                    <span class="info-box-number">760</span>
-                  </div>
-                  <!-- /.info-box-content -->
-                </div>
-                <!-- /.info-box -->
-              </div>
-              <!-- /.col -->
-
-              <!-- fix for small devices only -->
-              <!-- <div class="clearfix hidden-md-up"></div> -->
-
-              <div class="col-12 col-sm-6 col-md-3">
-                <div class="info-box">
-                  <span class="info-box-icon text-bg-warning shadow-sm">
-                    <i class="bi bi-people-fill"></i>
-                  </span>
-
-                  <div class="info-box-content">
-                    <span class="info-box-text">New Members</span>
-                    <span class="info-box-number">2,000</span>
-                  </div>
-                  <!-- /.info-box-content -->
-                </div>
-                <!-- /.info-box -->
-              </div>
-              <!-- /.col -->
-
-              <div class="col-12 col-sm-6 col-md-3">
-                <div class="info-box">
-                  <span class="info-box-icon text-bg-danger shadow-sm">
-                    <i class="bi bi-hand-thumbs-up-fill"></i>
-                  </span>
-
-                  <div class="info-box-content">
-                    <span class="info-box-text">Likes</span>
-                    <span class="info-box-number">41,410</span>
-                  </div>
-                  <!-- /.info-box-content -->
-                </div>
-                <!-- /.info-box -->
-              </div>
-              <!-- /.col -->
+  <!--begin::With progress-->
+  <h2 class="fs-md fw-semibold mb-2">With a progress line</h2>
+  <p class="fs-sm fg-3 mb-4">
+    A <code>.progress</code> inside the box is drawn thin and in the theme
+    colour. <code>.progress-description</code> says what it measures.
+  </p>
+  <!--begin::Row-->
+  <div class="row g-5 mb-7">
+    {progress.map(box => (
+      <div class="col-12 sm:col-6 xl:col-3">
+        <div class:list={["info-box", `theme-${box.theme}`]}>
+          <span class="info-box-icon" aria-hidden="true">
+            <i class:list={["bi", box.icon]}></i>
+          </span>
+          <div class="info-box-content">
+            <span class="info-box-text">{box.label}</span>
+            <span class="info-box-number">{box.value}</span>
+            <div
+              class="progress"
+              role="progressbar"
+              aria-label={box.label}
+              aria-valuenow={box.percent}
+              aria-valuemin="0"
+              aria-valuemax="100"
+            >
+              <div class="progress-bar" style={`width: ${box.percent}%`}></div>
             </div>
-            <!--end::Row-->
-
-            <!-- =========================================================== -->
-            <h5 class="mb-2">
-              Info Box With Custom Shadows <small>
-                <i>Using Bootstrap's Shadow Utility</i>
-              </small>
-            </h5>
-            <!--begin::Row-->
-            <div class="row">
-              <div class="col-12 col-sm-6 col-md-3">
-                <div class="info-box shadow-none">
-                  <span class="info-box-icon text-bg-primary shadow-sm">
-                    <i class="bi bi-gear-fill"></i>
-                  </span>
-
-                  <div class="info-box-content">
-                    <span class="info-box-text">CPU Traffic</span>
-                    <span class="info-box-number">
-                      10
-                      <small>%</small>
-                    </span>
-                  </div>
-                  <!-- /.info-box-content -->
-                </div>
-                <!-- /.info-box -->
-              </div>
-              <!-- /.col -->
-
-              <div class="col-12 col-sm-6 col-md-3">
-                <div class="info-box shadow-sm">
-                  <span class="info-box-icon text-bg-success shadow-sm">
-                    <i class="bi bi-cart-fill"></i>
-                  </span>
-
-                  <div class="info-box-content">
-                    <span class="info-box-text">Sales</span>
-                    <span class="info-box-number">760</span>
-                  </div>
-                  <!-- /.info-box-content -->
-                </div>
-                <!-- /.info-box -->
-              </div>
-              <!-- /.col -->
-
-              <!-- fix for small devices only -->
-              <!-- <div class="clearfix hidden-md-up"></div> -->
-
-              <div class="col-12 col-sm-6 col-md-3">
-                <div class="info-box shadow">
-                  <span class="info-box-icon text-bg-warning shadow-sm">
-                    <i class="bi bi-people-fill"></i>
-                  </span>
-
-                  <div class="info-box-content">
-                    <span class="info-box-text">New Members</span>
-                    <span class="info-box-number">2,000</span>
-                  </div>
-                  <!-- /.info-box-content -->
-                </div>
-                <!-- /.info-box -->
-              </div>
-              <!-- /.col -->
-
-              <div class="col-12 col-sm-6 col-md-3">
-                <div class="info-box shadow-lg">
-                  <span class="info-box-icon text-bg-danger shadow-sm">
-                    <i class="bi bi-hand-thumbs-up-fill"></i>
-                  </span>
-
-                  <div class="info-box-content">
-                    <span class="info-box-text">Likes</span>
-                    <span class="info-box-number">41,410</span>
-                  </div>
-                  <!-- /.info-box-content -->
-                </div>
-                <!-- /.info-box -->
-              </div>
-              <!-- /.col -->
-            </div>
-            <!--end::Row-->
-
-            <!-- =========================================================== -->
-            <h5 class="mt-4 mb-2">Info Box With <code>bg-*</code></h5>
-            <!--begin::Row-->
-            <div class="row">
-              <div class="col-md-3 col-sm-6 col-12">
-                <div class="info-box text-bg-primary">
-                  <span class="info-box-icon">
-                    <i class="bi bi-bookmark-fill"></i>
-                  </span>
-
-                  <div class="info-box-content">
-                    <span class="info-box-text">Bookmarks</span>
-                    <span class="info-box-number">41,410</span>
-
-                    <div class="progress">
-                      <div class="progress-bar" style="width: 70%"></div>
-                    </div>
-                    <span class="progress-description">
-                      70% Increase in 30 Days
-                    </span>
-                  </div>
-                  <!-- /.info-box-content -->
-                </div>
-                <!-- /.info-box -->
-              </div>
-              <!-- /.col -->
-              <div class="col-md-3 col-sm-6 col-12">
-                <div class="info-box text-bg-success">
-                  <span class="info-box-icon">
-                    <i class="bi bi-hand-thumbs-up"></i>
-                  </span>
-
-                  <div class="info-box-content">
-                    <span class="info-box-text">Likes</span>
-                    <span class="info-box-number">41,410</span>
-
-                    <div class="progress">
-                      <div class="progress-bar" style="width: 70%"></div>
-                    </div>
-                    <span class="progress-description">
-                      70% Increase in 30 Days
-                    </span>
-                  </div>
-                  <!-- /.info-box-content -->
-                </div>
-                <!-- /.info-box -->
-              </div>
-              <!-- /.col -->
-              <div class="col-md-3 col-sm-6 col-12">
-                <div class="info-box text-bg-warning">
-                  <span class="info-box-icon">
-                    <i class="bi bi-calendar3"></i>
-                  </span>
-
-                  <div class="info-box-content">
-                    <span class="info-box-text">Events</span>
-                    <span class="info-box-number">41,410</span>
-
-                    <div class="progress">
-                      <div class="progress-bar" style="width: 70%"></div>
-                    </div>
-                    <span class="progress-description">
-                      70% Increase in 30 Days
-                    </span>
-                  </div>
-                  <!-- /.info-box-content -->
-                </div>
-                <!-- /.info-box -->
-              </div>
-              <!-- /.col -->
-              <div class="col-md-3 col-sm-6 col-12">
-                <div class="info-box text-bg-danger">
-                  <span class="info-box-icon">
-                    <i class="bi bi-chat-text-fill"></i>
-                  </span>
-
-                  <div class="info-box-content">
-                    <span class="info-box-text">Comments</span>
-                    <span class="info-box-number">41,410</span>
-
-                    <div class="progress">
-                      <div class="progress-bar" style="width: 70%"></div>
-                    </div>
-                    <span class="progress-description">
-                      70% Increase in 30 Days
-                    </span>
-                  </div>
-                  <!-- /.info-box-content -->
-                </div>
-                <!-- /.info-box -->
-              </div>
-              <!-- /.col -->
-            </div>
-            <!--end::Row-->
-
-            <!-- =========================================================== -->
-            <h5 class="mt-4 mb-2">Info Box With <code>bg-gradient</code></h5>
-            <!--begin::Row-->
-            <div class="row">
-              <div class="col-md-3 col-sm-6 col-12">
-                <div class="info-box text-bg-primary bg-gradient">
-                  <span class="info-box-icon">
-                    <i class="bi bi-bookmark-fill"></i>
-                  </span>
-
-                  <div class="info-box-content">
-                    <span class="info-box-text">Bookmarks</span>
-                    <span class="info-box-number">41,410</span>
-
-                    <div class="progress">
-                      <div class="progress-bar" style="width: 70%"></div>
-                    </div>
-                    <span class="progress-description">
-                      70% Increase in 30 Days
-                    </span>
-                  </div>
-                  <!-- /.info-box-content -->
-                </div>
-                <!-- /.info-box -->
-              </div>
-              <!-- /.col -->
-              <div class="col-md-3 col-sm-6 col-12">
-                <div class="info-box text-bg-success bg-gradient">
-                  <span class="info-box-icon">
-                    <i class="bi bi-hand-thumbs-up"></i>
-                  </span>
-
-                  <div class="info-box-content">
-                    <span class="info-box-text">Likes</span>
-                    <span class="info-box-number">41,410</span>
-
-                    <div class="progress">
-                      <div class="progress-bar" style="width: 70%"></div>
-                    </div>
-                    <span class="progress-description">
-                      70% Increase in 30 Days
-                    </span>
-                  </div>
-                  <!-- /.info-box-content -->
-                </div>
-                <!-- /.info-box -->
-              </div>
-              <!-- /.col -->
-              <div class="col-md-3 col-sm-6 col-12">
-                <div class="info-box text-bg-warning bg-gradient">
-                  <span class="info-box-icon">
-                    <i class="bi bi-calendar3"></i>
-                  </span>
-
-                  <div class="info-box-content">
-                    <span class="info-box-text">Events</span>
-                    <span class="info-box-number">41,410</span>
-
-                    <div class="progress">
-                      <div class="progress-bar" style="width: 70%"></div>
-                    </div>
-                    <span class="progress-description">
-                      70% Increase in 30 Days
-                    </span>
-                  </div>
-                  <!-- /.info-box-content -->
-                </div>
-                <!-- /.info-box -->
-              </div>
-              <!-- /.col -->
-              <div class="col-md-3 col-sm-6 col-12">
-                <div class="info-box text-bg-danger bg-gradient">
-                  <span class="info-box-icon">
-                    <i class="bi bi-chat-text-fill"></i>
-                  </span>
-
-                  <div class="info-box-content">
-                    <span class="info-box-text">Comments</span>
-                    <span class="info-box-number">41,410</span>
-
-                    <div class="progress">
-                      <div class="progress-bar" style="width: 70%"></div>
-                    </div>
-                    <span class="progress-description">
-                      70% Increase in 30 Days
-                    </span>
-                  </div>
-                  <!-- /.info-box-content -->
-                </div>
-                <!-- /.info-box -->
-              </div>
-              <!-- /.col -->
-            </div>
-            <!--end::Row-->
+            <span class="progress-description">{box.note}</span>
           </div>
-          <!--end::Container-->
         </div>
-        <!--end::App Content-->
-      </main>
-      <!--end::App Main-->
-      <Footer />
-    </div>
-    <!--end::App Wrapper-->
-    <!--begin::Script-->
-    <Scripts path={path} />
-    <!--end::Script-->
-  </body><!--end::Body-->
-</html>
+      </div>
+    ))}
+  </div>
+  <!--end::Row-->
+  <!--end::With progress-->
+
+  <!--begin::Solid-->
+  <h2 class="fs-md fw-semibold mb-2">Solid</h2>
+  <p class="fs-sm fg-3 mb-4">
+    <code>.info-box-solid</code> fills the whole box with the theme colour.
+    Without a theme class it is primary.
+  </p>
+  <!--begin::Row-->
+  <div class="row g-5">
+    {themes.map(theme => (
+      <div class="col-12 sm:col-6 xl:col-3">
+        <div class:list={["info-box info-box-solid", `theme-${theme.name}`]}>
+          <span class="info-box-icon" aria-hidden="true">
+            <i class:list={["bi", theme.icon]}></i>
+          </span>
+          <div class="info-box-content">
+            <span class="info-box-text">{theme.label}</span>
+            <span class="info-box-number">{theme.value}</span>
+            <div
+              class="progress"
+              role="progressbar"
+              aria-label={theme.label}
+              aria-valuenow={theme.percent}
+              aria-valuemin="0"
+              aria-valuemax="100"
+            >
+              <div class="progress-bar" style={`width: ${theme.percent}%`}></div>
+            </div>
+            <span class="progress-description">{theme.percent}% of the goal</span>
+          </div>
+        </div>
+      </div>
+    ))}
+  </div>
+  <!--end::Row-->
+  <!--end::Solid-->
+</Page>
