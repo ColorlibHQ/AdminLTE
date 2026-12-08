@@ -1366,16 +1366,31 @@ class AccessibilityManager {
         });
     }
     initFormAccessibility() {
+        const labelsByControl = new Map();
+        document.querySelectorAll('label').forEach((label) => {
+            const { control } = label;
+            if (!control) {
+                return;
+            }
+            const controlLabels = labelsByControl.get(control);
+            if (controlLabels) {
+                controlLabels.push(label);
+            }
+            else {
+                labelsByControl.set(control, [label]);
+            }
+        });
         document.querySelectorAll('input, select, textarea').forEach((input) => {
             const htmlInput = input;
-            if (!htmlInput.labels?.length && !htmlInput.hasAttribute('aria-label') && !htmlInput.hasAttribute('aria-labelledby')) {
+            const labels = labelsByControl.get(htmlInput) ?? [];
+            if (!labels.length && !htmlInput.hasAttribute('aria-label') && !htmlInput.hasAttribute('aria-labelledby')) {
                 const placeholder = htmlInput.getAttribute('placeholder');
                 if (placeholder) {
                     htmlInput.setAttribute('aria-label', placeholder);
                 }
             }
             if (htmlInput.hasAttribute('required')) {
-                const label = htmlInput.labels?.[0];
+                const label = labels[0];
                 if (label && !label.querySelector('.required-indicator')) {
                     const indicator = document.createElement('span');
                     indicator.className = 'required-indicator sr-only';
