@@ -216,13 +216,15 @@
 }
 
 .end > .direct-chat-text {
-  color: var(--#{$lte-prefix}direct-chat-color);
-  background-color: var(--#{$lte-prefix}direct-chat-bg);
-  border-color: var(--#{$lte-prefix}direct-chat-bg);
+  // Without a `.direct-chat-{color}` modifier the properties are unset, so fall
+  // back to the neutral bubble instead of a transparent one.
+  color: var(--#{$lte-prefix}direct-chat-color, #{$lte-direct-chat-default-font-color});
+  background-color: var(--#{$lte-prefix}direct-chat-bg, #{$lte-direct-chat-default-msg-bg});
+  border-color: var(--#{$lte-prefix}direct-chat-bg, #{$lte-direct-chat-default-msg-border-color});
 
   &::after,
   &::before {
-    border-left-color: var(--#{$lte-prefix}direct-chat-bg);
+    border-left-color: var(--#{$lte-prefix}direct-chat-bg, #{$lte-direct-chat-default-msg-border-color});
   }
 }
 
