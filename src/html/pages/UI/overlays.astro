@@ -443,10 +443,10 @@ const placements = ["top", "end", "bottom", "start"]
           <label class="form-label" for="dialogFormDescription">Description</label>
           <textarea class="form-control" id="dialogFormDescription" name="description" rows="3"></textarea>
         </div>
-        <label class="form-check">
-          <input class="form-check-input" type="checkbox" name="private" checked />
-          <span class="form-check-label">Only members can see it</span>
-        </label>
+        <div class="form-field">
+          <input type="checkbox" id="dialogFormPrivate" class="check" name="private" checked />
+          <label for="dialogFormPrivate">Only members can see it</label>
+        </div>
       </div>
       <div class="dialog-footer">
         <button type="button" class="btn-outline theme-secondary" data-bs-dismiss="dialog">Cancel</button>
@@ -554,18 +554,18 @@ const placements = ["top", "end", "bottom", "start"]
       <fieldset>
         <legend class="form-label">Status</legend>
         <div class="vstack gap-2">
-          <label class="form-check">
-            <input class="form-check-input" type="checkbox" checked />
-            <span class="form-check-label">Paid</span>
-          </label>
-          <label class="form-check">
-            <input class="form-check-input" type="checkbox" checked />
-            <span class="form-check-label">Pending</span>
-          </label>
-          <label class="form-check">
-            <input class="form-check-input" type="checkbox" />
-            <span class="form-check-label">Refunded</span>
-          </label>
+          <div class="form-field">
+            <input type="checkbox" id="drawerFiltersPaid" class="check" checked />
+            <label for="drawerFiltersPaid">Paid</label>
+          </div>
+          <div class="form-field">
+            <input type="checkbox" id="drawerFiltersPending" class="check" checked />
+            <label for="drawerFiltersPending">Pending</label>
+          </div>
+          <div class="form-field">
+            <input type="checkbox" id="drawerFiltersRefunded" class="check" />
+            <label for="drawerFiltersRefunded">Refunded</label>
+          </div>
         </div>
       </fieldset>
       <div>
