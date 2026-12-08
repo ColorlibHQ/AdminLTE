@@ -142,7 +142,7 @@
     "clean-css-cli": "^5.6.3",
     "concurrently": "^10.0.7",
     "cross-env": "^10.1.0",
-    "eslint": "^10.15.0",
+    "eslint": "^10.16.0",
     "eslint-plugin-astro": "^3.2.2",
     "eslint-plugin-unicorn": "^80.0.0",
     "fs-extra": "^11.4.1",
