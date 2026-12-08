@@ -46,6 +46,45 @@
     </script>
     <!--end::Theme Init-->
 
+    <!--begin::Customizer Init (demo only: applies the choices made in the Customize drawer before the page paints)-->
+    <script>
+      (() => {
+        'use strict';
+        let settings = null;
+        try {
+          settings = JSON.parse(localStorage.getItem('lte-customizer'));
+        } catch {
+          // localStorage may be unavailable, or hold something else.
+        }
+        if (!settings || typeof settings !== 'object') {
+          return;
+        }
+        const root = document.documentElement;
+        const options = {
+          'data-lte-primary': [
+            settings.primary,
+            ['indigo', 'violet', 'purple', 'pink', 'orange', 'teal', 'neutral'],
+          ],
+          'data-lte-radius': [settings.radius, ['0', 'sm', 'lg']],
+          'data-lte-sidebar-theme': [settings.sidebar, ['dark']],
+        };
+        for (const [attribute, [value, allowed]] of Object.entries(options)) {
+          if (allowed.includes(value)) {
+            root.setAttribute(attribute, value);
+          }
+        }
+        if (settings.density === 'compact') {
+          root.classList.add('compact-mode');
+        }
+        // A page written in one direction keeps it.
+        if (settings.dir === 'rtl' && !root.hasAttribute('dir')) {
+          root.setAttribute('dir', 'rtl');
+          root.setAttribute('data-lte-dir-resolved', '');
+        }
+      })();
+    </script>
+    <!--end::Customizer Init-->
+
     <!--begin::Accessibility Meta Tags-->
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
     <meta name="color-scheme" content="light dark" />
@@ -94,6 +133,12 @@
     <!--begin::Required Plugin(AdminLTE)-->
     <link rel="stylesheet" href="../css/adminlte.css" />
     <!--end::Required Plugin(AdminLTE)-->
+
+    <!--begin::Optional Plugin(AdminLTE colors)-->
+    <!-- More theme colors (theme-teal, theme-violet…) and data-lte-primary. The
+     demo loads it for the Customize drawer; leave it out if you use neither. -->
+    <link rel="stylesheet" href="../css/adminlte-colors.css" />
+    <!--end::Optional Plugin(AdminLTE colors)-->
 
     <link rel="stylesheet" href="../css/adminlte-extras.css" />
   </head>
@@ -267,6 +312,20 @@
             </li>
             <!--end::Fullscreen Toggle-->
 
+            <!--begin::Customize Toggle (demo)-->
+            <li class="nav-item">
+              <button
+                type="button"
+                class="nav-link"
+                data-bs-toggle="drawer"
+                data-bs-target="#lteCustomizer"
+                aria-label="Customize the theme"
+              >
+                <i class="bi bi-sliders" aria-hidden="true"></i>
+              </button>
+            </li>
+            <!--end::Customize Toggle-->
+
             <!--begin::Color Mode Toggle-->
             <li class="nav-item">
               <button
@@ -385,6 +444,373 @@
         <!--end::Container-->
       </nav>
       <!--end::Header-->
+
+      <!--begin::Theme Customizer (demo)-->
+      <!-- Non-modal, so the page stays in view and takes each change as it is made. -->
+      <dialog
+        class="drawer drawer-end"
+        id="lteCustomizer"
+        aria-labelledby="lteCustomizerLabel"
+        data-bs-scroll="true"
+        data-bs-backdrop="false"
+      >
+        <div class="drawer-header">
+          <h2 class="drawer-title h5" id="lteCustomizerLabel">Customize</h2>
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="drawer"
+            aria-label="Close"
+          ></button>
+        </div>
+        <div class="drawer-body">
+          <form class="vstack gap-6" id="lteCustomizerForm">
+            <fieldset>
+              <legend class="form-label">Color mode</legend>
+              <div class="btn-group w-100">
+                <button
+                  type="button"
+                  class="btn-outline theme-secondary"
+                  data-bs-theme-value="light"
+                  aria-pressed="false"
+                >
+                  <i class="bi bi-sun" aria-hidden="true"></i>
+                  Light</button
+                ><button
+                  type="button"
+                  class="btn-outline theme-secondary"
+                  data-bs-theme-value="dark"
+                  aria-pressed="false"
+                >
+                  <i class="bi bi-moon-stars" aria-hidden="true"></i>
+                  Dark</button
+                ><button
+                  type="button"
+                  class="btn-outline theme-secondary active"
+                  data-bs-theme-value="auto"
+                  aria-pressed="true"
+                >
+                  <i class="bi bi-circle-half" aria-hidden="true"></i>
+                  Auto
+                </button>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend class="form-label">Primary color</legend>
+              <div class="d-flex flex-wrap gap-2">
+                <label
+                  class="btn-check btn-outline btn-icon btn-sm rounded-pill theme-blue"
+                  title="Blue"
+                >
+                  <input type="radio" name="primary" value="blue" autocomplete="off" checked />
+                  <i class="bi bi-circle-fill" aria-hidden="true"></i>
+                  <span class="visually-hidden">Blue</span> </label
+                ><label
+                  class="btn-check btn-outline btn-icon btn-sm rounded-pill theme-indigo"
+                  title="Indigo"
+                >
+                  <input type="radio" name="primary" value="indigo" autocomplete="off" />
+                  <i class="bi bi-circle-fill" aria-hidden="true"></i>
+                  <span class="visually-hidden">Indigo</span> </label
+                ><label
+                  class="btn-check btn-outline btn-icon btn-sm rounded-pill theme-violet"
+                  title="Violet"
+                >
+                  <input type="radio" name="primary" value="violet" autocomplete="off" />
+                  <i class="bi bi-circle-fill" aria-hidden="true"></i>
+                  <span class="visually-hidden">Violet</span> </label
+                ><label
+                  class="btn-check btn-outline btn-icon btn-sm rounded-pill theme-purple"
+                  title="Purple"
+                >
+                  <input type="radio" name="primary" value="purple" autocomplete="off" />
+                  <i class="bi bi-circle-fill" aria-hidden="true"></i>
+                  <span class="visually-hidden">Purple</span> </label
+                ><label
+                  class="btn-check btn-outline btn-icon btn-sm rounded-pill theme-pink"
+                  title="Pink"
+                >
+                  <input type="radio" name="primary" value="pink" autocomplete="off" />
+                  <i class="bi bi-circle-fill" aria-hidden="true"></i>
+                  <span class="visually-hidden">Pink</span> </label
+                ><label
+                  class="btn-check btn-outline btn-icon btn-sm rounded-pill theme-orange"
+                  title="Orange"
+                >
+                  <input type="radio" name="primary" value="orange" autocomplete="off" />
+                  <i class="bi bi-circle-fill" aria-hidden="true"></i>
+                  <span class="visually-hidden">Orange</span> </label
+                ><label
+                  class="btn-check btn-outline btn-icon btn-sm rounded-pill theme-teal"
+                  title="Teal"
+                >
+                  <input type="radio" name="primary" value="teal" autocomplete="off" />
+                  <i class="bi bi-circle-fill" aria-hidden="true"></i>
+                  <span class="visually-hidden">Teal</span> </label
+                ><label
+                  class="btn-check btn-outline btn-icon btn-sm rounded-pill theme-inverse"
+                  title="Neutral"
+                >
+                  <input type="radio" name="primary" value="neutral" autocomplete="off" />
+                  <i class="bi bi-circle-fill" aria-hidden="true"></i>
+                  <span class="visually-hidden">Neutral</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend class="form-label">Corners</legend>
+              <div class="btn-group w-100">
+                <label class="btn-check btn-outline theme-secondary">
+                  <input type="radio" name="radius" value="0" autocomplete="off" />
+                  Square </label
+                ><label class="btn-check btn-outline theme-secondary">
+                  <input type="radio" name="radius" value="sm" autocomplete="off" />
+                  Small </label
+                ><label class="btn-check btn-outline theme-secondary">
+                  <input type="radio" name="radius" value="default" autocomplete="off" checked />
+                  Default </label
+                ><label class="btn-check btn-outline theme-secondary">
+                  <input type="radio" name="radius" value="lg" autocomplete="off" />
+                  Large
+                </label>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend class="form-label">Density</legend>
+              <div class="btn-group w-100">
+                <label class="btn-check btn-outline theme-secondary">
+                  <input type="radio" name="density" value="default" autocomplete="off" checked />
+                  Comfortable </label
+                ><label class="btn-check btn-outline theme-secondary">
+                  <input type="radio" name="density" value="compact" autocomplete="off" />
+                  Compact
+                </label>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend class="form-label">Sidebar</legend>
+              <div class="btn-group w-100">
+                <label class="btn-check btn-outline theme-secondary">
+                  <input type="radio" name="sidebar" value="default" autocomplete="off" checked />
+                  Match the page </label
+                ><label class="btn-check btn-outline theme-secondary">
+                  <input type="radio" name="sidebar" value="dark" autocomplete="off" />
+                  Dark
+                </label>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend class="form-label">Direction</legend>
+              <div class="btn-group w-100">
+                <label class="btn-check btn-outline theme-secondary">
+                  <input type="radio" name="dir" value="ltr" autocomplete="off" checked />
+                  Left to right </label
+                ><label class="btn-check btn-outline theme-secondary">
+                  <input type="radio" name="dir" value="rtl" autocomplete="off" />
+                  Right to left
+                </label>
+              </div>
+            </fieldset>
+
+            <div>
+              <div class="d-flex align-items-center justify-content-between gap-3 mb-2">
+                <h3 class="form-label mb-0" id="lteCustomizerCodeLabel">Markup</h3>
+                <button
+                  type="button"
+                  class="btn-text theme-secondary btn-sm"
+                  data-lte-customizer-copy
+                >
+                  <i class="bi bi-clipboard" aria-hidden="true"></i>
+                  <span>Copy</span>
+                </button>
+              </div>
+              <pre
+                class="small bg-2 rounded-5 p-4 mb-0"
+                tabindex="0"
+                role="region"
+                aria-labelledby="lteCustomizerCodeLabel"
+              ><code data-lte-customizer-code></code></pre>
+              <p class="form-text mt-2">
+                The options are attributes on <code>&lt;html&gt;</code>. A primary color also needs
+                <code>adminlte-colors.css</code>.
+              </p>
+            </div>
+          </form>
+        </div>
+        <div class="drawer-footer">
+          <button type="button" class="btn-outline theme-secondary" data-lte-customizer-reset>
+            Reset
+          </button>
+          <button type="button" class="btn-solid theme-primary" data-bs-dismiss="drawer">
+            Done
+          </button>
+        </div>
+      </dialog>
+      <!--end::Theme Customizer (demo)-->
+
+      <script type="module">
+        // Demo only: keep the options on <html> and in localStorage in step with
+        // the form. _head.astro reads the same key before the page paints.
+        const STORAGE_KEY = 'lte-customizer';
+        const root = document.documentElement;
+        const form = document.querySelector('#lteCustomizerForm');
+        const code = document.querySelector('[data-lte-customizer-code]');
+
+        // Each option, the attribute on <html> it writes, and its default value,
+        // which writes no attribute at all.
+        const attributes = {
+          primary: ['data-lte-primary', 'blue'],
+          radius: ['data-lte-radius', 'default'],
+          sidebar: ['data-lte-sidebar-theme', 'default'],
+        };
+
+        // A page may be written right to left itself (layout/layout-rtl.html). The
+        // snippet in <head> marks a direction it applied from the stored settings.
+        const pageDir =
+          !root.hasAttribute('data-lte-dir-resolved') && root.getAttribute('dir') === 'rtl'
+            ? 'rtl'
+            : 'ltr';
+        const defaults = {
+          primary: 'blue',
+          radius: 'default',
+          sidebar: 'default',
+          density: 'default',
+          dir: pageDir,
+        };
+
+        const read = () => ({
+          primary: root.getAttribute('data-lte-primary') ?? 'blue',
+          radius: root.getAttribute('data-lte-radius') ?? 'default',
+          sidebar: root.getAttribute('data-lte-sidebar-theme') ?? 'default',
+          density: root.classList.contains('compact-mode') ? 'compact' : 'default',
+          dir: root.getAttribute('dir') === 'rtl' ? 'rtl' : 'ltr',
+        });
+
+        const apply = (settings) => {
+          for (const [name, [attribute, fallback]] of Object.entries(attributes)) {
+            root.removeAttribute(attribute);
+            if (settings[name] !== fallback) {
+              root.setAttribute(attribute, settings[name]);
+            }
+          }
+
+          root.classList.toggle('compact-mode', settings.density === 'compact');
+          root.setAttribute('dir', settings.dir);
+          root.toggleAttribute('data-lte-dir-resolved', settings.dir !== pageDir);
+        };
+
+        // Only what differs from the defaults is kept.
+        const save = (settings) => {
+          const changed = Object.fromEntries(
+            Object.entries(settings).filter(([name, value]) => value !== defaults[name]),
+          );
+          try {
+            if (Object.keys(changed).length > 0) {
+              localStorage.setItem(STORAGE_KEY, JSON.stringify(changed));
+            } else {
+              localStorage.removeItem(STORAGE_KEY);
+            }
+          } catch {
+            // localStorage may be unavailable (private mode, sandboxed iframe).
+          }
+        };
+
+        const render = (settings) => {
+          const parts = ['lang="en"'];
+          const theme = root.getAttribute('data-bs-theme');
+          let stored = null;
+          try {
+            stored = localStorage.getItem('lte-theme');
+          } catch {
+            // As above.
+          }
+
+          if (stored === 'light' || stored === 'dark') {
+            parts.push(`data-bs-theme="${theme}"`);
+          }
+
+          for (const [name, [attribute, fallback]] of Object.entries(attributes)) {
+            if (settings[name] !== fallback) {
+              parts.push(`${attribute}="${settings[name]}"`);
+            }
+          }
+
+          if (settings.density === 'compact') {
+            parts.push('class="compact-mode"');
+          }
+
+          if (settings.dir === 'rtl') {
+            parts.push('dir="rtl"');
+          }
+
+          // One attribute to a line, so the markup fits the drawer.
+          const lines = [`<html ${parts.join('\n      ')}>`];
+          if (settings.primary !== 'blue') {
+            lines.push('<link rel="stylesheet"\n      href="css/adminlte-colors.css" />');
+          }
+
+          code.textContent = lines.join('\n');
+        };
+
+        const sync = () => {
+          const settings = read();
+          for (const [name, value] of Object.entries(settings)) {
+            const input = form.querySelector(`input[name="${name}"][value="${value}"]`);
+            if (input) {
+              input.checked = true;
+            }
+          }
+
+          render(settings);
+        };
+
+        if (form && code) {
+          sync();
+
+          form.addEventListener('change', () => {
+            const settings = Object.fromEntries(new FormData(form));
+            apply(settings);
+            save(settings);
+            render(settings);
+          });
+
+          // The color mode buttons belong to AdminLTE's ColorMode, which runs first.
+          form.addEventListener('click', (event) => {
+            if (event.target.closest('[data-bs-theme-value]')) {
+              requestAnimationFrame(sync);
+            }
+          });
+
+          document.querySelector('[data-lte-customizer-reset]')?.addEventListener('click', () => {
+            try {
+              localStorage.removeItem(STORAGE_KEY);
+            } catch {
+              // As above.
+            }
+
+            apply(defaults);
+            form.querySelector('[data-bs-theme-value="auto"]')?.click();
+            sync();
+          });
+
+          const copy = document.querySelector('[data-lte-customizer-copy]');
+          copy?.addEventListener('click', async () => {
+            const label = copy.querySelector('span');
+            try {
+              await navigator.clipboard.writeText(code.textContent);
+              label.textContent = 'Copied';
+            } catch {
+              label.textContent = 'Select and copy';
+            }
+
+            setTimeout(() => {
+              label.textContent = 'Copy';
+            }, 1500);
+          });
+        }
+      </script>
       <!--begin::Sidebar-->
       <aside class="app-sidebar">
         <!--begin::Sidebar Brand-->
@@ -638,6 +1064,12 @@
                   <li class="nav-item">
                     <a href="../UI/ribbons.html" class="nav-link">
                       <p>Ribbons</p>
+                    </a>
+                  </li>
+
+                  <li class="nav-item">
+                    <a href="../UI/colors.html" class="nav-link">
+                      <p>Colors</p>
                     </a>
                   </li>
                 </ul>

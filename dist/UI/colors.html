@@ -1,0 +1,3373 @@
+<!doctype html>
+<html lang="en">
+  <!--begin::Head-->
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <title>AdminLTE 5 | Colors</title>
+
+    <!--begin::Theme Init (prevents flash of incorrect theme on load, #6043)-->
+    <script>
+      (() => {
+        'use strict';
+        const root = document.documentElement;
+
+        // Applications with their own theming opt out of AdminLTE's color mode
+        // entirely, here as well as in the bundle.
+        if (root.getAttribute('data-lte-color-mode') === 'off') {
+          return;
+        }
+
+        const STORAGE_KEY = 'lte-theme';
+        let stored = null;
+        try {
+          stored = localStorage.getItem(STORAGE_KEY);
+        } catch {
+          // localStorage may be unavailable (private mode, sandboxed iframe).
+        }
+        // Mirror the precedence in color-mode.ts: the visitor's stored choice
+        // wins, then a theme this page declared itself, then the OS preference.
+        const authored = root.getAttribute('data-bs-theme');
+        let resolved = 'light';
+        if (stored === 'dark' || stored === 'light') {
+          resolved = stored;
+        } else if (authored === 'dark' || authored === 'light') {
+          resolved = authored;
+        } else if (globalThis.matchMedia('(prefers-color-scheme: dark)').matches) {
+          resolved = 'dark';
+        }
+        root.setAttribute('data-bs-theme', resolved);
+        root.style.colorScheme = resolved;
+        // Flag values computed here, so the bundle does not mistake them for a
+        // theme the page declared and stop following the OS preference.
+        if (resolved !== authored) {
+          root.setAttribute('data-lte-theme-resolved', '');
+        }
+      })();
+    </script>
+    <!--end::Theme Init-->
+
+    <!--begin::Customizer Init (demo only: applies the choices made in the Customize drawer before the page paints)-->
+    <script>
+      (() => {
+        'use strict';
+        let settings = null;
+        try {
+          settings = JSON.parse(localStorage.getItem('lte-customizer'));
+        } catch {
+          // localStorage may be unavailable, or hold something else.
+        }
+        if (!settings || typeof settings !== 'object') {
+          return;
+        }
+        const root = document.documentElement;
+        const options = {
+          'data-lte-primary': [
+            settings.primary,
+            ['indigo', 'violet', 'purple', 'pink', 'orange', 'teal', 'neutral'],
+          ],
+          'data-lte-radius': [settings.radius, ['0', 'sm', 'lg']],
+          'data-lte-sidebar-theme': [settings.sidebar, ['dark']],
+        };
+        for (const [attribute, [value, allowed]] of Object.entries(options)) {
+          if (allowed.includes(value)) {
+            root.setAttribute(attribute, value);
+          }
+        }
+        if (settings.density === 'compact') {
+          root.classList.add('compact-mode');
+        }
+        // A page written in one direction keeps it.
+        if (settings.dir === 'rtl' && !root.hasAttribute('dir')) {
+          root.setAttribute('dir', 'rtl');
+          root.setAttribute('data-lte-dir-resolved', '');
+        }
+      })();
+    </script>
+    <!--end::Customizer Init-->
+
+    <!--begin::Accessibility Meta Tags-->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#16181d" media="(prefers-color-scheme: dark)" />
+    <!--end::Accessibility Meta Tags-->
+
+    <!--begin::Primary Meta Tags-->
+    <meta name="title" content="AdminLTE 5 | Colors" />
+    <meta name="author" content="ColorlibHQ" />
+    <meta
+      name="description"
+      content="AdminLTE is a free Bootstrap 6 admin dashboard template, built with vanilla JS and designed with accessibility in mind."
+    />
+    <meta
+      name="keywords"
+      content="bootstrap 6, bootstrap, bootstrap 6 admin dashboard, bootstrap 6 dashboard, bootstrap 6 admin template, vanilla js admin template, colorlibhq, colorlibhq dashboard, colorlibhq admin dashboard, accessible admin panel"
+    />
+    <!--end::Primary Meta Tags-->
+
+    <!--begin::Accessibility Features-->
+    <!-- Skip links will be dynamically added by accessibility.js -->
+    <meta name="supported-color-schemes" content="light dark" />
+    <link rel="preload" href="../css/adminlte.css" as="style" />
+    <!--end::Accessibility Features-->
+
+    <!--begin::Fonts-->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@fontsource-variable/source-sans-3@5.3.1/index.css"
+      integrity="sha256-xFoR/UzWc6ck+vYpOq9FttDuD1GEBjJhDK+PoqvBAlk="
+      crossorigin="anonymous"
+      media="print"
+      onload="this.media = 'all'"
+    />
+    <!--end::Fonts-->
+
+    <!--begin::Third Party Plugin(Bootstrap Icons)-->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css"
+      crossorigin="anonymous"
+    />
+    <!--end::Third Party Plugin(Bootstrap Icons)-->
+
+    <!--begin::Required Plugin(AdminLTE)-->
+    <link rel="stylesheet" href="../css/adminlte.css" />
+    <!--end::Required Plugin(AdminLTE)-->
+
+    <!--begin::Optional Plugin(AdminLTE colors)-->
+    <!-- More theme colors (theme-teal, theme-violet…) and data-lte-primary. The
+     demo loads it for the Customize drawer; leave it out if you use neither. -->
+    <link rel="stylesheet" href="../css/adminlte-colors.css" />
+    <!--end::Optional Plugin(AdminLTE colors)-->
+
+    <style>
+      .colors-ramp {
+        display: grid;
+        grid-template-columns: repeat(13, minmax(0, 1fr));
+        gap: 2px;
+      }
+
+      .colors-ramp > span {
+        block-size: 1.75rem;
+        border-radius: var(--bs-radius-2);
+      }
+    </style>
+  </head>
+  <!--end::Head-->
+  <!--begin::Body-->
+  <body class="layout-fixed fixed-header lg:sidebar-expand">
+    <!--begin::App Wrapper-->
+    <div class="app-wrapper">
+      <!--begin::Header-->
+      <nav class="app-header navbar navbar-expand" aria-label="Top bar">
+        <!--begin::Container-->
+        <div class="container-fluid">
+          <!--begin::Start Navbar Links-->
+          <ul class="nav navbar-nav">
+            <li class="nav-item">
+              <button
+                type="button"
+                class="nav-link"
+                data-lte-toggle="sidebar"
+                aria-label="Toggle sidebar"
+              >
+                <i class="bi bi-layout-sidebar" aria-hidden="true"></i>
+              </button>
+            </li>
+
+            <li class="nav-item d-none md:d-flex">
+              <a href="../index.html" class="nav-link">Live preview</a>
+            </li>
+            <li class="nav-item d-none md:d-flex">
+              <a href="../docs/introduction.html" class="nav-link">Documentation</a>
+            </li>
+          </ul>
+          <!--end::Start Navbar Links-->
+
+          <!--begin::Navbar Search-->
+          <form
+            class="navbar-search d-none xl:d-block ms-4"
+            role="search"
+            aria-label="Site"
+            action="#"
+          >
+            <label for="navbar-search-input" class="visually-hidden">Search</label>
+            <input
+              type="search"
+              id="navbar-search-input"
+              name="q"
+              class="form-control"
+              placeholder="Search…"
+              autocomplete="off"
+            />
+            <button class="navbar-search-submit" type="submit" aria-label="Submit search">
+              <i class="bi bi-search" aria-hidden="true"></i>
+            </button>
+          </form>
+          <!--end::Navbar Search-->
+
+          <!--begin::End Navbar Links-->
+          <ul class="nav navbar-nav ms-auto">
+            <!--begin::Search (small screens: the field above is hidden, so link to the search page)-->
+
+            <!--end::Search-->
+
+            <!--begin::Notifications Menu-->
+            <li class="nav-item">
+              <button
+                type="button"
+                class="nav-link"
+                data-bs-toggle="menu"
+                data-bs-placement="bottom-end"
+                aria-expanded="false"
+                aria-label="Notifications: 3 unread"
+              >
+                <i class="bi bi-bell" aria-hidden="true"></i>
+                <span class="navbar-badge badge theme-danger">3</span>
+              </button>
+              <div class="menu menu-xl">
+                <div class="menu-header fw-medium">Notifications</div>
+                <a href="#" class="menu-item menu-item-unread">
+                  <span class="avatar avatar-sm avatar-subtle theme-success" aria-hidden="true">
+                    <i class="bi bi-bag-check"></i>
+                  </span>
+                  <span class="menu-item-content">
+                    <span>Order #4821 was paid</span>
+                    <span class="menu-item-description">Lena Fischer · $1,240.00</span>
+                  </span>
+                  <span class="menu-item-meta">3 min</span> </a
+                ><a href="#" class="menu-item menu-item-unread">
+                  <span class="avatar avatar-sm avatar-subtle theme-primary" aria-hidden="true">
+                    <i class="bi bi-person-plus"></i>
+                  </span>
+                  <span class="menu-item-content">
+                    <span>8 new customers signed up</span>
+                    <span class="menu-item-description">Most came from the spring campaign</span>
+                  </span>
+                  <span class="menu-item-meta">1 h</span> </a
+                ><a href="#" class="menu-item menu-item-unread">
+                  <span class="avatar avatar-sm avatar-subtle theme-warning" aria-hidden="true">
+                    <i class="bi bi-exclamation-triangle"></i>
+                  </span>
+                  <span class="menu-item-content">
+                    <span>Stock is low on 3 products</span>
+                    <span class="menu-item-description">Reorder before Friday</span>
+                  </span>
+                  <span class="menu-item-meta">5 h</span> </a
+                ><a href="#" class="menu-item">
+                  <span class="avatar avatar-sm avatar-subtle theme-secondary" aria-hidden="true">
+                    <i class="bi bi-file-earmark-bar-graph"></i>
+                  </span>
+                  <span class="menu-item-content">
+                    <span>The weekly report is ready</span>
+                    <span class="menu-item-description">Revenue is up 12.5% on last week</span>
+                  </span>
+                  <span class="menu-item-meta">2 d</span>
+                </a>
+                <hr class="menu-divider" />
+                <a href="#" class="menu-item menu-footer">See all notifications</a>
+              </div>
+            </li>
+            <!--end::Notifications Menu-->
+
+            <!--begin::Language Menu-->
+            <!-- Markup only: swapping the locale is the application's job. The docs
+           Recipes page shows how to wire this to a real locale switch. -->
+            <li class="nav-item d-none sm:d-flex">
+              <button
+                type="button"
+                class="nav-link"
+                data-bs-toggle="menu"
+                data-bs-placement="bottom-end"
+                aria-expanded="false"
+                aria-label="Change language, current language English"
+              >
+                <i class="bi bi-translate" aria-hidden="true"></i>
+              </button>
+              <div class="menu">
+                <a href="#" hreflang="en" lang="en" class="menu-item selected" aria-current="true">
+                  English
+                  <i class="bi bi-check2 menu-item-check" aria-hidden="true"></i> </a
+                ><a href="#" hreflang="es" lang="es" class="menu-item">
+                  Español
+                  <i class="bi bi-check2 menu-item-check" aria-hidden="true"></i> </a
+                ><a href="#" hreflang="fr" lang="fr" class="menu-item">
+                  Français
+                  <i class="bi bi-check2 menu-item-check" aria-hidden="true"></i> </a
+                ><a href="#" hreflang="de" lang="de" class="menu-item">
+                  Deutsch
+                  <i class="bi bi-check2 menu-item-check" aria-hidden="true"></i> </a
+                ><a href="#" hreflang="ar" lang="ar" class="menu-item">
+                  العربية
+                  <i class="bi bi-check2 menu-item-check" aria-hidden="true"></i>
+                </a>
+              </div>
+            </li>
+            <!--end::Language Menu-->
+
+            <!--begin::Fullscreen Toggle-->
+            <li class="nav-item d-none sm:d-flex">
+              <button
+                type="button"
+                class="nav-link"
+                data-lte-toggle="fullscreen"
+                aria-label="Toggle fullscreen"
+              >
+                <i data-lte-icon="maximize" class="bi bi-arrows-fullscreen" aria-hidden="true"></i>
+                <i
+                  data-lte-icon="minimize"
+                  class="bi bi-fullscreen-exit d-none"
+                  aria-hidden="true"
+                ></i>
+              </button>
+            </li>
+            <!--end::Fullscreen Toggle-->
+
+            <!--begin::Customize Toggle (demo)-->
+            <li class="nav-item">
+              <button
+                type="button"
+                class="nav-link"
+                data-bs-toggle="drawer"
+                data-bs-target="#lteCustomizer"
+                aria-label="Customize the theme"
+              >
+                <i class="bi bi-sliders" aria-hidden="true"></i>
+              </button>
+            </li>
+            <!--end::Customize Toggle-->
+
+            <!--begin::Color Mode Toggle-->
+            <li class="nav-item">
+              <button
+                type="button"
+                class="nav-link"
+                data-bs-toggle="menu"
+                data-bs-placement="bottom-end"
+                aria-expanded="false"
+                aria-label="Toggle color scheme"
+              >
+                <i class="bi bi-sun" data-lte-theme-icon="light" aria-hidden="true"></i>
+                <i
+                  class="bi bi-moon-stars d-none"
+                  data-lte-theme-icon="dark"
+                  aria-hidden="true"
+                ></i>
+                <i
+                  class="bi bi-circle-half d-none"
+                  data-lte-theme-icon="auto"
+                  aria-hidden="true"
+                ></i>
+              </button>
+              <div class="menu" style="--bs-menu-min-width: 9rem">
+                <button
+                  type="button"
+                  class="menu-item"
+                  data-bs-theme-value="light"
+                  aria-pressed="false"
+                >
+                  <i class="bi menu-item-icon bi-sun" aria-hidden="true"></i>
+                  Light
+                  <i class="bi bi-check2 menu-item-check" aria-hidden="true"></i></button
+                ><button
+                  type="button"
+                  class="menu-item"
+                  data-bs-theme-value="dark"
+                  aria-pressed="false"
+                >
+                  <i class="bi menu-item-icon bi-moon-stars" aria-hidden="true"></i>
+                  Dark
+                  <i class="bi bi-check2 menu-item-check" aria-hidden="true"></i></button
+                ><button
+                  type="button"
+                  class="menu-item selected"
+                  data-bs-theme-value="auto"
+                  aria-pressed="true"
+                >
+                  <i class="bi menu-item-icon bi-circle-half" aria-hidden="true"></i>
+                  Auto
+                  <i class="bi bi-check2 menu-item-check" aria-hidden="true"></i>
+                </button>
+              </div>
+            </li>
+            <!--end::Color Mode Toggle-->
+
+            <!--begin::User Menu-->
+            <li class="nav-item">
+              <button
+                type="button"
+                class="nav-link navbar-user"
+                data-bs-toggle="menu"
+                data-bs-placement="bottom-end"
+                aria-expanded="false"
+                aria-label="Account menu for Alexander Pierce"
+              >
+                <span class="avatar avatar-sm">
+                  <img src="../assets/img/user2-160x160.jpg" class="avatar-img" alt="" />
+                </span>
+                <span class="d-none xl:d-inline">Alexander Pierce</span>
+                <i
+                  class="bi bi-chevron-down navbar-user-caret d-none xl:d-inline"
+                  aria-hidden="true"
+                ></i>
+              </button>
+              <div class="menu menu-lg">
+                <div class="menu-profile">
+                  <span class="avatar">
+                    <img src="../assets/img/user2-160x160.jpg" class="avatar-img" alt="" />
+                  </span>
+                  <span class="menu-profile-content">
+                    <span class="menu-profile-name">Alexander Pierce</span>
+                    <span class="menu-profile-meta">alexander@example.com</span>
+                  </span>
+                </div>
+                <hr class="menu-divider" />
+                <a href="#" class="menu-item">
+                  <i class="bi bi-person menu-item-icon" aria-hidden="true"></i>
+                  Profile
+                </a>
+                <a href="#" class="menu-item">
+                  <i class="bi bi-gear menu-item-icon" aria-hidden="true"></i>
+                  Settings
+                </a>
+                <a href="#" class="menu-item">
+                  <i class="bi bi-credit-card menu-item-icon" aria-hidden="true"></i>
+                  Billing
+                  <span class="menu-item-meta">Pro plan</span>
+                </a>
+                <hr class="menu-divider" />
+                <!--
+            Sign out with a POST, never a GET link: in your app, wrap this
+            button in <form method="post" action="/logout"> with your CSRF
+            token. It is a plain button here because the static demo host
+            rejects POST requests.
+          -->
+                <button type="button" class="menu-item theme-danger">
+                  <i class="bi bi-box-arrow-right menu-item-icon" aria-hidden="true"></i>
+                  Sign out
+                </button>
+              </div>
+            </li>
+            <!--end::User Menu-->
+          </ul>
+          <!--end::End Navbar Links-->
+        </div>
+        <!--end::Container-->
+      </nav>
+      <!--end::Header-->
+
+      <!--begin::Theme Customizer (demo)-->
+      <!-- Non-modal, so the page stays in view and takes each change as it is made. -->
+      <dialog
+        class="drawer drawer-end"
+        id="lteCustomizer"
+        aria-labelledby="lteCustomizerLabel"
+        data-bs-scroll="true"
+        data-bs-backdrop="false"
+      >
+        <div class="drawer-header">
+          <h2 class="drawer-title h5" id="lteCustomizerLabel">Customize</h2>
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="drawer"
+            aria-label="Close"
+          ></button>
+        </div>
+        <div class="drawer-body">
+          <form class="vstack gap-6" id="lteCustomizerForm">
+            <fieldset>
+              <legend class="form-label">Color mode</legend>
+              <div class="btn-group w-100">
+                <button
+                  type="button"
+                  class="btn-outline theme-secondary"
+                  data-bs-theme-value="light"
+                  aria-pressed="false"
+                >
+                  <i class="bi bi-sun" aria-hidden="true"></i>
+                  Light</button
+                ><button
+                  type="button"
+                  class="btn-outline theme-secondary"
+                  data-bs-theme-value="dark"
+                  aria-pressed="false"
+                >
+                  <i class="bi bi-moon-stars" aria-hidden="true"></i>
+                  Dark</button
+                ><button
+                  type="button"
+                  class="btn-outline theme-secondary active"
+                  data-bs-theme-value="auto"
+                  aria-pressed="true"
+                >
+                  <i class="bi bi-circle-half" aria-hidden="true"></i>
+                  Auto
+                </button>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend class="form-label">Primary color</legend>
+              <div class="d-flex flex-wrap gap-2">
+                <label
+                  class="btn-check btn-outline btn-icon btn-sm rounded-pill theme-blue"
+                  title="Blue"
+                >
+                  <input type="radio" name="primary" value="blue" autocomplete="off" checked />
+                  <i class="bi bi-circle-fill" aria-hidden="true"></i>
+                  <span class="visually-hidden">Blue</span> </label
+                ><label
+                  class="btn-check btn-outline btn-icon btn-sm rounded-pill theme-indigo"
+                  title="Indigo"
+                >
+                  <input type="radio" name="primary" value="indigo" autocomplete="off" />
+                  <i class="bi bi-circle-fill" aria-hidden="true"></i>
+                  <span class="visually-hidden">Indigo</span> </label
+                ><label
+                  class="btn-check btn-outline btn-icon btn-sm rounded-pill theme-violet"
+                  title="Violet"
+                >
+                  <input type="radio" name="primary" value="violet" autocomplete="off" />
+                  <i class="bi bi-circle-fill" aria-hidden="true"></i>
+                  <span class="visually-hidden">Violet</span> </label
+                ><label
+                  class="btn-check btn-outline btn-icon btn-sm rounded-pill theme-purple"
+                  title="Purple"
+                >
+                  <input type="radio" name="primary" value="purple" autocomplete="off" />
+                  <i class="bi bi-circle-fill" aria-hidden="true"></i>
+                  <span class="visually-hidden">Purple</span> </label
+                ><label
+                  class="btn-check btn-outline btn-icon btn-sm rounded-pill theme-pink"
+                  title="Pink"
+                >
+                  <input type="radio" name="primary" value="pink" autocomplete="off" />
+                  <i class="bi bi-circle-fill" aria-hidden="true"></i>
+                  <span class="visually-hidden">Pink</span> </label
+                ><label
+                  class="btn-check btn-outline btn-icon btn-sm rounded-pill theme-orange"
+                  title="Orange"
+                >
+                  <input type="radio" name="primary" value="orange" autocomplete="off" />
+                  <i class="bi bi-circle-fill" aria-hidden="true"></i>
+                  <span class="visually-hidden">Orange</span> </label
+                ><label
+                  class="btn-check btn-outline btn-icon btn-sm rounded-pill theme-teal"
+                  title="Teal"
+                >
+                  <input type="radio" name="primary" value="teal" autocomplete="off" />
+                  <i class="bi bi-circle-fill" aria-hidden="true"></i>
+                  <span class="visually-hidden">Teal</span> </label
+                ><label
+                  class="btn-check btn-outline btn-icon btn-sm rounded-pill theme-inverse"
+                  title="Neutral"
+                >
+                  <input type="radio" name="primary" value="neutral" autocomplete="off" />
+                  <i class="bi bi-circle-fill" aria-hidden="true"></i>
+                  <span class="visually-hidden">Neutral</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend class="form-label">Corners</legend>
+              <div class="btn-group w-100">
+                <label class="btn-check btn-outline theme-secondary">
+                  <input type="radio" name="radius" value="0" autocomplete="off" />
+                  Square </label
+                ><label class="btn-check btn-outline theme-secondary">
+                  <input type="radio" name="radius" value="sm" autocomplete="off" />
+                  Small </label
+                ><label class="btn-check btn-outline theme-secondary">
+                  <input type="radio" name="radius" value="default" autocomplete="off" checked />
+                  Default </label
+                ><label class="btn-check btn-outline theme-secondary">
+                  <input type="radio" name="radius" value="lg" autocomplete="off" />
+                  Large
+                </label>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend class="form-label">Density</legend>
+              <div class="btn-group w-100">
+                <label class="btn-check btn-outline theme-secondary">
+                  <input type="radio" name="density" value="default" autocomplete="off" checked />
+                  Comfortable </label
+                ><label class="btn-check btn-outline theme-secondary">
+                  <input type="radio" name="density" value="compact" autocomplete="off" />
+                  Compact
+                </label>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend class="form-label">Sidebar</legend>
+              <div class="btn-group w-100">
+                <label class="btn-check btn-outline theme-secondary">
+                  <input type="radio" name="sidebar" value="default" autocomplete="off" checked />
+                  Match the page </label
+                ><label class="btn-check btn-outline theme-secondary">
+                  <input type="radio" name="sidebar" value="dark" autocomplete="off" />
+                  Dark
+                </label>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend class="form-label">Direction</legend>
+              <div class="btn-group w-100">
+                <label class="btn-check btn-outline theme-secondary">
+                  <input type="radio" name="dir" value="ltr" autocomplete="off" checked />
+                  Left to right </label
+                ><label class="btn-check btn-outline theme-secondary">
+                  <input type="radio" name="dir" value="rtl" autocomplete="off" />
+                  Right to left
+                </label>
+              </div>
+            </fieldset>
+
+            <div>
+              <div class="d-flex align-items-center justify-content-between gap-3 mb-2">
+                <h3 class="form-label mb-0" id="lteCustomizerCodeLabel">Markup</h3>
+                <button
+                  type="button"
+                  class="btn-text theme-secondary btn-sm"
+                  data-lte-customizer-copy
+                >
+                  <i class="bi bi-clipboard" aria-hidden="true"></i>
+                  <span>Copy</span>
+                </button>
+              </div>
+              <pre
+                class="small bg-2 rounded-5 p-4 mb-0"
+                tabindex="0"
+                role="region"
+                aria-labelledby="lteCustomizerCodeLabel"
+              ><code data-lte-customizer-code></code></pre>
+              <p class="form-text mt-2">
+                The options are attributes on <code>&lt;html&gt;</code>. A primary color also needs
+                <code>adminlte-colors.css</code>.
+              </p>
+            </div>
+          </form>
+        </div>
+        <div class="drawer-footer">
+          <button type="button" class="btn-outline theme-secondary" data-lte-customizer-reset>
+            Reset
+          </button>
+          <button type="button" class="btn-solid theme-primary" data-bs-dismiss="drawer">
+            Done
+          </button>
+        </div>
+      </dialog>
+      <!--end::Theme Customizer (demo)-->
+
+      <script type="module">
+        // Demo only: keep the options on <html> and in localStorage in step with
+        // the form. _head.astro reads the same key before the page paints.
+        const STORAGE_KEY = 'lte-customizer';
+        const root = document.documentElement;
+        const form = document.querySelector('#lteCustomizerForm');
+        const code = document.querySelector('[data-lte-customizer-code]');
+
+        // Each option, the attribute on <html> it writes, and its default value,
+        // which writes no attribute at all.
+        const attributes = {
+          primary: ['data-lte-primary', 'blue'],
+          radius: ['data-lte-radius', 'default'],
+          sidebar: ['data-lte-sidebar-theme', 'default'],
+        };
+
+        // A page may be written right to left itself (layout/layout-rtl.html). The
+        // snippet in <head> marks a direction it applied from the stored settings.
+        const pageDir =
+          !root.hasAttribute('data-lte-dir-resolved') && root.getAttribute('dir') === 'rtl'
+            ? 'rtl'
+            : 'ltr';
+        const defaults = {
+          primary: 'blue',
+          radius: 'default',
+          sidebar: 'default',
+          density: 'default',
+          dir: pageDir,
+        };
+
+        const read = () => ({
+          primary: root.getAttribute('data-lte-primary') ?? 'blue',
+          radius: root.getAttribute('data-lte-radius') ?? 'default',
+          sidebar: root.getAttribute('data-lte-sidebar-theme') ?? 'default',
+          density: root.classList.contains('compact-mode') ? 'compact' : 'default',
+          dir: root.getAttribute('dir') === 'rtl' ? 'rtl' : 'ltr',
+        });
+
+        const apply = (settings) => {
+          for (const [name, [attribute, fallback]] of Object.entries(attributes)) {
+            root.removeAttribute(attribute);
+            if (settings[name] !== fallback) {
+              root.setAttribute(attribute, settings[name]);
+            }
+          }
+
+          root.classList.toggle('compact-mode', settings.density === 'compact');
+          root.setAttribute('dir', settings.dir);
+          root.toggleAttribute('data-lte-dir-resolved', settings.dir !== pageDir);
+        };
+
+        // Only what differs from the defaults is kept.
+        const save = (settings) => {
+          const changed = Object.fromEntries(
+            Object.entries(settings).filter(([name, value]) => value !== defaults[name]),
+          );
+          try {
+            if (Object.keys(changed).length > 0) {
+              localStorage.setItem(STORAGE_KEY, JSON.stringify(changed));
+            } else {
+              localStorage.removeItem(STORAGE_KEY);
+            }
+          } catch {
+            // localStorage may be unavailable (private mode, sandboxed iframe).
+          }
+        };
+
+        const render = (settings) => {
+          const parts = ['lang="en"'];
+          const theme = root.getAttribute('data-bs-theme');
+          let stored = null;
+          try {
+            stored = localStorage.getItem('lte-theme');
+          } catch {
+            // As above.
+          }
+
+          if (stored === 'light' || stored === 'dark') {
+            parts.push(`data-bs-theme="${theme}"`);
+          }
+
+          for (const [name, [attribute, fallback]] of Object.entries(attributes)) {
+            if (settings[name] !== fallback) {
+              parts.push(`${attribute}="${settings[name]}"`);
+            }
+          }
+
+          if (settings.density === 'compact') {
+            parts.push('class="compact-mode"');
+          }
+
+          if (settings.dir === 'rtl') {
+            parts.push('dir="rtl"');
+          }
+
+          // One attribute to a line, so the markup fits the drawer.
+          const lines = [`<html ${parts.join('\n      ')}>`];
+          if (settings.primary !== 'blue') {
+            lines.push('<link rel="stylesheet"\n      href="css/adminlte-colors.css" />');
+          }
+
+          code.textContent = lines.join('\n');
+        };
+
+        const sync = () => {
+          const settings = read();
+          for (const [name, value] of Object.entries(settings)) {
+            const input = form.querySelector(`input[name="${name}"][value="${value}"]`);
+            if (input) {
+              input.checked = true;
+            }
+          }
+
+          render(settings);
+        };
+
+        if (form && code) {
+          sync();
+
+          form.addEventListener('change', () => {
+            const settings = Object.fromEntries(new FormData(form));
+            apply(settings);
+            save(settings);
+            render(settings);
+          });
+
+          // The color mode buttons belong to AdminLTE's ColorMode, which runs first.
+          form.addEventListener('click', (event) => {
+            if (event.target.closest('[data-bs-theme-value]')) {
+              requestAnimationFrame(sync);
+            }
+          });
+
+          document.querySelector('[data-lte-customizer-reset]')?.addEventListener('click', () => {
+            try {
+              localStorage.removeItem(STORAGE_KEY);
+            } catch {
+              // As above.
+            }
+
+            apply(defaults);
+            form.querySelector('[data-bs-theme-value="auto"]')?.click();
+            sync();
+          });
+
+          const copy = document.querySelector('[data-lte-customizer-copy]');
+          copy?.addEventListener('click', async () => {
+            const label = copy.querySelector('span');
+            try {
+              await navigator.clipboard.writeText(code.textContent);
+              label.textContent = 'Copied';
+            } catch {
+              label.textContent = 'Select and copy';
+            }
+
+            setTimeout(() => {
+              label.textContent = 'Copy';
+            }, 1500);
+          });
+        }
+      </script>
+      <!--begin::Sidebar-->
+      <aside class="app-sidebar">
+        <!--begin::Sidebar Brand-->
+        <div class="sidebar-brand">
+          <!--begin::Brand Link-->
+          <a href="../index.html" class="brand-link">
+            <!--begin::Brand Image-->
+            <img src="../assets/img/AdminLTELogo.png" alt="AdminLTE Logo" class="brand-image" />
+            <!--end::Brand Image-->
+            <!--begin::Brand Text-->
+            <span class="brand-text">AdminLTE 5</span>
+            <!--end::Brand Text-->
+          </a>
+          <!--end::Brand Link-->
+        </div>
+        <!--end::Sidebar Brand-->
+        <!--begin::Sidebar Search-->
+        <div class="sidebar-search" role="search" aria-label="Menu">
+          <label for="sidebar-search-input" class="visually-hidden">Filter menu</label>
+          <input
+            type="search"
+            id="sidebar-search-input"
+            class="form-control form-control-sm"
+            placeholder="Filter menu…"
+            autocomplete="off"
+            data-lte-toggle="sidebar-search"
+            data-lte-target="#navigation"
+          />
+          <p class="fs-xs fg-3 mt-3 mb-0" data-lte-search-empty role="status" hidden>
+            No matching pages.
+          </p>
+        </div>
+        <!--end::Sidebar Search-->
+        <!--begin::Sidebar Wrapper-->
+        <div class="sidebar-wrapper">
+          <nav aria-label="Main navigation">
+            <!--begin::Sidebar Menu-->
+            <ul
+              class="nav sidebar-menu flex-column"
+              data-lte-toggle="treeview"
+              data-accordion="false"
+              id="navigation"
+            >
+              <li class="nav-item">
+                <a href="#" class="nav-link">
+                  <i class="nav-icon bi bi-speedometer" aria-hidden="true"></i>
+                  <p>
+                    Dashboard
+
+                    <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
+                  </p>
+                </a>
+                <ul class="nav nav-treeview">
+                  <li class="nav-item">
+                    <a href="../index.html" class="nav-link">
+                      <p>Dashboard v1</p>
+                    </a>
+                  </li>
+                </ul>
+              </li>
+
+              <li class="nav-item">
+                <a href="../starter.html" class="nav-link">
+                  <i class="nav-icon bi bi-file-earmark" aria-hidden="true"></i>
+                  <p>Starter Page</p>
+                </a>
+              </li>
+
+              <li class="nav-item">
+                <a href="#" class="nav-link">
+                  <i class="nav-icon bi bi-box-seam-fill" aria-hidden="true"></i>
+                  <p>
+                    Widgets
+
+                    <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
+                  </p>
+                </a>
+                <ul class="nav nav-treeview">
+                  <li class="nav-item">
+                    <a href="../widgets/small-box.html" class="nav-link">
+                      <p>Small Box</p>
+                    </a>
+                  </li>
+
+                  <li class="nav-item">
+                    <a href="../widgets/info-box.html" class="nav-link">
+                      <p>Info Box</p>
+                    </a>
+                  </li>
+
+                  <li class="nav-item">
+                    <a href="../widgets/cards.html" class="nav-link">
+                      <p>Cards</p>
+                    </a>
+                  </li>
+
+                  <li class="nav-item">
+                    <a href="../widgets/social.html" class="nav-link">
+                      <p>Social &amp; Post</p>
+                    </a>
+                  </li>
+                </ul>
+              </li>
+
+              <li class="nav-item">
+                <a href="#" class="nav-link">
+                  <i class="nav-icon bi bi-clipboard-fill" aria-hidden="true"></i>
+                  <p>
+                    Layout Options
+
+                    <span class="nav-badge badge">12</span>
+                    <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
+                  </p>
+                </a>
+                <ul class="nav nav-treeview">
+                  <li class="nav-item">
+                    <a href="../layout/unfixed-sidebar.html" class="nav-link">
+                      <p>Default Sidebar</p>
+                    </a>
+                  </li>
+
+                  <li class="nav-item">
+                    <a href="../layout/fixed-sidebar.html" class="nav-link">
+                      <p>Fixed Sidebar</p>
+                    </a>
+                  </li>
+
+                  <li class="nav-item">
+                    <a href="../layout/fixed-header.html" class="nav-link">
+                      <p>Fixed Header</p>
+                    </a>
+                  </li>
+
+                  <li class="nav-item">
+                    <a href="../layout/fixed-footer.html" class="nav-link">
+                      <p>Fixed Footer</p>
+                    </a>
+                  </li>
+
+                  <li class="nav-item">
+                    <a href="../layout/fixed-complete.html" class="nav-link">
+                      <p>Fixed Complete</p>
+                    </a>
+                  </li>
+
+                  <li class="nav-item">
+                    <a href="../layout/layout-custom-area.html" class="nav-link">
+                      <p>
+                        Layout
+                        <small>+ Custom Area</small>
+                      </p>
+                    </a>
+                  </li>
+
+                  <li class="nav-item">
+                    <a href="../layout/sidebar-mini.html" class="nav-link">
+                      <p>Sidebar Mini</p>
+                    </a>
+                  </li>
+
+                  <li class="nav-item">
+                    <a href="../layout/collapsed-sidebar.html" class="nav-link">
+                      <p>
+                        Sidebar Mini
+                        <small>+ Collapsed</small>
+                      </p>
+                    </a>
+                  </li>
+
+                  <li class="nav-item">
+                    <a href="../layout/collapsed-sidebar-without-hover.html" class="nav-link">
+                      <p>
+                        Sidebar Mini
+                        <small>+ Collapsed + No Hover</small>
+                      </p>
+                    </a>
+                  </li>
+
+                  <li class="nav-item">
+                    <a href="../layout/logo-switch.html" class="nav-link">
+                      <p>
+                        Sidebar Mini
+                        <small>+ Logo Switch</small>
+                      </p>
+                    </a>
+                  </li>
+
+                  <li class="nav-item">
+                    <a href="../layout/top-nav.html" class="nav-link">
+                      <p>
+                        Top Nav
+                        <small>+ No Sidebar</small>
+                      </p>
+                    </a>
+                  </li>
+
+                  <li class="nav-item">
+                    <a href="../layout/layout-rtl.html" class="nav-link">
+                      <p>Layout RTL</p>
+                    </a>
+                  </li>
+                </ul>
+              </li>
+
+              <li class="nav-item menu-open">
+                <a href="#" class="nav-link active">
+                  <i class="nav-icon bi bi-tree-fill" aria-hidden="true"></i>
+                  <p>
+                    UI Elements
+
+                    <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
+                  </p>
+                </a>
+                <ul class="nav nav-treeview">
+                  <li class="nav-item">
+                    <a href="../UI/general.html" class="nav-link">
+                      <p>General</p>
+                    </a>
+                  </li>
+
+                  <li class="nav-item">
+                    <a href="../UI/buttons.html" class="nav-link">
+                      <p>Buttons</p>
+                    </a>
+                  </li>
+
+                  <li class="nav-item">
+                    <a href="../UI/overlays.html" class="nav-link">
+                      <p>Overlays</p>
+                    </a>
+                  </li>
+
+                  <li class="nav-item">
+                    <a href="../UI/navigation.html" class="nav-link">
+                      <p>Navigation</p>
+                    </a>
+                  </li>
+
+                  <li class="nav-item">
+                    <a href="../UI/icons.html" class="nav-link">
+                      <p>Icons</p>
+                    </a>
+                  </li>
+
+                  <li class="nav-item">
+                    <a href="../UI/timeline.html" class="nav-link">
+                      <p>Timeline</p>
+                    </a>
+                  </li>
+
+                  <li class="nav-item">
+                    <a href="../UI/ribbons.html" class="nav-link">
+                      <p>Ribbons</p>
+                    </a>
+                  </li>
+
+                  <li class="nav-item">
+                    <a href="../UI/colors.html" class="nav-link active" aria-current="page">
+                      <p>Colors</p>
+                    </a>
+                  </li>
+                </ul>
+              </li>
+
+              <li class="nav-item">
+                <a href="#" class="nav-link">
+                  <i class="nav-icon bi bi-pencil-square" aria-hidden="true"></i>
+                  <p>
+                    Forms
+
+                    <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
+                  </p>
+                </a>
+                <ul class="nav nav-treeview">
+                  <li class="nav-item">
+                    <a href="../forms/elements.html" class="nav-link">
+                      <p>Elements</p>
+                    </a>
+                  </li>
+
+                  <li class="nav-item">
+                    <a href="../forms/wizard.html" class="nav-link">
+                      <p>Wizard</p>
+                    </a>
+                  </li>
+
+                  <li class="nav-item">
+                    <a href="../forms/advanced.html" class="nav-link">
+                      <p>Advanced Elements</p>
+                    </a>
+                  </li>
+                </ul>
+              </li>
+
+              <li class="nav-item">
+                <a href="#" class="nav-link">
+                  <i class="nav-icon bi bi-table" aria-hidden="true"></i>
+                  <p>
+                    Tables
+
+                    <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
+                  </p>
+                </a>
+                <ul class="nav nav-treeview">
+                  <li class="nav-item">
+                    <a href="../tables/simple.html" class="nav-link">
+                      <p>Simple Tables</p>
+                    </a>
+                  </li>
+                </ul>
+              </li>
+
+              <li class="nav-header">Pages</li>
+
+              <li class="nav-item">
+                <a href="#" class="nav-link">
+                  <i class="nav-icon bi bi-file-earmark-text" aria-hidden="true"></i>
+                  <p>
+                    Pages
+
+                    <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
+                  </p>
+                </a>
+                <ul class="nav nav-treeview">
+                  <li class="nav-item">
+                    <a href="#" class="nav-link">
+                      <p>
+                        Error
+
+                        <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
+                      </p>
+                    </a>
+                    <ul class="nav nav-treeview">
+                      <li class="nav-item">
+                        <a href="../pages/404.html" class="nav-link">
+                          <p>404</p>
+                        </a>
+                      </li>
+
+                      <li class="nav-item">
+                        <a href="../pages/500.html" class="nav-link">
+                          <p>500</p>
+                        </a>
+                      </li>
+
+                      <li class="nav-item">
+                        <a href="../pages/maintenance.html" class="nav-link">
+                          <p>Maintenance</p>
+                        </a>
+                      </li>
+                    </ul>
+                  </li>
+                </ul>
+              </li>
+
+              <li class="nav-header">Examples</li>
+
+              <li class="nav-item">
+                <a href="#" class="nav-link">
+                  <i class="nav-icon bi bi-box-arrow-in-right" aria-hidden="true"></i>
+                  <p>
+                    Auth
+
+                    <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
+                  </p>
+                </a>
+                <ul class="nav nav-treeview">
+                  <li class="nav-item">
+                    <a href="#" class="nav-link">
+                      <p>
+                        Version 1
+
+                        <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
+                      </p>
+                    </a>
+                    <ul class="nav nav-treeview">
+                      <li class="nav-item">
+                        <a href="../examples/login.html" class="nav-link">
+                          <p>Login</p>
+                        </a>
+                      </li>
+
+                      <li class="nav-item">
+                        <a href="../examples/register.html" class="nav-link">
+                          <p>Register</p>
+                        </a>
+                      </li>
+
+                      <li class="nav-item">
+                        <a href="../examples/forgot-password.html" class="nav-link">
+                          <p>Forgot Password</p>
+                        </a>
+                      </li>
+
+                      <li class="nav-item">
+                        <a href="../examples/reset-password.html" class="nav-link">
+                          <p>Reset Password</p>
+                        </a>
+                      </li>
+
+                      <li class="nav-item">
+                        <a href="../examples/two-step-verification.html" class="nav-link">
+                          <p>Two-step Verification</p>
+                        </a>
+                      </li>
+                    </ul>
+                  </li>
+
+                  <li class="nav-item">
+                    <a href="#" class="nav-link">
+                      <p>
+                        Version 2
+
+                        <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
+                      </p>
+                    </a>
+                    <ul class="nav nav-treeview">
+                      <li class="nav-item">
+                        <a href="../examples/login-v2.html" class="nav-link">
+                          <p>Login</p>
+                        </a>
+                      </li>
+
+                      <li class="nav-item">
+                        <a href="../examples/register-v2.html" class="nav-link">
+                          <p>Register</p>
+                        </a>
+                      </li>
+                    </ul>
+                  </li>
+
+                  <li class="nav-item">
+                    <a href="../examples/lockscreen.html" class="nav-link">
+                      <p>Lockscreen</p>
+                    </a>
+                  </li>
+                </ul>
+              </li>
+
+              <li class="nav-header">Multi level example</li>
+
+              <li class="nav-item">
+                <a href="#" class="nav-link">
+                  <i class="nav-icon bi bi-layers" aria-hidden="true"></i>
+                  <p>Level 1</p>
+                </a>
+              </li>
+
+              <li class="nav-item">
+                <a href="#" class="nav-link">
+                  <i class="nav-icon bi bi-layers" aria-hidden="true"></i>
+                  <p>
+                    Level 1
+
+                    <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
+                  </p>
+                </a>
+                <ul class="nav nav-treeview">
+                  <li class="nav-item">
+                    <a href="#" class="nav-link">
+                      <p>Level 2</p>
+                    </a>
+                  </li>
+
+                  <li class="nav-item">
+                    <a href="#" class="nav-link">
+                      <p>
+                        Level 2
+
+                        <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
+                      </p>
+                    </a>
+                    <ul class="nav nav-treeview">
+                      <li class="nav-item">
+                        <a href="#" class="nav-link">
+                          <p>Level 3</p>
+                        </a>
+                      </li>
+
+                      <li class="nav-item">
+                        <a href="#" class="nav-link">
+                          <p>Level 3</p>
+                        </a>
+                      </li>
+
+                      <li class="nav-item">
+                        <a href="#" class="nav-link">
+                          <p>Level 3</p>
+                        </a>
+                      </li>
+                    </ul>
+                  </li>
+
+                  <li class="nav-item">
+                    <a href="#" class="nav-link">
+                      <p>Level 2</p>
+                    </a>
+                  </li>
+                </ul>
+              </li>
+
+              <li class="nav-item">
+                <a href="#" class="nav-link">
+                  <i class="nav-icon bi bi-layers" aria-hidden="true"></i>
+                  <p>Level 1</p>
+                </a>
+              </li>
+
+              <li class="nav-header">Labels</li>
+
+              <li class="nav-item">
+                <a href="#" class="nav-link">
+                  <span class="nav-icon"><span class="status-dot theme-danger"></span></span>
+
+                  <p>Important</p>
+                </a>
+              </li>
+
+              <li class="nav-item">
+                <a href="#" class="nav-link">
+                  <span class="nav-icon"><span class="status-dot theme-warning"></span></span>
+
+                  <p>Warning</p>
+                </a>
+              </li>
+
+              <li class="nav-item">
+                <a href="#" class="nav-link">
+                  <span class="nav-icon"><span class="status-dot theme-info"></span></span>
+
+                  <p>Informational</p>
+                </a>
+              </li>
+            </ul>
+            <!--end::Sidebar Menu-->
+          </nav>
+        </div>
+        <!--end::Sidebar Wrapper-->
+        <!--begin::Sidebar Footer-->
+        <div class="sidebar-footer">
+          <a href="../docs/introduction.html" class="btn-outline theme-secondary btn-sm w-100">
+            <i class="bi bi-book" aria-hidden="true"></i>
+            View documentation
+          </a>
+        </div>
+        <!--end::Sidebar Footer-->
+      </aside>
+      <!--end::Sidebar-->
+      <!--begin::App Main-->
+      <main class="app-main">
+        <!--begin::App Content Header-->
+        <div class="app-content-header">
+          <!--begin::Container-->
+          <div class="container-fluid">
+            <div class="d-flex flex-wrap align-items-end justify-content-between gap-4">
+              <div>
+                <nav aria-label="breadcrumb">
+                  <ol class="breadcrumb">
+                    <li class="breadcrumb-item">
+                      <a class="breadcrumb-link" href="#">Home</a>
+                    </li>
+                    <li class="breadcrumb-divider"></li>
+
+                    <li class="breadcrumb-item">
+                      <a class="breadcrumb-link" href="#">UI Elements</a>
+                    </li>
+                    <li class="breadcrumb-divider"></li>
+
+                    <li class="breadcrumb-item" aria-current="page">
+                      <a class="breadcrumb-link active" href="#">Colors</a>
+                    </li>
+                  </ol>
+                </nav>
+                <h1 class="app-content-title">Colors</h1>
+              </div>
+            </div>
+          </div>
+          <!--end::Container-->
+        </div>
+        <!--end::App Content Header-->
+
+        <!--begin::App Content-->
+        <div class="app-content">
+          <!--begin::Container-->
+          <div class="container-fluid">
+            <div class="callout theme-info mb-7">
+              <p>
+                Bootstrap 6 has eight theme colours. <code>adminlte-colors.css</code>
+                adds ten more, from Bootstrap's own colour ramps, and
+                <code>data-lte-primary</code> to give a page another primary colour.
+                <a href="../docs/colors.html">Read the docs</a>, or try a primary on every page from
+                <button
+                  type="button"
+                  class="btn btn-link theme-info p-0 align-baseline"
+                  data-bs-toggle="drawer"
+                  data-bs-target="#lteCustomizer"
+                >
+                  Customize</button
+                >.
+              </p>
+            </div>
+
+            <div class="row g-5">
+              <!--begin::Theme colours-->
+              <div class="col-12">
+                <div class="card">
+                  <div class="card-header">
+                    <h2 class="card-title">Theme colours</h2>
+                  </div>
+                  <div class="card-body p-0">
+                    <div
+                      class="table-responsive"
+                      tabindex="0"
+                      role="region"
+                      aria-label="Theme colours"
+                    >
+                      <table class="table align-middle mb-0">
+                        <thead>
+                          <tr>
+                            <th scope="col">Class</th>
+                            <th scope="col">Buttons</th>
+                            <th scope="col">Badge</th>
+                            <th scope="col">Avatar</th>
+                            <th scope="col" class="w-25">Progress</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr>
+                            <th scope="rowgroup" colspan="5" class="bg-1 fs-sm fw-medium">
+                              Bootstrap <span class="fg-3 fw-normal">in adminlte.css</span>
+                            </th>
+                          </tr>
+                          <tr>
+                            <th scope="row" class="fw-normal text-nowrap">
+                              <code>theme-primary</code>
+                            </th>
+                            <td>
+                              <div class="d-flex gap-2">
+                                <button type="button" class="btn-solid btn-sm theme-primary">
+                                  Solid
+                                </button>
+                                <button type="button" class="btn-outline btn-sm theme-primary">
+                                  Outline
+                                </button>
+                                <button type="button" class="btn-subtle btn-sm theme-primary">
+                                  Subtle
+                                </button>
+                              </div>
+                            </td>
+                            <td><span class="badge theme-primary">primary</span></td>
+                            <td>
+                              <span
+                                class="avatar avatar-sm avatar-subtle theme-primary"
+                                aria-hidden="true"
+                              >
+                                PR
+                              </span>
+                            </td>
+                            <td>
+                              <div
+                                class="progress progress-sm theme-primary"
+                                role="progressbar"
+                                aria-label="primary progress"
+                                aria-valuenow="40"
+                                aria-valuemin="0"
+                                aria-valuemax="100"
+                              >
+                                <div class="progress-bar" style="width: 40%"></div>
+                              </div>
+                            </td>
+                          </tr>
+                          <tr>
+                            <th scope="row" class="fw-normal text-nowrap">
+                              <code>theme-accent</code>
+                            </th>
+                            <td>
+                              <div class="d-flex gap-2">
+                                <button type="button" class="btn-solid btn-sm theme-accent">
+                                  Solid
+                                </button>
+                                <button type="button" class="btn-outline btn-sm theme-accent">
+                                  Outline
+                                </button>
+                                <button type="button" class="btn-subtle btn-sm theme-accent">
+                                  Subtle
+                                </button>
+                              </div>
+                            </td>
+                            <td><span class="badge theme-accent">accent</span></td>
+                            <td>
+                              <span
+                                class="avatar avatar-sm avatar-subtle theme-accent"
+                                aria-hidden="true"
+                              >
+                                AC
+                              </span>
+                            </td>
+                            <td>
+                              <div
+                                class="progress progress-sm theme-accent"
+                                role="progressbar"
+                                aria-label="accent progress"
+                                aria-valuenow="46"
+                                aria-valuemin="0"
+                                aria-valuemax="100"
+                              >
+                                <div class="progress-bar" style="width: 46%"></div>
+                              </div>
+                            </td>
+                          </tr>
+                          <tr>
+                            <th scope="row" class="fw-normal text-nowrap">
+                              <code>theme-secondary</code>
+                            </th>
+                            <td>
+                              <div class="d-flex gap-2">
+                                <button type="button" class="btn-solid btn-sm theme-secondary">
+                                  Solid
+                                </button>
+                                <button type="button" class="btn-outline btn-sm theme-secondary">
+                                  Outline
+                                </button>
+                                <button type="button" class="btn-subtle btn-sm theme-secondary">
+                                  Subtle
+                                </button>
+                              </div>
+                            </td>
+                            <td><span class="badge theme-secondary">secondary</span></td>
+                            <td>
+                              <span
+                                class="avatar avatar-sm avatar-subtle theme-secondary"
+                                aria-hidden="true"
+                              >
+                                SE
+                              </span>
+                            </td>
+                            <td>
+                              <div
+                                class="progress progress-sm theme-secondary"
+                                role="progressbar"
+                                aria-label="secondary progress"
+                                aria-valuenow="52"
+                                aria-valuemin="0"
+                                aria-valuemax="100"
+                              >
+                                <div class="progress-bar" style="width: 52%"></div>
+                              </div>
+                            </td>
+                          </tr>
+                          <tr>
+                            <th scope="row" class="fw-normal text-nowrap">
+                              <code>theme-success</code>
+                            </th>
+                            <td>
+                              <div class="d-flex gap-2">
+                                <button type="button" class="btn-solid btn-sm theme-success">
+                                  Solid
+                                </button>
+                                <button type="button" class="btn-outline btn-sm theme-success">
+                                  Outline
+                                </button>
+                                <button type="button" class="btn-subtle btn-sm theme-success">
+                                  Subtle
+                                </button>
+                              </div>
+                            </td>
+                            <td><span class="badge theme-success">success</span></td>
+                            <td>
+                              <span
+                                class="avatar avatar-sm avatar-subtle theme-success"
+                                aria-hidden="true"
+                              >
+                                SU
+                              </span>
+                            </td>
+                            <td>
+                              <div
+                                class="progress progress-sm theme-success"
+                                role="progressbar"
+                                aria-label="success progress"
+                                aria-valuenow="58"
+                                aria-valuemin="0"
+                                aria-valuemax="100"
+                              >
+                                <div class="progress-bar" style="width: 58%"></div>
+                              </div>
+                            </td>
+                          </tr>
+                          <tr>
+                            <th scope="row" class="fw-normal text-nowrap">
+                              <code>theme-danger</code>
+                            </th>
+                            <td>
+                              <div class="d-flex gap-2">
+                                <button type="button" class="btn-solid btn-sm theme-danger">
+                                  Solid
+                                </button>
+                                <button type="button" class="btn-outline btn-sm theme-danger">
+                                  Outline
+                                </button>
+                                <button type="button" class="btn-subtle btn-sm theme-danger">
+                                  Subtle
+                                </button>
+                              </div>
+                            </td>
+                            <td><span class="badge theme-danger">danger</span></td>
+                            <td>
+                              <span
+                                class="avatar avatar-sm avatar-subtle theme-danger"
+                                aria-hidden="true"
+                              >
+                                DA
+                              </span>
+                            </td>
+                            <td>
+                              <div
+                                class="progress progress-sm theme-danger"
+                                role="progressbar"
+                                aria-label="danger progress"
+                                aria-valuenow="64"
+                                aria-valuemin="0"
+                                aria-valuemax="100"
+                              >
+                                <div class="progress-bar" style="width: 64%"></div>
+                              </div>
+                            </td>
+                          </tr>
+                          <tr>
+                            <th scope="row" class="fw-normal text-nowrap">
+                              <code>theme-warning</code>
+                            </th>
+                            <td>
+                              <div class="d-flex gap-2">
+                                <button type="button" class="btn-solid btn-sm theme-warning">
+                                  Solid
+                                </button>
+                                <button type="button" class="btn-outline btn-sm theme-warning">
+                                  Outline
+                                </button>
+                                <button type="button" class="btn-subtle btn-sm theme-warning">
+                                  Subtle
+                                </button>
+                              </div>
+                            </td>
+                            <td><span class="badge theme-warning">warning</span></td>
+                            <td>
+                              <span
+                                class="avatar avatar-sm avatar-subtle theme-warning"
+                                aria-hidden="true"
+                              >
+                                WA
+                              </span>
+                            </td>
+                            <td>
+                              <div
+                                class="progress progress-sm theme-warning"
+                                role="progressbar"
+                                aria-label="warning progress"
+                                aria-valuenow="70"
+                                aria-valuemin="0"
+                                aria-valuemax="100"
+                              >
+                                <div class="progress-bar" style="width: 70%"></div>
+                              </div>
+                            </td>
+                          </tr>
+                          <tr>
+                            <th scope="row" class="fw-normal text-nowrap">
+                              <code>theme-info</code>
+                            </th>
+                            <td>
+                              <div class="d-flex gap-2">
+                                <button type="button" class="btn-solid btn-sm theme-info">
+                                  Solid
+                                </button>
+                                <button type="button" class="btn-outline btn-sm theme-info">
+                                  Outline
+                                </button>
+                                <button type="button" class="btn-subtle btn-sm theme-info">
+                                  Subtle
+                                </button>
+                              </div>
+                            </td>
+                            <td><span class="badge theme-info">info</span></td>
+                            <td>
+                              <span
+                                class="avatar avatar-sm avatar-subtle theme-info"
+                                aria-hidden="true"
+                              >
+                                IN
+                              </span>
+                            </td>
+                            <td>
+                              <div
+                                class="progress progress-sm theme-info"
+                                role="progressbar"
+                                aria-label="info progress"
+                                aria-valuenow="76"
+                                aria-valuemin="0"
+                                aria-valuemax="100"
+                              >
+                                <div class="progress-bar" style="width: 76%"></div>
+                              </div>
+                            </td>
+                          </tr>
+                          <tr>
+                            <th scope="row" class="fw-normal text-nowrap">
+                              <code>theme-inverse</code>
+                            </th>
+                            <td>
+                              <div class="d-flex gap-2">
+                                <button type="button" class="btn-solid btn-sm theme-inverse">
+                                  Solid
+                                </button>
+                                <button type="button" class="btn-outline btn-sm theme-inverse">
+                                  Outline
+                                </button>
+                                <button type="button" class="btn-subtle btn-sm theme-inverse">
+                                  Subtle
+                                </button>
+                              </div>
+                            </td>
+                            <td><span class="badge theme-inverse">inverse</span></td>
+                            <td>
+                              <span
+                                class="avatar avatar-sm avatar-subtle theme-inverse"
+                                aria-hidden="true"
+                              >
+                                IN
+                              </span>
+                            </td>
+                            <td>
+                              <div
+                                class="progress progress-sm theme-inverse"
+                                role="progressbar"
+                                aria-label="inverse progress"
+                                aria-valuenow="82"
+                                aria-valuemin="0"
+                                aria-valuemax="100"
+                              >
+                                <div class="progress-bar" style="width: 82%"></div>
+                              </div>
+                            </td>
+                          </tr>
+                        </tbody>
+                        <tbody>
+                          <tr>
+                            <th scope="rowgroup" colspan="5" class="bg-1 fs-sm fw-medium">
+                              AdminLTE colors
+                              <span class="fg-3 fw-normal">in adminlte-colors.css</span>
+                            </th>
+                          </tr>
+                          <tr>
+                            <th scope="row" class="fw-normal text-nowrap">
+                              <code>theme-blue</code>
+                            </th>
+                            <td>
+                              <div class="d-flex gap-2">
+                                <button type="button" class="btn-solid btn-sm theme-blue">
+                                  Solid
+                                </button>
+                                <button type="button" class="btn-outline btn-sm theme-blue">
+                                  Outline
+                                </button>
+                                <button type="button" class="btn-subtle btn-sm theme-blue">
+                                  Subtle
+                                </button>
+                              </div>
+                            </td>
+                            <td><span class="badge theme-blue">blue</span></td>
+                            <td>
+                              <span
+                                class="avatar avatar-sm avatar-subtle theme-blue"
+                                aria-hidden="true"
+                              >
+                                BL
+                              </span>
+                            </td>
+                            <td>
+                              <div
+                                class="progress progress-sm theme-blue"
+                                role="progressbar"
+                                aria-label="blue progress"
+                                aria-valuenow="40"
+                                aria-valuemin="0"
+                                aria-valuemax="100"
+                              >
+                                <div class="progress-bar" style="width: 40%"></div>
+                              </div>
+                            </td>
+                          </tr>
+                          <tr>
+                            <th scope="row" class="fw-normal text-nowrap">
+                              <code>theme-indigo</code>
+                            </th>
+                            <td>
+                              <div class="d-flex gap-2">
+                                <button type="button" class="btn-solid btn-sm theme-indigo">
+                                  Solid
+                                </button>
+                                <button type="button" class="btn-outline btn-sm theme-indigo">
+                                  Outline
+                                </button>
+                                <button type="button" class="btn-subtle btn-sm theme-indigo">
+                                  Subtle
+                                </button>
+                              </div>
+                            </td>
+                            <td><span class="badge theme-indigo">indigo</span></td>
+                            <td>
+                              <span
+                                class="avatar avatar-sm avatar-subtle theme-indigo"
+                                aria-hidden="true"
+                              >
+                                IN
+                              </span>
+                            </td>
+                            <td>
+                              <div
+                                class="progress progress-sm theme-indigo"
+                                role="progressbar"
+                                aria-label="indigo progress"
+                                aria-valuenow="46"
+                                aria-valuemin="0"
+                                aria-valuemax="100"
+                              >
+                                <div class="progress-bar" style="width: 46%"></div>
+                              </div>
+                            </td>
+                          </tr>
+                          <tr>
+                            <th scope="row" class="fw-normal text-nowrap">
+                              <code>theme-violet</code>
+                            </th>
+                            <td>
+                              <div class="d-flex gap-2">
+                                <button type="button" class="btn-solid btn-sm theme-violet">
+                                  Solid
+                                </button>
+                                <button type="button" class="btn-outline btn-sm theme-violet">
+                                  Outline
+                                </button>
+                                <button type="button" class="btn-subtle btn-sm theme-violet">
+                                  Subtle
+                                </button>
+                              </div>
+                            </td>
+                            <td><span class="badge theme-violet">violet</span></td>
+                            <td>
+                              <span
+                                class="avatar avatar-sm avatar-subtle theme-violet"
+                                aria-hidden="true"
+                              >
+                                VI
+                              </span>
+                            </td>
+                            <td>
+                              <div
+                                class="progress progress-sm theme-violet"
+                                role="progressbar"
+                                aria-label="violet progress"
+                                aria-valuenow="52"
+                                aria-valuemin="0"
+                                aria-valuemax="100"
+                              >
+                                <div class="progress-bar" style="width: 52%"></div>
+                              </div>
+                            </td>
+                          </tr>
+                          <tr>
+                            <th scope="row" class="fw-normal text-nowrap">
+                              <code>theme-purple</code>
+                            </th>
+                            <td>
+                              <div class="d-flex gap-2">
+                                <button type="button" class="btn-solid btn-sm theme-purple">
+                                  Solid
+                                </button>
+                                <button type="button" class="btn-outline btn-sm theme-purple">
+                                  Outline
+                                </button>
+                                <button type="button" class="btn-subtle btn-sm theme-purple">
+                                  Subtle
+                                </button>
+                              </div>
+                            </td>
+                            <td><span class="badge theme-purple">purple</span></td>
+                            <td>
+                              <span
+                                class="avatar avatar-sm avatar-subtle theme-purple"
+                                aria-hidden="true"
+                              >
+                                PU
+                              </span>
+                            </td>
+                            <td>
+                              <div
+                                class="progress progress-sm theme-purple"
+                                role="progressbar"
+                                aria-label="purple progress"
+                                aria-valuenow="58"
+                                aria-valuemin="0"
+                                aria-valuemax="100"
+                              >
+                                <div class="progress-bar" style="width: 58%"></div>
+                              </div>
+                            </td>
+                          </tr>
+                          <tr>
+                            <th scope="row" class="fw-normal text-nowrap">
+                              <code>theme-pink</code>
+                            </th>
+                            <td>
+                              <div class="d-flex gap-2">
+                                <button type="button" class="btn-solid btn-sm theme-pink">
+                                  Solid
+                                </button>
+                                <button type="button" class="btn-outline btn-sm theme-pink">
+                                  Outline
+                                </button>
+                                <button type="button" class="btn-subtle btn-sm theme-pink">
+                                  Subtle
+                                </button>
+                              </div>
+                            </td>
+                            <td><span class="badge theme-pink">pink</span></td>
+                            <td>
+                              <span
+                                class="avatar avatar-sm avatar-subtle theme-pink"
+                                aria-hidden="true"
+                              >
+                                PI
+                              </span>
+                            </td>
+                            <td>
+                              <div
+                                class="progress progress-sm theme-pink"
+                                role="progressbar"
+                                aria-label="pink progress"
+                                aria-valuenow="64"
+                                aria-valuemin="0"
+                                aria-valuemax="100"
+                              >
+                                <div class="progress-bar" style="width: 64%"></div>
+                              </div>
+                            </td>
+                          </tr>
+                          <tr>
+                            <th scope="row" class="fw-normal text-nowrap">
+                              <code>theme-orange</code>
+                            </th>
+                            <td>
+                              <div class="d-flex gap-2">
+                                <button type="button" class="btn-solid btn-sm theme-orange">
+                                  Solid
+                                </button>
+                                <button type="button" class="btn-outline btn-sm theme-orange">
+                                  Outline
+                                </button>
+                                <button type="button" class="btn-subtle btn-sm theme-orange">
+                                  Subtle
+                                </button>
+                              </div>
+                            </td>
+                            <td><span class="badge theme-orange">orange</span></td>
+                            <td>
+                              <span
+                                class="avatar avatar-sm avatar-subtle theme-orange"
+                                aria-hidden="true"
+                              >
+                                OR
+                              </span>
+                            </td>
+                            <td>
+                              <div
+                                class="progress progress-sm theme-orange"
+                                role="progressbar"
+                                aria-label="orange progress"
+                                aria-valuenow="70"
+                                aria-valuemin="0"
+                                aria-valuemax="100"
+                              >
+                                <div class="progress-bar" style="width: 70%"></div>
+                              </div>
+                            </td>
+                          </tr>
+                          <tr>
+                            <th scope="row" class="fw-normal text-nowrap">
+                              <code>theme-amber</code>
+                            </th>
+                            <td>
+                              <div class="d-flex gap-2">
+                                <button type="button" class="btn-solid btn-sm theme-amber">
+                                  Solid
+                                </button>
+                                <button type="button" class="btn-outline btn-sm theme-amber">
+                                  Outline
+                                </button>
+                                <button type="button" class="btn-subtle btn-sm theme-amber">
+                                  Subtle
+                                </button>
+                              </div>
+                            </td>
+                            <td><span class="badge theme-amber">amber</span></td>
+                            <td>
+                              <span
+                                class="avatar avatar-sm avatar-subtle theme-amber"
+                                aria-hidden="true"
+                              >
+                                AM
+                              </span>
+                            </td>
+                            <td>
+                              <div
+                                class="progress progress-sm theme-amber"
+                                role="progressbar"
+                                aria-label="amber progress"
+                                aria-valuenow="76"
+                                aria-valuemin="0"
+                                aria-valuemax="100"
+                              >
+                                <div class="progress-bar" style="width: 76%"></div>
+                              </div>
+                            </td>
+                          </tr>
+                          <tr>
+                            <th scope="row" class="fw-normal text-nowrap">
+                              <code>theme-lime</code>
+                            </th>
+                            <td>
+                              <div class="d-flex gap-2">
+                                <button type="button" class="btn-solid btn-sm theme-lime">
+                                  Solid
+                                </button>
+                                <button type="button" class="btn-outline btn-sm theme-lime">
+                                  Outline
+                                </button>
+                                <button type="button" class="btn-subtle btn-sm theme-lime">
+                                  Subtle
+                                </button>
+                              </div>
+                            </td>
+                            <td><span class="badge theme-lime">lime</span></td>
+                            <td>
+                              <span
+                                class="avatar avatar-sm avatar-subtle theme-lime"
+                                aria-hidden="true"
+                              >
+                                LI
+                              </span>
+                            </td>
+                            <td>
+                              <div
+                                class="progress progress-sm theme-lime"
+                                role="progressbar"
+                                aria-label="lime progress"
+                                aria-valuenow="82"
+                                aria-valuemin="0"
+                                aria-valuemax="100"
+                              >
+                                <div class="progress-bar" style="width: 82%"></div>
+                              </div>
+                            </td>
+                          </tr>
+                          <tr>
+                            <th scope="row" class="fw-normal text-nowrap">
+                              <code>theme-teal</code>
+                            </th>
+                            <td>
+                              <div class="d-flex gap-2">
+                                <button type="button" class="btn-solid btn-sm theme-teal">
+                                  Solid
+                                </button>
+                                <button type="button" class="btn-outline btn-sm theme-teal">
+                                  Outline
+                                </button>
+                                <button type="button" class="btn-subtle btn-sm theme-teal">
+                                  Subtle
+                                </button>
+                              </div>
+                            </td>
+                            <td><span class="badge theme-teal">teal</span></td>
+                            <td>
+                              <span
+                                class="avatar avatar-sm avatar-subtle theme-teal"
+                                aria-hidden="true"
+                              >
+                                TE
+                              </span>
+                            </td>
+                            <td>
+                              <div
+                                class="progress progress-sm theme-teal"
+                                role="progressbar"
+                                aria-label="teal progress"
+                                aria-valuenow="88"
+                                aria-valuemin="0"
+                                aria-valuemax="100"
+                              >
+                                <div class="progress-bar" style="width: 88%"></div>
+                              </div>
+                            </td>
+                          </tr>
+                          <tr>
+                            <th scope="row" class="fw-normal text-nowrap">
+                              <code>theme-brown</code>
+                            </th>
+                            <td>
+                              <div class="d-flex gap-2">
+                                <button type="button" class="btn-solid btn-sm theme-brown">
+                                  Solid
+                                </button>
+                                <button type="button" class="btn-outline btn-sm theme-brown">
+                                  Outline
+                                </button>
+                                <button type="button" class="btn-subtle btn-sm theme-brown">
+                                  Subtle
+                                </button>
+                              </div>
+                            </td>
+                            <td><span class="badge theme-brown">brown</span></td>
+                            <td>
+                              <span
+                                class="avatar avatar-sm avatar-subtle theme-brown"
+                                aria-hidden="true"
+                              >
+                                BR
+                              </span>
+                            </td>
+                            <td>
+                              <div
+                                class="progress progress-sm theme-brown"
+                                role="progressbar"
+                                aria-label="brown progress"
+                                aria-valuenow="94"
+                                aria-valuemin="0"
+                                aria-valuemax="100"
+                              >
+                                <div class="progress-bar" style="width: 94%"></div>
+                              </div>
+                            </td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <!--end::Theme colours-->
+
+              <!--begin::Primary preview-->
+              <div class="col-12 lg:col-6">
+                <div class="card h-100" id="colorsPreview">
+                  <div class="card-header">
+                    <h2 class="card-title">A primary for one region</h2>
+                  </div>
+                  <div class="card-body vstack gap-5">
+                    <fieldset>
+                      <legend class="form-label">Primary color of this card</legend>
+                      <div class="d-flex flex-wrap gap-2">
+                        <label
+                          class="btn-check btn-outline btn-icon btn-sm rounded-pill theme-blue"
+                          title="Blue"
+                        >
+                          <input
+                            type="radio"
+                            name="colorsPrimary"
+                            value="blue"
+                            autocomplete="off"
+                          />
+                          <i class="bi bi-circle-fill" aria-hidden="true"></i>
+                          <span class="visually-hidden">Blue</span> </label
+                        ><label
+                          class="btn-check btn-outline btn-icon btn-sm rounded-pill theme-indigo"
+                          title="Indigo"
+                        >
+                          <input
+                            type="radio"
+                            name="colorsPrimary"
+                            value="indigo"
+                            autocomplete="off"
+                          />
+                          <i class="bi bi-circle-fill" aria-hidden="true"></i>
+                          <span class="visually-hidden">Indigo</span> </label
+                        ><label
+                          class="btn-check btn-outline btn-icon btn-sm rounded-pill theme-violet"
+                          title="Violet"
+                        >
+                          <input
+                            type="radio"
+                            name="colorsPrimary"
+                            value="violet"
+                            autocomplete="off"
+                            checked
+                          />
+                          <i class="bi bi-circle-fill" aria-hidden="true"></i>
+                          <span class="visually-hidden">Violet</span> </label
+                        ><label
+                          class="btn-check btn-outline btn-icon btn-sm rounded-pill theme-purple"
+                          title="Purple"
+                        >
+                          <input
+                            type="radio"
+                            name="colorsPrimary"
+                            value="purple"
+                            autocomplete="off"
+                          />
+                          <i class="bi bi-circle-fill" aria-hidden="true"></i>
+                          <span class="visually-hidden">Purple</span> </label
+                        ><label
+                          class="btn-check btn-outline btn-icon btn-sm rounded-pill theme-pink"
+                          title="Pink"
+                        >
+                          <input
+                            type="radio"
+                            name="colorsPrimary"
+                            value="pink"
+                            autocomplete="off"
+                          />
+                          <i class="bi bi-circle-fill" aria-hidden="true"></i>
+                          <span class="visually-hidden">Pink</span> </label
+                        ><label
+                          class="btn-check btn-outline btn-icon btn-sm rounded-pill theme-orange"
+                          title="Orange"
+                        >
+                          <input
+                            type="radio"
+                            name="colorsPrimary"
+                            value="orange"
+                            autocomplete="off"
+                          />
+                          <i class="bi bi-circle-fill" aria-hidden="true"></i>
+                          <span class="visually-hidden">Orange</span> </label
+                        ><label
+                          class="btn-check btn-outline btn-icon btn-sm rounded-pill theme-teal"
+                          title="Teal"
+                        >
+                          <input
+                            type="radio"
+                            name="colorsPrimary"
+                            value="teal"
+                            autocomplete="off"
+                          />
+                          <i class="bi bi-circle-fill" aria-hidden="true"></i>
+                          <span class="visually-hidden">Teal</span> </label
+                        ><label
+                          class="btn-check btn-outline btn-icon btn-sm rounded-pill theme-inverse"
+                          title="Neutral"
+                        >
+                          <input
+                            type="radio"
+                            name="colorsPrimary"
+                            value="neutral"
+                            autocomplete="off"
+                          />
+                          <i class="bi bi-circle-fill" aria-hidden="true"></i>
+                          <span class="visually-hidden">Neutral</span>
+                        </label>
+                      </div>
+                    </fieldset>
+                    <div class="d-flex flex-wrap gap-3">
+                      <button type="button" class="btn-solid theme-primary">Save changes</button>
+                      <button type="button" class="btn-outline theme-primary">Preview</button>
+                      <button type="button" class="btn-subtle theme-primary">Share</button>
+                      <span class="badge theme-primary align-self-center">New</span>
+                    </div>
+                    <div class="d-flex flex-wrap gap-5">
+                      <div class="form-field">
+                        <input type="checkbox" id="colorsPreviewCopy" class="check" checked />
+                        <label for="colorsPreviewCopy">Email me a copy</label>
+                      </div>
+                      <div class="form-field">
+                        <div class="switch">
+                          <input
+                            type="checkbox"
+                            id="colorsPreviewPublish"
+                            role="switch"
+                            switch
+                            checked
+                          />
+                        </div>
+                        <label for="colorsPreviewPublish">Publish now</label>
+                      </div>
+                    </div>
+                    <div
+                      class="progress"
+                      role="progressbar"
+                      aria-label="Upload"
+                      aria-valuenow="65"
+                      aria-valuemin="0"
+                      aria-valuemax="100"
+                    >
+                      <div class="progress-bar" style="width: 65%">65%</div>
+                    </div>
+                    <p class="mb-0">Links follow it too: <a href="#">see the release notes</a>.</p>
+                  </div>
+                  <div class="card-footer fs-sm fg-3">
+                    <code>data-lte-primary</code> on this card. On <code>&lt;html&gt;</code> it
+                    changes the whole page.
+                  </div>
+                </div>
+              </div>
+              <!--end::Primary preview-->
+
+              <!--begin::Alerts-->
+              <div class="col-12 lg:col-6">
+                <div class="card h-100">
+                  <div class="card-header">
+                    <h2 class="card-title">Alerts</h2>
+                  </div>
+                  <div class="card-body vstack gap-3">
+                    <div class="alert mb-0 theme-teal" role="alert">
+                      <i class="bi bi-check-circle" aria-hidden="true"></i>
+                      <span>Backup finished. 1,284 files were copied.</span>
+                    </div>
+                    <div class="alert mb-0 theme-violet" role="alert">
+                      <i class="bi bi-stars" aria-hidden="true"></i>
+                      <span>Reports can now be scheduled to run every week.</span>
+                    </div>
+                    <div class="alert mb-0 theme-orange" role="alert">
+                      <i class="bi bi-hourglass-split" aria-hidden="true"></i>
+                      <span>Your trial ends in 3 days.</span>
+                    </div>
+                    <div class="alert mb-0 theme-amber" role="alert">
+                      <i class="bi bi-lightning-charge" aria-hidden="true"></i>
+                      <span>Two invoices are waiting for approval.</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <!--end::Alerts-->
+
+              <!--begin::Ramps-->
+              <div class="col-12">
+                <div class="card">
+                  <div class="card-header">
+                    <h2 class="card-title">Bootstrap's colour ramps</h2>
+                  </div>
+                  <div class="card-body">
+                    <p class="fs-sm fg-3">
+                      Sixteen ramps of thirteen steps, from <code>--bs-blue-025</code> to
+                      <code>--bs-blue-975</code>. Every theme colour is built from them.
+                    </p>
+                    <div class="vstack gap-3">
+                      <div class="row g-3 align-items-center">
+                        <div class="col-3 sm:col-2"><code>blue</code></div>
+                        <div class="col-9 sm:col-10">
+                          <div class="colors-ramp" aria-hidden="true">
+                            <span
+                              style="background-color: var(--bs-blue-025)"
+                              title="--bs-blue-025"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-blue-050)"
+                              title="--bs-blue-050"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-blue-100)"
+                              title="--bs-blue-100"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-blue-200)"
+                              title="--bs-blue-200"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-blue-300)"
+                              title="--bs-blue-300"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-blue-400)"
+                              title="--bs-blue-400"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-blue-500)"
+                              title="--bs-blue-500"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-blue-600)"
+                              title="--bs-blue-600"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-blue-700)"
+                              title="--bs-blue-700"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-blue-800)"
+                              title="--bs-blue-800"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-blue-900)"
+                              title="--bs-blue-900"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-blue-950)"
+                              title="--bs-blue-950"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-blue-975)"
+                              title="--bs-blue-975"
+                            ></span>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="row g-3 align-items-center">
+                        <div class="col-3 sm:col-2"><code>indigo</code></div>
+                        <div class="col-9 sm:col-10">
+                          <div class="colors-ramp" aria-hidden="true">
+                            <span
+                              style="background-color: var(--bs-indigo-025)"
+                              title="--bs-indigo-025"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-indigo-050)"
+                              title="--bs-indigo-050"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-indigo-100)"
+                              title="--bs-indigo-100"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-indigo-200)"
+                              title="--bs-indigo-200"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-indigo-300)"
+                              title="--bs-indigo-300"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-indigo-400)"
+                              title="--bs-indigo-400"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-indigo-500)"
+                              title="--bs-indigo-500"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-indigo-600)"
+                              title="--bs-indigo-600"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-indigo-700)"
+                              title="--bs-indigo-700"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-indigo-800)"
+                              title="--bs-indigo-800"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-indigo-900)"
+                              title="--bs-indigo-900"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-indigo-950)"
+                              title="--bs-indigo-950"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-indigo-975)"
+                              title="--bs-indigo-975"
+                            ></span>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="row g-3 align-items-center">
+                        <div class="col-3 sm:col-2"><code>violet</code></div>
+                        <div class="col-9 sm:col-10">
+                          <div class="colors-ramp" aria-hidden="true">
+                            <span
+                              style="background-color: var(--bs-violet-025)"
+                              title="--bs-violet-025"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-violet-050)"
+                              title="--bs-violet-050"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-violet-100)"
+                              title="--bs-violet-100"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-violet-200)"
+                              title="--bs-violet-200"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-violet-300)"
+                              title="--bs-violet-300"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-violet-400)"
+                              title="--bs-violet-400"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-violet-500)"
+                              title="--bs-violet-500"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-violet-600)"
+                              title="--bs-violet-600"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-violet-700)"
+                              title="--bs-violet-700"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-violet-800)"
+                              title="--bs-violet-800"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-violet-900)"
+                              title="--bs-violet-900"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-violet-950)"
+                              title="--bs-violet-950"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-violet-975)"
+                              title="--bs-violet-975"
+                            ></span>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="row g-3 align-items-center">
+                        <div class="col-3 sm:col-2"><code>purple</code></div>
+                        <div class="col-9 sm:col-10">
+                          <div class="colors-ramp" aria-hidden="true">
+                            <span
+                              style="background-color: var(--bs-purple-025)"
+                              title="--bs-purple-025"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-purple-050)"
+                              title="--bs-purple-050"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-purple-100)"
+                              title="--bs-purple-100"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-purple-200)"
+                              title="--bs-purple-200"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-purple-300)"
+                              title="--bs-purple-300"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-purple-400)"
+                              title="--bs-purple-400"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-purple-500)"
+                              title="--bs-purple-500"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-purple-600)"
+                              title="--bs-purple-600"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-purple-700)"
+                              title="--bs-purple-700"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-purple-800)"
+                              title="--bs-purple-800"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-purple-900)"
+                              title="--bs-purple-900"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-purple-950)"
+                              title="--bs-purple-950"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-purple-975)"
+                              title="--bs-purple-975"
+                            ></span>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="row g-3 align-items-center">
+                        <div class="col-3 sm:col-2"><code>pink</code></div>
+                        <div class="col-9 sm:col-10">
+                          <div class="colors-ramp" aria-hidden="true">
+                            <span
+                              style="background-color: var(--bs-pink-025)"
+                              title="--bs-pink-025"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-pink-050)"
+                              title="--bs-pink-050"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-pink-100)"
+                              title="--bs-pink-100"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-pink-200)"
+                              title="--bs-pink-200"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-pink-300)"
+                              title="--bs-pink-300"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-pink-400)"
+                              title="--bs-pink-400"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-pink-500)"
+                              title="--bs-pink-500"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-pink-600)"
+                              title="--bs-pink-600"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-pink-700)"
+                              title="--bs-pink-700"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-pink-800)"
+                              title="--bs-pink-800"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-pink-900)"
+                              title="--bs-pink-900"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-pink-950)"
+                              title="--bs-pink-950"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-pink-975)"
+                              title="--bs-pink-975"
+                            ></span>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="row g-3 align-items-center">
+                        <div class="col-3 sm:col-2"><code>red</code></div>
+                        <div class="col-9 sm:col-10">
+                          <div class="colors-ramp" aria-hidden="true">
+                            <span
+                              style="background-color: var(--bs-red-025)"
+                              title="--bs-red-025"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-red-050)"
+                              title="--bs-red-050"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-red-100)"
+                              title="--bs-red-100"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-red-200)"
+                              title="--bs-red-200"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-red-300)"
+                              title="--bs-red-300"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-red-400)"
+                              title="--bs-red-400"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-red-500)"
+                              title="--bs-red-500"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-red-600)"
+                              title="--bs-red-600"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-red-700)"
+                              title="--bs-red-700"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-red-800)"
+                              title="--bs-red-800"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-red-900)"
+                              title="--bs-red-900"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-red-950)"
+                              title="--bs-red-950"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-red-975)"
+                              title="--bs-red-975"
+                            ></span>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="row g-3 align-items-center">
+                        <div class="col-3 sm:col-2"><code>orange</code></div>
+                        <div class="col-9 sm:col-10">
+                          <div class="colors-ramp" aria-hidden="true">
+                            <span
+                              style="background-color: var(--bs-orange-025)"
+                              title="--bs-orange-025"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-orange-050)"
+                              title="--bs-orange-050"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-orange-100)"
+                              title="--bs-orange-100"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-orange-200)"
+                              title="--bs-orange-200"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-orange-300)"
+                              title="--bs-orange-300"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-orange-400)"
+                              title="--bs-orange-400"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-orange-500)"
+                              title="--bs-orange-500"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-orange-600)"
+                              title="--bs-orange-600"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-orange-700)"
+                              title="--bs-orange-700"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-orange-800)"
+                              title="--bs-orange-800"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-orange-900)"
+                              title="--bs-orange-900"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-orange-950)"
+                              title="--bs-orange-950"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-orange-975)"
+                              title="--bs-orange-975"
+                            ></span>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="row g-3 align-items-center">
+                        <div class="col-3 sm:col-2"><code>amber</code></div>
+                        <div class="col-9 sm:col-10">
+                          <div class="colors-ramp" aria-hidden="true">
+                            <span
+                              style="background-color: var(--bs-amber-025)"
+                              title="--bs-amber-025"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-amber-050)"
+                              title="--bs-amber-050"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-amber-100)"
+                              title="--bs-amber-100"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-amber-200)"
+                              title="--bs-amber-200"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-amber-300)"
+                              title="--bs-amber-300"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-amber-400)"
+                              title="--bs-amber-400"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-amber-500)"
+                              title="--bs-amber-500"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-amber-600)"
+                              title="--bs-amber-600"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-amber-700)"
+                              title="--bs-amber-700"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-amber-800)"
+                              title="--bs-amber-800"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-amber-900)"
+                              title="--bs-amber-900"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-amber-950)"
+                              title="--bs-amber-950"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-amber-975)"
+                              title="--bs-amber-975"
+                            ></span>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="row g-3 align-items-center">
+                        <div class="col-3 sm:col-2"><code>yellow</code></div>
+                        <div class="col-9 sm:col-10">
+                          <div class="colors-ramp" aria-hidden="true">
+                            <span
+                              style="background-color: var(--bs-yellow-025)"
+                              title="--bs-yellow-025"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-yellow-050)"
+                              title="--bs-yellow-050"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-yellow-100)"
+                              title="--bs-yellow-100"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-yellow-200)"
+                              title="--bs-yellow-200"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-yellow-300)"
+                              title="--bs-yellow-300"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-yellow-400)"
+                              title="--bs-yellow-400"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-yellow-500)"
+                              title="--bs-yellow-500"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-yellow-600)"
+                              title="--bs-yellow-600"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-yellow-700)"
+                              title="--bs-yellow-700"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-yellow-800)"
+                              title="--bs-yellow-800"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-yellow-900)"
+                              title="--bs-yellow-900"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-yellow-950)"
+                              title="--bs-yellow-950"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-yellow-975)"
+                              title="--bs-yellow-975"
+                            ></span>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="row g-3 align-items-center">
+                        <div class="col-3 sm:col-2"><code>lime</code></div>
+                        <div class="col-9 sm:col-10">
+                          <div class="colors-ramp" aria-hidden="true">
+                            <span
+                              style="background-color: var(--bs-lime-025)"
+                              title="--bs-lime-025"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-lime-050)"
+                              title="--bs-lime-050"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-lime-100)"
+                              title="--bs-lime-100"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-lime-200)"
+                              title="--bs-lime-200"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-lime-300)"
+                              title="--bs-lime-300"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-lime-400)"
+                              title="--bs-lime-400"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-lime-500)"
+                              title="--bs-lime-500"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-lime-600)"
+                              title="--bs-lime-600"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-lime-700)"
+                              title="--bs-lime-700"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-lime-800)"
+                              title="--bs-lime-800"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-lime-900)"
+                              title="--bs-lime-900"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-lime-950)"
+                              title="--bs-lime-950"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-lime-975)"
+                              title="--bs-lime-975"
+                            ></span>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="row g-3 align-items-center">
+                        <div class="col-3 sm:col-2"><code>green</code></div>
+                        <div class="col-9 sm:col-10">
+                          <div class="colors-ramp" aria-hidden="true">
+                            <span
+                              style="background-color: var(--bs-green-025)"
+                              title="--bs-green-025"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-green-050)"
+                              title="--bs-green-050"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-green-100)"
+                              title="--bs-green-100"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-green-200)"
+                              title="--bs-green-200"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-green-300)"
+                              title="--bs-green-300"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-green-400)"
+                              title="--bs-green-400"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-green-500)"
+                              title="--bs-green-500"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-green-600)"
+                              title="--bs-green-600"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-green-700)"
+                              title="--bs-green-700"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-green-800)"
+                              title="--bs-green-800"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-green-900)"
+                              title="--bs-green-900"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-green-950)"
+                              title="--bs-green-950"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-green-975)"
+                              title="--bs-green-975"
+                            ></span>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="row g-3 align-items-center">
+                        <div class="col-3 sm:col-2"><code>teal</code></div>
+                        <div class="col-9 sm:col-10">
+                          <div class="colors-ramp" aria-hidden="true">
+                            <span
+                              style="background-color: var(--bs-teal-025)"
+                              title="--bs-teal-025"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-teal-050)"
+                              title="--bs-teal-050"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-teal-100)"
+                              title="--bs-teal-100"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-teal-200)"
+                              title="--bs-teal-200"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-teal-300)"
+                              title="--bs-teal-300"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-teal-400)"
+                              title="--bs-teal-400"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-teal-500)"
+                              title="--bs-teal-500"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-teal-600)"
+                              title="--bs-teal-600"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-teal-700)"
+                              title="--bs-teal-700"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-teal-800)"
+                              title="--bs-teal-800"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-teal-900)"
+                              title="--bs-teal-900"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-teal-950)"
+                              title="--bs-teal-950"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-teal-975)"
+                              title="--bs-teal-975"
+                            ></span>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="row g-3 align-items-center">
+                        <div class="col-3 sm:col-2"><code>cyan</code></div>
+                        <div class="col-9 sm:col-10">
+                          <div class="colors-ramp" aria-hidden="true">
+                            <span
+                              style="background-color: var(--bs-cyan-025)"
+                              title="--bs-cyan-025"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-cyan-050)"
+                              title="--bs-cyan-050"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-cyan-100)"
+                              title="--bs-cyan-100"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-cyan-200)"
+                              title="--bs-cyan-200"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-cyan-300)"
+                              title="--bs-cyan-300"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-cyan-400)"
+                              title="--bs-cyan-400"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-cyan-500)"
+                              title="--bs-cyan-500"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-cyan-600)"
+                              title="--bs-cyan-600"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-cyan-700)"
+                              title="--bs-cyan-700"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-cyan-800)"
+                              title="--bs-cyan-800"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-cyan-900)"
+                              title="--bs-cyan-900"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-cyan-950)"
+                              title="--bs-cyan-950"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-cyan-975)"
+                              title="--bs-cyan-975"
+                            ></span>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="row g-3 align-items-center">
+                        <div class="col-3 sm:col-2"><code>brown</code></div>
+                        <div class="col-9 sm:col-10">
+                          <div class="colors-ramp" aria-hidden="true">
+                            <span
+                              style="background-color: var(--bs-brown-025)"
+                              title="--bs-brown-025"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-brown-050)"
+                              title="--bs-brown-050"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-brown-100)"
+                              title="--bs-brown-100"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-brown-200)"
+                              title="--bs-brown-200"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-brown-300)"
+                              title="--bs-brown-300"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-brown-400)"
+                              title="--bs-brown-400"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-brown-500)"
+                              title="--bs-brown-500"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-brown-600)"
+                              title="--bs-brown-600"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-brown-700)"
+                              title="--bs-brown-700"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-brown-800)"
+                              title="--bs-brown-800"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-brown-900)"
+                              title="--bs-brown-900"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-brown-950)"
+                              title="--bs-brown-950"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-brown-975)"
+                              title="--bs-brown-975"
+                            ></span>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="row g-3 align-items-center">
+                        <div class="col-3 sm:col-2"><code>gray</code></div>
+                        <div class="col-9 sm:col-10">
+                          <div class="colors-ramp" aria-hidden="true">
+                            <span
+                              style="background-color: var(--bs-gray-025)"
+                              title="--bs-gray-025"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-gray-050)"
+                              title="--bs-gray-050"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-gray-100)"
+                              title="--bs-gray-100"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-gray-200)"
+                              title="--bs-gray-200"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-gray-300)"
+                              title="--bs-gray-300"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-gray-400)"
+                              title="--bs-gray-400"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-gray-500)"
+                              title="--bs-gray-500"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-gray-600)"
+                              title="--bs-gray-600"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-gray-700)"
+                              title="--bs-gray-700"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-gray-800)"
+                              title="--bs-gray-800"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-gray-900)"
+                              title="--bs-gray-900"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-gray-950)"
+                              title="--bs-gray-950"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-gray-975)"
+                              title="--bs-gray-975"
+                            ></span>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="row g-3 align-items-center">
+                        <div class="col-3 sm:col-2"><code>pewter</code></div>
+                        <div class="col-9 sm:col-10">
+                          <div class="colors-ramp" aria-hidden="true">
+                            <span
+                              style="background-color: var(--bs-pewter-025)"
+                              title="--bs-pewter-025"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-pewter-050)"
+                              title="--bs-pewter-050"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-pewter-100)"
+                              title="--bs-pewter-100"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-pewter-200)"
+                              title="--bs-pewter-200"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-pewter-300)"
+                              title="--bs-pewter-300"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-pewter-400)"
+                              title="--bs-pewter-400"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-pewter-500)"
+                              title="--bs-pewter-500"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-pewter-600)"
+                              title="--bs-pewter-600"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-pewter-700)"
+                              title="--bs-pewter-700"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-pewter-800)"
+                              title="--bs-pewter-800"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-pewter-900)"
+                              title="--bs-pewter-900"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-pewter-950)"
+                              title="--bs-pewter-950"
+                            ></span
+                            ><span
+                              style="background-color: var(--bs-pewter-975)"
+                              title="--bs-pewter-975"
+                            ></span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <!--end::Ramps-->
+            </div>
+          </div>
+          <!--end::Container-->
+        </div>
+        <!--end::App Content-->
+      </main>
+      <!--end::App Main-->
+      <!--begin::Footer-->
+      <footer class="app-footer">
+        <!--begin::To the end-->
+        <div class="float-end d-none sm:d-inline">Anything you want</div>
+        <!--end::To the end-->
+        <!--begin::Copyright-->
+        Copyright &copy; 2014-2026&nbsp;
+        <a href="https://adminlte.io">AdminLTE.io</a>. All rights reserved.
+        <!--end::Copyright-->
+      </footer>
+      <!--end::Footer-->
+    </div>
+    <!--end::App Wrapper-->
+    <!--begin::Script-->
+    <!--begin::Required Plugin(Bootstrap 6)-->
+    <!-- Bootstrap 6 ships as ES modules only. The bundle includes Floating UI and
+     wires up every data-bs-* attribute on its own; nothing is put on window. -->
+    <script
+      type="module"
+      src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"
+      crossorigin="anonymous"
+    ></script>
+    <!--end::Required Plugin(Bootstrap 6)-->
+    <!--begin::Required Plugin(AdminLTE)-->
+    <!-- AdminLTE 5 is an ES module too. It needs no Bootstrap JavaScript, and its
+     data-lte-* attributes are wired up as soon as it loads. -->
+    <script type="module" src="../js/adminlte.js"></script>
+    <!--end::Required Plugin(AdminLTE)-->
+
+    <script type="module">
+      // Set data-lte-primary on the preview card from the swatches.
+      const preview = document.querySelector('#colorsPreview');
+      if (preview) {
+        const update = () => {
+          const value = preview.querySelector('input[name="colorsPrimary"]:checked')?.value;
+          // "blue" is set too, so the card stays blue on a page with another primary.
+          if (value) {
+            preview.setAttribute('data-lte-primary', value);
+          }
+        };
+
+        preview.addEventListener('change', update);
+        update();
+      }
+    </script>
+    <!--end::Script-->
+  </body>
+  <!--end::Body-->
+</html>

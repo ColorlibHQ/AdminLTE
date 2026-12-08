@@ -1,0 +1,327 @@
+/*!
+ *   AdminLTE v5.0.0-alpha.1 - Colors
+ *   Author: Colorlib
+ *   Website: AdminLTE.io <https://adminlte.io>
+ *   License: Open source - MIT <https://opensource.org/licenses/MIT>
+ */
+@layer colors, config, root, reboot, layout, content, forms, components, custom, helpers, utilities;
+:root,
+:host {
+  --bs-blue-base: var(--bs-blue-500);
+  --bs-blue-fg: light-dark(var(--bs-blue-700), var(--bs-blue-400));
+  --bs-blue-fg-emphasis: light-dark(var(--bs-blue-800), var(--bs-blue-200));
+  --bs-blue-bg: var(--bs-blue-600);
+  --bs-blue-bg-subtle: light-dark(var(--bs-blue-100), var(--bs-blue-900));
+  --bs-blue-bg-muted: light-dark(var(--bs-blue-200), var(--bs-blue-800));
+  --bs-blue-border: light-dark(var(--bs-blue-300), var(--bs-blue-600));
+  --bs-blue-focus-ring: light-dark(color-mix(in oklch, var(--bs-blue-500) 50%, var(--bs-bg-body)), color-mix(in oklch, var(--bs-blue-500) 75%, var(--bs-bg-body)));
+  --bs-blue-contrast: var(--bs-white);
+  --bs-indigo-base: var(--bs-indigo-500);
+  --bs-indigo-fg: light-dark(var(--bs-indigo-600), var(--bs-indigo-400));
+  --bs-indigo-fg-emphasis: light-dark(var(--bs-indigo-800), var(--bs-indigo-200));
+  --bs-indigo-bg: var(--bs-indigo-500);
+  --bs-indigo-bg-subtle: light-dark(var(--bs-indigo-100), var(--bs-indigo-900));
+  --bs-indigo-bg-muted: light-dark(var(--bs-indigo-200), var(--bs-indigo-800));
+  --bs-indigo-border: light-dark(var(--bs-indigo-300), var(--bs-indigo-600));
+  --bs-indigo-focus-ring: light-dark(color-mix(in oklch, var(--bs-indigo-500) 50%, var(--bs-bg-body)), color-mix(in oklch, var(--bs-indigo-500) 75%, var(--bs-bg-body)));
+  --bs-indigo-contrast: var(--bs-white);
+  --bs-violet-base: var(--bs-violet-500);
+  --bs-violet-fg: light-dark(var(--bs-violet-600), var(--bs-violet-400));
+  --bs-violet-fg-emphasis: light-dark(var(--bs-violet-800), var(--bs-violet-200));
+  --bs-violet-bg: var(--bs-violet-500);
+  --bs-violet-bg-subtle: light-dark(var(--bs-violet-100), var(--bs-violet-900));
+  --bs-violet-bg-muted: light-dark(var(--bs-violet-200), var(--bs-violet-800));
+  --bs-violet-border: light-dark(var(--bs-violet-300), var(--bs-violet-600));
+  --bs-violet-focus-ring: light-dark(color-mix(in oklch, var(--bs-violet-500) 50%, var(--bs-bg-body)), color-mix(in oklch, var(--bs-violet-500) 75%, var(--bs-bg-body)));
+  --bs-violet-contrast: var(--bs-white);
+  --bs-purple-base: var(--bs-purple-500);
+  --bs-purple-fg: light-dark(var(--bs-purple-600), var(--bs-purple-400));
+  --bs-purple-fg-emphasis: light-dark(var(--bs-purple-800), var(--bs-purple-200));
+  --bs-purple-bg: var(--bs-purple-500);
+  --bs-purple-bg-subtle: light-dark(var(--bs-purple-100), var(--bs-purple-900));
+  --bs-purple-bg-muted: light-dark(var(--bs-purple-200), var(--bs-purple-800));
+  --bs-purple-border: light-dark(var(--bs-purple-300), var(--bs-purple-600));
+  --bs-purple-focus-ring: light-dark(color-mix(in oklch, var(--bs-purple-500) 50%, var(--bs-bg-body)), color-mix(in oklch, var(--bs-purple-500) 75%, var(--bs-bg-body)));
+  --bs-purple-contrast: var(--bs-white);
+  --bs-pink-base: var(--bs-pink-500);
+  --bs-pink-fg: light-dark(var(--bs-pink-600), var(--bs-pink-400));
+  --bs-pink-fg-emphasis: light-dark(var(--bs-pink-800), var(--bs-pink-200));
+  --bs-pink-bg: var(--bs-pink-600);
+  --bs-pink-bg-subtle: light-dark(var(--bs-pink-100), var(--bs-pink-900));
+  --bs-pink-bg-muted: light-dark(var(--bs-pink-200), var(--bs-pink-800));
+  --bs-pink-border: light-dark(var(--bs-pink-300), var(--bs-pink-600));
+  --bs-pink-focus-ring: light-dark(color-mix(in oklch, var(--bs-pink-500) 50%, var(--bs-bg-body)), color-mix(in oklch, var(--bs-pink-500) 75%, var(--bs-bg-body)));
+  --bs-pink-contrast: var(--bs-white);
+  --bs-orange-base: var(--bs-orange-500);
+  --bs-orange-fg: light-dark(var(--bs-orange-700), var(--bs-orange-400));
+  --bs-orange-fg-emphasis: light-dark(var(--bs-orange-800), var(--bs-orange-200));
+  --bs-orange-bg: color-mix(in oklch, var(--bs-black) 20%, var(--bs-orange-500));
+  --bs-orange-bg-subtle: light-dark(var(--bs-orange-100), var(--bs-orange-900));
+  --bs-orange-bg-muted: light-dark(var(--bs-orange-200), var(--bs-orange-800));
+  --bs-orange-border: light-dark(var(--bs-orange-300), var(--bs-orange-600));
+  --bs-orange-focus-ring: light-dark(color-mix(in oklch, var(--bs-orange-500) 50%, var(--bs-bg-body)), color-mix(in oklch, var(--bs-orange-500) 75%, var(--bs-bg-body)));
+  --bs-orange-contrast: var(--bs-white);
+  --bs-amber-base: var(--bs-amber-500);
+  --bs-amber-fg: light-dark(var(--bs-amber-700), var(--bs-amber-400));
+  --bs-amber-fg-emphasis: light-dark(var(--bs-amber-800), var(--bs-amber-200));
+  --bs-amber-bg: var(--bs-amber-500);
+  --bs-amber-bg-subtle: light-dark(var(--bs-amber-100), var(--bs-amber-900));
+  --bs-amber-bg-muted: light-dark(var(--bs-amber-200), var(--bs-amber-800));
+  --bs-amber-border: light-dark(var(--bs-amber-300), var(--bs-amber-600));
+  --bs-amber-focus-ring: light-dark(color-mix(in oklch, var(--bs-amber-500) 50%, var(--bs-bg-body)), color-mix(in oklch, var(--bs-amber-500) 75%, var(--bs-bg-body)));
+  --bs-amber-contrast: var(--bs-gray-900);
+  --bs-lime-base: var(--bs-lime-500);
+  --bs-lime-fg: light-dark(var(--bs-lime-700), var(--bs-lime-400));
+  --bs-lime-fg-emphasis: light-dark(var(--bs-lime-800), var(--bs-lime-200));
+  --bs-lime-bg: var(--bs-lime-500);
+  --bs-lime-bg-subtle: light-dark(var(--bs-lime-100), var(--bs-lime-900));
+  --bs-lime-bg-muted: light-dark(var(--bs-lime-200), var(--bs-lime-800));
+  --bs-lime-border: light-dark(var(--bs-lime-300), var(--bs-lime-600));
+  --bs-lime-focus-ring: light-dark(color-mix(in oklch, var(--bs-lime-500) 50%, var(--bs-bg-body)), color-mix(in oklch, var(--bs-lime-500) 75%, var(--bs-bg-body)));
+  --bs-lime-contrast: var(--bs-gray-900);
+  --bs-teal-base: var(--bs-teal-500);
+  --bs-teal-fg: light-dark(var(--bs-teal-700), var(--bs-teal-400));
+  --bs-teal-fg-emphasis: light-dark(var(--bs-teal-800), var(--bs-teal-200));
+  --bs-teal-bg: color-mix(in oklch, var(--bs-black) 28%, var(--bs-teal-500));
+  --bs-teal-bg-subtle: light-dark(var(--bs-teal-100), var(--bs-teal-900));
+  --bs-teal-bg-muted: light-dark(var(--bs-teal-200), var(--bs-teal-800));
+  --bs-teal-border: light-dark(var(--bs-teal-300), var(--bs-teal-600));
+  --bs-teal-focus-ring: light-dark(color-mix(in oklch, var(--bs-teal-500) 50%, var(--bs-bg-body)), color-mix(in oklch, var(--bs-teal-500) 75%, var(--bs-bg-body)));
+  --bs-teal-contrast: var(--bs-white);
+  --bs-brown-base: var(--bs-brown-500);
+  --bs-brown-fg: light-dark(var(--bs-brown-600), var(--bs-brown-400));
+  --bs-brown-fg-emphasis: light-dark(var(--bs-brown-800), var(--bs-brown-200));
+  --bs-brown-bg: var(--bs-brown-600);
+  --bs-brown-bg-subtle: light-dark(var(--bs-brown-100), var(--bs-brown-900));
+  --bs-brown-bg-muted: light-dark(var(--bs-brown-200), var(--bs-brown-800));
+  --bs-brown-border: light-dark(var(--bs-brown-300), var(--bs-brown-600));
+  --bs-brown-focus-ring: light-dark(color-mix(in oklch, var(--bs-brown-500) 50%, var(--bs-bg-body)), color-mix(in oklch, var(--bs-brown-500) 75%, var(--bs-bg-body)));
+  --bs-brown-contrast: var(--bs-white);
+}
+
+:root[data-lte-primary=blue],
+[data-lte-primary=blue] {
+  --bs-primary-base: var(--bs-blue-base);
+  --bs-primary-fg: var(--bs-blue-fg);
+  --bs-primary-fg-emphasis: var(--bs-blue-fg-emphasis);
+  --bs-primary-bg: var(--bs-blue-bg);
+  --bs-primary-bg-subtle: var(--bs-blue-bg-subtle);
+  --bs-primary-bg-muted: var(--bs-blue-bg-muted);
+  --bs-primary-border: var(--bs-blue-border);
+  --bs-primary-focus-ring: var(--bs-blue-focus-ring);
+  --bs-primary-contrast: var(--bs-blue-contrast);
+  --bs-link-color: light-dark(var(--bs-primary-bg), var(--bs-primary-fg));
+}
+
+:root[data-lte-primary=indigo],
+[data-lte-primary=indigo] {
+  --bs-primary-base: var(--bs-indigo-base);
+  --bs-primary-fg: var(--bs-indigo-fg);
+  --bs-primary-fg-emphasis: var(--bs-indigo-fg-emphasis);
+  --bs-primary-bg: var(--bs-indigo-bg);
+  --bs-primary-bg-subtle: var(--bs-indigo-bg-subtle);
+  --bs-primary-bg-muted: var(--bs-indigo-bg-muted);
+  --bs-primary-border: var(--bs-indigo-border);
+  --bs-primary-focus-ring: var(--bs-indigo-focus-ring);
+  --bs-primary-contrast: var(--bs-indigo-contrast);
+  --bs-link-color: light-dark(var(--bs-primary-bg), var(--bs-primary-fg));
+}
+
+:root[data-lte-primary=violet],
+[data-lte-primary=violet] {
+  --bs-primary-base: var(--bs-violet-base);
+  --bs-primary-fg: var(--bs-violet-fg);
+  --bs-primary-fg-emphasis: var(--bs-violet-fg-emphasis);
+  --bs-primary-bg: var(--bs-violet-bg);
+  --bs-primary-bg-subtle: var(--bs-violet-bg-subtle);
+  --bs-primary-bg-muted: var(--bs-violet-bg-muted);
+  --bs-primary-border: var(--bs-violet-border);
+  --bs-primary-focus-ring: var(--bs-violet-focus-ring);
+  --bs-primary-contrast: var(--bs-violet-contrast);
+  --bs-link-color: light-dark(var(--bs-primary-bg), var(--bs-primary-fg));
+}
+
+:root[data-lte-primary=purple],
+[data-lte-primary=purple] {
+  --bs-primary-base: var(--bs-purple-base);
+  --bs-primary-fg: var(--bs-purple-fg);
+  --bs-primary-fg-emphasis: var(--bs-purple-fg-emphasis);
+  --bs-primary-bg: var(--bs-purple-bg);
+  --bs-primary-bg-subtle: var(--bs-purple-bg-subtle);
+  --bs-primary-bg-muted: var(--bs-purple-bg-muted);
+  --bs-primary-border: var(--bs-purple-border);
+  --bs-primary-focus-ring: var(--bs-purple-focus-ring);
+  --bs-primary-contrast: var(--bs-purple-contrast);
+  --bs-link-color: light-dark(var(--bs-primary-bg), var(--bs-primary-fg));
+}
+
+:root[data-lte-primary=pink],
+[data-lte-primary=pink] {
+  --bs-primary-base: var(--bs-pink-base);
+  --bs-primary-fg: var(--bs-pink-fg);
+  --bs-primary-fg-emphasis: var(--bs-pink-fg-emphasis);
+  --bs-primary-bg: var(--bs-pink-bg);
+  --bs-primary-bg-subtle: var(--bs-pink-bg-subtle);
+  --bs-primary-bg-muted: var(--bs-pink-bg-muted);
+  --bs-primary-border: var(--bs-pink-border);
+  --bs-primary-focus-ring: var(--bs-pink-focus-ring);
+  --bs-primary-contrast: var(--bs-pink-contrast);
+  --bs-link-color: light-dark(var(--bs-primary-bg), var(--bs-primary-fg));
+}
+
+:root[data-lte-primary=orange],
+[data-lte-primary=orange] {
+  --bs-primary-base: var(--bs-orange-base);
+  --bs-primary-fg: var(--bs-orange-fg);
+  --bs-primary-fg-emphasis: var(--bs-orange-fg-emphasis);
+  --bs-primary-bg: var(--bs-orange-bg);
+  --bs-primary-bg-subtle: var(--bs-orange-bg-subtle);
+  --bs-primary-bg-muted: var(--bs-orange-bg-muted);
+  --bs-primary-border: var(--bs-orange-border);
+  --bs-primary-focus-ring: var(--bs-orange-focus-ring);
+  --bs-primary-contrast: var(--bs-orange-contrast);
+  --bs-link-color: light-dark(var(--bs-primary-bg), var(--bs-primary-fg));
+}
+
+:root[data-lte-primary=teal],
+[data-lte-primary=teal] {
+  --bs-primary-base: var(--bs-teal-base);
+  --bs-primary-fg: var(--bs-teal-fg);
+  --bs-primary-fg-emphasis: var(--bs-teal-fg-emphasis);
+  --bs-primary-bg: var(--bs-teal-bg);
+  --bs-primary-bg-subtle: var(--bs-teal-bg-subtle);
+  --bs-primary-bg-muted: var(--bs-teal-bg-muted);
+  --bs-primary-border: var(--bs-teal-border);
+  --bs-primary-focus-ring: var(--bs-teal-focus-ring);
+  --bs-primary-contrast: var(--bs-teal-contrast);
+  --bs-link-color: light-dark(var(--bs-primary-bg), var(--bs-primary-fg));
+}
+
+:root[data-lte-primary=neutral],
+[data-lte-primary=neutral] {
+  --bs-primary-base: var(--bs-inverse-base);
+  --bs-primary-fg: var(--bs-inverse-fg);
+  --bs-primary-fg-emphasis: var(--bs-inverse-fg-emphasis);
+  --bs-primary-bg: var(--bs-inverse-bg);
+  --bs-primary-bg-subtle: var(--bs-inverse-bg-subtle);
+  --bs-primary-bg-muted: var(--bs-inverse-bg-muted);
+  --bs-primary-border: var(--bs-inverse-border);
+  --bs-primary-focus-ring: var(--bs-inverse-focus-ring);
+  --bs-primary-contrast: var(--bs-inverse-contrast);
+  --bs-link-color: light-dark(var(--bs-primary-bg), var(--bs-primary-fg));
+}
+
+@layer helpers {
+  .theme-blue {
+    --bs-theme-base: var(--bs-blue-base);
+    --bs-theme-fg: var(--bs-blue-fg);
+    --bs-theme-fg-emphasis: var(--bs-blue-fg-emphasis);
+    --bs-theme-bg: var(--bs-blue-bg);
+    --bs-theme-bg-subtle: var(--bs-blue-bg-subtle);
+    --bs-theme-bg-muted: var(--bs-blue-bg-muted);
+    --bs-theme-border: var(--bs-blue-border);
+    --bs-theme-focus-ring: var(--bs-blue-focus-ring);
+    --bs-theme-contrast: var(--bs-blue-contrast);
+  }
+  .theme-indigo {
+    --bs-theme-base: var(--bs-indigo-base);
+    --bs-theme-fg: var(--bs-indigo-fg);
+    --bs-theme-fg-emphasis: var(--bs-indigo-fg-emphasis);
+    --bs-theme-bg: var(--bs-indigo-bg);
+    --bs-theme-bg-subtle: var(--bs-indigo-bg-subtle);
+    --bs-theme-bg-muted: var(--bs-indigo-bg-muted);
+    --bs-theme-border: var(--bs-indigo-border);
+    --bs-theme-focus-ring: var(--bs-indigo-focus-ring);
+    --bs-theme-contrast: var(--bs-indigo-contrast);
+  }
+  .theme-violet {
+    --bs-theme-base: var(--bs-violet-base);
+    --bs-theme-fg: var(--bs-violet-fg);
+    --bs-theme-fg-emphasis: var(--bs-violet-fg-emphasis);
+    --bs-theme-bg: var(--bs-violet-bg);
+    --bs-theme-bg-subtle: var(--bs-violet-bg-subtle);
+    --bs-theme-bg-muted: var(--bs-violet-bg-muted);
+    --bs-theme-border: var(--bs-violet-border);
+    --bs-theme-focus-ring: var(--bs-violet-focus-ring);
+    --bs-theme-contrast: var(--bs-violet-contrast);
+  }
+  .theme-purple {
+    --bs-theme-base: var(--bs-purple-base);
+    --bs-theme-fg: var(--bs-purple-fg);
+    --bs-theme-fg-emphasis: var(--bs-purple-fg-emphasis);
+    --bs-theme-bg: var(--bs-purple-bg);
+    --bs-theme-bg-subtle: var(--bs-purple-bg-subtle);
+    --bs-theme-bg-muted: var(--bs-purple-bg-muted);
+    --bs-theme-border: var(--bs-purple-border);
+    --bs-theme-focus-ring: var(--bs-purple-focus-ring);
+    --bs-theme-contrast: var(--bs-purple-contrast);
+  }
+  .theme-pink {
+    --bs-theme-base: var(--bs-pink-base);
+    --bs-theme-fg: var(--bs-pink-fg);
+    --bs-theme-fg-emphasis: var(--bs-pink-fg-emphasis);
+    --bs-theme-bg: var(--bs-pink-bg);
+    --bs-theme-bg-subtle: var(--bs-pink-bg-subtle);
+    --bs-theme-bg-muted: var(--bs-pink-bg-muted);
+    --bs-theme-border: var(--bs-pink-border);
+    --bs-theme-focus-ring: var(--bs-pink-focus-ring);
+    --bs-theme-contrast: var(--bs-pink-contrast);
+  }
+  .theme-orange {
+    --bs-theme-base: var(--bs-orange-base);
+    --bs-theme-fg: var(--bs-orange-fg);
+    --bs-theme-fg-emphasis: var(--bs-orange-fg-emphasis);
+    --bs-theme-bg: var(--bs-orange-bg);
+    --bs-theme-bg-subtle: var(--bs-orange-bg-subtle);
+    --bs-theme-bg-muted: var(--bs-orange-bg-muted);
+    --bs-theme-border: var(--bs-orange-border);
+    --bs-theme-focus-ring: var(--bs-orange-focus-ring);
+    --bs-theme-contrast: var(--bs-orange-contrast);
+  }
+  .theme-amber {
+    --bs-theme-base: var(--bs-amber-base);
+    --bs-theme-fg: var(--bs-amber-fg);
+    --bs-theme-fg-emphasis: var(--bs-amber-fg-emphasis);
+    --bs-theme-bg: var(--bs-amber-bg);
+    --bs-theme-bg-subtle: var(--bs-amber-bg-subtle);
+    --bs-theme-bg-muted: var(--bs-amber-bg-muted);
+    --bs-theme-border: var(--bs-amber-border);
+    --bs-theme-focus-ring: var(--bs-amber-focus-ring);
+    --bs-theme-contrast: var(--bs-amber-contrast);
+  }
+  .theme-lime {
+    --bs-theme-base: var(--bs-lime-base);
+    --bs-theme-fg: var(--bs-lime-fg);
+    --bs-theme-fg-emphasis: var(--bs-lime-fg-emphasis);
+    --bs-theme-bg: var(--bs-lime-bg);
+    --bs-theme-bg-subtle: var(--bs-lime-bg-subtle);
+    --bs-theme-bg-muted: var(--bs-lime-bg-muted);
+    --bs-theme-border: var(--bs-lime-border);
+    --bs-theme-focus-ring: var(--bs-lime-focus-ring);
+    --bs-theme-contrast: var(--bs-lime-contrast);
+  }
+  .theme-teal {
+    --bs-theme-base: var(--bs-teal-base);
+    --bs-theme-fg: var(--bs-teal-fg);
+    --bs-theme-fg-emphasis: var(--bs-teal-fg-emphasis);
+    --bs-theme-bg: var(--bs-teal-bg);
+    --bs-theme-bg-subtle: var(--bs-teal-bg-subtle);
+    --bs-theme-bg-muted: var(--bs-teal-bg-muted);
+    --bs-theme-border: var(--bs-teal-border);
+    --bs-theme-focus-ring: var(--bs-teal-focus-ring);
+    --bs-theme-contrast: var(--bs-teal-contrast);
+  }
+  .theme-brown {
+    --bs-theme-base: var(--bs-brown-base);
+    --bs-theme-fg: var(--bs-brown-fg);
+    --bs-theme-fg-emphasis: var(--bs-brown-fg-emphasis);
+    --bs-theme-bg: var(--bs-brown-bg);
+    --bs-theme-bg-subtle: var(--bs-brown-bg-subtle);
+    --bs-theme-bg-muted: var(--bs-brown-bg-muted);
+    --bs-theme-border: var(--bs-brown-border);
+    --bs-theme-focus-ring: var(--bs-brown-focus-ring);
+    --bs-theme-contrast: var(--bs-brown-contrast);
+  }
+}
+
+/*# sourceMappingURL=adminlte-colors.css.map */
