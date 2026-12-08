@@ -1,0 +1,2614 @@
+<!doctype html>
+<html lang="en">
+  <!--begin::Head-->
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <title>AdminLTE 5 | Overlays</title>
+
+    <!--begin::Theme Init (prevents flash of incorrect theme on load, #6043)-->
+    <script>
+      (() => {
+        'use strict';
+        const root = document.documentElement;
+
+        // Applications with their own theming opt out of AdminLTE's color mode
+        // entirely, here as well as in the bundle.
+        if (root.getAttribute('data-lte-color-mode') === 'off') {
+          return;
+        }
+
+        const STORAGE_KEY = 'lte-theme';
+        let stored = null;
+        try {
+          stored = localStorage.getItem(STORAGE_KEY);
+        } catch {
+          // localStorage may be unavailable (private mode, sandboxed iframe).
+        }
+        // Mirror the precedence in color-mode.ts: the visitor's stored choice
+        // wins, then a theme this page declared itself, then the OS preference.
+        const authored = root.getAttribute('data-bs-theme');
+        let resolved = 'light';
+        if (stored === 'dark' || stored === 'light') {
+          resolved = stored;
+        } else if (authored === 'dark' || authored === 'light') {
+          resolved = authored;
+        } else if (globalThis.matchMedia('(prefers-color-scheme: dark)').matches) {
+          resolved = 'dark';
+        }
+        root.setAttribute('data-bs-theme', resolved);
+        root.style.colorScheme = resolved;
+        // Flag values computed here, so the bundle does not mistake them for a
+        // theme the page declared and stop following the OS preference.
+        if (resolved !== authored) {
+          root.setAttribute('data-lte-theme-resolved', '');
+        }
+      })();
+    </script>
+    <!--end::Theme Init-->
+
+    <!--begin::Accessibility Meta Tags-->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#16181d" media="(prefers-color-scheme: dark)" />
+    <!--end::Accessibility Meta Tags-->
+
+    <!--begin::Primary Meta Tags-->
+    <meta name="title" content="AdminLTE 5 | Overlays" />
+    <meta name="author" content="ColorlibHQ" />
+    <meta
+      name="description"
+      content="AdminLTE is a free Bootstrap 6 admin dashboard template, built with vanilla JS and designed with accessibility in mind."
+    />
+    <meta
+      name="keywords"
+      content="bootstrap 6, bootstrap, bootstrap 6 admin dashboard, bootstrap 6 dashboard, bootstrap 6 admin template, vanilla js admin template, colorlibhq, colorlibhq dashboard, colorlibhq admin dashboard, accessible admin panel"
+    />
+    <!--end::Primary Meta Tags-->
+
+    <!--begin::Accessibility Features-->
+    <!-- Skip links will be dynamically added by accessibility.js -->
+    <meta name="supported-color-schemes" content="light dark" />
+    <link rel="preload" href="../css/adminlte.css" as="style" />
+    <!--end::Accessibility Features-->
+
+    <!--begin::Fonts-->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@fontsource-variable/source-sans-3@5.3.1/index.css"
+      integrity="sha256-xFoR/UzWc6ck+vYpOq9FttDuD1GEBjJhDK+PoqvBAlk="
+      crossorigin="anonymous"
+      media="print"
+      onload="this.media = 'all'"
+    />
+    <!--end::Fonts-->
+
+    <!--begin::Third Party Plugin(Bootstrap Icons)-->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css"
+      crossorigin="anonymous"
+    />
+    <!--end::Third Party Plugin(Bootstrap Icons)-->
+
+    <!--begin::Required Plugin(AdminLTE)-->
+    <link rel="stylesheet" href="../css/adminlte.css" />
+    <!--end::Required Plugin(AdminLTE)-->
+
+    <style>
+      @media (width>=1024px) {
+        .overlays-panel {
+          padding: var(--bs-spacer-4);
+          border: var(--bs-border-width) solid var(--bs-border-color);
+          border-radius: var(--bs-radius-5);
+          flex: 0 0 14rem;
+        }
+      }
+    </style>
+  </head>
+  <!--end::Head-->
+  <!--begin::Body-->
+  <body class="layout-fixed fixed-header lg:sidebar-expand">
+    <!--begin::App Wrapper-->
+    <div class="app-wrapper">
+      <!--begin::Header-->
+      <nav class="app-header navbar navbar-expand" aria-label="Top bar">
+        <!--begin::Container-->
+        <div class="container-fluid">
+          <!--begin::Start Navbar Links-->
+          <ul class="nav navbar-nav">
+            <li class="nav-item">
+              <button
+                type="button"
+                class="nav-link"
+                data-lte-toggle="sidebar"
+                aria-label="Toggle sidebar"
+              >
+                <i class="bi bi-layout-sidebar" aria-hidden="true"></i>
+              </button>
+            </li>
+
+            <li class="nav-item d-none md:d-flex">
+              <a href="../index.html" class="nav-link">Live preview</a>
+            </li>
+            <li class="nav-item d-none md:d-flex">
+              <a href="../docs/introduction.html" class="nav-link">Documentation</a>
+            </li>
+          </ul>
+          <!--end::Start Navbar Links-->
+
+          <!--begin::Navbar Search-->
+          <form
+            class="navbar-search d-none xl:d-block ms-4"
+            role="search"
+            aria-label="Site"
+            action="#"
+          >
+            <label for="navbar-search-input" class="visually-hidden">Search</label>
+            <input
+              type="search"
+              id="navbar-search-input"
+              name="q"
+              class="form-control"
+              placeholder="Search…"
+              autocomplete="off"
+            />
+            <button class="navbar-search-submit" type="submit" aria-label="Submit search">
+              <i class="bi bi-search" aria-hidden="true"></i>
+            </button>
+          </form>
+          <!--end::Navbar Search-->
+
+          <!--begin::End Navbar Links-->
+          <ul class="nav navbar-nav ms-auto">
+            <!--begin::Search (small screens: the field above is hidden, so link to the search page)-->
+
+            <!--end::Search-->
+
+            <!--begin::Notifications Menu-->
+            <li class="nav-item">
+              <button
+                type="button"
+                class="nav-link"
+                data-bs-toggle="menu"
+                data-bs-placement="bottom-end"
+                aria-expanded="false"
+                aria-label="Notifications: 3 unread"
+              >
+                <i class="bi bi-bell" aria-hidden="true"></i>
+                <span class="navbar-badge badge theme-danger">3</span>
+              </button>
+              <div class="menu menu-xl">
+                <div class="menu-header fw-medium">Notifications</div>
+                <a href="#" class="menu-item menu-item-unread">
+                  <span class="avatar avatar-sm avatar-subtle theme-success" aria-hidden="true">
+                    <i class="bi bi-bag-check"></i>
+                  </span>
+                  <span class="menu-item-content">
+                    <span>Order #4821 was paid</span>
+                    <span class="menu-item-description">Lena Fischer · $1,240.00</span>
+                  </span>
+                  <span class="menu-item-meta">3 min</span> </a
+                ><a href="#" class="menu-item menu-item-unread">
+                  <span class="avatar avatar-sm avatar-subtle theme-primary" aria-hidden="true">
+                    <i class="bi bi-person-plus"></i>
+                  </span>
+                  <span class="menu-item-content">
+                    <span>8 new customers signed up</span>
+                    <span class="menu-item-description">Most came from the spring campaign</span>
+                  </span>
+                  <span class="menu-item-meta">1 h</span> </a
+                ><a href="#" class="menu-item menu-item-unread">
+                  <span class="avatar avatar-sm avatar-subtle theme-warning" aria-hidden="true">
+                    <i class="bi bi-exclamation-triangle"></i>
+                  </span>
+                  <span class="menu-item-content">
+                    <span>Stock is low on 3 products</span>
+                    <span class="menu-item-description">Reorder before Friday</span>
+                  </span>
+                  <span class="menu-item-meta">5 h</span> </a
+                ><a href="#" class="menu-item">
+                  <span class="avatar avatar-sm avatar-subtle theme-secondary" aria-hidden="true">
+                    <i class="bi bi-file-earmark-bar-graph"></i>
+                  </span>
+                  <span class="menu-item-content">
+                    <span>The weekly report is ready</span>
+                    <span class="menu-item-description">Revenue is up 12.5% on last week</span>
+                  </span>
+                  <span class="menu-item-meta">2 d</span>
+                </a>
+                <hr class="menu-divider" />
+                <a href="#" class="menu-item menu-footer">See all notifications</a>
+              </div>
+            </li>
+            <!--end::Notifications Menu-->
+
+            <!--begin::Language Menu-->
+            <!-- Markup only: swapping the locale is the application's job. The docs
+           Recipes page shows how to wire this to a real locale switch. -->
+            <li class="nav-item d-none sm:d-flex">
+              <button
+                type="button"
+                class="nav-link"
+                data-bs-toggle="menu"
+                data-bs-placement="bottom-end"
+                aria-expanded="false"
+                aria-label="Change language, current language English"
+              >
+                <i class="bi bi-translate" aria-hidden="true"></i>
+              </button>
+              <div class="menu">
+                <a href="#" hreflang="en" lang="en" class="menu-item selected" aria-current="true">
+                  English
+                  <i class="bi bi-check2 menu-item-check" aria-hidden="true"></i> </a
+                ><a href="#" hreflang="es" lang="es" class="menu-item">
+                  Español
+                  <i class="bi bi-check2 menu-item-check" aria-hidden="true"></i> </a
+                ><a href="#" hreflang="fr" lang="fr" class="menu-item">
+                  Français
+                  <i class="bi bi-check2 menu-item-check" aria-hidden="true"></i> </a
+                ><a href="#" hreflang="de" lang="de" class="menu-item">
+                  Deutsch
+                  <i class="bi bi-check2 menu-item-check" aria-hidden="true"></i> </a
+                ><a href="#" hreflang="ar" lang="ar" class="menu-item">
+                  العربية
+                  <i class="bi bi-check2 menu-item-check" aria-hidden="true"></i>
+                </a>
+              </div>
+            </li>
+            <!--end::Language Menu-->
+
+            <!--begin::Fullscreen Toggle-->
+            <li class="nav-item d-none sm:d-flex">
+              <button
+                type="button"
+                class="nav-link"
+                data-lte-toggle="fullscreen"
+                aria-label="Toggle fullscreen"
+              >
+                <i data-lte-icon="maximize" class="bi bi-arrows-fullscreen" aria-hidden="true"></i>
+                <i
+                  data-lte-icon="minimize"
+                  class="bi bi-fullscreen-exit d-none"
+                  aria-hidden="true"
+                ></i>
+              </button>
+            </li>
+            <!--end::Fullscreen Toggle-->
+
+            <!--begin::Color Mode Toggle-->
+            <li class="nav-item">
+              <button
+                type="button"
+                class="nav-link"
+                data-bs-toggle="menu"
+                data-bs-placement="bottom-end"
+                aria-expanded="false"
+                aria-label="Toggle color scheme"
+              >
+                <i class="bi bi-sun" data-lte-theme-icon="light" aria-hidden="true"></i>
+                <i
+                  class="bi bi-moon-stars d-none"
+                  data-lte-theme-icon="dark"
+                  aria-hidden="true"
+                ></i>
+                <i
+                  class="bi bi-circle-half d-none"
+                  data-lte-theme-icon="auto"
+                  aria-hidden="true"
+                ></i>
+              </button>
+              <div class="menu" style="--bs-menu-min-width: 9rem">
+                <button
+                  type="button"
+                  class="menu-item"
+                  data-bs-theme-value="light"
+                  aria-pressed="false"
+                >
+                  <i class="bi menu-item-icon bi-sun" aria-hidden="true"></i>
+                  Light
+                  <i class="bi bi-check2 menu-item-check" aria-hidden="true"></i></button
+                ><button
+                  type="button"
+                  class="menu-item"
+                  data-bs-theme-value="dark"
+                  aria-pressed="false"
+                >
+                  <i class="bi menu-item-icon bi-moon-stars" aria-hidden="true"></i>
+                  Dark
+                  <i class="bi bi-check2 menu-item-check" aria-hidden="true"></i></button
+                ><button
+                  type="button"
+                  class="menu-item selected"
+                  data-bs-theme-value="auto"
+                  aria-pressed="true"
+                >
+                  <i class="bi menu-item-icon bi-circle-half" aria-hidden="true"></i>
+                  Auto
+                  <i class="bi bi-check2 menu-item-check" aria-hidden="true"></i>
+                </button>
+              </div>
+            </li>
+            <!--end::Color Mode Toggle-->
+
+            <!--begin::User Menu-->
+            <li class="nav-item">
+              <button
+                type="button"
+                class="nav-link navbar-user"
+                data-bs-toggle="menu"
+                data-bs-placement="bottom-end"
+                aria-expanded="false"
+                aria-label="Account menu for Alexander Pierce"
+              >
+                <span class="avatar avatar-sm">
+                  <img src="../assets/img/user2-160x160.jpg" class="avatar-img" alt="" />
+                </span>
+                <span class="d-none xl:d-inline">Alexander Pierce</span>
+                <i
+                  class="bi bi-chevron-down navbar-user-caret d-none xl:d-inline"
+                  aria-hidden="true"
+                ></i>
+              </button>
+              <div class="menu menu-lg">
+                <div class="menu-profile">
+                  <span class="avatar">
+                    <img src="../assets/img/user2-160x160.jpg" class="avatar-img" alt="" />
+                  </span>
+                  <span class="menu-profile-content">
+                    <span class="menu-profile-name">Alexander Pierce</span>
+                    <span class="menu-profile-meta">alexander@example.com</span>
+                  </span>
+                </div>
+                <hr class="menu-divider" />
+                <a href="#" class="menu-item">
+                  <i class="bi bi-person menu-item-icon" aria-hidden="true"></i>
+                  Profile
+                </a>
+                <a href="#" class="menu-item">
+                  <i class="bi bi-gear menu-item-icon" aria-hidden="true"></i>
+                  Settings
+                </a>
+                <a href="#" class="menu-item">
+                  <i class="bi bi-credit-card menu-item-icon" aria-hidden="true"></i>
+                  Billing
+                  <span class="menu-item-meta">Pro plan</span>
+                </a>
+                <hr class="menu-divider" />
+                <!--
+            Sign out with a POST, never a GET link: in your app, wrap this
+            button in <form method="post" action="/logout"> with your CSRF
+            token. It is a plain button here because the static demo host
+            rejects POST requests.
+          -->
+                <button type="button" class="menu-item theme-danger">
+                  <i class="bi bi-box-arrow-right menu-item-icon" aria-hidden="true"></i>
+                  Sign out
+                </button>
+              </div>
+            </li>
+            <!--end::User Menu-->
+          </ul>
+          <!--end::End Navbar Links-->
+        </div>
+        <!--end::Container-->
+      </nav>
+      <!--end::Header-->
+      <!--begin::Sidebar-->
+      <aside class="app-sidebar">
+        <!--begin::Sidebar Brand-->
+        <div class="sidebar-brand">
+          <!--begin::Brand Link-->
+          <a href="../index.html" class="brand-link">
+            <!--begin::Brand Image-->
+            <img src="../assets/img/AdminLTELogo.png" alt="AdminLTE Logo" class="brand-image" />
+            <!--end::Brand Image-->
+            <!--begin::Brand Text-->
+            <span class="brand-text">AdminLTE 5</span>
+            <!--end::Brand Text-->
+          </a>
+          <!--end::Brand Link-->
+        </div>
+        <!--end::Sidebar Brand-->
+        <!--begin::Sidebar Search-->
+        <div class="sidebar-search" role="search" aria-label="Menu">
+          <label for="sidebar-search-input" class="visually-hidden">Filter menu</label>
+          <input
+            type="search"
+            id="sidebar-search-input"
+            class="form-control form-control-sm"
+            placeholder="Filter menu…"
+            autocomplete="off"
+            data-lte-toggle="sidebar-search"
+            data-lte-target="#navigation"
+          />
+          <p class="fs-xs fg-3 mt-3 mb-0" data-lte-search-empty role="status" hidden>
+            No matching pages.
+          </p>
+        </div>
+        <!--end::Sidebar Search-->
+        <!--begin::Sidebar Wrapper-->
+        <div class="sidebar-wrapper">
+          <nav aria-label="Main navigation">
+            <!--begin::Sidebar Menu-->
+            <ul
+              class="nav sidebar-menu flex-column"
+              data-lte-toggle="treeview"
+              data-accordion="false"
+              id="navigation"
+            >
+              <li class="nav-item">
+                <a href="#" class="nav-link">
+                  <i class="nav-icon bi bi-speedometer" aria-hidden="true"></i>
+                  <p>
+                    Dashboard
+
+                    <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
+                  </p>
+                </a>
+                <ul class="nav nav-treeview">
+                  <li class="nav-item">
+                    <a href="../index.html" class="nav-link">
+                      <p>Dashboard v1</p>
+                    </a>
+                  </li>
+                </ul>
+              </li>
+
+              <li class="nav-item">
+                <a href="../starter.html" class="nav-link">
+                  <i class="nav-icon bi bi-file-earmark" aria-hidden="true"></i>
+                  <p>Starter Page</p>
+                </a>
+              </li>
+
+              <li class="nav-item">
+                <a href="#" class="nav-link">
+                  <i class="nav-icon bi bi-box-seam-fill" aria-hidden="true"></i>
+                  <p>
+                    Widgets
+
+                    <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
+                  </p>
+                </a>
+                <ul class="nav nav-treeview">
+                  <li class="nav-item">
+                    <a href="../widgets/small-box.html" class="nav-link">
+                      <p>Small Box</p>
+                    </a>
+                  </li>
+
+                  <li class="nav-item">
+                    <a href="../widgets/info-box.html" class="nav-link">
+                      <p>Info Box</p>
+                    </a>
+                  </li>
+
+                  <li class="nav-item">
+                    <a href="../widgets/cards.html" class="nav-link">
+                      <p>Cards</p>
+                    </a>
+                  </li>
+
+                  <li class="nav-item">
+                    <a href="../widgets/social.html" class="nav-link">
+                      <p>Social &amp; Post</p>
+                    </a>
+                  </li>
+                </ul>
+              </li>
+
+              <li class="nav-item">
+                <a href="#" class="nav-link">
+                  <i class="nav-icon bi bi-clipboard-fill" aria-hidden="true"></i>
+                  <p>
+                    Layout Options
+
+                    <span class="nav-badge badge">12</span>
+                    <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
+                  </p>
+                </a>
+                <ul class="nav nav-treeview">
+                  <li class="nav-item">
+                    <a href="../layout/unfixed-sidebar.html" class="nav-link">
+                      <p>Default Sidebar</p>
+                    </a>
+                  </li>
+
+                  <li class="nav-item">
+                    <a href="../layout/fixed-sidebar.html" class="nav-link">
+                      <p>Fixed Sidebar</p>
+                    </a>
+                  </li>
+
+                  <li class="nav-item">
+                    <a href="../layout/fixed-header.html" class="nav-link">
+                      <p>Fixed Header</p>
+                    </a>
+                  </li>
+
+                  <li class="nav-item">
+                    <a href="../layout/fixed-footer.html" class="nav-link">
+                      <p>Fixed Footer</p>
+                    </a>
+                  </li>
+
+                  <li class="nav-item">
+                    <a href="../layout/fixed-complete.html" class="nav-link">
+                      <p>Fixed Complete</p>
+                    </a>
+                  </li>
+
+                  <li class="nav-item">
+                    <a href="../layout/layout-custom-area.html" class="nav-link">
+                      <p>
+                        Layout
+                        <small>+ Custom Area</small>
+                      </p>
+                    </a>
+                  </li>
+
+                  <li class="nav-item">
+                    <a href="../layout/sidebar-mini.html" class="nav-link">
+                      <p>Sidebar Mini</p>
+                    </a>
+                  </li>
+
+                  <li class="nav-item">
+                    <a href="../layout/collapsed-sidebar.html" class="nav-link">
+                      <p>
+                        Sidebar Mini
+                        <small>+ Collapsed</small>
+                      </p>
+                    </a>
+                  </li>
+
+                  <li class="nav-item">
+                    <a href="../layout/collapsed-sidebar-without-hover.html" class="nav-link">
+                      <p>
+                        Sidebar Mini
+                        <small>+ Collapsed + No Hover</small>
+                      </p>
+                    </a>
+                  </li>
+
+                  <li class="nav-item">
+                    <a href="../layout/logo-switch.html" class="nav-link">
+                      <p>
+                        Sidebar Mini
+                        <small>+ Logo Switch</small>
+                      </p>
+                    </a>
+                  </li>
+
+                  <li class="nav-item">
+                    <a href="../layout/top-nav.html" class="nav-link">
+                      <p>
+                        Top Nav
+                        <small>+ No Sidebar</small>
+                      </p>
+                    </a>
+                  </li>
+
+                  <li class="nav-item">
+                    <a href="../layout/layout-rtl.html" class="nav-link">
+                      <p>Layout RTL</p>
+                    </a>
+                  </li>
+                </ul>
+              </li>
+
+              <li class="nav-item menu-open">
+                <a href="#" class="nav-link active">
+                  <i class="nav-icon bi bi-tree-fill" aria-hidden="true"></i>
+                  <p>
+                    UI Elements
+
+                    <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
+                  </p>
+                </a>
+                <ul class="nav nav-treeview">
+                  <li class="nav-item">
+                    <a href="../UI/general.html" class="nav-link">
+                      <p>General</p>
+                    </a>
+                  </li>
+
+                  <li class="nav-item">
+                    <a href="../UI/buttons.html" class="nav-link">
+                      <p>Buttons</p>
+                    </a>
+                  </li>
+
+                  <li class="nav-item">
+                    <a href="../UI/overlays.html" class="nav-link active" aria-current="page">
+                      <p>Overlays</p>
+                    </a>
+                  </li>
+
+                  <li class="nav-item">
+                    <a href="../UI/navigation.html" class="nav-link">
+                      <p>Navigation</p>
+                    </a>
+                  </li>
+
+                  <li class="nav-item">
+                    <a href="../UI/icons.html" class="nav-link">
+                      <p>Icons</p>
+                    </a>
+                  </li>
+
+                  <li class="nav-item">
+                    <a href="../UI/timeline.html" class="nav-link">
+                      <p>Timeline</p>
+                    </a>
+                  </li>
+
+                  <li class="nav-item">
+                    <a href="../UI/ribbons.html" class="nav-link">
+                      <p>Ribbons</p>
+                    </a>
+                  </li>
+                </ul>
+              </li>
+
+              <li class="nav-item">
+                <a href="#" class="nav-link">
+                  <i class="nav-icon bi bi-pencil-square" aria-hidden="true"></i>
+                  <p>
+                    Forms
+
+                    <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
+                  </p>
+                </a>
+                <ul class="nav nav-treeview">
+                  <li class="nav-item">
+                    <a href="../forms/elements.html" class="nav-link">
+                      <p>Elements</p>
+                    </a>
+                  </li>
+
+                  <li class="nav-item">
+                    <a href="../forms/wizard.html" class="nav-link">
+                      <p>Wizard</p>
+                    </a>
+                  </li>
+
+                  <li class="nav-item">
+                    <a href="../forms/advanced.html" class="nav-link">
+                      <p>Advanced Elements</p>
+                    </a>
+                  </li>
+                </ul>
+              </li>
+
+              <li class="nav-item">
+                <a href="#" class="nav-link">
+                  <i class="nav-icon bi bi-table" aria-hidden="true"></i>
+                  <p>
+                    Tables
+
+                    <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
+                  </p>
+                </a>
+                <ul class="nav nav-treeview">
+                  <li class="nav-item">
+                    <a href="../tables/simple.html" class="nav-link">
+                      <p>Simple Tables</p>
+                    </a>
+                  </li>
+                </ul>
+              </li>
+
+              <li class="nav-header">Pages</li>
+
+              <li class="nav-item">
+                <a href="#" class="nav-link">
+                  <i class="nav-icon bi bi-file-earmark-text" aria-hidden="true"></i>
+                  <p>
+                    Pages
+
+                    <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
+                  </p>
+                </a>
+                <ul class="nav nav-treeview">
+                  <li class="nav-item">
+                    <a href="#" class="nav-link">
+                      <p>
+                        Error
+
+                        <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
+                      </p>
+                    </a>
+                    <ul class="nav nav-treeview">
+                      <li class="nav-item">
+                        <a href="../pages/404.html" class="nav-link">
+                          <p>404</p>
+                        </a>
+                      </li>
+
+                      <li class="nav-item">
+                        <a href="../pages/500.html" class="nav-link">
+                          <p>500</p>
+                        </a>
+                      </li>
+
+                      <li class="nav-item">
+                        <a href="../pages/maintenance.html" class="nav-link">
+                          <p>Maintenance</p>
+                        </a>
+                      </li>
+                    </ul>
+                  </li>
+                </ul>
+              </li>
+
+              <li class="nav-header">Examples</li>
+
+              <li class="nav-item">
+                <a href="#" class="nav-link">
+                  <i class="nav-icon bi bi-box-arrow-in-right" aria-hidden="true"></i>
+                  <p>
+                    Auth
+
+                    <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
+                  </p>
+                </a>
+                <ul class="nav nav-treeview">
+                  <li class="nav-item">
+                    <a href="#" class="nav-link">
+                      <p>
+                        Version 1
+
+                        <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
+                      </p>
+                    </a>
+                    <ul class="nav nav-treeview">
+                      <li class="nav-item">
+                        <a href="../examples/login.html" class="nav-link">
+                          <p>Login</p>
+                        </a>
+                      </li>
+
+                      <li class="nav-item">
+                        <a href="../examples/register.html" class="nav-link">
+                          <p>Register</p>
+                        </a>
+                      </li>
+
+                      <li class="nav-item">
+                        <a href="../examples/forgot-password.html" class="nav-link">
+                          <p>Forgot Password</p>
+                        </a>
+                      </li>
+
+                      <li class="nav-item">
+                        <a href="../examples/reset-password.html" class="nav-link">
+                          <p>Reset Password</p>
+                        </a>
+                      </li>
+
+                      <li class="nav-item">
+                        <a href="../examples/two-step-verification.html" class="nav-link">
+                          <p>Two-step Verification</p>
+                        </a>
+                      </li>
+                    </ul>
+                  </li>
+
+                  <li class="nav-item">
+                    <a href="#" class="nav-link">
+                      <p>
+                        Version 2
+
+                        <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
+                      </p>
+                    </a>
+                    <ul class="nav nav-treeview">
+                      <li class="nav-item">
+                        <a href="../examples/login-v2.html" class="nav-link">
+                          <p>Login</p>
+                        </a>
+                      </li>
+
+                      <li class="nav-item">
+                        <a href="../examples/register-v2.html" class="nav-link">
+                          <p>Register</p>
+                        </a>
+                      </li>
+                    </ul>
+                  </li>
+
+                  <li class="nav-item">
+                    <a href="../examples/lockscreen.html" class="nav-link">
+                      <p>Lockscreen</p>
+                    </a>
+                  </li>
+                </ul>
+              </li>
+
+              <li class="nav-header">Multi level example</li>
+
+              <li class="nav-item">
+                <a href="#" class="nav-link">
+                  <i class="nav-icon bi bi-layers" aria-hidden="true"></i>
+                  <p>Level 1</p>
+                </a>
+              </li>
+
+              <li class="nav-item">
+                <a href="#" class="nav-link">
+                  <i class="nav-icon bi bi-layers" aria-hidden="true"></i>
+                  <p>
+                    Level 1
+
+                    <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
+                  </p>
+                </a>
+                <ul class="nav nav-treeview">
+                  <li class="nav-item">
+                    <a href="#" class="nav-link">
+                      <p>Level 2</p>
+                    </a>
+                  </li>
+
+                  <li class="nav-item">
+                    <a href="#" class="nav-link">
+                      <p>
+                        Level 2
+
+                        <i class="nav-arrow bi bi-chevron-right" aria-hidden="true"></i>
+                      </p>
+                    </a>
+                    <ul class="nav nav-treeview">
+                      <li class="nav-item">
+                        <a href="#" class="nav-link">
+                          <p>Level 3</p>
+                        </a>
+                      </li>
+
+                      <li class="nav-item">
+                        <a href="#" class="nav-link">
+                          <p>Level 3</p>
+                        </a>
+                      </li>
+
+                      <li class="nav-item">
+                        <a href="#" class="nav-link">
+                          <p>Level 3</p>
+                        </a>
+                      </li>
+                    </ul>
+                  </li>
+
+                  <li class="nav-item">
+                    <a href="#" class="nav-link">
+                      <p>Level 2</p>
+                    </a>
+                  </li>
+                </ul>
+              </li>
+
+              <li class="nav-item">
+                <a href="#" class="nav-link">
+                  <i class="nav-icon bi bi-layers" aria-hidden="true"></i>
+                  <p>Level 1</p>
+                </a>
+              </li>
+
+              <li class="nav-header">Labels</li>
+
+              <li class="nav-item">
+                <a href="#" class="nav-link">
+                  <span class="nav-icon"><span class="status-dot theme-danger"></span></span>
+
+                  <p>Important</p>
+                </a>
+              </li>
+
+              <li class="nav-item">
+                <a href="#" class="nav-link">
+                  <span class="nav-icon"><span class="status-dot theme-warning"></span></span>
+
+                  <p>Warning</p>
+                </a>
+              </li>
+
+              <li class="nav-item">
+                <a href="#" class="nav-link">
+                  <span class="nav-icon"><span class="status-dot theme-info"></span></span>
+
+                  <p>Informational</p>
+                </a>
+              </li>
+            </ul>
+            <!--end::Sidebar Menu-->
+          </nav>
+        </div>
+        <!--end::Sidebar Wrapper-->
+        <!--begin::Sidebar Footer-->
+        <div class="sidebar-footer">
+          <a href="../docs/introduction.html" class="btn-outline theme-secondary btn-sm w-100">
+            <i class="bi bi-book" aria-hidden="true"></i>
+            View documentation
+          </a>
+        </div>
+        <!--end::Sidebar Footer-->
+      </aside>
+      <!--end::Sidebar-->
+      <!--begin::App Main-->
+      <main class="app-main">
+        <!--begin::App Content Header-->
+        <div class="app-content-header">
+          <!--begin::Container-->
+          <div class="container-fluid">
+            <div class="d-flex flex-wrap align-items-end justify-content-between gap-4">
+              <div>
+                <nav aria-label="breadcrumb">
+                  <ol class="breadcrumb">
+                    <li class="breadcrumb-item">
+                      <a class="breadcrumb-link" href="#">Home</a>
+                    </li>
+                    <li class="breadcrumb-divider"></li>
+
+                    <li class="breadcrumb-item">
+                      <a class="breadcrumb-link" href="#">UI Elements</a>
+                    </li>
+                    <li class="breadcrumb-divider"></li>
+
+                    <li class="breadcrumb-item" aria-current="page">
+                      <a class="breadcrumb-link active" href="#">Overlays</a>
+                    </li>
+                  </ol>
+                </nav>
+                <h1 class="app-content-title">Overlays</h1>
+              </div>
+            </div>
+          </div>
+          <!--end::Container-->
+        </div>
+        <!--end::App Content Header-->
+
+        <!--begin::App Content-->
+        <div class="app-content">
+          <!--begin::Container-->
+          <div class="container-fluid">
+            <div class="callout theme-info mb-7">
+              <p>
+                A dialog and a drawer are native <code>&lt;dialog&gt;</code> elements: the browser
+                traps the focus, closes them on Escape and puts them in the top layer, above
+                everything else. Tooltips, popovers and menus that open inside one stay above it
+                too. None of them needs a line of script: a <code>data-bs-toggle</code> attribute is
+                enough.
+              </p>
+            </div>
+
+            <div class="row g-5">
+              <!--begin::Dialogs-->
+              <div class="col-12 xl:col-6">
+                <div class="card card-fill">
+                  <div class="card-header">
+                    <h2 class="card-title">Dialogs</h2>
+                  </div>
+                  <div class="card-body vstack gap-5">
+                    <div>
+                      <p class="fs-sm fg-3 mb-3">Behaviour</p>
+                      <div class="d-flex flex-wrap gap-3">
+                        <button
+                          type="button"
+                          class="btn-solid theme-primary"
+                          data-bs-toggle="dialog"
+                          data-bs-target="#dialogConfirm"
+                        >
+                          Confirm</button
+                        ><button
+                          type="button"
+                          class="btn-outline theme-secondary"
+                          data-bs-toggle="dialog"
+                          data-bs-target="#dialogStatic"
+                          data-bs-backdrop="static"
+                          data-bs-keyboard="false"
+                        >
+                          Static backdrop</button
+                        ><button
+                          type="button"
+                          class="btn-outline theme-secondary"
+                          data-bs-toggle="dialog"
+                          data-bs-target="#dialogNonModal"
+                          data-bs-modal="false"
+                        >
+                          Non-modal</button
+                        ><button
+                          type="button"
+                          class="btn-outline theme-secondary"
+                          data-bs-toggle="dialog"
+                          data-bs-target="#dialogDark"
+                        >
+                          Dark
+                        </button>
+                      </div>
+                    </div>
+                    <div>
+                      <p class="fs-sm fg-3 mb-3">Size</p>
+                      <div class="d-flex flex-wrap gap-3">
+                        <button
+                          type="button"
+                          class="btn-outline theme-secondary"
+                          data-bs-toggle="dialog"
+                          data-bs-target="#dialogSmall"
+                        >
+                          Small</button
+                        ><button
+                          type="button"
+                          class="btn-outline theme-secondary"
+                          data-bs-toggle="dialog"
+                          data-bs-target="#dialogLarge"
+                        >
+                          Large</button
+                        ><button
+                          type="button"
+                          class="btn-outline theme-secondary"
+                          data-bs-toggle="dialog"
+                          data-bs-target="#dialogExtraLarge"
+                        >
+                          Extra large</button
+                        ><button
+                          type="button"
+                          class="btn-outline theme-secondary"
+                          data-bs-toggle="dialog"
+                          data-bs-target="#dialogFullscreen"
+                        >
+                          Fullscreen</button
+                        ><button
+                          type="button"
+                          class="btn-outline theme-secondary"
+                          data-bs-toggle="dialog"
+                          data-bs-target="#dialogFullscreenBelowLg"
+                        >
+                          Fullscreen below lg
+                        </button>
+                      </div>
+                    </div>
+                    <div>
+                      <p class="fs-sm fg-3 mb-3">Animation</p>
+                      <div class="d-flex flex-wrap gap-3">
+                        <button
+                          type="button"
+                          class="btn-outline theme-secondary"
+                          data-bs-toggle="dialog"
+                          data-bs-target="#dialogFade"
+                        >
+                          Fade</button
+                        ><button
+                          type="button"
+                          class="btn-outline theme-secondary"
+                          data-bs-toggle="dialog"
+                          data-bs-target="#dialogSlideDown"
+                        >
+                          Slide down</button
+                        ><button
+                          type="button"
+                          class="btn-outline theme-secondary"
+                          data-bs-toggle="dialog"
+                          data-bs-target="#dialogSlideUp"
+                        >
+                          Slide up</button
+                        ><button
+                          type="button"
+                          class="btn-outline theme-secondary"
+                          data-bs-toggle="dialog"
+                          data-bs-target="#dialogInstant"
+                        >
+                          Instant
+                        </button>
+                      </div>
+                    </div>
+                    <div>
+                      <p class="fs-sm fg-3 mb-3">Content</p>
+                      <div class="d-flex flex-wrap gap-3">
+                        <button
+                          type="button"
+                          class="btn-outline theme-secondary"
+                          data-bs-toggle="dialog"
+                          data-bs-target="#dialogScrollable"
+                        >
+                          Scrollable
+                        </button>
+                        <button
+                          type="button"
+                          class="btn-outline theme-secondary"
+                          data-bs-toggle="dialog"
+                          data-bs-target="#dialogForm"
+                        >
+                          A form
+                        </button>
+                        <button
+                          type="button"
+                          class="btn-outline theme-secondary"
+                          data-bs-toggle="dialog"
+                          data-bs-target="#dialogSwapOne"
+                        >
+                          One after another
+                        </button>
+                        <button
+                          type="button"
+                          class="btn-outline theme-secondary"
+                          data-bs-toggle="dialog"
+                          data-bs-target="#dialogNested"
+                        >
+                          Overlays inside
+                        </button>
+                        <button
+                          type="button"
+                          class="btn-outline theme-secondary"
+                          commandfor="dialogInvoker"
+                          command="show-modal"
+                        >
+                          No script
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="card-footer fs-sm fg-3">
+                    <code>.dialog</code> with <code>.dialog-sm</code> to <code>.dialog-2xl</code>,
+                    <code>.dialog-fullscreen</code>, <code>.dialog-scrollable</code> and the
+                    animation classes. <em>No script</em> opens with the browser's own
+                    <code>commandfor</code> and <code>command</code> attributes.
+                  </div>
+                </div>
+              </div>
+              <!--end::Dialogs-->
+
+              <!--begin::Drawers-->
+              <div class="col-12 xl:col-6">
+                <div class="card card-fill">
+                  <div class="card-header">
+                    <h2 class="card-title">Drawers</h2>
+                  </div>
+                  <div class="card-body vstack gap-5">
+                    <div>
+                      <p class="fs-sm fg-3 mb-3">Placement and style</p>
+                      <div class="d-flex flex-wrap gap-3">
+                        <button
+                          type="button"
+                          class="btn-solid theme-primary"
+                          data-bs-toggle="drawer"
+                          data-bs-target="#drawerFilters"
+                        >
+                          Filters
+                        </button>
+                        <button
+                          type="button"
+                          class="btn-outline theme-secondary"
+                          data-bs-toggle="drawer"
+                          data-bs-target="#drawerSheet"
+                        >
+                          Bottom sheet
+                        </button>
+                        <button
+                          type="button"
+                          class="btn-outline theme-secondary"
+                          data-bs-toggle="drawer"
+                          data-bs-target="#drawerStart"
+                        >
+                          Start</button
+                        ><button
+                          type="button"
+                          class="btn-outline theme-secondary"
+                          data-bs-toggle="drawer"
+                          data-bs-target="#drawerTop"
+                        >
+                          Top</button
+                        ><button
+                          type="button"
+                          class="btn-outline theme-secondary"
+                          data-bs-toggle="drawer"
+                          data-bs-target="#drawerBottom"
+                        >
+                          Bottom</button
+                        ><button
+                          type="button"
+                          class="btn-outline theme-secondary"
+                          data-bs-toggle="drawer"
+                          data-bs-target="#drawerFullscreen"
+                        >
+                          Fullscreen</button
+                        ><button
+                          type="button"
+                          class="btn-outline theme-secondary"
+                          data-bs-toggle="drawer"
+                          data-bs-target="#drawerTranslucent"
+                        >
+                          Translucent</button
+                        ><button
+                          type="button"
+                          class="btn-outline theme-secondary"
+                          data-bs-toggle="drawer"
+                          data-bs-target="#drawerScroll"
+                        >
+                          Page keeps scrolling</button
+                        ><button
+                          type="button"
+                          class="btn-outline theme-secondary"
+                          data-bs-toggle="drawer"
+                          data-bs-target="#drawerStatic"
+                        >
+                          Static backdrop
+                        </button>
+                      </div>
+                    </div>
+                    <div>
+                      <p class="fs-sm fg-3 mb-3">
+                        Responsive: a panel from <code>lg</code> up, a drawer below it
+                      </p>
+                      <div class="d-flex gap-5 align-items-start">
+                        <ul class="list-group flex-grow-1">
+                          <li class="list-group-item d-flex align-items-center gap-3">
+                            <span class="avatar avatar-sm">
+                              <img
+                                class="avatar-img"
+                                src="../assets/img/user3-128x128.jpg"
+                                alt=""
+                              />
+                            </span>
+                            <span class="flex-grow-1">Elizabeth Pierce</span>
+                            <span class="fs-sm fg-3">Designer</span>
+                          </li>
+                          <li class="list-group-item d-flex align-items-center gap-3">
+                            <span class="avatar avatar-sm">
+                              <img
+                                class="avatar-img"
+                                src="../assets/img/user1-128x128.jpg"
+                                alt=""
+                              />
+                            </span>
+                            <span class="flex-grow-1">Jonathan Burke</span>
+                            <span class="fs-sm fg-3">Engineer</span>
+                          </li>
+                          <li class="list-group-item d-flex align-items-center gap-3">
+                            <span class="avatar avatar-sm">
+                              <img
+                                class="avatar-img"
+                                src="../assets/img/user7-128x128.jpg"
+                                alt=""
+                              />
+                            </span>
+                            <span class="flex-grow-1">Nadia Carmichael</span>
+                            <span class="fs-sm fg-3">Product manager</span>
+                          </li>
+                        </ul>
+                        <dialog
+                          class="lg:drawer drawer-end overlays-panel"
+                          id="drawerResponsive"
+                          aria-labelledby="drawerResponsiveLabel"
+                        >
+                          <div class="drawer-header">
+                            <h3 class="drawer-title h6" id="drawerResponsiveLabel">Team details</h3>
+                            <button
+                              type="button"
+                              class="btn-close"
+                              data-bs-dismiss="drawer"
+                              aria-label="Close"
+                            ></button>
+                          </div>
+                          <!-- From lg up the header is hidden and the body is a flex
+                     row: one wrapper keeps the content in a column. -->
+                          <div class="drawer-body fs-sm">
+                            <div>
+                              <p class="fw-medium mb-2">Design team</p>
+                              <p class="mb-2"><strong>3</strong> members</p>
+                              <p class="mb-0 fg-3">
+                                Created 12 March. Billed to the design budget.
+                              </p>
+                            </div>
+                          </div>
+                        </dialog>
+                      </div>
+                      <button
+                        type="button"
+                        class="btn-outline theme-secondary mt-3 lg:d-none"
+                        data-bs-toggle="drawer"
+                        data-bs-target="#drawerResponsive"
+                      >
+                        <i class="bi bi-layout-sidebar-reverse" aria-hidden="true"></i>
+                        Team details
+                      </button>
+                    </div>
+                  </div>
+                  <div class="card-footer fs-sm fg-3">
+                    <code>.drawer</code> with <code>.drawer-start</code>, <code>-end</code>,
+                    <code>-top</code>, <code>-bottom</code> or <code>-fullscreen</code>.
+                    <code>.lg:drawer</code> is a drawer only below <code>lg</code>. Swipe towards
+                    the edge to close one on a touch screen.
+                  </div>
+                </div>
+              </div>
+              <!--end::Drawers-->
+
+              <!--begin::Tooltips-->
+              <div class="col-12 xl:col-6">
+                <div class="card card-fill">
+                  <div class="card-header">
+                    <h2 class="card-title">Tooltips</h2>
+                  </div>
+                  <div class="card-body vstack gap-5">
+                    <div class="d-flex flex-wrap gap-3">
+                      <button
+                        type="button"
+                        class="btn-outline theme-secondary"
+                        data-bs-toggle="tooltip"
+                        data-bs-placement="top"
+                        data-bs-title="Tooltip on the top"
+                      >
+                        <span class="text-capitalize">top</span></button
+                      ><button
+                        type="button"
+                        class="btn-outline theme-secondary"
+                        data-bs-toggle="tooltip"
+                        data-bs-placement="end"
+                        data-bs-title="Tooltip on the end"
+                      >
+                        <span class="text-capitalize">end</span></button
+                      ><button
+                        type="button"
+                        class="btn-outline theme-secondary"
+                        data-bs-toggle="tooltip"
+                        data-bs-placement="bottom"
+                        data-bs-title="Tooltip on the bottom"
+                      >
+                        <span class="text-capitalize">bottom</span></button
+                      ><button
+                        type="button"
+                        class="btn-outline theme-secondary"
+                        data-bs-toggle="tooltip"
+                        data-bs-placement="start"
+                        data-bs-title="Tooltip on the start"
+                      >
+                        <span class="text-capitalize">start</span>
+                      </button>
+                    </div>
+                    <div class="d-flex flex-wrap align-items-center gap-3">
+                      <button
+                        type="button"
+                        class="btn-subtle theme-secondary btn-icon"
+                        aria-label="Copy the link"
+                        data-bs-toggle="tooltip"
+                        data-bs-title="Copy the link"
+                      >
+                        <i class="bi bi-link-45deg" aria-hidden="true"></i>
+                      </button>
+                      <button
+                        type="button"
+                        class="btn-subtle theme-secondary btn-icon"
+                        aria-label="Download"
+                        data-bs-toggle="tooltip"
+                        data-bs-title="Download"
+                      >
+                        <i class="bi bi-download" aria-hidden="true"></i>
+                      </button>
+                      <button
+                        type="button"
+                        class="btn-outline theme-secondary"
+                        data-bs-toggle="tooltip"
+                        data-bs-html="true"
+                        data-bs-title="See the &lt;a href='../docs/introduction.html'&gt;documentation&lt;/a&gt;."
+                      >
+                        Move onto the tip
+                      </button>
+                    </div>
+                    <p class="mb-0">
+                      A tooltip on a
+                      <a
+                        href="#"
+                        data-bs-toggle="tooltip"
+                        data-bs-title="Shown on hover and on focus"
+                        >link in a sentence</a
+                      >
+                      opens on hover and on keyboard focus.
+                    </p>
+                  </div>
+                  <div class="card-footer fs-sm fg-3">
+                    <code>data-bs-toggle="tooltip"</code> with <code>data-bs-title</code> and
+                    <code>data-bs-placement</code>. <code>start</code> and <code>end</code> follow
+                    the reading direction.
+                  </div>
+                </div>
+              </div>
+              <!--end::Tooltips-->
+
+              <!--begin::Popovers-->
+              <div class="col-12 xl:col-6">
+                <div class="card card-fill">
+                  <div class="card-header">
+                    <h2 class="card-title">Popovers</h2>
+                  </div>
+                  <div class="card-body vstack gap-5">
+                    <div class="d-flex flex-wrap gap-3">
+                      <button
+                        type="button"
+                        class="btn-outline theme-secondary"
+                        data-bs-toggle="popover"
+                        data-bs-placement="top"
+                        data-bs-title="Popover"
+                        data-bs-content="Opens on the top, and closes on a second click or on Escape."
+                      >
+                        <span class="text-capitalize">top</span></button
+                      ><button
+                        type="button"
+                        class="btn-outline theme-secondary"
+                        data-bs-toggle="popover"
+                        data-bs-placement="end"
+                        data-bs-title="Popover"
+                        data-bs-content="Opens on the end, and closes on a second click or on Escape."
+                      >
+                        <span class="text-capitalize">end</span></button
+                      ><button
+                        type="button"
+                        class="btn-outline theme-secondary"
+                        data-bs-toggle="popover"
+                        data-bs-placement="bottom"
+                        data-bs-title="Popover"
+                        data-bs-content="Opens on the bottom, and closes on a second click or on Escape."
+                      >
+                        <span class="text-capitalize">bottom</span></button
+                      ><button
+                        type="button"
+                        class="btn-outline theme-secondary"
+                        data-bs-toggle="popover"
+                        data-bs-placement="start"
+                        data-bs-title="Popover"
+                        data-bs-content="Opens on the start, and closes on a second click or on Escape."
+                      >
+                        <span class="text-capitalize">start</span>
+                      </button>
+                    </div>
+                    <div class="d-flex flex-wrap align-items-center gap-3">
+                      <a
+                        tabindex="0"
+                        class="btn-solid theme-primary"
+                        role="button"
+                        data-bs-toggle="popover"
+                        data-bs-trigger="focus"
+                        data-bs-title="Closes on the next click"
+                        data-bs-content="A click anywhere else closes this popover."
+                        >Closes on the next click</a
+                      >
+                      <span>
+                        Monthly active users
+                        <button
+                          type="button"
+                          class="btn-text theme-secondary btn-icon btn-sm"
+                          aria-label="What counts as active"
+                          data-bs-toggle="popover"
+                          data-bs-title="Active user"
+                          data-bs-content="Someone who signed in at least once in the last 30 days."
+                        >
+                          <i class="bi bi-info-circle" aria-hidden="true"></i>
+                        </button>
+                      </span>
+                    </div>
+                  </div>
+                  <div class="card-footer fs-sm fg-3">
+                    <code>data-bs-toggle="popover"</code> with a title and
+                    <code>data-bs-content</code>. <code>data-bs-trigger="focus"</code> needs an
+                    <code>&lt;a tabindex="0"&gt;</code>.
+                  </div>
+                </div>
+              </div>
+              <!--end::Popovers-->
+
+              <!--begin::Toasts-->
+              <div class="col-12">
+                <div class="card">
+                  <div class="card-header">
+                    <h2 class="card-title">Toasts</h2>
+                  </div>
+                  <div class="card-body">
+                    <div class="row g-5">
+                      <div class="col-12 lg:col-6 xl:col-4">
+                        <div class="toast-container position-static">
+                          <div
+                            class="toast show"
+                            role="status"
+                            aria-live="polite"
+                            aria-atomic="true"
+                            data-bs-autohide="false"
+                          >
+                            <div class="toast-header">
+                              <i class="bi bi-bag-check me-2" aria-hidden="true"></i>
+                              <strong class="me-auto">Orders</strong>
+                              <small class="fg-3">2 min ago</small>
+                              <button
+                                type="button"
+                                class="btn-close"
+                                data-bs-dismiss="toast"
+                                aria-label="Close"
+                              ></button>
+                            </div>
+                            <div class="toast-body">Order #4821 was paid.</div>
+                          </div>
+                          <div
+                            class="toast show"
+                            role="status"
+                            aria-live="polite"
+                            aria-atomic="true"
+                            data-bs-autohide="false"
+                          >
+                            <div class="d-flex align-items-center">
+                              <div class="toast-body flex-grow-1">
+                                Three files were moved to the archive.
+                              </div>
+                              <button type="button" class="btn-text theme-primary btn-sm me-2">
+                                Undo
+                              </button>
+                              <button
+                                type="button"
+                                class="btn-close me-3"
+                                data-bs-dismiss="toast"
+                                aria-label="Close"
+                              ></button>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="col-12 lg:col-6 xl:col-4">
+                        <div class="toast-container position-static">
+                          <div
+                            class="toast theme-success show"
+                            role="status"
+                            aria-live="polite"
+                            aria-atomic="true"
+                            data-bs-autohide="false"
+                          >
+                            <div class="toast-body">
+                              <i class="bi bi-check-circle me-2" aria-hidden="true"></i>
+                              The invoice was sent.
+                            </div>
+                          </div>
+                          <div
+                            class="toast theme-danger show"
+                            role="status"
+                            aria-live="polite"
+                            aria-atomic="true"
+                            data-bs-autohide="false"
+                          >
+                            <div class="toast-header">
+                              <i class="bi bi-x-octagon me-2" aria-hidden="true"></i>
+                              <strong class="me-auto">Payment failed</strong>
+                              <button
+                                type="button"
+                                class="btn-close"
+                                data-bs-dismiss="toast"
+                                aria-label="Close"
+                              ></button>
+                            </div>
+                            <div class="toast-body">
+                              The card was declined.
+                              <div class="hstack gap-2 mt-3">
+                                <button type="button" class="btn-solid btn-sm">
+                                  Update the card
+                                </button>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="col-12 xl:col-4">
+                        <div class="toast-container position-static">
+                          <div
+                            class="toast show"
+                            data-bs-theme="dark"
+                            role="status"
+                            aria-live="polite"
+                            aria-atomic="true"
+                            data-bs-autohide="false"
+                          >
+                            <div class="toast-header">
+                              <i class="bi bi-moon-stars me-2" aria-hidden="true"></i>
+                              <strong class="me-auto">Dark</strong>
+                              <button
+                                type="button"
+                                class="btn-close"
+                                data-bs-dismiss="toast"
+                                aria-label="Close"
+                              ></button>
+                            </div>
+                            <div class="toast-body">data-bs-theme="dark" on the toast.</div>
+                          </div>
+                          <div
+                            class="toast toast-translucent show"
+                            role="status"
+                            aria-live="polite"
+                            aria-atomic="true"
+                            data-bs-autohide="false"
+                          >
+                            <div class="toast-body">
+                              .toast-translucent blurs what is behind it.
+                            </div>
+                          </div>
+                        </div>
+                        <div class="d-flex flex-wrap gap-3 mt-5">
+                          <button
+                            type="button"
+                            class="btn-solid theme-primary"
+                            data-demo-toast="#toastSaved"
+                          >
+                            Show a toast
+                          </button>
+                          <button
+                            type="button"
+                            class="btn-outline theme-danger"
+                            data-demo-toast="#toastError"
+                          >
+                            Show an error
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="card-footer fs-sm fg-3">
+                    <code>.toast</code> with <code>.theme-*</code>,
+                    <code>.toast-translucent</code> or <code>data-bs-theme</code>, in a
+                    <code>.toast-container</code> that stacks them. The two buttons call
+                    <code>Toast.show()</code>; both toasts can be on screen at once.
+                  </div>
+                </div>
+              </div>
+              <!--end::Toasts-->
+            </div>
+
+            <dialog class="dialog" id="dialogConfirm" aria-labelledby="dialogConfirmLabel">
+              <div class="dialog-header">
+                <h2 class="dialog-title h5" id="dialogConfirmLabel">Archive this project?</h2>
+                <button
+                  type="button"
+                  class="btn-close"
+                  data-bs-dismiss="dialog"
+                  aria-label="Close"
+                ></button>
+              </div>
+              <div class="dialog-body">
+                <p class="mb-0">
+                  The project leaves the list and stops sending notifications. You can bring it back
+                  from the archive at any time.
+                </p>
+              </div>
+              <div class="dialog-footer">
+                <button type="button" class="btn-outline theme-secondary" data-bs-dismiss="dialog">
+                  Cancel
+                </button>
+                <button type="button" class="btn-solid theme-primary" data-bs-dismiss="dialog">
+                  OK
+                </button>
+              </div>
+            </dialog>
+            <dialog class="dialog" id="dialogStatic" aria-labelledby="dialogStaticLabel">
+              <div class="dialog-header">
+                <h2 class="dialog-title h5" id="dialogStaticLabel">You have unsaved changes</h2>
+                <button
+                  type="button"
+                  class="btn-close"
+                  data-bs-dismiss="dialog"
+                  aria-label="Close"
+                ></button>
+              </div>
+              <div class="dialog-body">
+                <p class="mb-0">
+                  A click on the backdrop does not close this dialog, and neither does Escape.
+                  Choose one of the buttons.
+                </p>
+              </div>
+              <div class="dialog-footer">
+                <button type="button" class="btn-outline theme-secondary" data-bs-dismiss="dialog">
+                  Cancel
+                </button>
+                <button type="button" class="btn-solid theme-primary" data-bs-dismiss="dialog">
+                  OK
+                </button>
+              </div>
+            </dialog>
+            <dialog class="dialog" id="dialogNonModal" aria-labelledby="dialogNonModalLabel">
+              <div class="dialog-header">
+                <h2 class="dialog-title h5" id="dialogNonModalLabel">Keyboard shortcuts</h2>
+                <button
+                  type="button"
+                  class="btn-close"
+                  data-bs-dismiss="dialog"
+                  aria-label="Close"
+                ></button>
+              </div>
+              <div class="dialog-body">
+                <p class="mb-0">
+                  A non-modal dialog has no backdrop and does not hold the focus: the page behind it
+                  still scrolls and takes clicks.
+                </p>
+              </div>
+              <div class="dialog-footer">
+                <button type="button" class="btn-outline theme-secondary" data-bs-dismiss="dialog">
+                  Cancel
+                </button>
+                <button type="button" class="btn-solid theme-primary" data-bs-dismiss="dialog">
+                  OK
+                </button>
+              </div>
+            </dialog>
+            <dialog
+              class="dialog"
+              id="dialogDark"
+              aria-labelledby="dialogDarkLabel"
+              data-bs-theme="dark"
+            >
+              <div class="dialog-header">
+                <h2 class="dialog-title h5" id="dialogDarkLabel">A dark dialog</h2>
+                <button
+                  type="button"
+                  class="btn-close"
+                  data-bs-dismiss="dialog"
+                  aria-label="Close"
+                ></button>
+              </div>
+              <div class="dialog-body">
+                <p class="mb-0">
+                  data-bs-theme=&quot;dark&quot; on the dialog gives it the dark colour mode,
+                  whatever the page uses.
+                </p>
+              </div>
+              <div class="dialog-footer">
+                <button type="button" class="btn-outline theme-secondary" data-bs-dismiss="dialog">
+                  Cancel
+                </button>
+                <button type="button" class="btn-solid theme-primary" data-bs-dismiss="dialog">
+                  OK
+                </button>
+              </div>
+            </dialog>
+            <dialog class="dialog dialog-sm" id="dialogSmall" aria-labelledby="dialogSmallLabel">
+              <div class="dialog-header">
+                <h2 class="dialog-title h5" id="dialogSmallLabel">Sign out?</h2>
+                <button
+                  type="button"
+                  class="btn-close"
+                  data-bs-dismiss="dialog"
+                  aria-label="Close"
+                ></button>
+              </div>
+              <div class="dialog-body">
+                <p class="mb-0">280 pixels wide.</p>
+              </div>
+              <div class="dialog-footer">
+                <button type="button" class="btn-outline theme-secondary" data-bs-dismiss="dialog">
+                  Cancel
+                </button>
+                <button type="button" class="btn-solid theme-primary" data-bs-dismiss="dialog">
+                  OK
+                </button>
+              </div>
+            </dialog>
+            <dialog class="dialog dialog-lg" id="dialogLarge" aria-labelledby="dialogLargeLabel">
+              <div class="dialog-header">
+                <h2 class="dialog-title h5" id="dialogLargeLabel">A large dialog</h2>
+                <button
+                  type="button"
+                  class="btn-close"
+                  data-bs-dismiss="dialog"
+                  aria-label="Close"
+                ></button>
+              </div>
+              <div class="dialog-body">
+                <p class="mb-0">800 pixels wide, and narrower on a small screen.</p>
+              </div>
+              <div class="dialog-footer">
+                <button type="button" class="btn-outline theme-secondary" data-bs-dismiss="dialog">
+                  Cancel
+                </button>
+                <button type="button" class="btn-solid theme-primary" data-bs-dismiss="dialog">
+                  OK
+                </button>
+              </div>
+            </dialog>
+            <dialog
+              class="dialog dialog-xl"
+              id="dialogExtraLarge"
+              aria-labelledby="dialogExtraLargeLabel"
+            >
+              <div class="dialog-header">
+                <h2 class="dialog-title h5" id="dialogExtraLargeLabel">An extra large dialog</h2>
+                <button
+                  type="button"
+                  class="btn-close"
+                  data-bs-dismiss="dialog"
+                  aria-label="Close"
+                ></button>
+              </div>
+              <div class="dialog-body">
+                <p class="mb-0">1140 pixels wide, and narrower on a small screen.</p>
+              </div>
+              <div class="dialog-footer">
+                <button type="button" class="btn-outline theme-secondary" data-bs-dismiss="dialog">
+                  Cancel
+                </button>
+                <button type="button" class="btn-solid theme-primary" data-bs-dismiss="dialog">
+                  OK
+                </button>
+              </div>
+            </dialog>
+            <dialog
+              class="dialog dialog-fullscreen"
+              id="dialogFullscreen"
+              aria-labelledby="dialogFullscreenLabel"
+            >
+              <div class="dialog-header">
+                <h2 class="dialog-title h5" id="dialogFullscreenLabel">A fullscreen dialog</h2>
+                <button
+                  type="button"
+                  class="btn-close"
+                  data-bs-dismiss="dialog"
+                  aria-label="Close"
+                ></button>
+              </div>
+              <div class="dialog-body">
+                <p class="mb-0">It covers the whole window.</p>
+              </div>
+              <div class="dialog-footer">
+                <button type="button" class="btn-outline theme-secondary" data-bs-dismiss="dialog">
+                  Cancel
+                </button>
+                <button type="button" class="btn-solid theme-primary" data-bs-dismiss="dialog">
+                  OK
+                </button>
+              </div>
+            </dialog>
+            <dialog
+              class="dialog lg-down:dialog-fullscreen"
+              id="dialogFullscreenBelowLg"
+              aria-labelledby="dialogFullscreenBelowLgLabel"
+            >
+              <div class="dialog-header">
+                <h2 class="dialog-title h5" id="dialogFullscreenBelowLgLabel">
+                  Fullscreen on a small screen
+                </h2>
+                <button
+                  type="button"
+                  class="btn-close"
+                  data-bs-dismiss="dialog"
+                  aria-label="Close"
+                ></button>
+              </div>
+              <div class="dialog-body">
+                <p class="mb-0">
+                  Below the lg breakpoint this dialog covers the window. From lg up it is a normal
+                  dialog.
+                </p>
+              </div>
+              <div class="dialog-footer">
+                <button type="button" class="btn-outline theme-secondary" data-bs-dismiss="dialog">
+                  Cancel
+                </button>
+                <button type="button" class="btn-solid theme-primary" data-bs-dismiss="dialog">
+                  OK
+                </button>
+              </div>
+            </dialog>
+            <dialog class="dialog" id="dialogFade" aria-labelledby="dialogFadeLabel">
+              <div class="dialog-header">
+                <h2 class="dialog-title h5" id="dialogFadeLabel">Fade</h2>
+                <button
+                  type="button"
+                  class="btn-close"
+                  data-bs-dismiss="dialog"
+                  aria-label="Close"
+                ></button>
+              </div>
+              <div class="dialog-body">
+                <p class="mb-0">The default: the dialog fades in and out.</p>
+              </div>
+              <div class="dialog-footer">
+                <button type="button" class="btn-outline theme-secondary" data-bs-dismiss="dialog">
+                  Cancel
+                </button>
+                <button type="button" class="btn-solid theme-primary" data-bs-dismiss="dialog">
+                  OK
+                </button>
+              </div>
+            </dialog>
+            <dialog
+              class="dialog dialog-slide-down"
+              id="dialogSlideDown"
+              aria-labelledby="dialogSlideDownLabel"
+            >
+              <div class="dialog-header">
+                <h2 class="dialog-title h5" id="dialogSlideDownLabel">Slide down</h2>
+                <button
+                  type="button"
+                  class="btn-close"
+                  data-bs-dismiss="dialog"
+                  aria-label="Close"
+                ></button>
+              </div>
+              <div class="dialog-body">
+                <p class="mb-0">
+                  .dialog-slide-down slides the dialog down from the top of the window.
+                </p>
+              </div>
+              <div class="dialog-footer">
+                <button type="button" class="btn-outline theme-secondary" data-bs-dismiss="dialog">
+                  Cancel
+                </button>
+                <button type="button" class="btn-solid theme-primary" data-bs-dismiss="dialog">
+                  OK
+                </button>
+              </div>
+            </dialog>
+            <dialog
+              class="dialog dialog-slide-up"
+              id="dialogSlideUp"
+              aria-labelledby="dialogSlideUpLabel"
+            >
+              <div class="dialog-header">
+                <h2 class="dialog-title h5" id="dialogSlideUpLabel">Slide up</h2>
+                <button
+                  type="button"
+                  class="btn-close"
+                  data-bs-dismiss="dialog"
+                  aria-label="Close"
+                ></button>
+              </div>
+              <div class="dialog-body">
+                <p class="mb-0">
+                  .dialog-slide-up slides the dialog up from the bottom of the window.
+                </p>
+              </div>
+              <div class="dialog-footer">
+                <button type="button" class="btn-outline theme-secondary" data-bs-dismiss="dialog">
+                  Cancel
+                </button>
+                <button type="button" class="btn-solid theme-primary" data-bs-dismiss="dialog">
+                  OK
+                </button>
+              </div>
+            </dialog>
+            <dialog
+              class="dialog dialog-instant"
+              id="dialogInstant"
+              aria-labelledby="dialogInstantLabel"
+            >
+              <div class="dialog-header">
+                <h2 class="dialog-title h5" id="dialogInstantLabel">Instant</h2>
+                <button
+                  type="button"
+                  class="btn-close"
+                  data-bs-dismiss="dialog"
+                  aria-label="Close"
+                ></button>
+              </div>
+              <div class="dialog-body">
+                <p class="mb-0">.dialog-instant opens and closes with no animation.</p>
+              </div>
+              <div class="dialog-footer">
+                <button type="button" class="btn-outline theme-secondary" data-bs-dismiss="dialog">
+                  Cancel
+                </button>
+                <button type="button" class="btn-solid theme-primary" data-bs-dismiss="dialog">
+                  OK
+                </button>
+              </div>
+            </dialog>
+
+            <dialog
+              class="dialog dialog-scrollable"
+              id="dialogScrollable"
+              aria-labelledby="dialogScrollableLabel"
+            >
+              <div class="dialog-header">
+                <h2 class="dialog-title h5" id="dialogScrollableLabel">Terms of service</h2>
+                <button
+                  type="button"
+                  class="btn-close"
+                  data-bs-dismiss="dialog"
+                  aria-label="Close"
+                ></button>
+              </div>
+              <div
+                class="dialog-body"
+                tabindex="0"
+                role="region"
+                aria-label="Terms of service text"
+              >
+                <h3 class="h6">Your account</h3>
+                <p>
+                  You are responsible for the account and for every action taken with it. Keep the
+                  password to yourself and tell us at once if you think someone else has used it.
+                </p>
+                <p>
+                  You are responsible for the account and for every action taken with it. Keep the
+                  password to yourself and tell us at once if you think someone else has used it.
+                </p>
+
+                <h3 class="h6">Payment</h3>
+                <p>
+                  Plans are billed in advance, each month or each year. A plan that is cancelled
+                  stays active until the end of the period that has been paid for.
+                </p>
+                <p>
+                  Plans are billed in advance, each month or each year. A plan that is cancelled
+                  stays active until the end of the period that has been paid for.
+                </p>
+
+                <h3 class="h6">Your data</h3>
+                <p>
+                  What you put in the workspace stays yours. We keep it only to run the service, and
+                  we delete it thirty days after the workspace is closed.
+                </p>
+                <p>
+                  What you put in the workspace stays yours. We keep it only to run the service, and
+                  we delete it thirty days after the workspace is closed.
+                </p>
+
+                <h3 class="h6">Acceptable use</h3>
+                <p>
+                  Do not use the service to send spam, to store material you have no right to share,
+                  or to probe other systems for weaknesses.
+                </p>
+                <p>
+                  Do not use the service to send spam, to store material you have no right to share,
+                  or to probe other systems for weaknesses.
+                </p>
+
+                <h3 class="h6">Availability</h3>
+                <p>
+                  We aim for 99.9% uptime each month and publish every incident on the status page,
+                  with what happened and what we changed.
+                </p>
+                <p>
+                  We aim for 99.9% uptime each month and publish every incident on the status page,
+                  with what happened and what we changed.
+                </p>
+
+                <h3 class="h6">Changes to these terms</h3>
+                <p>
+                  We will tell you by email thirty days before a change takes effect. Using the
+                  service after that date means you accept the new terms.
+                </p>
+                <p>
+                  We will tell you by email thirty days before a change takes effect. Using the
+                  service after that date means you accept the new terms.
+                </p>
+              </div>
+              <div class="dialog-footer">
+                <button type="button" class="btn-outline theme-secondary" data-bs-dismiss="dialog">
+                  Decline
+                </button>
+                <button type="button" class="btn-solid theme-primary" data-bs-dismiss="dialog">
+                  Accept
+                </button>
+              </div>
+            </dialog>
+
+            <dialog class="dialog" id="dialogForm" aria-labelledby="dialogFormLabel">
+              <form method="dialog">
+                <div class="dialog-header">
+                  <h2 class="dialog-title h5" id="dialogFormLabel">New project</h2>
+                  <button
+                    type="button"
+                    class="btn-close"
+                    data-bs-dismiss="dialog"
+                    aria-label="Close"
+                  ></button>
+                </div>
+                <div class="dialog-body vstack gap-4">
+                  <div>
+                    <label class="form-label" for="dialogFormName">Name</label>
+                    <input
+                      class="form-control"
+                      id="dialogFormName"
+                      name="name"
+                      required
+                      autofocus
+                    />
+                  </div>
+                  <div>
+                    <label class="form-label" for="dialogFormDescription">Description</label>
+                    <textarea
+                      class="form-control"
+                      id="dialogFormDescription"
+                      name="description"
+                      rows="3"
+                    ></textarea>
+                  </div>
+                  <label class="form-check">
+                    <input class="form-check-input" type="checkbox" name="private" checked />
+                    <span class="form-check-label">Only members can see it</span>
+                  </label>
+                </div>
+                <div class="dialog-footer">
+                  <button
+                    type="button"
+                    class="btn-outline theme-secondary"
+                    data-bs-dismiss="dialog"
+                  >
+                    Cancel
+                  </button>
+                  <button type="submit" class="btn-solid theme-primary">Create</button>
+                </div>
+              </form>
+            </dialog>
+
+            <dialog class="dialog" id="dialogSwapOne" aria-labelledby="dialogSwapOneLabel">
+              <div class="dialog-header">
+                <h2 class="dialog-title h5" id="dialogSwapOneLabel">Step 1 of 2: choose a plan</h2>
+                <button
+                  type="button"
+                  class="btn-close"
+                  data-bs-dismiss="dialog"
+                  aria-label="Close"
+                ></button>
+              </div>
+              <div class="dialog-body">
+                <p class="mb-0">
+                  A toggle inside an open dialog swaps it for the next one. The backdrop stays in
+                  place, so the window does not flash between them.
+                </p>
+              </div>
+              <div class="dialog-footer">
+                <button type="button" class="btn-outline theme-secondary" data-bs-dismiss="dialog">
+                  Cancel
+                </button>
+                <button
+                  type="button"
+                  class="btn-solid theme-primary"
+                  data-bs-toggle="dialog"
+                  data-bs-target="#dialogSwapTwo"
+                >
+                  Next
+                </button>
+              </div>
+            </dialog>
+            <dialog class="dialog" id="dialogSwapTwo" aria-labelledby="dialogSwapTwoLabel">
+              <div class="dialog-header">
+                <h2 class="dialog-title h5" id="dialogSwapTwoLabel">Step 2 of 2: confirm</h2>
+                <button
+                  type="button"
+                  class="btn-close"
+                  data-bs-dismiss="dialog"
+                  aria-label="Close"
+                ></button>
+              </div>
+              <div class="dialog-body">
+                <p class="mb-0">The Team plan, billed every year: $480.</p>
+              </div>
+              <div class="dialog-footer">
+                <button
+                  type="button"
+                  class="btn-outline theme-secondary"
+                  data-bs-toggle="dialog"
+                  data-bs-target="#dialogSwapOne"
+                >
+                  Back
+                </button>
+                <button type="button" class="btn-solid theme-primary" data-bs-dismiss="dialog">
+                  Subscribe
+                </button>
+              </div>
+            </dialog>
+
+            <dialog class="dialog" id="dialogNested" aria-labelledby="dialogNestedLabel">
+              <div class="dialog-header">
+                <h2 class="dialog-title h5" id="dialogNestedLabel">Overlays inside a dialog</h2>
+                <button
+                  type="button"
+                  class="btn-close"
+                  data-bs-dismiss="dialog"
+                  aria-label="Close"
+                ></button>
+              </div>
+              <div class="dialog-body">
+                <p>Each of these opens above the dialog.</p>
+                <div class="d-flex flex-wrap gap-3">
+                  <button
+                    type="button"
+                    class="btn-outline theme-secondary"
+                    data-bs-toggle="tooltip"
+                    data-bs-title="A tooltip inside a dialog"
+                  >
+                    Tooltip
+                  </button>
+                  <button
+                    type="button"
+                    class="btn-outline theme-secondary"
+                    data-bs-toggle="popover"
+                    data-bs-title="Popover"
+                    data-bs-content="The first Escape closes this popover, the second closes the dialog."
+                  >
+                    Popover
+                  </button>
+                  <div>
+                    <button
+                      type="button"
+                      class="btn-outline theme-secondary"
+                      data-bs-toggle="menu"
+                      aria-expanded="false"
+                    >
+                      Menu
+                      <i class="bi bi-chevron-down" aria-hidden="true"></i>
+                    </button>
+                    <div class="menu">
+                      <button class="menu-item" type="button">Rename</button>
+                      <button class="menu-item" type="button">Duplicate</button>
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    class="btn-outline theme-secondary"
+                    data-demo-toast="#toastInDialog"
+                  >
+                    Toast
+                  </button>
+                </div>
+              </div>
+              <div class="dialog-footer">
+                <button type="button" class="btn-solid theme-primary" data-bs-dismiss="dialog">
+                  Done
+                </button>
+              </div>
+              <!-- A modal dialog is in the top layer: a toast has to be inside it to
+         show above it. -->
+              <div class="toast-container position-fixed bottom-0 end-0 p-5">
+                <div
+                  class="toast"
+                  id="toastInDialog"
+                  role="status"
+                  aria-live="polite"
+                  aria-atomic="true"
+                >
+                  <div class="toast-body">A toast inside the dialog.</div>
+                </div>
+              </div>
+            </dialog>
+
+            <dialog class="dialog" id="dialogInvoker" aria-labelledby="dialogInvokerLabel">
+              <div class="dialog-header">
+                <h2 class="dialog-title h5" id="dialogInvokerLabel">Opened by the browser</h2>
+                <button
+                  type="button"
+                  class="btn-close"
+                  commandfor="dialogInvoker"
+                  command="close"
+                  aria-label="Close"
+                ></button>
+              </div>
+              <div class="dialog-body">
+                <p class="mb-0">
+                  The button that opened this dialog has
+                  <code>commandfor="dialogInvoker" command="show-modal"</code>. No Bootstrap script
+                  took part.
+                </p>
+              </div>
+              <div class="dialog-footer">
+                <button
+                  type="button"
+                  class="btn-solid theme-primary"
+                  commandfor="dialogInvoker"
+                  command="close"
+                >
+                  Close
+                </button>
+              </div>
+            </dialog>
+
+            <dialog
+              class="drawer drawer-end"
+              id="drawerFilters"
+              aria-labelledby="drawerFiltersLabel"
+            >
+              <div class="drawer-header">
+                <h2 class="drawer-title h5" id="drawerFiltersLabel">Filters</h2>
+                <button
+                  type="button"
+                  class="btn-close"
+                  data-bs-dismiss="drawer"
+                  aria-label="Close"
+                ></button>
+              </div>
+              <div class="drawer-body vstack gap-5">
+                <fieldset>
+                  <legend class="form-label">Status</legend>
+                  <div class="vstack gap-2">
+                    <label class="form-check">
+                      <input class="form-check-input" type="checkbox" checked />
+                      <span class="form-check-label">Paid</span>
+                    </label>
+                    <label class="form-check">
+                      <input class="form-check-input" type="checkbox" checked />
+                      <span class="form-check-label">Pending</span>
+                    </label>
+                    <label class="form-check">
+                      <input class="form-check-input" type="checkbox" />
+                      <span class="form-check-label">Refunded</span>
+                    </label>
+                  </div>
+                </fieldset>
+                <div>
+                  <label class="form-label" for="drawerFiltersCustomer">Customer</label>
+                  <input
+                    class="form-control"
+                    id="drawerFiltersCustomer"
+                    placeholder="Name or email"
+                  />
+                </div>
+                <div>
+                  <label class="form-label" for="drawerFiltersAmount">Minimum amount</label>
+                  <input
+                    class="form-range"
+                    type="range"
+                    id="drawerFiltersAmount"
+                    min="0"
+                    max="1000"
+                    step="50"
+                    value="200"
+                  />
+                </div>
+              </div>
+              <div class="drawer-footer">
+                <button type="button" class="btn-outline theme-secondary" data-bs-dismiss="drawer">
+                  Reset
+                </button>
+                <button type="button" class="btn-solid theme-primary" data-bs-dismiss="drawer">
+                  Show 128 orders
+                </button>
+              </div>
+            </dialog>
+
+            <dialog
+              class="drawer drawer-bottom drawer-sheet"
+              id="drawerSheet"
+              aria-labelledby="drawerSheetLabel"
+            >
+              <div class="drawer-header">
+                <h2 class="drawer-title h5" id="drawerSheetLabel">Share</h2>
+                <button
+                  type="button"
+                  class="btn-close"
+                  data-bs-dismiss="drawer"
+                  aria-label="Close"
+                ></button>
+              </div>
+              <div class="drawer-body">
+                <div class="d-flex flex-wrap gap-3">
+                  <button type="button" class="btn-subtle theme-secondary">
+                    <i class="bi bi-link-45deg" aria-hidden="true"></i> Copy the link
+                  </button>
+                  <button type="button" class="btn-subtle theme-secondary">
+                    <i class="bi bi-envelope" aria-hidden="true"></i> Email
+                  </button>
+                  <button type="button" class="btn-subtle theme-secondary">
+                    <i class="bi bi-slack" aria-hidden="true"></i> Slack
+                  </button>
+                </div>
+              </div>
+            </dialog>
+
+            <dialog class="drawer drawer-start" id="drawerStart" aria-labelledby="drawerStartLabel">
+              <div class="drawer-header">
+                <h2 class="drawer-title h5" id="drawerStartLabel">Navigation</h2>
+                <button
+                  type="button"
+                  class="btn-close"
+                  data-bs-dismiss="drawer"
+                  aria-label="Close"
+                ></button>
+              </div>
+              <div class="drawer-body">
+                <p class="mb-0">
+                  A drawer on the start edge: the left in a left-to-right page, the right in a
+                  right-to-left one.
+                </p>
+              </div>
+            </dialog>
+            <dialog class="drawer drawer-top" id="drawerTop" aria-labelledby="drawerTopLabel">
+              <div class="drawer-header">
+                <h2 class="drawer-title h5" id="drawerTopLabel">Announcement</h2>
+                <button
+                  type="button"
+                  class="btn-close"
+                  data-bs-dismiss="drawer"
+                  aria-label="Close"
+                ></button>
+              </div>
+              <div class="drawer-body">
+                <p class="mb-0">
+                  A drawer on the top edge suits a notice that everyone should see.
+                </p>
+              </div>
+            </dialog>
+            <dialog
+              class="drawer drawer-bottom"
+              id="drawerBottom"
+              aria-labelledby="drawerBottomLabel"
+            >
+              <div class="drawer-header">
+                <h2 class="drawer-title h5" id="drawerBottomLabel">Cookie settings</h2>
+                <button
+                  type="button"
+                  class="btn-close"
+                  data-bs-dismiss="drawer"
+                  aria-label="Close"
+                ></button>
+              </div>
+              <div class="drawer-body">
+                <p class="mb-0">A drawer on the bottom edge.</p>
+              </div>
+            </dialog>
+            <dialog
+              class="drawer drawer-fullscreen"
+              id="drawerFullscreen"
+              aria-labelledby="drawerFullscreenLabel"
+            >
+              <div class="drawer-header">
+                <h2 class="drawer-title h5" id="drawerFullscreenLabel">Search everything</h2>
+                <button
+                  type="button"
+                  class="btn-close"
+                  data-bs-dismiss="drawer"
+                  aria-label="Close"
+                ></button>
+              </div>
+              <div class="drawer-body">
+                <p class="mb-0">A drawer that covers the window, for search or a focused task.</p>
+              </div>
+            </dialog>
+            <dialog
+              class="drawer drawer-end drawer-translucent"
+              id="drawerTranslucent"
+              aria-labelledby="drawerTranslucentLabel"
+            >
+              <div class="drawer-header">
+                <h2 class="drawer-title h5" id="drawerTranslucentLabel">Translucent</h2>
+                <button
+                  type="button"
+                  class="btn-close"
+                  data-bs-dismiss="drawer"
+                  aria-label="Close"
+                ></button>
+              </div>
+              <div class="drawer-body">
+                <p class="mb-0">
+                  .drawer-translucent blurs what is behind the panel and lets it show through.
+                </p>
+              </div>
+            </dialog>
+            <dialog
+              class="drawer drawer-start"
+              id="drawerScroll"
+              aria-labelledby="drawerScrollLabel"
+              data-bs-scroll="true"
+              data-bs-backdrop="false"
+            >
+              <div class="drawer-header">
+                <h2 class="drawer-title h5" id="drawerScrollLabel">Non-modal drawer</h2>
+                <button
+                  type="button"
+                  class="btn-close"
+                  data-bs-dismiss="drawer"
+                  aria-label="Close"
+                ></button>
+              </div>
+              <div class="drawer-body">
+                <p class="mb-0">
+                  With data-bs-scroll=&quot;true&quot; and data-bs-backdrop=&quot;false&quot; the
+                  page behind the drawer still scrolls and takes clicks.
+                </p>
+              </div>
+            </dialog>
+            <dialog
+              class="drawer drawer-end"
+              id="drawerStatic"
+              aria-labelledby="drawerStaticLabel"
+              data-bs-backdrop="static"
+            >
+              <div class="drawer-header">
+                <h2 class="drawer-title h5" id="drawerStaticLabel">Static backdrop</h2>
+                <button
+                  type="button"
+                  class="btn-close"
+                  data-bs-dismiss="drawer"
+                  aria-label="Close"
+                ></button>
+              </div>
+              <div class="drawer-body">
+                <p class="mb-0">
+                  A click on the backdrop does not close this drawer. Use the close button.
+                </p>
+              </div>
+            </dialog>
+
+            <div class="toast-container position-fixed top-0 end-0 p-5">
+              <div
+                class="toast"
+                id="toastSaved"
+                role="status"
+                aria-live="polite"
+                aria-atomic="true"
+              >
+                <div class="toast-header">
+                  <i class="bi bi-check-circle fg-success me-2" aria-hidden="true"></i>
+                  <strong class="me-auto">Saved</strong>
+                  <small class="fg-3">just now</small>
+                  <button
+                    type="button"
+                    class="btn-close"
+                    data-bs-dismiss="toast"
+                    aria-label="Close"
+                  ></button>
+                </div>
+                <div class="toast-body">Your changes were saved.</div>
+              </div>
+              <div
+                class="toast theme-danger"
+                id="toastError"
+                role="alert"
+                aria-live="assertive"
+                aria-atomic="true"
+              >
+                <div class="d-flex align-items-center">
+                  <div class="toast-body flex-grow-1">The export could not be finished.</div>
+                  <button
+                    type="button"
+                    class="btn-close me-3"
+                    data-bs-dismiss="toast"
+                    aria-label="Close"
+                  ></button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!--end::Container-->
+        </div>
+        <!--end::App Content-->
+      </main>
+      <!--end::App Main-->
+      <!--begin::Footer-->
+      <footer class="app-footer">
+        <!--begin::To the end-->
+        <div class="float-end d-none sm:d-inline">Anything you want</div>
+        <!--end::To the end-->
+        <!--begin::Copyright-->
+        Copyright &copy; 2014-2026&nbsp;
+        <a href="https://adminlte.io">AdminLTE.io</a>. All rights reserved.
+        <!--end::Copyright-->
+      </footer>
+      <!--end::Footer-->
+    </div>
+    <!--end::App Wrapper-->
+    <!--begin::Script-->
+    <!--begin::Required Plugin(Bootstrap 6)-->
+    <!-- Bootstrap 6 ships as ES modules only. The bundle includes Floating UI and
+     wires up every data-bs-* attribute on its own; nothing is put on window. -->
+    <script
+      type="module"
+      src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"
+      crossorigin="anonymous"
+    ></script>
+    <!--end::Required Plugin(Bootstrap 6)-->
+    <!--begin::Required Plugin(AdminLTE)-->
+    <!-- AdminLTE 5 is an ES module too. It needs no Bootstrap JavaScript, and its
+     data-lte-* attributes are wired up as soon as it loads. -->
+    <script type="module" src="../js/adminlte.js"></script>
+    <!--end::Required Plugin(AdminLTE)-->
+
+    <script type="module">
+      import { Toast } from 'https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js';
+
+      for (const button of document.querySelectorAll('[data-demo-toast]')) {
+        button.addEventListener('click', () => {
+          const toast = document.querySelector(button.dataset.demoToast);
+
+          if (toast) {
+            Toast.getOrCreateInstance(toast).show();
+          }
+        });
+      }
+    </script>
+    <!--end::Script-->
+  </body>
+  <!--end::Body-->
+</html>
