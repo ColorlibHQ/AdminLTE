@@ -1,0 +1,42 @@
+//
+// Option: Corner radius
+//
+// `data-lte-radius` on <html> scales every rounded corner at once: Bootstrap's
+// components and AdminLTE's read their radius from the `--radius-*` steps, so
+// this only re-sets those steps.
+//
+//   <html data-lte-radius="0">    square corners
+//   <html data-lte-radius="sm">   half the default
+//   <html data-lte-radius="lg">   one and a half times the default
+//
+// Pills (`--radius-pill`) and circles keep their shape. Put the attribute on
+// <html>: a few of Bootstrap's own tokens are worked out there.
+//
+
+@use "sass:map";
+@use "bootstrap/scss/config" as *;
+
+$lte-radius-scales: () !default;
+
+// stylelint-disable-next-line scss/dollar-variable-default
+$lte-radius-scales: defaults(
+  (
+    "0": 0,
+    "sm": .5,
+    "lg": 1.5,
+  ),
+  $lte-radius-scales
+);
+
+// Bootstrap declares the steps outside any cascade layer, and a rule in a
+// layer never overrides one outside, so these stay outside too. They come
+// later in the sheet than Bootstrap's, which settles the tie.
+@each $name, $scale in $lte-radius-scales {
+  [data-lte-radius="#{$name}"] {
+    @each $step, $value in $radii {
+      @if $step != 0 {
+        --radius-#{$step}: #{$value * $scale};
+      }
+    }
+  }
+}

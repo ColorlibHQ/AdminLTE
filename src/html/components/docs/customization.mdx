@@ -47,7 +47,15 @@ Each component page lists its properties: [Main Header](components/main-header.h
 
 ### Change the primary colour
 
-A theme colour is nine properties, and components read them through the theme class. To make `primary` indigo, point them at Bootstrap's indigo ramp:
+The quickest way is an attribute. Load [`adminlte-colors.css`](colors.html) and name one of its colours on `<html>`:
+
+```html
+<html lang="en" data-lte-primary="indigo">
+```
+
+`indigo`, `violet`, `purple`, `pink`, `orange`, `teal` and `neutral` are ready, each measured for contrast in both colour modes. The demo's **Customize** drawer (the sliders in its header) tries them on every page.
+
+For any other colour, set the properties yourself. A theme colour is nine properties, and components read them through the theme class. To make `primary` indigo by hand, point them at Bootstrap's indigo ramp:
 
 ```css
 :root {
@@ -77,19 +85,40 @@ The sidebar follows the page's colour mode. Force a mode on it with Bootstrap's 
 <aside class="app-sidebar" data-bs-theme="dark">…</aside>
 ```
 
+Or set it from the top of the page, where a script in `<head>` can reach it before the sidebar is drawn:
+
+```html
+<html lang="en" data-lte-sidebar-theme="dark">
+```
+
+### Corner radius
+
+`data-lte-radius` on `<html>` scales every rounded corner, Bootstrap's and AdminLTE's, at once. Pills and circles keep their shape.
+
+| Value | Corners |
+|---|---|
+| `0` | square |
+| `sm` | half the default |
+| (none) | the default |
+| `lg` | one and a half times the default |
+
+The steps are the `--bs-radius-1` to `--bs-radius-9` properties, so a single component can still be given its own value. In Sass, add or change a value through `$lte-radius-scales`.
+
 ### Compact mode
 
-`compact-mode` on `<body>` shortens the header, tightens the menu and reduces the padding round the content. It only changes properties, so each one can still be set by hand.
+`compact-mode` on `<body>` (or `<html>`) shortens the header, tightens the menu and reduces the padding round the content. It only changes properties, so each one can still be set by hand.
 
 ## Cascade layers
 
-Bootstrap 6 puts all of its CSS in cascade layers, and AdminLTE puts its own in the same ones. The order is:
+Bootstrap 6 puts its CSS in cascade layers, and AdminLTE puts its own in the same ones. The order is:
 
 ```css
 @layer colors, config, root, reboot, layout, content, forms, components, custom, helpers, utilities;
 ```
 
 AdminLTE's shell and components are in `components`; its `:root` properties are in `root`.
+
+Bootstrap's own `:root` properties (the colour ramps, the theme colours, spacing, radii) are the exception: they sit outside every layer. Override them outside a layer too. `@layer custom { :root { --bs-primary-bg: … } }` loses to Bootstrap's declaration however late it comes.
 
 The rule that follows from this: **CSS outside any layer beats CSS inside a layer, whatever the selectors are.** That makes overriding simple, and it has one consequence to know about. (The exception is a declaration marked `!important` inside a layer. AdminLTE has a few, for printing and for a maximized card.)
 

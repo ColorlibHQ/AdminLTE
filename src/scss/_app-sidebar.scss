@@ -8,7 +8,9 @@
 //
 // It follows the page's colour mode. For a sidebar that is always dark, put
 // `data-bs-theme="dark"` on the `<aside>`: every colour here resolves through
-// `light-dark()`, so no extra class is needed.
+// `light-dark()`, so no extra class is needed. `data-lte-sidebar-theme="dark"`
+// on <html> does the same from the top of the page, where a script can set it
+// before the sidebar is parsed.
 //
 
 @use "bootstrap/scss/config" as *;
@@ -118,6 +120,13 @@ $lte-sidebar-tokens: defaults(
       var(--lte-transition-duration),
       var(--lte-transition-timing)
     );
+  }
+
+  // What `[data-bs-theme="dark"]` does, for a sidebar that is dark on a light
+  // page.
+  [data-lte-sidebar-theme="dark"] .app-sidebar {
+    --shadow-strength: 2.4;
+    color-scheme: dark;
   }
 
   .sidebar-brand {

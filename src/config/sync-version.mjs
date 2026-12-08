@@ -10,6 +10,7 @@ import pkg from '../../package.json' with { type: 'json' }
 const banners = [
   'src/scss/adminlte.scss',
   'src/scss/adminlte-extras.scss',
+  'src/scss/adminlte-colors.scss',
   'src/ts/adminlte.ts'
 ]
 

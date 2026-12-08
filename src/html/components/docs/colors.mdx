@@ -1,32 +1,35 @@
-import PaletteWheel from "./_palette-wheel.astro"
-import SkinPreview from "../_skin-preview.astro"
-import { palette, paletteV3, sets, skinGroups, skinGroupsV3, skins, skinsV3 } from "../../../utils/palette.mjs"
+export const themes = ["blue", "indigo", "violet", "purple", "pink", "orange", "amber", "lime", "teal", "brown"]
 
-AdminLTE 4 styles itself with Bootstrap 5.3's theme colours — `primary`, `success`, `danger`, `warning`, `info`, `secondary`, `light`, `dark` — and nothing else. That keeps `adminlte.css` small, but a dashboard often wants more than five hues on a widget row, and AdminLTE 3 users miss `.bg-navy`, `.bg-teal` and the sidebar skins.
+export const primaries = ["indigo", "violet", "purple", "pink", "orange", "teal", "neutral"]
 
-**`dist/css/adminlte-colors.css`** is the answer, and it is opt-in: one extra stylesheet (≈ 8 kB gzipped) that adds fourteen colours as `--bs-*` tokens plus every class family Bootstrap generates for its own theme colours — and lets any of them [become your `primary`](#making-one-of-them-your-primary). Nothing changes for projects that don't load it. Prefer the AdminLTE 3 colours exactly as they were? There is a second sheet for that — see [Two palettes](#two-palettes) below.
+Bootstrap 6 comes with sixteen colour ramps, each in thirteen steps from `--bs-blue-025` to `--bs-blue-975`, and builds eight theme colours from them: `primary`, `accent`, `secondary`, `success`, `danger`, `warning`, `info` and `inverse`. `adminlte.css` has those eight.
 
-<div class="d-flex flex-wrap gap-2 my-3">
-  {palette.map(c => (
-    <span class={`badge text-bg-${c.name} fs-6 fw-normal`}>{c.name}</span>
+**`adminlte-colors.css`** is an optional stylesheet of about 2 kB (gzipped) that adds two things:
+
+1. Ten more theme colours, used the same way as Bootstrap's: `theme-teal` works wherever `theme-primary` does.
+2. `data-lte-primary`, which gives the whole page another primary colour.
+
+<div class="d-flex flex-wrap gap-2 my-5">
+  {themes.map(name => (
+    <span class={`badge theme-${name}`}>{name}</span>
   ))}
 </div>
 
-Try every colour, skin and widget set live on the <a href="../UI/colors.html">Colors demo page</a> — it also has a checker for your own brand colours.
+See them on every component on the <a href="../UI/colors.html">Colors demo page</a>, or open **Customize** from the sliders in the demo's header.
 
-##### Getting the stylesheet
+## Getting the stylesheet
 
-Load it **after** `adminlte.css`. It only adds classes; nothing in `adminlte.css` is overridden.
+Load it with `adminlte.css`. The order of the two does not matter.
 
 ```html
 <link rel="stylesheet" href="css/adminlte.css" />
 <link rel="stylesheet" href="css/adminlte-colors.css" />
 ```
 
-From the CDN (pin the exact version you tested against in production):
+From the CDN:
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/admin-lte@4.10.4/dist/css/adminlte-colors.min.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/admin-lte@5.0.0-alpha.1/dist/css/adminlte-colors.min.css" />
 ```
 
 From npm, in a bundler:
@@ -36,384 +39,98 @@ import "admin-lte/dist/css/adminlte.min.css"
 import "admin-lte/dist/css/adminlte-colors.min.css"
 ```
 
-Or compile it yourself — the Sass entry is `src/scss/adminlte-colors.scss`, and that is also how you add your own colours (below). An RTL build (`adminlte-colors.rtl.css`) is generated for symmetry with the rest of the CSS; the sheet has no direction-dependent rules, so either file works in either direction.
+In a Sass build, `@use "admin-lte/src/scss/adminlte-colors"` after AdminLTE.
 
-##### Two palettes
+## Theme colours
 
-You can have the colours **designed for 4.4** (this page's default, below) or the **AdminLTE 3 originals**, unchanged. They ship as two files that define the same class names with different values, so load **one** of them after `adminlte.css`:
-
-| File | What you get | Text colour rule |
-|---|---|---|
-| `dist/css/adminlte-colors.css` | 14 colours designed in OKLCH — orange, amber, olive, teal, sky, indigo, violet, fuchsia, pink, navy, steel, slate, graphite, midnight — every one readable with white text, placed to sit next to Bootstrap's theme colours | Bootstrap 5's `color-contrast()`, 4.5:1 |
-| `dist/css/adminlte-colors-v3.css` | the 18 AdminLTE 3 colours — lightblue, navy, olive, lime, fuchsia, maroon, blue, indigo, purple, pink, red, orange, yellow, green, teal, cyan, gray, gray-dark — values as they were in the 3.2 build | AdminLTE 3's rule (Bootstrap 4 YIQ): white on lightblue, olive, teal, cyan …; dark on lime, orange, yellow. Eight miss WCAG AA — [`data-lte-contrast="aa"`](#making-the-v3-colours-pass-aa) flips those |
-
-Both emit exactly the same class families (`.bg-*`, `.text-bg-*`, `.text-*`, `.border-*`, `.link-*`, `.bg-gradient-*`, `.card-*`, `.callout-*`, `.direct-chat-*`, tokens with dark-mode variants), so everything on this page applies to either. The demo pages let you switch between them live: the <a href="../UI/colors.html">Colors demo</a> and <a href="../generate/theme.html">Theme Customize</a> both have a palette toggle.
+A Bootstrap 6 component takes its colour from a `theme-*` class, so a new theme colour reaches every component at once:
 
 ```html
-<!-- either the designed palette … -->
-<link rel="stylesheet" href="css/adminlte-colors.css" />
-<!-- … or the AdminLTE 3 originals, not both -->
-<link rel="stylesheet" href="css/adminlte-colors-v3.css" />
+<button type="button" class="btn-solid theme-teal">Save</button>
+<span class="badge theme-violet">New</span>
+<span class="avatar avatar-subtle theme-orange">AP</span>
+<div class="alert theme-indigo" role="alert">…</div>
+<div class="progress"><div class="progress-bar theme-pink" style="width: 40%"></div></div>
 ```
 
-The AdminLTE 3 originals, with the contrast ratio white text reaches on each — several are below WCAG AA's 4.5:1 for normal text, exactly as they were in v3, which is the trade-off of keeping them as they were:
+| Class | Text on the fill |
+|---|---|
+| `theme-blue` | white. Bootstrap's default primary, as a colour of its own, so it stays blue on a page with another primary |
+| `theme-indigo`, `theme-violet`, `theme-purple`, `theme-pink`, `theme-orange`, `theme-teal`, `theme-brown` | white |
+| `theme-amber`, `theme-lime` | dark, as on `theme-warning` |
 
-<div class="table-responsive">
-  <table class="table align-middle">
-    <thead>
-      <tr>
-        <th scope="col">Name</th>
-        <th scope="col">Hex</th>
-        <th scope="col">Text (v3 rule)</th>
-        <th scope="col">White text</th>
-        <th scope="col"></th>
-      </tr>
-    </thead>
-    <tbody>
-      {paletteV3.map(c => (
-        <tr>
-          <td class="text-nowrap">
-            <span class="badge me-2" style={`background:${c.hex}`}>&nbsp;&nbsp;&nbsp;</span>
-            <code>{c.name}</code>
-          </td>
-          <td><code>{c.hex}</code></td>
-          <td>{c.textColor === "white" ? "white" : "dark (#1f2d3d)"}</td>
-          <td class="text-nowrap">{c.contrastWhite.toFixed(1)}:1{c.textColor === "white" && c.contrastWhite < 4.5 ? " ⚠︎" : ""}</td>
-          <td class="text-body-secondary">{c.note}</td>
-        </tr>
-      ))}
-    </tbody>
-  </table>
-</div>
+Each colour is nine properties, named as Bootstrap names its own: `--bs-teal-bg`, `--bs-teal-fg`, `--bs-teal-bg-subtle` and so on. Use them in your own CSS:
 
-##### Making the v3 colours pass AA
-
-**`data-lte-contrast="aa"` fixes the eight without touching a single value.** The v3 rule assigns white text to eight colours that do not reach WCAG AA's 4.5:1 for normal text. The attribute flips just those to the ink that does, leaving every background byte-identical:
-
-```html
-<html lang="en" data-lte-contrast="aa">
+```css
+.revenue-chip {
+  color: var(--bs-teal-fg);
+  background-color: var(--bs-teal-bg-subtle);
+}
 ```
 
-<div class="table-responsive">
-  <table class="table align-middle">
-    <thead>
-      <tr>
-        <th scope="col">Colour</th>
-        <th scope="col">Default (v3 rule)</th>
-        <th scope="col">With <code>aa</code></th>
-      </tr>
-    </thead>
-    <tbody>
-      {paletteV3.filter(c => c.textColor !== c.textColorAA).map(c => (
-        <tr>
-          <td class="text-nowrap"><span class="badge me-2" style={`background:${c.hex}`}>&nbsp;&nbsp;&nbsp;</span><code>{c.name}</code> <span class="text-body-secondary">{c.hex}</span></td>
-          <td class="text-nowrap">white text — <span class="text-danger-emphasis fw-semibold">{c.contrastWhite.toFixed(2)}:1</span></td>
-          <td class="text-nowrap">black text — <span class="text-success-emphasis fw-semibold">{c.contrastBlack.toFixed(2)}:1</span></td>
-        </tr>
-      ))}
-    </tbody>
-  </table>
-</div>
+Every colour sits on its ramp at the first steps that pass WCAG AA (4.5:1) in both colour modes: button text on `bg`, and `fg` on the page, on a card and on the colour's own subtle background. Amber and lime are light colours, so, like `warning`, they carry dark text.
 
-The ratios are stated rather than shown, because rendering the failing combination would put text on this page that fails the same check — flip the switch on the <a href="../UI/colors.html">Colors demo</a> to see both side by side on real components. It covers everywhere the palette paints text on its own colour: `.text-bg-*`, `.bg-gradient-*`, `.card-*` headers, `.direct-chat-*`, and the button, badge and pill text that `data-lte-primary` produces. Three things worth knowing:
+## A different primary
 
-- **It has to be black.** AdminLTE 3's own dark ink, `#1f2d3d`, only clears 4.5:1 on two of the eight — `teal` and `cyan`. The others need true black, which is what `aa` uses. The colours that already take dark text (`lime`, `orange`, `yellow`) keep `#1f2d3d` and are not touched.
-- **Pair a flipped colour with `data-bs-theme="light"`.** A sidebar or header carrying one of the eight now has dark text, so its nav links should follow: `<nav class="app-header navbar navbar-expand text-bg-lightblue" data-bs-theme="light">`. The demo pages do this for you when the switch is on.
-- **`.text-lightblue` and `.link-lightblue` are a different question.** Those paint the colour *as text on the page background*, where the same eight are also thin. Use the emphasis token instead — `.text-lightblue-emphasis` equivalents come from `--bs-lightblue-text-emphasis`, which is the colour shaded 60% and readable on a light background.
-
-The attribute works with either sheet; on the designed palette it emits nothing at all, because every colour there clears AA with white text by construction — so it costs nothing to leave in your markup ([#6110](https://github.com/ColorlibHQ/AdminLTE/issues/6110)).
-
-The v3 sheet is built from the same Sass as the designed one — `src/scss/adminlte-colors-v3.scss` sets `$lte-palette` to the v3 map and `$lte-palette-contrast: "yiq"` — so `$lte-palette-custom`, `$lte-palette-aliases` and the rest below apply to it too. Its skin presets are AdminLTE 2's: a coloured header over the v3 dark sidebar (`text-bg-gray-dark`, the exact `sidebar-dark-*` background) or over a white one:
-
-<div class="table-responsive" tabindex="0">
-  <table class="table align-middle">
-    <thead>
-      <tr>
-        <th scope="col">Skin</th>
-        <th scope="col">Header</th>
-        <th scope="col">Sidebar</th>
-        <th scope="col">Primary</th>
-        <th scope="col">v2/v3 name</th>
-      </tr>
-    </thead>
-    <tbody>
-      {skinsV3.map(s => (
-        <tr>
-          <td class="text-nowrap fw-semibold">{s.name}</td>
-          <td class="text-nowrap"><code>{s.header.cls}</code> · <code>{s.header.theme}</code></td>
-          <td class="text-nowrap"><code>{s.sidebar.cls}</code> · <code>{s.sidebar.theme}</code></td>
-          <td class="text-nowrap"><code>{s.primary}</code></td>
-          <td class="text-body-secondary">{s.note}</td>
-        </tr>
-      ))}
-    </tbody>
-  </table>
-</div>
-
-##### The palette
-
-Nine chromatic colours and five neutrals for chrome. Every one of them takes **white** text at 4.5:1 or better, so `.text-bg-*`, small boxes, badges and coloured sidebars all read the same way — no per-colour "is this one dark text?" question.
-
-<div class="table-responsive">
-  <table class="table align-middle">
-    <thead>
-      <tr>
-        <th scope="col">Name</th>
-        <th scope="col">Hex</th>
-        <th scope="col">OKLCH</th>
-        <th scope="col">White text</th>
-        <th scope="col">Character &amp; use</th>
-      </tr>
-    </thead>
-    <tbody>
-      {palette.map(c => (
-        <tr>
-          <td class="text-nowrap">
-            <span class={`badge text-bg-${c.name} me-2`}>&nbsp;&nbsp;&nbsp;</span>
-            <code>{c.name}</code>
-          </td>
-          <td><code>{c.hex}</code></td>
-          <td class="text-nowrap"><small class="font-monospace">{c.oklchLabel}</small></td>
-          <td class="text-nowrap">{c.contrastWhite.toFixed(1)}:1</td>
-          <td><span class="text-body-emphasis">{c.description}</span> <span class="text-body-secondary">{c.use}</span></td>
-        </tr>
-      ))}
-    </tbody>
-  </table>
-</div>
-
-The colours are named for what they are, not for Bootstrap's `$colors` names (`blue`, `purple`, `red`, …). Those overlap the theme colours and are deliberately not generated; the `--bs-blue`, `--bs-purple` … variables Bootstrap defines are still there if you want the raw values.
-
-##### What you get
-
-For each colour `<name>` the sheet emits the same shapes Bootstrap emits for a theme colour, so opacity modifiers and dark mode work exactly as you would expect:
-
-| You get | Example | Notes |
-|---|---|---|
-| Tokens | `--bs-teal`, `--bs-teal-rgb` | Plus `--bs-teal-bg-subtle`, `--bs-teal-border-subtle`, `--bs-teal-text-emphasis` in both colour modes |
-| Background | `.bg-teal`, `.bg-teal.bg-opacity-25` | Same variable shape as `.bg-primary` |
-| Background + contrast text | `.text-bg-teal` | White text; this is what widgets use |
-| Gradient | `.bg-gradient-teal` | The AdminLTE 3 class; also emitted for the 8 theme colours (`.bg-gradient-primary` …). Bootstrap's composable `.bg-teal.bg-gradient` gives the same result |
-| Text, border, link | `.text-teal`, `.border-teal`, `.link-teal` | With `.text-opacity-*`, `.border-opacity-*`, `.link-underline-*` |
-| Cards | `.card-teal`, `.card-outline.card-teal`, `.card.text-bg-teal` | Feeds the same `--lte-card-variant-*` variables the theme-colour cards use |
-| Callouts | `.callout-teal` | Subtle background, emphasis text — flips in dark mode |
-| Direct chat | `.direct-chat-teal` | |
-| Widgets | `.small-box.text-bg-teal`, `.info-box.text-bg-teal`, `.badge.text-bg-teal`, `.progress-bar.bg-teal` | These already colour themselves through `.text-bg-*` / `.bg-*`, so nothing extra is emitted |
-| Buttons | `.btn.text-bg-teal`, `.btn.bg-gradient-teal` | Get a hover / active shade so they don't look inert |
-
-##### Making one of them your `primary`
-
-Bootstrap compiles `$primary` into its components at build time: `.btn-primary` ships with `--bs-btn-bg: #0d6efd`, not `var(--bs-primary)`. So overriding the token repaints `.text-primary` and `.bg-primary` and leaves every button, pagination and checkbox blue — the reason a skin used to look half-applied ([#6107](https://github.com/ColorlibHQ/AdminLTE/issues/6107)).
-
-Both colour sheets rewire those components to variables and point them at a palette colour with one attribute:
+`data-lte-primary` on `<html>` gives the page another primary colour: buttons, links, form controls, focus rings, the active sidebar link and anything else that uses `primary`.
 
 ```html
 <html lang="en" data-lte-primary="teal">
 ```
 
-Nothing changes without the attribute, and it works on any container — a section of a page can carry its own primary. What follows the colour:
+<div class="d-flex flex-wrap gap-2 my-5">
+  {primaries.map(name => (
+    <code>{name}</code>
+  ))}
+</div>
 
-| Follows | Details |
-|---|---|
-| Buttons | `.btn-primary`, `.btn-outline-primary` (hover, active and disabled states shaded exactly as Bootstrap shades its own), `.btn-link` |
-| Links | `a`, `.link-primary`, `.btn-link`, pagination links — with Bootstrap's dark-mode tint in dark mode |
-| Utilities and tokens | `--bs-primary`, `--bs-primary-rgb`, the subtle / emphasis trio, `.text-primary`, `.bg-primary`, `.border-primary`, `.text-bg-primary`, `.alert-primary`, `.list-group-item-primary`, `.accordion` |
-| Forms | Focus ring and focus border on `.form-control` / `.form-select`, `.form-check-input:checked`, indeterminate checkboxes, `.form-range` thumbs |
-| Components | `.nav-pills .nav-link.active`, `.pagination .active`, `.progress-bar`, `.list-group-item.active`, `.dropdown-item.active`, `--bs-focus-ring-color` |
-| AdminLTE | `.card-primary` (and `.card-outline`), `.direct-chat-primary`, `.toast-primary`, `.small-box`/`.info-box` carrying `.bg-primary` |
+`neutral` is a primary in the colours of the text: near black on a light page, near white on a dark one. Leave the attribute off for Bootstrap's blue, or write `blue` to bring it back inside a region of a page that has another primary.
 
-Bootstrap's own theme colours work too — `data-lte-primary="danger"` needs no palette colour at all. Two things stay Bootstrap-blue by design: `.table-primary`'s striped and hover tints, and the switch knob painted into a data-URI when a switch is checked.
-
-For a brand colour that isn't in the palette, set the token yourself and keep the attribute:
-
-```css
-[data-lte-primary="brand"] {
-  --bs-primary: #7a5af8;
-  --bs-primary-rgb: 122, 90, 248;
-  /* optional — otherwise the hover shade is computed with color-mix() */
-  --lte-primary-hover: #6849e6;
-  --lte-primary-active: #5b3fd1;
-  /* dark text on a light brand colour */
-  --lte-primary-color: #fff;
-}
-```
-
-With Sass it is one line — `$lte-palette-custom: ("brand": #7a5af8)` (see [Adding your brand colours](#adding-your-brand-colours)) — and `data-lte-primary="brand"` is generated for you, shades and contrast text included.
-
-Pick a colour that takes white text: the checkmark inside a checked checkbox is white in Bootstrap and cannot be recoloured from CSS. Every colour in the designed palette qualifies; in the v3 palette, `lime`, `yellow` and `orange` do not.
-
-##### Skins — colouring the sidebar and header
-
-In AdminLTE 4 a "skin" is not a class of its own: it is a background utility plus `data-bs-theme` on the sidebar and the header. `data-bs-theme="dark"` gives light nav links and brand text; `"light"` gives dark ones. Because every palette colour takes white text, a coloured sidebar or header always pairs with `dark`:
+The attribute also works on a container, for one region of the page:
 
 ```html
-<!-- header -->
-<nav class="app-header navbar navbar-expand text-bg-sky" data-bs-theme="dark">…</nav>
-
-<!-- sidebar -->
-<aside class="app-sidebar text-bg-navy shadow" data-bs-theme="dark">…</aside>
+<div class="card" data-lte-primary="violet">…</div>
 ```
 
-Each preset also names the `data-lte-primary` that goes with it, so the buttons match the chrome. Admin dashboards tend to offer their looks in four families, and the presets follow them. Each thumbnail is the real thing in miniature — sidebar, header, and the two accents that go with it. The <a href="../UI/colors.html">Colors demo</a> applies any preset to itself with one click; the <a href="../generate/theme.html">Theme Customize</a> page does the same and then lets you mix sidebar, navbar and footer freely (its pickers list the palette under "Extended palette").
+On `<html>` it reaches everything. On a container it reaches the components inside it, but not the few values Bootstrap works out on `:root`, such as the focus ring of a form control.
 
-{skinGroups.map(group => (
-  <div class="mb-4">
-    <h6 class="fw-semibold mb-1">{group.name}</h6>
-    <p class="text-body-secondary mb-2">{group.note}</p>
-    <div class="table-responsive" tabindex="0">
-      <table class="table align-middle mb-0">
-        <thead>
-          <tr>
-            <th scope="col" class="text-nowrap" style="width: 1%">Preview</th>
-            <th scope="col">Skin</th>
-            <th scope="col">Header</th>
-            <th scope="col">Sidebar</th>
-            <th scope="col">Primary</th>
-            <th scope="col">Why</th>
-          </tr>
-        </thead>
-        <tbody>
-          {skins.filter(s => s.group === group.name).map(s => (
-            <tr>
-              <td><SkinPreview skin={s} size="sm" /></td>
-              <td class="text-nowrap fw-semibold">{s.name}</td>
-              <td class="text-nowrap"><code>{s.header.cls}</code> · <code>{s.header.theme}</code></td>
-              <td class="text-nowrap"><code>{s.sidebar.cls}</code> · <code>{s.sidebar.theme}</code></td>
-              <td class="text-nowrap"><code>{s.primary}</code></td>
-              <td>{s.note}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  </div>
-))}
+## Your own colours
 
-`bg-body`, `bg-body-secondary` and `bg-body-tertiary` are Bootstrap's own surface utilities — they follow the element's `data-bs-theme`, which is why "Default" is a dark sidebar. Every `text-bg-*` and `bg-gradient-*` entry needs `adminlte-colors.css`.
-
-##### Dashboard sets — which four to put on a widget row
-
-Picking four colours for a row of small boxes is where palettes usually fall apart. These quartets are chosen by hue relationship rather than taste; use them as-is or as a starting point.
-
-<div class="table-responsive">
-  <table class="table align-middle">
-    <thead>
-      <tr>
-        <th scope="col">Set</th>
-        <th scope="col">Classes</th>
-        <th scope="col">Why it works</th>
-      </tr>
-    </thead>
-    <tbody>
-      {sets.map(s => (
-        <tr>
-          <td class="text-nowrap fw-semibold">{s.name}</td>
-          <td class="text-nowrap">{s.colors.map(c => <span class={`badge text-bg-${c} me-1`}>{c}</span>)}</td>
-          <td>{s.why}</td>
-        </tr>
-      ))}
-    </tbody>
-  </table>
-</div>
-
-##### Adding your brand colours
-
-**With Sass** (recommended): set `$lte-palette-custom` before importing the entry, and your colour gets every token, utility and component hook the shipped colours get. Names you reuse override the shipped value.
+With Sass, add a colour to `$lte-theme-colors`, and to `$lte-primary-colors` if it should be offered as a primary. A colour is the nine values Bootstrap uses for its own themes. This one is built from Bootstrap's `pewter` ramp, which has no theme of its own:
 
 ```scss
-// your-adminlte.scss
-$lte-palette-custom: (
-  "brand": #0f766e,      // new colour → .bg-brand, .text-bg-brand, .card-brand, …
-  "sky":   #0369a1       // re-tune a shipped colour to your blue
+@use "admin-lte/src/scss/adminlte";
+@use "admin-lte/src/scss/adminlte-colors" with (
+  $lte-theme-colors: (
+    "pewter": (
+      "base": var(--pewter-500),
+      "fg": light-dark(var(--pewter-700), var(--pewter-400)),
+      "fg-emphasis": light-dark(var(--pewter-800), var(--pewter-200)),
+      "bg": var(--pewter-600),
+      "bg-subtle": light-dark(var(--pewter-100), var(--pewter-900)),
+      "bg-muted": light-dark(var(--pewter-200), var(--pewter-800)),
+      "border": light-dark(var(--pewter-300), var(--pewter-600)),
+      "focus-ring": light-dark(color-mix(in oklch, var(--pewter-500) 50%, var(--bg-body)), color-mix(in oklch, var(--pewter-500) 75%, var(--bg-body))),
+      "contrast": var(--white)
+    )
+  ),
+  $lte-primary-colors: ("pewter": "pewter")
 );
-@import "admin-lte/src/scss/adminlte-colors";
 ```
 
-That also generates `data-lte-primary="brand"`, so `<html data-lte-primary="brand">` turns Bootstrap's `primary` components into your brand colour with the right hover shades and contrast text.
+The names are written without `--bs-`, as Bootstrap writes them in Sass; see [the `--bs-` prefix](customization.html#the---bs--prefix). Check the pairs before you ship a colour: `contrast` on `bg`, and `fg` on the page and on `bg-subtle`, in both modes. These reach 4.9:1 and 6.3:1.
 
-To ship **only** your colours (drop the fourteen), set `$lte-palette` itself instead:
+Without Sass, set the nine `--bs-primary-*` properties yourself, as [Customization](customization.html#change-the-primary-colour) shows.
 
-```scss
-$lte-palette: (
-  "brand": #0f766e,
-  "brand-dark": #134e4a,
-  "brand-warm": #b45309
-);
-@import "admin-lte/src/scss/adminlte-colors";
-```
+## From AdminLTE 4
 
-Two more knobs:
+AdminLTE 4's `adminlte-colors.css` and `adminlte-colors-v3.css` added fourteen colours of their own (navy, olive, sky, midnight…) as `.bg-*` and `.text-bg-*` classes. AdminLTE 5 uses Bootstrap 6's ramps instead, and the colours are theme classes:
 
-- `$lte-palette-aliases` — extra names that generate the same classes as an existing entry. AdminLTE 3 projects can bring their old class names back: `("lightblue": "sky", "maroon": "pink")`.
-- `$lte-palette-min-contrast-ratio` — the contrast Bootstrap's `color-contrast()` requires when it picks the automatic text colour for `.text-bg-*`, `.bg-gradient-*` and `.card-*` headers. Default `4.5` (WCAG AA for normal text). If a custom colour can't reach it with white, the text flips to black; `3` (WCAG AA for large text and UI components) is the other defensible setting.
-- `$lte-palette-contrast` — `"wcag"` (default) or `"yiq"`, the Bootstrap 4 / AdminLTE 3 brightness rule (`$lte-palette-yiq-threshold: 150`, dark text `#1f2d3d`). The v3 sheet uses `"yiq"`; set it if you want a custom palette to pick text colours the way v3 did.
+| AdminLTE 4 | AdminLTE 5 |
+|---|---|
+| `<span class="badge text-bg-teal">` | `<span class="badge theme-teal">` |
+| `<div class="small-box text-bg-indigo">` | `<div class="small-box theme-indigo">` |
+| `.bg-teal`, `.text-teal` in your markup | a `theme-teal` component, or `var(--bs-teal-bg)` and `var(--bs-teal-fg)` in your CSS |
+| `<html data-lte-primary="teal">` | the same |
 
-**Choosing a brand colour that works.** The one property that matters is that white text on it reaches 4.5:1 — that is what keeps `.text-bg-brand`, small boxes and a branded sidebar readable, and what the accessibility gate on the demo pages checks. Most brand blues, greens and purples pass; bright oranges, yellows and cyans don't. The <a href="../UI/colors.html#brand-hex">checker on the demo page</a> reports the ratio, offers a same-hue version darkened just enough to pass, warns when your hue sits on top of an existing one, and prints the Sass snippet.
-
-**Without Sass**, on the prebuilt CSS, you can still hand-write one colour. This is the whole shape for a single name:
-
-```css
-:root, [data-bs-theme="light"] {
-  --bs-brand: #0f766e;
-  --bs-brand-rgb: 15, 118, 110;
-  --bs-brand-text-emphasis: #062f2c;
-  --bs-brand-bg-subtle: #cfe4e2;
-  --bs-brand-border-subtle: #9fc8c5;
-}
-[data-bs-theme="dark"] {
-  --bs-brand-text-emphasis: #6fada8;
-  --bs-brand-bg-subtle: #031816;
-  --bs-brand-border-subtle: #094742;
-}
-.bg-brand      { --bs-bg-opacity: 1; background-color: rgba(var(--bs-brand-rgb), var(--bs-bg-opacity)) !important; }
-.text-bg-brand { color: #fff !important; background-color: rgba(var(--bs-brand-rgb), var(--bs-bg-opacity, 1)) !important; }
-.text-brand    { --bs-text-opacity: 1; color: rgba(var(--bs-brand-rgb), var(--bs-text-opacity)) !important; }
-.border-brand  { --bs-border-opacity: 1; border-color: rgba(var(--bs-brand-rgb), var(--bs-border-opacity)) !important; }
-.card-brand, .bg-brand, .text-bg-brand {
-  --lte-card-variant-bg: #0f766e; --lte-card-variant-bg-rgb: 15, 118, 110;
-  --lte-card-variant-color: #fff; --lte-card-variant-color-rgb: 255, 255, 255;
-}
-```
-
-##### How the palette was designed
-
-The fourteen values are generated, not picked. `scripts/palette.mjs` derives them in **OKLCH** — the perceptually uniform colour space Tailwind v4 and Radix build their palettes in — from three rules:
-
-<div class="row g-4 align-items-start my-2">
-  <div class="col-lg-5">
-    <PaletteWheel />
-    <p class="small text-body-secondary mt-2 mb-0">Angle is hue, distance from the centre is chroma. Filled dots: the palette. Hollow rings: Bootstrap's <em>primary · success · danger · warning · info</em> (secondary sits unlabelled at the centre). The unlabelled dots near the centre are the five neutrals — navy, steel, slate, graphite, midnight.</p>
-  </div>
-  <div class="col-lg-7">
-    <ol class="mb-0">
-      <li class="mb-3"><strong>Equal contrast, by construction.</strong> Each chromatic colour is the <em>lightest</em> value of its hue whose white text still reaches 4.6:1. That puts every one at OKLCH L ≈ 0.55–0.59 — the same visual weight as Bootstrap's own primary, success and danger — so a row of mixed widgets never has one colour shouting.</li>
-      <li class="mb-3"><strong>Hues in the gaps.</strong> Bootstrap already owns red (21°), yellow (85°), green (157°), cyan (218°) and blue (260°). The palette hues sit at least 17° from each of them and 20° from each other — orange 42 · amber 67 · olive 126 · teal 190 · sky 237 · indigo 283 · violet 303 · fuchsia 324 · pink 350 — so mixing palette and theme colours on one page is safe.</li>
-      <li class="mb-0"><strong>Chroma capped, neutrals tinted.</strong> Chroma is capped at 0.20 (parity with primary 0.23 / danger 0.20), so indigo and violet don't overpower teal and amber, which sit at the sRGB gamut limit for this lightness. The five neutrals — navy, steel, slate, graphite, midnight — are cool-tinted (hue ≈ 255–287°) rather than pure grey, the way modern UI neutrals are built, and sit at the lightness steps popular admin kits use for their sidebars (L ≈ 0.24, 0.30, 0.33, 0.40, 0.50).</li>
-    </ol>
-  </div>
-</div>
-
-`npm run palette` regenerates the map from those targets; `npm run palette -- --check` (and the unit tests) verify contrast and hue separation, and that the Sass map and the demo data agree.
-
-##### Accessibility and dark mode
-
-- Every colour in the **designed** palette clears 4.5:1 with white text (the lowest is 4.6:1), so `.text-bg-*` never needs a per-colour exception and the demo pages using them pass the axe gate.
-- The **v3** palette is the historical set, and eight of its eighteen colours miss 4.5:1 with the text v3 assigned them. `data-lte-contrast="aa"` flips exactly those — see [Making the v3 colours pass AA](#making-the-v3-colours-pass-aa).
-- Solid utilities (`.bg-*`, `.text-bg-*`) are the same in both colour modes, as Bootstrap's own are. The subtle tokens — and with them `.callout-*` — flip for `data-bs-theme="dark"` using the same derivation Bootstrap applies to `.alert-*`.
-- `.text-*` and `.link-*` on a coloured background are your responsibility, exactly as with Bootstrap's theme colours.
-
-##### Migrating from AdminLTE 3
-
-v3's extended colours were `lightblue`, `navy`, `olive`, `lime`, `fuchsia`, `maroon` plus Bootstrap 4's named palette, several of them with white text below 4:1. The new palette keeps the useful names (`navy`, `olive`, `fuchsia`) and remakes the rest:
-
-| AdminLTE 3 | Now | |
-|---|---|---|
-| `bg-lightblue` | `text-bg-sky` | Same hue, set so white text passes |
-| `bg-maroon` | `text-bg-pink` | |
-| `bg-navy` / `bg-olive` / `bg-fuchsia` | same names | Values redesigned |
-| `bg-lime` | — | No white-text lime exists; use `text-bg-olive` or Bootstrap's `text-bg-warning` |
-| `bg-purple`, `bg-teal`, `bg-orange`, `bg-indigo` … | `text-bg-violet`, `text-bg-teal`, `text-bg-orange`, `text-bg-indigo` | See the palette table |
-| `sidebar-dark-primary`, `navbar-light` … | `text-bg-*` + `data-bs-theme` | See <em>Skins</em> above |
-| `bg-gradient-*` | `bg-gradient-*` | Kept, for palette and theme colours |
-
-Two ways to keep existing markup working: load **`adminlte-colors-v3.css`** and every v3 name is back with its original value (see [Two palettes](#two-palettes)), or use the designed palette with the alias one-liner `$lte-palette-aliases: ("lightblue": "sky", "maroon": "pink");`.
+Navy, olive, sky, steel, slate, graphite and midnight have no theme class. Use the nearest ramp, or add the colour yourself as above.

@@ -13,6 +13,10 @@
       "maxSize": "6 kB"
     },
     {
+      "path": "./dist/css/adminlte-colors.min.css",
+      "maxSize": "3 kB"
+    },
+    {
       "path": "./dist/js/adminlte.js",
       "maxSize": "12 kB"
     },

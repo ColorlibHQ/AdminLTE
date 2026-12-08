@@ -1,0 +1,135 @@
+/*!
+ *   AdminLTE v5.0.0-alpha.1 - Colors
+ *   Author: Colorlib
+ *   Website: AdminLTE.io <https://adminlte.io>
+ *   License: Open source - MIT <https://opensource.org/licenses/MIT>
+ */
+
+// More theme colours, and a different primary colour, from Bootstrap 6's own
+// colour ramps. Load this sheet as well as `adminlte.css`:
+//
+//   <link rel="stylesheet" href="css/adminlte.css" />
+//   <link rel="stylesheet" href="css/adminlte-colors.css" />
+//
+// 1. `theme-indigo`, `theme-teal` and eight more work wherever Bootstrap's
+//    `theme-primary` does: buttons, badges, avatars, alerts, cards, progress
+//    bars, list groups, menus.
+//
+//      <button class="btn-solid theme-teal">Save</button>
+//
+// 2. `data-lte-primary` gives the whole page another primary colour: buttons,
+//    links, focus rings, form controls, the active sidebar link.
+//
+//      <html data-lte-primary="violet">
+//
+//    `neutral` is a primary in the colours of the text: near black on a light
+//    page, near white on a dark one.
+//
+// Each colour sits on Bootstrap's ramp at the first steps that pass WCAG AA
+// in both colour modes: 4.5:1 for the button text on `bg`, and for `fg` on
+// the page, on a card and on the colour's own subtle background.
+
+@use "sass:map";
+@use "layers";
+@use "bootstrap/scss/config" as *;
+@use "bootstrap/scss/mixins/tokens" as *;
+
+// The nine values Bootstrap 6 gives each theme colour, from one ramp. `$bg` is
+// the fill behind `$contrast` text, `$fg` the light-mode step for text.
+@function lte-theme-color($name, $bg, $fg, $contrast: var(--white)) {
+  @return (
+    "base": var(--#{$name}-500),
+    "fg": light-dark(var(--#{$name}-#{$fg}), var(--#{$name}-400)),
+    "fg-emphasis": light-dark(var(--#{$name}-800), var(--#{$name}-200)),
+    "bg": $bg,
+    "bg-subtle": light-dark(var(--#{$name}-100), var(--#{$name}-900)),
+    "bg-muted": light-dark(var(--#{$name}-200), var(--#{$name}-800)),
+    "border": light-dark(var(--#{$name}-300), var(--#{$name}-600)),
+    "focus-ring": light-dark(color-mix(in oklch, var(--#{$name}-500) 50%, var(--bg-body)), color-mix(in oklch, var(--#{$name}-500) 75%, var(--bg-body))),
+    "contrast": $contrast
+  );
+}
+
+// `blue` is Bootstrap's primary as it is by default, so it keeps that colour
+// on a page with another primary.
+//
+// Measured contrast, light mode, button text on `bg` / `fg` on its subtle
+// background: blue 5.4 / 6.6, indigo 5.3 / 5.8, violet 5.3 / 5.7, purple
+// 5.3 / 5.8, pink 6.5 / 5.1, orange 4.9 / 5.8, amber 8.9 / 4.6, lime
+// 5.9 / 6.0, teal 5.2 / 5.0, brown 6.1 / 4.8. Dark-mode `fg` (the 400 step)
+// is 5.2 or better.
+$lte-theme-colors: () !default;
+
+// stylelint-disable-next-line scss/dollar-variable-default
+$lte-theme-colors: defaults(
+  (
+    "blue": lte-theme-color("blue", var(--blue-600), 700),
+    "indigo": lte-theme-color("indigo", var(--indigo-500), 600),
+    "violet": lte-theme-color("violet", var(--violet-500), 600),
+    "purple": lte-theme-color("purple", var(--purple-500), 600),
+    "pink": lte-theme-color("pink", var(--pink-600), 600),
+    "orange": lte-theme-color("orange", color-mix(in oklch, var(--black) 20%, var(--orange-500)), 700),
+    "amber": lte-theme-color("amber", var(--amber-500), 700, var(--gray-900)),
+    "lime": lte-theme-color("lime", var(--lime-500), 700, var(--gray-900)),
+    "teal": lte-theme-color("teal", color-mix(in oklch, var(--black) 28%, var(--teal-500)), 700),
+    "brown": lte-theme-color("brown", var(--brown-600), 600),
+  ),
+  $lte-theme-colors
+);
+
+// The colours `data-lte-primary` accepts, and the theme each one borrows.
+// Bootstrap's own `primary` is blue; `blue` puts it back inside a region of a
+// page that has another primary.
+$lte-primary-colors: () !default;
+
+// stylelint-disable-next-line scss/dollar-variable-default
+$lte-primary-colors: defaults(
+  (
+    "blue": "blue",
+    "indigo": "indigo",
+    "violet": "violet",
+    "purple": "purple",
+    "pink": "pink",
+    "orange": "orange",
+    "teal": "teal",
+    "neutral": "inverse",
+  ),
+  $lte-primary-colors
+);
+
+// A private value, worked out here; not for configuration.
+// stylelint-disable-next-line scss/dollar-variable-default
+$-theme-keys: map.keys(map.get($lte-theme-colors, "indigo"));
+
+// Bootstrap 6 declares its colour tokens outside any cascade layer, where a
+// layered rule cannot override them, so these are outside too.
+:root,
+:host {
+  @each $name, $values in $lte-theme-colors {
+    @each $key, $value in $values {
+      --#{$name}-#{$key}: #{$value};
+    }
+  }
+}
+
+// `:root[…]` outranks Bootstrap's `:root` whichever sheet loads first.
+@each $name, $theme in $lte-primary-colors {
+  :root[data-lte-primary="#{$name}"],
+  [data-lte-primary="#{$name}"] {
+    @each $key in $-theme-keys {
+      --primary-#{$key}: var(--#{$theme}-#{$key});
+    }
+    // Worked out where it is declared, so it is declared again here.
+    --link-color: light-dark(var(--primary-bg), var(--primary-fg));
+  }
+}
+
+@layer helpers {
+  @each $name, $values in $lte-theme-colors {
+    .theme-#{$name} {
+      @each $key, $value in $values {
+        --theme-#{$key}: var(--#{$name}-#{$key});
+      }
+    }
+  }
+}
