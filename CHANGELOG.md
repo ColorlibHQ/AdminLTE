@@ -5,6 +5,16 @@ All notable changes to AdminLTE will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Fixed
+
+- **Large forms no longer freeze the page on load** ([#6174](https://github.com/ColorlibHQ/AdminLTE/issues/6174), reported by @igor-netFantom). The accessibility module looked up each field's labels one at a time, and each lookup makes the browser search the whole document. It now builds the list of labels once. The same fix shipped in 4.10.5.
+
+### Maintenance
+
+- Development dependencies match 4.10.5: ESLint 10.16.0, Rollup 4.70.0, PostCSS 8.5.34, autoprefixer 10.7.1, stylelint-config-recess-order 7.10.2.
+
 ## [5.0.0-alpha.1] - 2026-12-04
 
 > The first preview of AdminLTE 5, built on Bootstrap 6.0.0-alpha.2. It is an alpha on top of an alpha: class names, tokens and markup can still change before 5.0.0, and it is not meant for production. Install it with `npm install admin-lte@next`. AdminLTE 4 stays on Bootstrap 5 and keeps getting fixes for as long as Bootstrap 5 does; the entries under "Unreleased" below belong to that line.
@@ -40,14 +50,29 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - 33 of the 4.x demo and documentation pages have not been converted and are not in the build: the two alternative dashboards, the mailbox, the page examples (profile, invoice, calendar, kanban, chat and others), the charts, data tables, three form pages (layout, validation, editors), the theme generator and seven documentation pages. The sidebar lists only the pages that exist.
 
-## [Unreleased]
+## [4.10.5] - 2026-12-08
+
+### Added
+
+- **Component pages in the docs, with live examples.** Accordion, Callout, Info box, Small box and Timeline each have a page under `docs/components/`, with rendered examples, class and custom-property tables, accessibility notes, a CSS-only version for plain Bootstrap 5.3 projects where it applies, and what changed since AdminLTE 3. The Miscellaneous page links to them instead of repeating them.
+- **More component pages in the docs.** Alerts, Direct chat, Progress, Ribbons, Sidebar menu (treeview), Toasts, and Tooltips and popovers, each with live examples, class and custom-property tables, accessibility notes and an AdminLTE 3 migration section. The tooltip page states plainly that AdminLTE ships no tooltip or popover initialisation. The Treeview and DirectChat plugin pages link to the matching component pages. The live-example frame can now load `adminlte.js` and set a minimum height.
+- **Copy buttons on every docs code block**, and docs pages can now set their own meta description. Docs pages also carry a canonical URL on adminlte.io.
 
 ### Fixed
 
+- **Large forms no longer freeze the page on load** ([#6174](https://github.com/ColorlibHQ/AdminLTE/issues/6174), reported by @igor-netFantom). The accessibility module read each field's `labels` list, and every read makes the browser search the whole document for labels. On a form with thousands of inputs that blocked the page for a long time. The labels are now found in one pass over the page's `<label>` elements, with the same result.
+- **The high-contrast styles now apply** ([#6181](https://github.com/ColorlibHQ/AdminLTE/issues/6181), reported by @rdwebdesign). They were behind `@media (prefers-contrast: high)`, which is not a valid value, so no browser matched it. The query is now `prefers-contrast: more`.
+- **Demo pages: icon-only controls have accessible names** ([#6177](https://github.com/ColorlibHQ/AdminLTE/pull/6177), by @DU8866-nice). The chat Send button, the mailbox attachment download links, the timeline video and the « » pagination links in the simple tables are now named for screen readers, as is the direct-chat snippet in the docs recipes.
+- **A direct chat message on the `.end` side is readable without a colour modifier.** `.end > .direct-chat-text` took its colours only from `.direct-chat-{color}`, so without one the bubble had no background and a text-coloured border. It now falls back to the same neutral bubble as the other messages.
+- **A callout without a colour variant is readable in dark mode.** `.callout` fell back to `--bs-gray-100` and `--bs-gray-300`, which stay light in dark mode, so a plain callout showed light text on a light background. It now falls back to `--bs-tertiary-bg` and `--bs-border-color`, which have the same values in light mode.
 - **Dashboard demo: both columns are sortable.** `index.html` only made the first `.connectedSortable` column sortable, so the right column's header showed a move cursor but its card could not be dragged, and a card dropped into the right column snapped back. Every column is now sortable, and cards move both ways.
 - **Dashboard demo: the world map follows its card's width.** jsVectorMap does not watch its container, so the map kept its first size after a window resize, a sidebar toggle or a move to the other column. A `ResizeObserver` now calls `updateSize()`.
 - **Every Source Sans 3 weight now loads.** The pages loaded `@fontsource/source-sans-3/index.css`, which holds only weight 400. The CSS also uses 300, 500, 600 and 700, so browsers drew those with the 400 file: light and medium text looked regular, and semibold and bold were synthesized. The pages now load the variable font, `@fontsource-variable/source-sans-3`, which covers weights 200 to 900. `$font-family-sans-serif` now starts with `"Source Sans 3 Variable"`, still followed by `"Source Sans 3"`, so pages that self-host the static font keep working.
 - **Toast close buttons stay visible in dark mode.** On toasts with a light header (`.toast-warning`, `.toast-info`, `.toast-light`), dark mode was meant to keep the close button dark, but the rule set `--bs-btn-close-white-filter`, which Bootstrap 5.3 no longer reads. Bootstrap's dark mode therefore made the X white, and it was almost invisible on those headers. The rule now sets `--bs-btn-close-filter`.
+
+### Maintenance
+
+- Refresh development dependencies within their current majors: ESLint 10.16.0, Rollup 4.70.0, PostCSS 8.5.34, autoprefixer 10.7.1, rtlcss 4.4.0, stylelint-config-recess-order 7.10.2, plus the transitive cross-spawn 7.1.2 and minimatch 11.0.10. TypeScript stays on 6.0.3.
 
 ## [4.10.4] - 2026-11-30
 
