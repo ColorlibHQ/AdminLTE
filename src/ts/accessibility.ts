@@ -369,11 +369,32 @@ export class AccessibilityManager {
 
   // WCAG 3.3.2: Labels or Instructions
   private initFormAccessibility(): void {
+    // Map each control to its labels in one pass over the <label>s. Reading
+    // `input.labels` per field makes the browser rescan the document for every
+    // control, which is quadratic and froze pages with thousands of inputs
+    // (#6174). `label.control` resolves both `for=` and wrapping labels, so the
+    // result matches `labels`.
+    const labelsByControl = new Map<Element, HTMLLabelElement[]>()
+    document.querySelectorAll('label').forEach((label) => {
+      const { control } = label
+      if (!control) {
+        return
+      }
+
+      const controlLabels = labelsByControl.get(control)
+      if (controlLabels) {
+        controlLabels.push(label)
+      } else {
+        labelsByControl.set(control, [label])
+      }
+    })
+
     document.querySelectorAll('input, select, textarea').forEach((input) => {
       const htmlInput = input as HTMLInputElement
-      
+      const labels = labelsByControl.get(htmlInput) ?? []
+
       // Ensure all inputs have labels
-      if (!htmlInput.labels?.length && !htmlInput.hasAttribute('aria-label') && !htmlInput.hasAttribute('aria-labelledby')) {
+      if (!labels.length && !htmlInput.hasAttribute('aria-label') && !htmlInput.hasAttribute('aria-labelledby')) {
         const placeholder = htmlInput.getAttribute('placeholder')
         if (placeholder) {
           htmlInput.setAttribute('aria-label', placeholder)
@@ -382,7 +403,7 @@ export class AccessibilityManager {
 
       // Add required indicators
       if (htmlInput.hasAttribute('required')) {
-        const label = htmlInput.labels?.[0]
+        const label = labels[0]
         if (label && !label.querySelector('.required-indicator')) {
           const indicator = document.createElement('span')
           indicator.className = 'required-indicator sr-only'
