@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [4.10.5] - 2026-12-08
+
 ### Added
 
 - **Component pages in the docs, with live examples.** Accordion, Callout, Info box, Small box and Timeline each have a page under `docs/components/`, with rendered examples, class and custom-property tables, accessibility notes, a CSS-only version for plain Bootstrap 5.3 projects where it applies, and what changed since AdminLTE 3. The Miscellaneous page links to them instead of repeating them.
@@ -24,6 +26,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Dashboard demo: the world map follows its card's width.** jsVectorMap does not watch its container, so the map kept its first size after a window resize, a sidebar toggle or a move to the other column. A `ResizeObserver` now calls `updateSize()`.
 - **Every Source Sans 3 weight now loads.** The pages loaded `@fontsource/source-sans-3/index.css`, which holds only weight 400. The CSS also uses 300, 500, 600 and 700, so browsers drew those with the 400 file: light and medium text looked regular, and semibold and bold were synthesized. The pages now load the variable font, `@fontsource-variable/source-sans-3`, which covers weights 200 to 900. `$font-family-sans-serif` now starts with `"Source Sans 3 Variable"`, still followed by `"Source Sans 3"`, so pages that self-host the static font keep working.
 - **Toast close buttons stay visible in dark mode.** On toasts with a light header (`.toast-warning`, `.toast-info`, `.toast-light`), dark mode was meant to keep the close button dark, but the rule set `--bs-btn-close-white-filter`, which Bootstrap 5.3 no longer reads. Bootstrap's dark mode therefore made the X white, and it was almost invisible on those headers. The rule now sets `--bs-btn-close-filter`.
+
+### Maintenance
+
+- Refresh development dependencies within their current majors: ESLint 10.16.0, Rollup 4.70.0, PostCSS 8.5.34, autoprefixer 10.7.1, rtlcss 4.4.0, stylelint-config-recess-order 7.10.2, plus the transitive cross-spawn 7.1.2 and minimatch 11.0.10. TypeScript stays on 6.0.3.
 
 ## [4.10.4] - 2026-11-30
 
