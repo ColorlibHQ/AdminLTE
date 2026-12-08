@@ -57,8 +57,8 @@ The dist artefacts have content hashes in their filenames *only if you wire it u
 1. **Short cache + version query string** (simple, works without a build pipeline):
 
    ```html
-   <link rel="stylesheet" href="/dist/css/adminlte.min.css?v=4.0.0" />
-   <script src="/dist/js/adminlte.min.js?v=4.0.0"></script>
+   <link rel="stylesheet" href="/dist/css/adminlte.min.css?v=4.10.5" />
+   <script src="/dist/js/adminlte.min.js?v=4.10.5"></script>
    ```
 
    Set `Cache-Control: public, max-age=86400` (1 day) at the server. Bump `?v=` on every release to force cache invalidation.
@@ -193,8 +193,8 @@ AdminLTE is just static files — caching them in a service worker works without
 import { precacheAndRoute } from "workbox-precaching"
 
 precacheAndRoute([
-  { url: "/dist/css/adminlte.min.css", revision: "4.0.0" },
-  { url: "/dist/js/adminlte.min.js", revision: "4.0.0" },
+  { url: "/dist/css/adminlte.min.css", revision: "4.10.5" },
+  { url: "/dist/js/adminlte.min.js", revision: "4.10.5" },
   // ...your own pages
 ])
 ```

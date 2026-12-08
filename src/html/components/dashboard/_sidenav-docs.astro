@@ -448,6 +448,15 @@ const deploymentPath = depth === 0 ? './' : '../'.repeat(depth);
         </li>
         <li class="nav-item">
           <a
+            href={htmlPath + "/docs/changelog.html"}
+            class:list={["nav-link", page === "changelog" && "active"]}
+          >
+            <i class="nav-icon bi bi-clock-history"></i>
+            <p>Changelog</p>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a
             href={htmlPath + "/docs/how-to-contribute.html"}
             class:list={["nav-link", page === "how-to-contribute" && "active"]}
           >

@@ -42,31 +42,45 @@ for (const file of banners) {
   }
 }
 
-// The docs' copy-paste install snippets pin an exact version, which is the right
-// advice but goes stale the moment it is typed: they still said 4.0.0 eight
-// releases later. Stamp them from package.json too. A floating `admin-lte@4` is
-// left alone — that one is deliberate and never goes stale.
-const snippetRegex = /admin-lte@\d+\.\d+\.\d+(?:-[\w.]+)?/g
+// The docs' copy-paste snippets pin an exact version, which is the right advice
+// but goes stale the moment it is typed: they still said 4.0.0 ten releases
+// later. Stamp every such pin from package.json. A floating `admin-lte@4` (or
+// Composer's `^4`) is left alone: that one is deliberate and never goes stale.
+const SEMVER = String.raw`\d+\.\d+\.\d+(?:-[\w.]+)?`
+const docsPins = [
+  // CDN and npm install snippets: admin-lte@4.10.5
+  { pattern: new RegExp(`(admin-lte@)${SEMVER}`, 'g'), label: 'install snippets' },
+  // Cache-busting query strings: adminlte.min.css?v=4.10.5
+  { pattern: new RegExp(String.raw`(adminlte(?:\.min)?\.(?:css|js)\?v=)${SEMVER}`, 'g'), label: '?v= query strings' },
+  // Service-worker precache entries next to an adminlte asset: revision: "4.10.5"
+  { pattern: new RegExp(String.raw`(adminlte\.min\.(?:css|js)", revision: ")${SEMVER}`, 'g'), label: 'precache revisions' },
+  // The footer in the layout blueprint: >Version 4.10.5<
+  { pattern: new RegExp(`(>Version )${SEMVER}(?=<)`, 'g'), label: 'footer version' }
+]
 
 const docsFiles = globSync('src/html/components/docs/*.mdx').toSorted((a, b) => a.localeCompare(b))
 
 for (const file of docsFiles) {
   try {
     const contents = readFileSync(file, 'utf8')
+    let updated = contents
+    const changed = []
 
-    if (!snippetRegex.test(contents)) {
-      continue
+    for (const { pattern, label } of docsPins) {
+      const next = updated.replaceAll(pattern, `$1${pkg.version}`)
+
+      if (next !== updated) {
+        changed.push(label)
+        updated = next
+      }
     }
 
-    const updated = contents.replaceAll(snippetRegex, `admin-lte@${pkg.version}`)
-
     if (updated === contents) {
-      console.log(`sync-version: ${file} snippets already at v${pkg.version}`)
       continue
     }
 
     writeFileSync(file, updated)
-    console.log(`sync-version: ${file} snippets -> v${pkg.version}`)
+    console.log(`sync-version: ${file} ${changed.join(', ')} -> v${pkg.version}`)
   } catch (error) {
     console.error(`sync-version: failed to update ${file}`, error)
     process.exitCode = 1

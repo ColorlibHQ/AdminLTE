@@ -81,17 +81,18 @@ The compiled output lands in `dist/`. Edit `src/scss/_variables.scss` or `src/sc
 For PHP projects:
 
 ```bash
-composer require "almasaeed2010/adminlte=4.0.0"
+composer require "almasaeed2010/adminlte:^4"
 ```
 
-The package is published from the same source tree — you get the `dist/` folder ready to serve.
+The package is published from the same source tree — you get the `dist/` folder ready to serve. `^4` takes every 4.x release; pin an exact version instead if you want each upgrade to be a deliberate change.
 
 ## Prerequisites
 
 | | Minimum | Recommended |
 |---|---|---|
 | Bootstrap | 5.3.0 | 5.3.9 (pinned in `package.json`) |
-| Node.js | 18 LTS | 22 LTS (used by CI) |
+| Node.js (installing the package) | 20 | 24 LTS |
+| Node.js (building from source) | 22.22.3, 24.16.0 or 26.3.0 | 24 LTS (CI tests 22, 24 and 26) |
 | Browser | Modern evergreen | Latest stable Chrome/Firefox/Safari/Edge |
 
 AdminLTE 4 does **not** support Internet Explorer. If you need IE11, stay on [AdminLTE 3](https://github.com/ColorlibHQ/AdminLTE/releases/tag/v3.2.0) or earlier.
@@ -105,7 +106,7 @@ AdminLTE 4 does **not** support Internet Explorer. If you need IE11, stay on [Ad
 
 ## Releases and changelog
 
-Always grab the latest from the [GitHub releases page](https://github.com/ColorlibHQ/AdminLTE/releases) — that's where the changelog lives.
+Every release, newest first, is on the [Changelog](changelog.html) page, built from the repository's `CHANGELOG.md`. Downloads (a zip of `dist/` for each version) are on the [GitHub releases page](https://github.com/ColorlibHQ/AdminLTE/releases).
 
 Legacy releases:
 [AdminLTE 3.2](https://github.com/ColorlibHQ/AdminLTE/releases/tag/v3.2.0) ·
