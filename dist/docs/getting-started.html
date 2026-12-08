@@ -603,15 +603,45 @@
                     </a>
                   </li>
                   <li class="nav-item">
+                    <a href="../docs/components/alerts.html" class="nav-link">
+                      <i class="nav-icon bi bi-circle"></i>
+                      <p>Alerts</p>
+                    </a>
+                  </li>
+                  <li class="nav-item">
                     <a href="../docs/components/callout.html" class="nav-link">
                       <i class="nav-icon bi bi-circle"></i>
                       <p>Callout</p>
                     </a>
                   </li>
                   <li class="nav-item">
+                    <a href="../docs/components/direct-chat.html" class="nav-link">
+                      <i class="nav-icon bi bi-circle"></i>
+                      <p>Direct Chat</p>
+                    </a>
+                  </li>
+                  <li class="nav-item">
                     <a href="../docs/components/info-box.html" class="nav-link">
                       <i class="nav-icon bi bi-circle"></i>
                       <p>Info Box</p>
+                    </a>
+                  </li>
+                  <li class="nav-item">
+                    <a href="../docs/components/progress.html" class="nav-link">
+                      <i class="nav-icon bi bi-circle"></i>
+                      <p>Progress</p>
+                    </a>
+                  </li>
+                  <li class="nav-item">
+                    <a href="../docs/components/ribbons.html" class="nav-link">
+                      <i class="nav-icon bi bi-circle"></i>
+                      <p>Ribbons</p>
+                    </a>
+                  </li>
+                  <li class="nav-item">
+                    <a href="../docs/components/sidebar-menu.html" class="nav-link">
+                      <i class="nav-icon bi bi-circle"></i>
+                      <p>Sidebar Menu</p>
                     </a>
                   </li>
                   <li class="nav-item">
@@ -624,6 +654,18 @@
                     <a href="../docs/components/timeline.html" class="nav-link">
                       <i class="nav-icon bi bi-circle"></i>
                       <p>Timeline</p>
+                    </a>
+                  </li>
+                  <li class="nav-item">
+                    <a href="../docs/components/toasts.html" class="nav-link">
+                      <i class="nav-icon bi bi-circle"></i>
+                      <p>Toasts</p>
+                    </a>
+                  </li>
+                  <li class="nav-item">
+                    <a href="../docs/components/tooltips-popovers.html" class="nav-link">
+                      <i class="nav-icon bi bi-circle"></i>
+                      <p>Tooltips and Popovers</p>
                     </a>
                   </li>
                   <li class="nav-item">
@@ -1174,7 +1216,7 @@
           }
 
           const label = button.querySelector('span');
-          const code = button.parentElement.querySelector('pre').innerText.replace(/\n$/, '');
+          const code = button.parentElement.querySelector('pre').textContent.replace(/\n$/, '');
           try {
             await navigator.clipboard.writeText(code);
             label.textContent = 'Copied';

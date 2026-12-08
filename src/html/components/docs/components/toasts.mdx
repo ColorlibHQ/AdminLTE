@@ -1,0 +1,198 @@
+import Example from "@components/docs/_example.astro"
+
+A toast is a small message that appears, stays for a few seconds and goes away: "Saved", "Export started", "Connection lost". AdminLTE 4 uses Bootstrap 5's toast and adds one thing, `.toast-{color}`, which colours the header, border and body from a theme colour in both colour modes. AdminLTE 4 has no toast plugin of its own, unlike AdminLTE 3. The JavaScript is Bootstrap's, and you start it yourself. Bootstrap's [toast reference](https://getbootstrap.com/docs/5.3/components/toasts/) has the full option list.
+
+##### Example
+
+A toast is hidden until it has the `.show` class. These are written out with `.show` so you can see them; the next section shows how to display them from a button.
+
+export const basic = `
+<div class="toast show" role="alert" aria-live="assertive" aria-atomic="true">
+  <div class="toast-header">
+    <i class="bi bi-bell-fill me-2" aria-hidden="true"></i>
+    <strong class="me-auto">AdminLTE</strong>
+    <small class="text-body-secondary">11 mins ago</small>
+    <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+  </div>
+  <div class="toast-body">Your report is ready to download.</div>
+</div>
+`
+
+<Example title="Toast" code={basic} js />
+
+##### Colours
+
+Add `.toast-{color}` next to `.toast`: `primary`, `secondary`, `success`, `info`, `warning`, `danger`, `light` or `dark`. The header takes the theme colour, the body its subtle tint, and the close button turns white or dark to stay readable on that header.
+
+export const colours = `
+<div class="d-flex flex-column gap-2 align-items-start">
+  <div class="toast toast-success show" role="alert" aria-live="assertive" aria-atomic="true">
+    <div class="toast-header">
+      <strong class="me-auto">Saved</strong>
+      <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+    </div>
+    <div class="toast-body">Your changes have been saved.</div>
+  </div>
+  <div class="toast toast-warning show" role="alert" aria-live="assertive" aria-atomic="true">
+    <div class="toast-header">
+      <strong class="me-auto">Storage almost full</strong>
+      <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+    </div>
+    <div class="toast-body">92% of your plan is in use.</div>
+  </div>
+  <div class="toast toast-danger show" role="alert" aria-live="assertive" aria-atomic="true">
+    <div class="toast-header">
+      <strong class="me-auto">Upload failed</strong>
+      <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+    </div>
+    <div class="toast-body">The file is larger than 20 MB.</div>
+  </div>
+  <div class="toast toast-info show" role="status" aria-live="polite" aria-atomic="true">
+    <div class="toast-header">
+      <strong class="me-auto">Sync started</strong>
+      <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+    </div>
+    <div class="toast-body">We will let you know when it finishes.</div>
+  </div>
+</div>
+`
+
+<Example title="Toast colours" code={colours} js />
+
+`.toast-{color}` is defined once for each of the theme colours and sets the custom properties `--bs-toast-header-bg`, `--bs-toast-header-color`, `--bs-toast-header-border-color`, `--bs-toast-border-color` and `--bs-toast-bg` (the colour's `-bg-subtle` value). Set the same properties on your own class for a colour that is not in the theme:
+
+```css
+.toast-brand {
+  --bs-toast-header-bg: #6f42c1;
+  --bs-toast-header-color: #fff;
+  --bs-toast-header-border-color: #6f42c1;
+  --bs-toast-border-color: #6f42c1;
+}
+```
+
+##### Showing a toast from a button
+
+Bootstrap does not show a toast on its own, and it has no `data-bs-toggle="toast"` attribute. (The AdminLTE demo pages use that attribute with a small script of their own, which is the click handler below.) Create a `bootstrap.Toast` and call `show()`:
+
+export const trigger = `
+<button type="button" class="btn btn-primary" id="showToast">Show toast</button>
+
+<div class="toast-container position-static mt-3">
+  <div id="demoToast" class="toast toast-success" role="alert" aria-live="assertive" aria-atomic="true" data-bs-delay="4000">
+    <div class="toast-header">
+      <strong class="me-auto">Saved</strong>
+      <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+    </div>
+    <div class="toast-body">Your changes have been saved.</div>
+  </div>
+</div>
+
+<script>
+  document.getElementById('showToast').addEventListener('click', () => {
+    bootstrap.Toast.getOrCreateInstance(document.getElementById('demoToast')).show()
+  })
+</script>
+`
+
+<Example title="Toast from a button" code={trigger} js minHeight={190} />
+
+The container here is `position-static` so the toast appears inside this example. In an app, fix it to a corner of the viewport, as the next section does.
+
+##### Placing a stack of toasts
+
+`.toast-container` is `position: absolute` with `max-width: 100%`; it spaces the toasts inside it. Add Bootstrap's position utilities to pin it to a corner of the window:
+
+```html
+<div class="toast-container position-fixed top-0 end-0 p-3">
+  <!-- toasts -->
+</div>
+```
+
+| Corner | Classes |
+|---|---|
+| Top end | `position-fixed top-0 end-0 p-3` |
+| Top start | `position-fixed top-0 start-0 p-3` |
+| Bottom end | `position-fixed bottom-0 end-0 p-3` |
+| Bottom start | `position-fixed bottom-0 start-0 p-3` |
+| Top centre | `position-fixed top-0 start-50 translate-middle-x p-3` |
+
+`start` and `end` follow the page direction, so the stack mirrors in RTL. The container sits above the sidebar and the navbar (`--bs-toast-zindex` is 1090). It has `pointer-events: none`, so it does not block clicks on the page beneath the gaps between toasts; the toasts themselves are clickable.
+
+##### Creating toasts from JavaScript
+
+Keep one container in the page, and add a toast to it for each message. Build the text with `textContent`, so a message that contains user input cannot inject HTML. Remove the element when it hides, otherwise hidden toasts pile up in the page:
+
+```html
+<div id="toast-area" class="toast-container position-fixed bottom-0 end-0 p-3"></div>
+```
+
+```js
+function showToast(title, message, type = "success") {
+  const toast = document.createElement("div")
+  toast.className = "toast toast-" + type
+  toast.setAttribute("role", "alert")
+  toast.setAttribute("aria-live", "assertive")
+  toast.setAttribute("aria-atomic", "true")
+
+  const header = document.createElement("div")
+  header.className = "toast-header"
+  const heading = document.createElement("strong")
+  heading.className = "me-auto"
+  heading.textContent = title
+  const close = document.createElement("button")
+  close.type = "button"
+  close.className = "btn-close"
+  close.dataset.bsDismiss = "toast"
+  close.setAttribute("aria-label", "Close")
+  header.append(heading, close)
+
+  const body = document.createElement("div")
+  body.className = "toast-body"
+  body.textContent = message
+
+  toast.append(header, body)
+  document.getElementById("toast-area").append(toast)
+  toast.addEventListener("hidden.bs.toast", () => toast.remove())
+  new bootstrap.Toast(toast).show()
+}
+
+showToast("Saved", "Your changes have been saved.")
+```
+
+##### Options
+
+Set them with `data-bs-*` attributes on the `.toast`, or in the second argument: `new bootstrap.Toast(el, { delay: 8000 })`.
+
+| Option | Default | Description |
+|---|---|---|
+| `animation` | `true` | Fade in and out. |
+| `autohide` | `true` | Hide after `delay`. |
+| `delay` | `5000` | Milliseconds before an autohiding toast closes. |
+
+Methods: `show()`, `hide()`, `isShown()`, `dispose()`, and the static `getInstance(el)` and `getOrCreateInstance(el)`. Events, fired on the toast: `show.bs.toast`, `shown.bs.toast`, `hide.bs.toast` and `hidden.bs.toast`. Hovering over or focusing a toast pauses its timer.
+
+##### Accessibility
+
+- A toast needs `role="alert"` and `aria-live="assertive"` for urgent news such as errors, or `role="status"` and `aria-live="polite"` for routine news. Both with `aria-atomic="true"`. The live region should be in the page before the toast is shown; Bootstrap's own examples add the toast to a container that already exists.
+- A toast that hides itself after five seconds is gone before some visitors have read it. Do not use one for anything that must be seen, such as a failed payment. Keep it as an [alert](alerts.html) or put it on the page, or set `data-bs-autohide="false"` and let the visitor close it.
+- Always include the close button, with `aria-label="Close"`.
+- Do not stack many at once: each one is announced.
+- Do not rely on colour alone. Start the title or text with the outcome, as the examples do.
+
+##### Migrating from AdminLTE 3
+
+AdminLTE 3's `Toasts` plugin was a jQuery function that built the markup for you. AdminLTE 4 has no replacement; use Bootstrap's toast with the helper above.
+
+| AdminLTE 3 | AdminLTE 4 |
+|---|---|
+| `$(document).Toasts('create', { … })` | `showToast()` above, or write the markup and call `new bootstrap.Toast(el).show()` |
+| `position: 'topRight'` and the `.toasts-top-right` container | A `.toast-container` with `position-fixed top-0 end-0 p-3` |
+| `fixed: true` | `position-fixed` on the container |
+| `autohide`, default `false`; `delay`, default 1000 | `autohide`, default **`true`**; `delay`, default **5000**. Set both explicitly if you relied on the old defaults. |
+| `autoremove: true` | Remove the element in a `hidden.bs.toast` listener, as above |
+| `fade` | `animation` |
+| `title`, `subtitle`, `body`, `icon`, `image` | `.toast-header` and `.toast-body` markup |
+| `class: 'bg-success'` | `toast-success` on the `.toast` |
+| `init`, `created` and `removed` events on `body` (`.lte.toasts`) | Bootstrap's `show`, `shown`, `hide` and `hidden` events (`.bs.toast`) on the toast |
+
+The old `.toast.bg-{color}` colouring is gone. Move `bg-success` and the rest to `toast-success`.

@@ -1,0 +1,1553 @@
+<!doctype html>
+<html lang="en">
+  <!--begin::Head-->
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <title>Bootstrap 5 Tooltips and Popovers | AdminLTE 4</title>
+
+    <!--begin::Theme Init (prevents flash of incorrect theme on load, #6043)-->
+    <script>
+      (() => {
+        'use strict';
+        const root = document.documentElement;
+
+        // Applications with their own theming opt out of AdminLTE's color mode
+        // entirely, here as well as in the bundle.
+        if (root.getAttribute('data-lte-color-mode') === 'off') {
+          return;
+        }
+
+        const STORAGE_KEY = 'lte-theme';
+        let stored = null;
+        try {
+          stored = localStorage.getItem(STORAGE_KEY);
+        } catch {
+          // localStorage may be unavailable (private mode, sandboxed iframe).
+        }
+        // Mirror the precedence in color-mode.ts: the visitor's stored choice
+        // wins, then a theme this page declared itself, then the OS preference.
+        const authored = root.getAttribute('data-bs-theme');
+        let resolved = 'light';
+        if (stored === 'dark' || stored === 'light') {
+          resolved = stored;
+        } else if (authored === 'dark' || authored === 'light') {
+          resolved = authored;
+        } else if (globalThis.matchMedia('(prefers-color-scheme: dark)').matches) {
+          resolved = 'dark';
+        }
+        root.setAttribute('data-bs-theme', resolved);
+        root.style.colorScheme = resolved;
+        // Flag values computed here, so the bundle does not mistake them for a
+        // theme the page declared and stop following the OS preference.
+        if (resolved !== authored) {
+          root.setAttribute('data-lte-theme-resolved', '');
+        }
+      })();
+    </script>
+    <!--end::Theme Init-->
+
+    <!--begin::Accessibility Meta Tags-->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#007bff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1a1a1a" media="(prefers-color-scheme: dark)" />
+    <!--end::Accessibility Meta Tags-->
+
+    <!--begin::Primary Meta Tags-->
+    <meta name="title" content="Bootstrap 5 Tooltips and Popovers | AdminLTE 4" />
+    <meta name="author" content="ColorlibHQ" />
+    <meta
+      name="description"
+      content="Bootstrap 5 tooltips and popovers in AdminLTE 4: markup, options, initialisation, colours, dark mode and the move from AdminLTE 3."
+    />
+    <link
+      rel="canonical"
+      href="https://adminlte.io/themes/v4/docs/components/tooltips-popovers.html"
+    />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Bootstrap 5 Tooltips and Popovers | AdminLTE 4" />
+    <meta
+      property="og:description"
+      content="Bootstrap 5 tooltips and popovers in AdminLTE 4: markup, options, initialisation, colours, dark mode and the move from AdminLTE 3."
+    />
+    <meta
+      property="og:url"
+      content="https://adminlte.io/themes/v4/docs/components/tooltips-popovers.html"
+    />
+    <meta
+      name="keywords"
+      content="bootstrap 5, bootstrap, bootstrap 5 admin dashboard, bootstrap 5 dashboard, bootstrap 5 charts, bootstrap 5 calendar, bootstrap 5 datepicker, bootstrap 5 tables, bootstrap 5 datatable, vanilla js datatable, colorlibhq, colorlibhq dashboard, colorlibhq admin dashboard, accessible admin panel"
+    />
+    <!--end::Primary Meta Tags-->
+
+    <!--begin::Accessibility Features-->
+    <!-- Skip links will be dynamically added by accessibility.js -->
+    <meta name="supported-color-schemes" content="light dark" />
+    <link rel="preload" href="../../css/adminlte.css" as="style" />
+    <!--end::Accessibility Features-->
+
+    <!--begin::Fonts-->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@fontsource-variable/source-sans-3@5.3.1/index.css"
+      integrity="sha256-xFoR/UzWc6ck+vYpOq9FttDuD1GEBjJhDK+PoqvBAlk="
+      crossorigin="anonymous"
+      media="print"
+      onload="this.media = 'all'"
+    />
+    <!--end::Fonts-->
+
+    <!--begin::Third Party Plugin(OverlayScrollbars)-->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/overlayscrollbars@2.17.1/styles/overlayscrollbars.min.css"
+      crossorigin="anonymous"
+    />
+    <!--end::Third Party Plugin(OverlayScrollbars)-->
+
+    <!--begin::Third Party Plugin(Bootstrap Icons)-->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css"
+      crossorigin="anonymous"
+    />
+    <!--end::Third Party Plugin(Bootstrap Icons)-->
+
+    <!--begin::Required Plugin(AdminLTE)-->
+    <link rel="stylesheet" href="../../css/adminlte.css" />
+    <!--end::Required Plugin(AdminLTE)-->
+    <link rel="stylesheet" href="../../css/adminlte-docs.css" />
+
+    <!--email_off-->
+  </head>
+  <!--end::Head-->
+  <!--begin::Body-->
+  <body class="layout-fixed sidebar-expand-lg bg-body-tertiary docs-page">
+    <!--begin::App Wrapper-->
+    <div class="app-wrapper">
+      <!--begin::Header-->
+      <nav class="app-header navbar navbar-expand bg-body">
+        <!--begin::Container-->
+        <div class="container-fluid">
+          <!--begin::Start Navbar Links-->
+          <ul class="navbar-nav">
+            <li class="nav-item">
+              <a
+                class="nav-link"
+                data-lte-toggle="sidebar"
+                href="#"
+                role="button"
+                aria-label="Toggle sidebar"
+              >
+                <i class="bi bi-list"></i>
+              </a>
+            </li>
+
+            <li class="nav-item d-none d-md-block">
+              <a href="../../docs/introduction.html" class="nav-link">
+                <i class="bi bi-book me-1" aria-hidden="true"></i>
+                Documentation
+              </a>
+            </li>
+            <li class="nav-item d-none d-md-block">
+              <a href="../../index.html" class="nav-link">
+                <i class="bi bi-arrow-left me-1" aria-hidden="true"></i>
+                Back to live preview
+              </a>
+            </li>
+          </ul>
+          <!--end::Start Navbar Links-->
+
+          <!--begin::Navbar Search-->
+          <form
+            class="navbar-search d-none d-xl-block ms-3"
+            role="search"
+            action="../../pages/search-results.html"
+          >
+            <label for="navbar-search-input" class="visually-hidden">Search</label>
+            <div class="navbar-search-field">
+              <input
+                type="search"
+                id="navbar-search-input"
+                name="q"
+                class="form-control"
+                placeholder="Search…"
+                autocomplete="off"
+              />
+              <button class="navbar-search-submit" type="submit" aria-label="Submit search">
+                <i class="bi bi-search" aria-hidden="true"></i>
+              </button>
+            </div>
+          </form>
+          <!--end::Navbar Search-->
+
+          <!--begin::End Navbar Links-->
+          <ul class="navbar-nav ms-auto">
+            <!--begin::Search (small screens: the field above is hidden, so link to the search page)-->
+            <li class="nav-item d-xl-none">
+              <a class="nav-link" href="../../pages/search-results.html" aria-label="Search">
+                <i class="bi bi-search" aria-hidden="true"></i>
+              </a>
+            </li>
+            <!--end::Search-->
+            <!--begin::Messages Dropdown Menu-->
+            <li class="nav-item dropdown">
+              <a
+                class="nav-link"
+                data-bs-toggle="dropdown"
+                href="#"
+                aria-label="Messages: 3 unread"
+              >
+                <i class="bi bi-chat-text"></i>
+                <span class="navbar-badge badge text-bg-danger">3</span>
+              </a>
+              <div class="dropdown-menu dropdown-menu-lg dropdown-menu-end">
+                <a href="#" class="dropdown-item">
+                  <!--begin::Message-->
+                  <div class="d-flex">
+                    <div class="flex-shrink-0">
+                      <img
+                        src="../../assets/img/user1-128x128.jpg"
+                        alt=""
+                        class="img-size-50 rounded-circle me-3"
+                      />
+                    </div>
+                    <div class="flex-grow-1">
+                      <p class="dropdown-item-title">
+                        Brad Diesel
+                        <span class="float-end fs-7 text-danger"
+                          ><i class="bi bi-star-fill"></i
+                        ></span>
+                      </p>
+                      <p class="fs-7">Call me whenever you can...</p>
+                      <p class="fs-7 text-secondary">
+                        <i class="bi bi-clock-fill me-1"></i> 4 Hours Ago
+                      </p>
+                    </div>
+                  </div>
+                  <!--end::Message-->
+                </a>
+                <div class="dropdown-divider"></div>
+                <a href="#" class="dropdown-item">
+                  <!--begin::Message-->
+                  <div class="d-flex">
+                    <div class="flex-shrink-0">
+                      <img
+                        src="../../assets/img/user8-128x128.jpg"
+                        alt=""
+                        class="img-size-50 rounded-circle me-3"
+                      />
+                    </div>
+                    <div class="flex-grow-1">
+                      <p class="dropdown-item-title">
+                        John Pierce
+                        <span class="float-end fs-7 text-secondary">
+                          <i class="bi bi-star-fill"></i>
+                        </span>
+                      </p>
+                      <p class="fs-7">I got your message bro</p>
+                      <p class="fs-7 text-secondary">
+                        <i class="bi bi-clock-fill me-1"></i> 4 Hours Ago
+                      </p>
+                    </div>
+                  </div>
+                  <!--end::Message-->
+                </a>
+                <div class="dropdown-divider"></div>
+                <a href="#" class="dropdown-item">
+                  <!--begin::Message-->
+                  <div class="d-flex">
+                    <div class="flex-shrink-0">
+                      <img
+                        src="../../assets/img/user3-128x128.jpg"
+                        alt=""
+                        class="img-size-50 rounded-circle me-3"
+                      />
+                    </div>
+                    <div class="flex-grow-1">
+                      <p class="dropdown-item-title">
+                        Nora Silvester
+                        <span class="float-end fs-7 text-warning">
+                          <i class="bi bi-star-fill"></i>
+                        </span>
+                      </p>
+                      <p class="fs-7">The subject goes here</p>
+                      <p class="fs-7 text-secondary">
+                        <i class="bi bi-clock-fill me-1"></i> 4 Hours Ago
+                      </p>
+                    </div>
+                  </div>
+                  <!--end::Message-->
+                </a>
+                <div class="dropdown-divider"></div>
+                <a href="#" class="dropdown-item dropdown-footer">See All Messages</a>
+              </div>
+            </li>
+            <!--end::Messages Dropdown Menu-->
+
+            <!--begin::Notifications Dropdown Menu-->
+            <li class="nav-item dropdown">
+              <a
+                class="nav-link"
+                data-bs-toggle="dropdown"
+                href="#"
+                aria-label="Notifications: 15 unread"
+              >
+                <i class="bi bi-bell-fill"></i>
+                <span class="navbar-badge badge text-bg-warning">15</span>
+              </a>
+              <div class="dropdown-menu dropdown-menu-lg dropdown-menu-end">
+                <span class="dropdown-item dropdown-header">15 Notifications</span>
+                <div class="dropdown-divider"></div>
+                <a href="#" class="dropdown-item">
+                  <i class="bi bi-envelope me-2"></i> 4 new messages
+                  <span class="float-end text-secondary fs-7">3 mins</span>
+                </a>
+                <div class="dropdown-divider"></div>
+                <a href="#" class="dropdown-item">
+                  <i class="bi bi-people-fill me-2"></i> 8 friend requests
+                  <span class="float-end text-secondary fs-7">12 hours</span>
+                </a>
+                <div class="dropdown-divider"></div>
+                <a href="#" class="dropdown-item">
+                  <i class="bi bi-file-earmark-fill me-2"></i> 3 new reports
+                  <span class="float-end text-secondary fs-7">2 days</span>
+                </a>
+                <div class="dropdown-divider"></div>
+                <a href="#" class="dropdown-item dropdown-footer"> See All Notifications </a>
+              </div>
+            </li>
+            <!--end::Notifications Dropdown Menu-->
+
+            <!--begin::Language Menu-->
+            <!-- Markup only: swapping the locale is the application's job. The docs
+           Recipes page shows how to wire this to a real locale switch. -->
+            <li class="nav-item dropdown">
+              <a
+                class="nav-link"
+                href="#"
+                id="language-menu"
+                data-bs-toggle="dropdown"
+                aria-expanded="false"
+                aria-label="Change language, current language English"
+              >
+                <i class="bi bi-translate" aria-hidden="true"></i>
+              </a>
+              <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="language-menu">
+                <li>
+                  <a class="dropdown-item active" href="#" hreflang="en" aria-current="true">
+                    English
+                    <i class="bi bi-check-lg ms-2" aria-hidden="true"></i>
+                  </a>
+                </li>
+                <li><a class="dropdown-item" href="#" hreflang="es">Español</a></li>
+                <li><a class="dropdown-item" href="#" hreflang="fr">Français</a></li>
+                <li><a class="dropdown-item" href="#" hreflang="de">Deutsch</a></li>
+                <li><a class="dropdown-item" href="#" hreflang="ar">العربية</a></li>
+              </ul>
+            </li>
+            <!--end::Language Menu-->
+
+            <!--begin::Fullscreen Toggle-->
+            <li class="nav-item">
+              <a
+                class="nav-link"
+                href="#"
+                data-lte-toggle="fullscreen"
+                aria-label="Toggle fullscreen"
+              >
+                <i data-lte-icon="maximize" class="bi bi-arrows-fullscreen"></i>
+                <i data-lte-icon="minimize" class="bi bi-fullscreen-exit d-none"></i>
+              </a>
+            </li>
+            <!--end::Fullscreen Toggle-->
+
+            <!--begin::Color Mode Toggle (#6010)-->
+            <li class="nav-item dropdown">
+              <a
+                class="nav-link"
+                href="#"
+                id="bd-theme"
+                aria-label="Toggle color scheme"
+                data-bs-toggle="dropdown"
+                aria-expanded="false"
+              >
+                <i class="bi bi-sun-fill" data-lte-theme-icon="light"></i>
+                <i class="bi bi-moon-fill d-none" data-lte-theme-icon="dark"></i>
+                <i class="bi bi-circle-half d-none" data-lte-theme-icon="auto"></i>
+              </a>
+              <ul
+                class="dropdown-menu dropdown-menu-end"
+                aria-labelledby="bd-theme"
+                style="--bs-dropdown-min-width: 8rem"
+              >
+                <li>
+                  <button
+                    type="button"
+                    class="dropdown-item d-flex align-items-center"
+                    data-bs-theme-value="light"
+                    aria-pressed="false"
+                  >
+                    <i class="bi bi-sun-fill me-2"></i>
+                    Light
+                    <i class="bi bi-check-lg ms-auto d-none"></i>
+                  </button>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    class="dropdown-item d-flex align-items-center"
+                    data-bs-theme-value="dark"
+                    aria-pressed="false"
+                  >
+                    <i class="bi bi-moon-fill me-2"></i>
+                    Dark
+                    <i class="bi bi-check-lg ms-auto d-none"></i>
+                  </button>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    class="dropdown-item d-flex align-items-center active"
+                    data-bs-theme-value="auto"
+                    aria-pressed="true"
+                  >
+                    <i class="bi bi-circle-half me-2"></i>
+                    Auto
+                    <i class="bi bi-check-lg ms-auto d-none"></i>
+                  </button>
+                </li>
+              </ul>
+            </li>
+            <!--end::Color Mode Toggle-->
+
+            <!--begin::User Menu Dropdown-->
+            <li class="nav-item dropdown user-menu">
+              <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">
+                <img
+                  src="../../assets/img/user2-160x160.jpg"
+                  class="user-image rounded-circle shadow"
+                  alt="Alexander Pierce"
+                />
+                <span class="d-none d-xl-inline">Alexander Pierce</span>
+              </a>
+              <ul class="dropdown-menu dropdown-menu-lg dropdown-menu-end">
+                <!--begin::User Image-->
+                <li class="user-header text-bg-primary">
+                  <img
+                    src="../../assets/img/user2-160x160.jpg"
+                    class="rounded-circle shadow"
+                    alt="Alexander Pierce"
+                  />
+                  <p>
+                    Alexander Pierce - Web Developer
+                    <small>Member since Nov. 2023</small>
+                  </p>
+                </li>
+                <!--end::User Image-->
+                <!--begin::Menu Body-->
+                <li class="user-body">
+                  <!--begin::Row-->
+                  <div class="row">
+                    <div class="col-4 text-center">
+                      <a href="#">Followers</a>
+                    </div>
+                    <div class="col-4 text-center">
+                      <a href="#">Sales</a>
+                    </div>
+                    <div class="col-4 text-center">
+                      <a href="#">Friends</a>
+                    </div>
+                  </div>
+                  <!--end::Row-->
+                </li>
+                <!--end::Menu Body-->
+                <!--begin::Menu Footer-->
+                <li class="user-footer">
+                  <a href="#" class="btn btn-outline-secondary">Profile</a>
+                  <!--
+              Sign out with a POST, never a GET link: in your app, wrap this
+              button in <form method="post" action="/logout"> with your CSRF
+              token. It is a plain button here because the static demo host
+              rejects POST requests.
+            -->
+                  <button type="button" class="btn btn-outline-danger float-end">Sign out</button>
+                </li>
+                <!--end::Menu Footer-->
+              </ul>
+            </li>
+            <!--end::User Menu Dropdown-->
+          </ul>
+          <!--end::End Navbar Links-->
+        </div>
+        <!--end::Container-->
+      </nav>
+      <!--end::Header-->
+      <!--begin::Sidebar (docs mode)-->
+      <aside class="app-sidebar bg-body-secondary shadow" data-bs-theme="dark">
+        <!--begin::Sidebar Brand-->
+        <div class="sidebar-brand">
+          <a href="../../docs/introduction.html" class="brand-link">
+            <img
+              src="../../assets/img/AdminLTELogo.png"
+              alt="AdminLTE Logo"
+              class="brand-image opacity-75 shadow"
+            />
+            <span class="brand-text fw-light">
+              AdminLTE 4 <span class="opacity-75">&middot; Docs</span>
+            </span>
+          </a>
+        </div>
+        <!--end::Sidebar Brand-->
+        <!--begin::Sidebar Search-->
+        <div class="sidebar-search" role="search">
+          <label for="sidebar-search-input" class="visually-hidden">Filter docs</label>
+          <input
+            type="search"
+            id="sidebar-search-input"
+            class="form-control form-control-sm"
+            placeholder="Filter docs…"
+            autocomplete="off"
+            data-lte-toggle="sidebar-search"
+            data-lte-target="#docs-navigation"
+          />
+          <p class="fs-7 text-secondary mt-2 mb-0" data-lte-search-empty role="status" hidden>
+            No matching pages.
+          </p>
+        </div>
+        <!--end::Sidebar Search-->
+        <!--begin::Sidebar Wrapper-->
+        <div class="sidebar-wrapper">
+          <nav class="mt-2" aria-label="Documentation navigation">
+            <!--begin::Sidebar Menu-->
+            <ul
+              class="nav sidebar-menu flex-column"
+              data-lte-toggle="treeview"
+              data-accordion="false"
+              id="docs-navigation"
+            >
+              <li class="nav-header">START HERE</li>
+              <li class="nav-item">
+                <a href="../../docs/introduction.html" class="nav-link">
+                  <i class="nav-icon bi bi-download"></i>
+                  <p>Installation</p>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a href="../../docs/getting-started.html" class="nav-link">
+                  <i class="nav-icon bi bi-rocket-takeoff"></i>
+                  <p>Getting Started</p>
+                </a>
+              </li>
+
+              <li class="nav-header">FOUNDATIONS</li>
+              <li class="nav-item">
+                <a href="../../docs/layout.html" class="nav-link">
+                  <i class="nav-icon bi bi-grip-horizontal"></i>
+                  <p>Layout Classes</p>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a href="../../docs/layout-blueprint.html" class="nav-link">
+                  <i class="nav-icon bi bi-diagram-3"></i>
+                  <p>Layout Blueprint</p>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a href="../../docs/customization.html" class="nav-link">
+                  <i class="nav-icon bi bi-palette"></i>
+                  <p>Customization</p>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a href="../../docs/color-mode.html" class="nav-link">
+                  <i class="nav-icon bi bi-star-half"></i>
+                  <p>Color Mode</p>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a href="../../docs/colors.html" class="nav-link">
+                  <i class="nav-icon bi bi-palette"></i>
+                  <p>Colors</p>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a href="../../docs/rtl.html" class="nav-link">
+                  <i class="nav-icon bi bi-text-paragraph"></i>
+                  <p>RTL Support</p>
+                </a>
+              </li>
+
+              <li class="nav-header">BUILDING</li>
+              <li class="nav-item">
+                <a href="../../docs/recipes.html" class="nav-link">
+                  <i class="nav-icon bi bi-clipboard-check"></i>
+                  <p>Recipes</p>
+                </a>
+              </li>
+              <li class="nav-item menu-open">
+                <a href="#" class="nav-link active">
+                  <i class="nav-icon bi bi-ui-checks-grid"></i>
+                  <p>
+                    Components
+                    <i class="nav-arrow bi bi-chevron-right"></i>
+                  </p>
+                </a>
+                <ul class="nav nav-treeview">
+                  <li class="nav-item">
+                    <a href="../../docs/components/main-header.html" class="nav-link">
+                      <i class="nav-icon bi bi-circle"></i>
+                      <p>Main Header</p>
+                    </a>
+                  </li>
+                  <li class="nav-item">
+                    <a href="../../docs/components/main-sidebar.html" class="nav-link">
+                      <i class="nav-icon bi bi-circle"></i>
+                      <p>Main Sidebar</p>
+                    </a>
+                  </li>
+                  <li class="nav-item">
+                    <a href="../../docs/components/card.html" class="nav-link">
+                      <i class="nav-icon bi bi-circle"></i>
+                      <p>Card</p>
+                    </a>
+                  </li>
+                  <li class="nav-item">
+                    <a href="../../docs/components/accordion.html" class="nav-link">
+                      <i class="nav-icon bi bi-circle"></i>
+                      <p>Accordion</p>
+                    </a>
+                  </li>
+                  <li class="nav-item">
+                    <a href="../../docs/components/alerts.html" class="nav-link">
+                      <i class="nav-icon bi bi-circle"></i>
+                      <p>Alerts</p>
+                    </a>
+                  </li>
+                  <li class="nav-item">
+                    <a href="../../docs/components/callout.html" class="nav-link">
+                      <i class="nav-icon bi bi-circle"></i>
+                      <p>Callout</p>
+                    </a>
+                  </li>
+                  <li class="nav-item">
+                    <a href="../../docs/components/direct-chat.html" class="nav-link">
+                      <i class="nav-icon bi bi-circle"></i>
+                      <p>Direct Chat</p>
+                    </a>
+                  </li>
+                  <li class="nav-item">
+                    <a href="../../docs/components/info-box.html" class="nav-link">
+                      <i class="nav-icon bi bi-circle"></i>
+                      <p>Info Box</p>
+                    </a>
+                  </li>
+                  <li class="nav-item">
+                    <a href="../../docs/components/progress.html" class="nav-link">
+                      <i class="nav-icon bi bi-circle"></i>
+                      <p>Progress</p>
+                    </a>
+                  </li>
+                  <li class="nav-item">
+                    <a href="../../docs/components/ribbons.html" class="nav-link">
+                      <i class="nav-icon bi bi-circle"></i>
+                      <p>Ribbons</p>
+                    </a>
+                  </li>
+                  <li class="nav-item">
+                    <a href="../../docs/components/sidebar-menu.html" class="nav-link">
+                      <i class="nav-icon bi bi-circle"></i>
+                      <p>Sidebar Menu</p>
+                    </a>
+                  </li>
+                  <li class="nav-item">
+                    <a href="../../docs/components/small-box.html" class="nav-link">
+                      <i class="nav-icon bi bi-circle"></i>
+                      <p>Small Box</p>
+                    </a>
+                  </li>
+                  <li class="nav-item">
+                    <a href="../../docs/components/timeline.html" class="nav-link">
+                      <i class="nav-icon bi bi-circle"></i>
+                      <p>Timeline</p>
+                    </a>
+                  </li>
+                  <li class="nav-item">
+                    <a href="../../docs/components/toasts.html" class="nav-link">
+                      <i class="nav-icon bi bi-circle"></i>
+                      <p>Toasts</p>
+                    </a>
+                  </li>
+                  <li class="nav-item">
+                    <a href="../../docs/components/tooltips-popovers.html" class="nav-link active">
+                      <i class="nav-icon bi bi-circle"></i>
+                      <p>Tooltips and Popovers</p>
+                    </a>
+                  </li>
+                  <li class="nav-item">
+                    <a href="../../docs/components/miscellaneous.html" class="nav-link">
+                      <i class="nav-icon bi bi-circle"></i>
+                      <p>Miscellaneous</p>
+                    </a>
+                  </li>
+                </ul>
+              </li>
+              <li class="nav-item">
+                <a href="#" class="nav-link">
+                  <i class="nav-icon bi bi-filetype-js"></i>
+                  <p>
+                    JavaScript Plugins
+                    <i class="nav-arrow bi bi-chevron-right"></i>
+                  </p>
+                </a>
+                <ul class="nav nav-treeview">
+                  <li class="nav-item">
+                    <a href="../../docs/javascript/plugins-overview.html" class="nav-link">
+                      <i class="nav-icon bi bi-circle"></i>
+                      <p>Overview</p>
+                    </a>
+                  </li>
+                  <li class="nav-item">
+                    <a href="../../docs/javascript/layout.html" class="nav-link">
+                      <i class="nav-icon bi bi-circle"></i>
+                      <p>Layout</p>
+                    </a>
+                  </li>
+                  <li class="nav-item">
+                    <a href="../../docs/javascript/pushmenu.html" class="nav-link">
+                      <i class="nav-icon bi bi-circle"></i>
+                      <p>PushMenu</p>
+                    </a>
+                  </li>
+                  <li class="nav-item">
+                    <a href="../../docs/javascript/treeview.html" class="nav-link">
+                      <i class="nav-icon bi bi-circle"></i>
+                      <p>Treeview</p>
+                    </a>
+                  </li>
+                  <li class="nav-item">
+                    <a href="../../docs/javascript/card-widget.html" class="nav-link">
+                      <i class="nav-icon bi bi-circle"></i>
+                      <p>Card Widget</p>
+                    </a>
+                  </li>
+                  <li class="nav-item">
+                    <a href="../../docs/javascript/direct-chat.html" class="nav-link">
+                      <i class="nav-icon bi bi-circle"></i>
+                      <p>Direct Chat</p>
+                    </a>
+                  </li>
+                  <li class="nav-item">
+                    <a href="../../docs/javascript/fullscreen.html" class="nav-link">
+                      <i class="nav-icon bi bi-circle"></i>
+                      <p>Fullscreen</p>
+                    </a>
+                  </li>
+                  <li class="nav-item">
+                    <a href="../../docs/javascript/sidebar-search.html" class="nav-link">
+                      <i class="nav-icon bi bi-circle"></i>
+                      <p>Sidebar Search</p>
+                    </a>
+                  </li>
+                  <li class="nav-item">
+                    <a href="../../docs/javascript/accessibility.html" class="nav-link">
+                      <i class="nav-icon bi bi-circle"></i>
+                      <p>Accessibility</p>
+                    </a>
+                  </li>
+                </ul>
+              </li>
+              <li class="nav-item">
+                <a href="../../docs/integrations.html" class="nav-link">
+                  <i class="nav-icon bi bi-puzzle"></i>
+                  <p>Integrations</p>
+                </a>
+              </li>
+
+              <li class="nav-header">SHIPPING</li>
+              <li class="nav-item">
+                <a href="../../docs/migration.html" class="nav-link">
+                  <i class="nav-icon bi bi-arrow-up-right-square"></i>
+                  <p>Migration from v3</p>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a href="../../docs/deployment.html" class="nav-link">
+                  <i class="nav-icon bi bi-cloud-upload"></i>
+                  <p>Deployment</p>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a href="../../docs/browser-support.html" class="nav-link">
+                  <i class="nav-icon bi bi-browser-chrome"></i>
+                  <p>Browser Support</p>
+                </a>
+              </li>
+
+              <li class="nav-header">RESOURCES</li>
+              <li class="nav-item">
+                <a href="../../docs/faq.html" class="nav-link">
+                  <i class="nav-icon bi bi-question-circle"></i>
+                  <p>FAQ</p>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a href="../../docs/how-to-contribute.html" class="nav-link">
+                  <i class="nav-icon bi bi-people"></i>
+                  <p>Contributing</p>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a href="../../docs/license.html" class="nav-link">
+                  <i class="nav-icon bi bi-patch-check"></i>
+                  <p>License</p>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a
+                  href="https://github.com/ColorlibHQ/AdminLTE"
+                  target="_blank"
+                  rel="noopener"
+                  class="nav-link"
+                >
+                  <i class="nav-icon bi bi-github"></i>
+                  <p>
+                    GitHub
+                    <i class="bi bi-box-arrow-up-right ms-1" aria-hidden="true"></i>
+                  </p>
+                </a>
+              </li>
+            </ul>
+            <!--end::Sidebar Menu-->
+
+            <!-- Back to preview CTA (bottom of sidebar) -->
+            <div class="p-3 mt-3 border-top border-secondary border-opacity-25">
+              <a
+                href="../../index.html"
+                class="btn btn-sm btn-outline-light w-100 d-flex align-items-center justify-content-center gap-2"
+              >
+                <i class="bi bi-arrow-left" aria-hidden="true"></i>
+                Back to live preview
+              </a>
+            </div>
+          </nav>
+        </div>
+        <!--end::Sidebar Wrapper-->
+      </aside>
+      <!--end::Sidebar (docs mode)-->
+      <!--begin::App Main-->
+      <main class="app-main">
+        <!--begin::App Content Header-->
+        <div class="app-content-header">
+          <div class="container-fluid">
+            <div class="row">
+              <div class="col-sm-6">
+                <h1 class="mb-0 fs-3">Tooltips and Popovers</h1>
+              </div>
+              <div class="col-sm-6">
+                <nav aria-label="breadcrumb">
+                  <ol class="breadcrumb float-sm-end">
+                    <li class="breadcrumb-item"><a href="../introduction.html">Docs</a></li>
+                    <li class="breadcrumb-item">Components</li>
+                    <li class="breadcrumb-item active" aria-current="page">
+                      Tooltips and Popovers
+                    </li>
+                  </ol>
+                </nav>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!--end::App Content Header-->
+        <!--begin::App Content-->
+        <div class="app-content">
+          <div class="container-fluid">
+            <div class="row">
+              <div class="col-12">
+                <div class="card">
+                  <div class="card-body">
+                    <p>
+                      AdminLTE 4 uses Bootstrap 5’s tooltips and popovers unchanged. The CSS is part
+                      of <code>adminlte.css</code>, so both follow light and dark mode. The
+                      JavaScript is not started for you: neither Bootstrap nor AdminLTE initialises
+                      them, and <code>adminlte.js</code> contains no tooltip or popover code. Each
+                      page that uses them runs a few lines of its own, which the demo pages do as
+                      well. This page has the markup, the options and that initialisation.
+                      Bootstrap’s
+                      <a href="https://getbootstrap.com/docs/5.3/components/tooltips/">tooltip</a>
+                      and
+                      <a href="https://getbootstrap.com/docs/5.3/components/popovers/">popover</a>
+                      references cover everything else.
+                    </p>
+                    <h5 id="what-you-need-to-load">What you need to load</h5>
+                    <p>
+                      Both components position themselves with Popper. Load either
+                      <code>bootstrap.bundle.min.js</code>, which includes it, or
+                      <code>@popperjs/core</code> before <code>bootstrap.min.js</code>. The starter
+                      page and the demo pages use the second form:
+                    </p>
+                    <pre
+                      class="astro-code dark-plus"
+                      style="background-color: #1e1e1e; color: #d4d4d4; overflow-x: auto"
+                      tabindex="0"
+                      data-language="html"
+                    ><code><span class="line"><span style="color:#808080">&lt;</span><span style="color:#569CD6">script</span><span style="color:#9CDCFE"> src</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js&quot;</span><span style="color:#808080">&gt;&lt;/</span><span style="color:#569CD6">script</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">&lt;</span><span style="color:#569CD6">script</span><span style="color:#9CDCFE"> src</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.min.js&quot;</span><span style="color:#808080">&gt;&lt;/</span><span style="color:#569CD6">script</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">&lt;</span><span style="color:#569CD6">script</span><span style="color:#9CDCFE"> src</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;../../dist/js/adminlte.js&quot;</span><span style="color:#808080">&gt;&lt;/</span><span style="color:#569CD6">script</span><span style="color:#808080">&gt;</span></span></code></pre>
+                    <h5 id="tooltips">Tooltips</h5>
+                    <p>
+                      Put <code>data-bs-toggle=&quot;tooltip&quot;</code> and the text in
+                      <code>data-bs-title</code> on a focusable element, then create one
+                      <code>bootstrap.Tooltip</code> per element. The script goes after Bootstrap’s:
+                    </p>
+
+                    <div class="docs-example">
+                      <iframe
+                        class="docs-example-frame"
+                        title="Live example: Tooltips"
+                        srcdoc='<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Live example: Tooltips</title><script>try{document.documentElement.setAttribute(&apos;data-bs-theme&apos;,parent.document.documentElement.getAttribute(&apos;data-bs-theme&apos;)||&apos;light&apos;)}catch{}</script><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/source-sans-3@5.3.1/index.css" crossorigin="anonymous"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css" crossorigin="anonymous"><link rel="stylesheet" href="../../css/adminlte.css"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script></head><body class="bg-body"><div class="docs-example-root px-3 py-5"><div class="d-flex flex-wrap gap-2 align-items-center">
+  <button type="button" class="btn btn-primary" data-bs-toggle="tooltip" data-bs-title="Shown above (the default)">Top</button>
+  <button type="button" class="btn btn-secondary" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="Shown below">Bottom</button>
+  <a href="#" data-bs-toggle="tooltip" data-bs-title="Inline links work too">a link</a>
+  <button type="button" class="btn btn-outline-secondary" data-bs-toggle="tooltip" data-bs-html="true" data-bs-title="<em>Tooltip</em> with <u>HTML</u>">HTML</button>
+  <span class="d-inline-block" tabindex="0" data-bs-toggle="tooltip" data-bs-title="Disabled buttons cannot show a tooltip, so the wrapper does">
+    <button type="button" class="btn btn-danger" disabled>Disabled</button>
+  </span>
+</div>
+<script>
+  document
+    .querySelectorAll(&apos;[data-bs-toggle="tooltip"]&apos;)
+    .forEach((el) => new bootstrap.Tooltip(el))
+</script></div></body></html>'
+                      ></iframe>
+                      <pre
+                        class="astro-code dark-plus"
+                        style="background-color: #1e1e1e; color: #d4d4d4; overflow-x: auto"
+                        tabindex="0"
+                        data-language="html"
+                      ><code><span class="line"><span style="color:#808080">&#x3C;</span><span style="color:#569CD6">div</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">"d-flex flex-wrap gap-2 align-items-center"</span><span style="color:#808080">></span></span>
+<span class="line"><span style="color:#808080">  &#x3C;</span><span style="color:#569CD6">button</span><span style="color:#9CDCFE"> type</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">"button"</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">"btn btn-primary"</span><span style="color:#9CDCFE"> data-bs-toggle</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">"tooltip"</span><span style="color:#9CDCFE"> data-bs-title</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">"Shown above (the default)"</span><span style="color:#808080">></span><span style="color:#D4D4D4">Top</span><span style="color:#808080">&#x3C;/</span><span style="color:#569CD6">button</span><span style="color:#808080">></span></span>
+<span class="line"><span style="color:#808080">  &#x3C;</span><span style="color:#569CD6">button</span><span style="color:#9CDCFE"> type</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">"button"</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">"btn btn-secondary"</span><span style="color:#9CDCFE"> data-bs-toggle</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">"tooltip"</span><span style="color:#9CDCFE"> data-bs-placement</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">"bottom"</span><span style="color:#9CDCFE"> data-bs-title</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">"Shown below"</span><span style="color:#808080">></span><span style="color:#D4D4D4">Bottom</span><span style="color:#808080">&#x3C;/</span><span style="color:#569CD6">button</span><span style="color:#808080">></span></span>
+<span class="line"><span style="color:#808080">  &#x3C;</span><span style="color:#569CD6">a</span><span style="color:#9CDCFE"> href</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">"#"</span><span style="color:#9CDCFE"> data-bs-toggle</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">"tooltip"</span><span style="color:#9CDCFE"> data-bs-title</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">"Inline links work too"</span><span style="color:#808080">></span><span style="color:#D4D4D4">a link</span><span style="color:#808080">&#x3C;/</span><span style="color:#569CD6">a</span><span style="color:#808080">></span></span>
+<span class="line"><span style="color:#808080">  &#x3C;</span><span style="color:#569CD6">button</span><span style="color:#9CDCFE"> type</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">"button"</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">"btn btn-outline-secondary"</span><span style="color:#9CDCFE"> data-bs-toggle</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">"tooltip"</span><span style="color:#9CDCFE"> data-bs-html</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">"true"</span><span style="color:#9CDCFE"> data-bs-title</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">"</span><span style="color:#F44747">&#x3C;</span><span style="color:#CE9178">em>Tooltip</span><span style="color:#F44747">&#x3C;</span><span style="color:#CE9178">/em> with </span><span style="color:#F44747">&#x3C;</span><span style="color:#CE9178">u>HTML</span><span style="color:#F44747">&#x3C;</span><span style="color:#CE9178">/u>"</span><span style="color:#808080">></span><span style="color:#D4D4D4">HTML</span><span style="color:#808080">&#x3C;/</span><span style="color:#569CD6">button</span><span style="color:#808080">></span></span>
+<span class="line"><span style="color:#808080">  &#x3C;</span><span style="color:#569CD6">span</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">"d-inline-block"</span><span style="color:#9CDCFE"> tabindex</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">"0"</span><span style="color:#9CDCFE"> data-bs-toggle</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">"tooltip"</span><span style="color:#9CDCFE"> data-bs-title</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">"Disabled buttons cannot show a tooltip, so the wrapper does"</span><span style="color:#808080">></span></span>
+<span class="line"><span style="color:#808080">    &#x3C;</span><span style="color:#569CD6">button</span><span style="color:#9CDCFE"> type</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">"button"</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">"btn btn-danger"</span><span style="color:#9CDCFE"> disabled</span><span style="color:#808080">></span><span style="color:#D4D4D4">Disabled</span><span style="color:#808080">&#x3C;/</span><span style="color:#569CD6">button</span><span style="color:#808080">></span></span>
+<span class="line"><span style="color:#808080">  &#x3C;/</span><span style="color:#569CD6">span</span><span style="color:#808080">></span></span>
+<span class="line"><span style="color:#808080">&#x3C;/</span><span style="color:#569CD6">div</span><span style="color:#808080">></span></span>
+<span class="line"><span style="color:#808080">&#x3C;</span><span style="color:#569CD6">script</span><span style="color:#808080">></span></span>
+<span class="line"><span style="color:#9CDCFE">  document</span></span>
+<span class="line"><span style="color:#D4D4D4">    .</span><span style="color:#DCDCAA">querySelectorAll</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">'[data-bs-toggle="tooltip"]'</span><span style="color:#D4D4D4">)</span></span>
+<span class="line"><span style="color:#D4D4D4">    .</span><span style="color:#DCDCAA">forEach</span><span style="color:#D4D4D4">((</span><span style="color:#9CDCFE">el</span><span style="color:#D4D4D4">) </span><span style="color:#569CD6">=></span><span style="color:#569CD6"> new</span><span style="color:#9CDCFE"> bootstrap</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">Tooltip</span><span style="color:#D4D4D4">(</span><span style="color:#9CDCFE">el</span><span style="color:#D4D4D4">))</span></span>
+<span class="line"><span style="color:#808080">&#x3C;/</span><span style="color:#569CD6">script</span><span style="color:#808080">></span></span></code></pre>
+                    </div>
+                    <p>
+                      Hover the buttons, or tab to them. The tooltip also opens on keyboard focus.
+                    </p>
+                    <h5 id="popovers">Popovers</h5>
+                    <p>
+                      A popover is a tooltip with a header and a body, and it opens on click. Use
+                      <code>data-bs-title</code> for the header and <code>data-bs-content</code> for
+                      the body.
+                    </p>
+
+                    <div class="docs-example">
+                      <iframe
+                        class="docs-example-frame"
+                        title="Live example: Popovers"
+                        srcdoc='<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Live example: Popovers</title><script>try{document.documentElement.setAttribute(&apos;data-bs-theme&apos;,parent.document.documentElement.getAttribute(&apos;data-bs-theme&apos;)||&apos;light&apos;)}catch{}</script><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/source-sans-3@5.3.1/index.css" crossorigin="anonymous"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css" crossorigin="anonymous"><link rel="stylesheet" href="../../css/adminlte.css"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script></head><body class="bg-body"><div class="docs-example-root px-3 pt-4 pb-5" style="min-height:170px"><div class="d-flex flex-wrap gap-2 align-items-center">
+  <button type="button" class="btn btn-primary" data-bs-toggle="popover" data-bs-placement="bottom"
+    data-bs-title="Billing address" data-bs-content="This address appears on every invoice.">Click me</button>
+  <a tabindex="0" role="button" class="btn btn-success" data-bs-toggle="popover" data-bs-placement="right"
+    data-bs-title="Dismissible" data-bs-trigger="focus" data-bs-content="Click anywhere else to close this one.">Dismiss on next click</a>
+  <button type="button" class="btn btn-info" data-bs-toggle="popover" data-bs-placement="bottom"
+    data-bs-trigger="hover focus" data-bs-content="No header here: a popover without a title shows only the body.">Hover or focus</button>
+</div>
+<script>
+  document
+    .querySelectorAll(&apos;[data-bs-toggle="popover"]&apos;)
+    .forEach((el) => new bootstrap.Popover(el))
+</script></div></body></html>'
+                      ></iframe>
+                      <pre
+                        class="astro-code dark-plus"
+                        style="background-color: #1e1e1e; color: #d4d4d4; overflow-x: auto"
+                        tabindex="0"
+                        data-language="html"
+                      ><code><span class="line"><span style="color:#808080">&#x3C;</span><span style="color:#569CD6">div</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">"d-flex flex-wrap gap-2 align-items-center"</span><span style="color:#808080">></span></span>
+<span class="line"><span style="color:#808080">  &#x3C;</span><span style="color:#569CD6">button</span><span style="color:#9CDCFE"> type</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">"button"</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">"btn btn-primary"</span><span style="color:#9CDCFE"> data-bs-toggle</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">"popover"</span><span style="color:#9CDCFE"> data-bs-placement</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">"bottom"</span></span>
+<span class="line"><span style="color:#9CDCFE">    data-bs-title</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">"Billing address"</span><span style="color:#9CDCFE"> data-bs-content</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">"This address appears on every invoice."</span><span style="color:#808080">></span><span style="color:#D4D4D4">Click me</span><span style="color:#808080">&#x3C;/</span><span style="color:#569CD6">button</span><span style="color:#808080">></span></span>
+<span class="line"><span style="color:#808080">  &#x3C;</span><span style="color:#569CD6">a</span><span style="color:#9CDCFE"> tabindex</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">"0"</span><span style="color:#9CDCFE"> role</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">"button"</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">"btn btn-success"</span><span style="color:#9CDCFE"> data-bs-toggle</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">"popover"</span><span style="color:#9CDCFE"> data-bs-placement</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">"right"</span></span>
+<span class="line"><span style="color:#9CDCFE">    data-bs-title</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">"Dismissible"</span><span style="color:#9CDCFE"> data-bs-trigger</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">"focus"</span><span style="color:#9CDCFE"> data-bs-content</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">"Click anywhere else to close this one."</span><span style="color:#808080">></span><span style="color:#D4D4D4">Dismiss on next click</span><span style="color:#808080">&#x3C;/</span><span style="color:#569CD6">a</span><span style="color:#808080">></span></span>
+<span class="line"><span style="color:#808080">  &#x3C;</span><span style="color:#569CD6">button</span><span style="color:#9CDCFE"> type</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">"button"</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">"btn btn-info"</span><span style="color:#9CDCFE"> data-bs-toggle</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">"popover"</span><span style="color:#9CDCFE"> data-bs-placement</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">"bottom"</span></span>
+<span class="line"><span style="color:#9CDCFE">    data-bs-trigger</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">"hover focus"</span><span style="color:#9CDCFE"> data-bs-content</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">"No header here: a popover without a title shows only the body."</span><span style="color:#808080">></span><span style="color:#D4D4D4">Hover or focus</span><span style="color:#808080">&#x3C;/</span><span style="color:#569CD6">button</span><span style="color:#808080">></span></span>
+<span class="line"><span style="color:#808080">&#x3C;/</span><span style="color:#569CD6">div</span><span style="color:#808080">></span></span>
+<span class="line"><span style="color:#808080">&#x3C;</span><span style="color:#569CD6">script</span><span style="color:#808080">></span></span>
+<span class="line"><span style="color:#9CDCFE">  document</span></span>
+<span class="line"><span style="color:#D4D4D4">    .</span><span style="color:#DCDCAA">querySelectorAll</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">'[data-bs-toggle="popover"]'</span><span style="color:#D4D4D4">)</span></span>
+<span class="line"><span style="color:#D4D4D4">    .</span><span style="color:#DCDCAA">forEach</span><span style="color:#D4D4D4">((</span><span style="color:#9CDCFE">el</span><span style="color:#D4D4D4">) </span><span style="color:#569CD6">=></span><span style="color:#569CD6"> new</span><span style="color:#9CDCFE"> bootstrap</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">Popover</span><span style="color:#D4D4D4">(</span><span style="color:#9CDCFE">el</span><span style="color:#D4D4D4">))</span></span>
+<span class="line"><span style="color:#808080">&#x3C;/</span><span style="color:#569CD6">script</span><span style="color:#808080">></span></span></code></pre>
+                    </div>
+                    <p>
+                      <code>data-bs-trigger=&quot;focus&quot;</code> closes the popover when the
+                      visitor clicks elsewhere. It needs an element that takes focus when clicked,
+                      and Safari and Firefox on macOS do not focus a <code>&lt;button&gt;</code> on
+                      click, so use an <code>&lt;a&gt;</code> with
+                      <code>tabindex=&quot;0&quot;</code>, as above.
+                    </p>
+                    <h5 id="options">Options</h5>
+                    <p>
+                      Pass options as <code>data-bs-*</code> attributes (kebab-case:
+                      <code>data-bs-custom-class</code>) or as the second argument:
+                      <code>new bootstrap.Tooltip(el, { placement: &quot;bottom&quot; })</code>.
+                      These are the options of Bootstrap 5.3, the version AdminLTE 4 is built on.
+                    </p>
+                    <div class="table-responsive" tabindex="0">
+                      <table>
+                        <thead>
+                          <tr>
+                            <th>Option</th>
+                            <th>Default</th>
+                            <th>Description</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr>
+                            <td><code>title</code></td>
+                            <td><code>&#39;&#39;</code></td>
+                            <td>
+                              Tooltip text, or the popover header. Read from
+                              <code>data-bs-title</code>, or from the <code>title</code> attribute,
+                              which Bootstrap moves to <code>data-bs-original-title</code> so the
+                              browser’s own tooltip does not also appear.
+                            </td>
+                          </tr>
+                          <tr>
+                            <td><code>content</code></td>
+                            <td><code>&#39;&#39;</code></td>
+                            <td>Popover only: the body text.</td>
+                          </tr>
+                          <tr>
+                            <td><code>placement</code></td>
+                            <td>
+                              <code>&#39;top&#39;</code> (tooltip),
+                              <code>&#39;right&#39;</code> (popover)
+                            </td>
+                            <td>
+                              <code>top</code>, <code>bottom</code>, <code>left</code>,
+                              <code>right</code> or <code>auto</code>. Popper flips it when there is
+                              no room.
+                            </td>
+                          </tr>
+                          <tr>
+                            <td><code>trigger</code></td>
+                            <td>
+                              <code>&#39;hover focus&#39;</code> (tooltip),
+                              <code>&#39;click&#39;</code> (popover)
+                            </td>
+                            <td>
+                              Space-separated: <code>click</code>, <code>hover</code>,
+                              <code>focus</code>, or <code>manual</code> on its own.
+                            </td>
+                          </tr>
+                          <tr>
+                            <td><code>html</code></td>
+                            <td><code>false</code></td>
+                            <td>
+                              Render <code>title</code> and <code>content</code> as HTML. The result
+                              is sanitised unless <code>sanitize</code> is <code>false</code>.
+                            </td>
+                          </tr>
+                          <tr>
+                            <td><code>container</code></td>
+                            <td><code>false</code></td>
+                            <td>
+                              Element or selector to append the popup to. Use
+                              <code>&#39;body&#39;</code> when a parent with
+                              <code>overflow: hidden</code> clips it.
+                            </td>
+                          </tr>
+                          <tr>
+                            <td><code>customClass</code></td>
+                            <td><code>&#39;&#39;</code></td>
+                            <td>Extra classes on the popup, for per-instance styling.</td>
+                          </tr>
+                          <tr>
+                            <td><code>delay</code></td>
+                            <td><code>0</code></td>
+                            <td>Milliseconds, or <code>{ show, hide }</code>.</td>
+                          </tr>
+                          <tr>
+                            <td><code>animation</code></td>
+                            <td><code>true</code></td>
+                            <td>Fade in and out.</td>
+                          </tr>
+                          <tr>
+                            <td><code>offset</code></td>
+                            <td><code>[0, 6]</code> (tooltip), <code>[0, 8]</code> (popover)</td>
+                            <td><code>[skidding, distance]</code> from the trigger.</td>
+                          </tr>
+                          <tr>
+                            <td><code>boundary</code></td>
+                            <td><code>&#39;clippingParents&#39;</code></td>
+                            <td>The element Popper keeps the popup inside.</td>
+                          </tr>
+                          <tr>
+                            <td><code>fallbackPlacements</code></td>
+                            <td>
+                              <code
+                                >[&#39;top&#39;,&#39;right&#39;,&#39;bottom&#39;,&#39;left&#39;]</code
+                              >
+                            </td>
+                            <td>Order to try when the preferred placement has no room.</td>
+                          </tr>
+                          <tr>
+                            <td><code>selector</code></td>
+                            <td><code>false</code></td>
+                            <td>
+                              Delegate to matching descendants, so elements added later get the
+                              behaviour.
+                            </td>
+                          </tr>
+                          <tr>
+                            <td>
+                              <code>allowList</code>, <code>sanitize</code>, <code>sanitizeFn</code>
+                            </td>
+                            <td></td>
+                            <td>
+                              Control what HTML is allowed when <code>html</code> is
+                              <code>true</code>.
+                            </td>
+                          </tr>
+                          <tr>
+                            <td><code>template</code>, <code>popperConfig</code></td>
+                            <td></td>
+                            <td>Replace the popup’s markup, or pass options to Popper.</td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                    <p>
+                      Methods on both: <code>show()</code>, <code>hide()</code>,
+                      <code>toggle()</code>, <code>enable()</code>, <code>disable()</code>,
+                      <code>toggleEnabled()</code>, <code>update()</code>, <code>dispose()</code>,
+                      and the static <code>getInstance(el)</code> and
+                      <code>getOrCreateInstance(el)</code>. Events are <code>show.bs.*</code>,
+                      <code>shown.bs.*</code>, <code>hide.bs.*</code>, <code>hidden.bs.*</code> and
+                      <code>inserted.bs.*</code>, with <code>tooltip</code> or
+                      <code>popover</code> in place of the <code>*</code>.
+                    </p>
+                    <h5 id="colours-and-custom-properties">Colours and custom properties</h5>
+                    <p>
+                      Both components are styled by custom properties set on the popup itself, so a
+                      <code>customClass</code> is enough to recolour one:
+                    </p>
+                    <div class="table-responsive" tabindex="0">
+                      <table>
+                        <thead>
+                          <tr>
+                            <th>Component</th>
+                            <th>Custom properties</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr>
+                            <td>Tooltip</td>
+                            <td>
+                              <code>--bs-tooltip-bg</code>, <code>--bs-tooltip-color</code>,
+                              <code>--bs-tooltip-max-width</code>,
+                              <code>--bs-tooltip-padding-x</code>,
+                              <code>--bs-tooltip-padding-y</code>,
+                              <code>--bs-tooltip-font-size</code>,
+                              <code>--bs-tooltip-border-radius</code>,
+                              <code>--bs-tooltip-opacity</code>
+                            </td>
+                          </tr>
+                          <tr>
+                            <td>Popover</td>
+                            <td>
+                              <code>--bs-popover-bg</code>, <code>--bs-popover-border-color</code>,
+                              <code>--bs-popover-border-width</code>,
+                              <code>--bs-popover-border-radius</code>,
+                              <code>--bs-popover-max-width</code>,
+                              <code>--bs-popover-header-bg</code>,
+                              <code>--bs-popover-header-color</code>,
+                              <code>--bs-popover-body-color</code>,
+                              <code>--bs-popover-box-shadow</code>
+                            </td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                    <p>
+                      By default a tooltip is the inverse of the page: its background is
+                      <code>--bs-emphasis-color</code> and its text <code>--bs-body-bg</code>, so it
+                      is dark on a light page and light on a dark one. A popover uses the body
+                      background and a translucent border colour. Neither needs dark-mode overrides.
+                    </p>
+
+                    <div class="docs-example">
+                      <iframe
+                        class="docs-example-frame"
+                        title="Live example: Coloured tooltip and popover"
+                        srcdoc='<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Live example: Coloured tooltip and popover</title><script>try{document.documentElement.setAttribute(&apos;data-bs-theme&apos;,parent.document.documentElement.getAttribute(&apos;data-bs-theme&apos;)||&apos;light&apos;)}catch{}</script><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/source-sans-3@5.3.1/index.css" crossorigin="anonymous"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css" crossorigin="anonymous"><link rel="stylesheet" href="../../css/adminlte.css"><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script></head><body class="bg-body"><div class="docs-example-root px-3 pt-4 pb-5" style="min-height:170px"><style>
+  .tooltip-primary {
+    --bs-tooltip-bg: var(--bs-primary);
+    --bs-tooltip-color: #fff;
+  }
+  .popover-danger {
+    --bs-popover-border-color: var(--bs-danger);
+    --bs-popover-header-bg: var(--bs-danger);
+    --bs-popover-header-color: #fff;
+  }
+</style>
+<div class="d-flex flex-wrap gap-2 align-items-center">
+  <button type="button" class="btn btn-primary" data-bs-toggle="tooltip" data-bs-custom-class="tooltip-primary" data-bs-title="Primary tooltip">Primary tooltip</button>
+  <button type="button" class="btn btn-danger" data-bs-toggle="popover" data-bs-placement="bottom" data-bs-custom-class="popover-danger"
+    data-bs-title="Delete project" data-bs-content="This cannot be undone.">Danger popover</button>
+</div>
+<script>
+  document.querySelectorAll(&apos;[data-bs-toggle="tooltip"]&apos;).forEach((el) => new bootstrap.Tooltip(el))
+  document.querySelectorAll(&apos;[data-bs-toggle="popover"]&apos;).forEach((el) => new bootstrap.Popover(el))
+</script></div></body></html>'
+                      ></iframe>
+                      <pre
+                        class="astro-code dark-plus"
+                        style="background-color: #1e1e1e; color: #d4d4d4; overflow-x: auto"
+                        tabindex="0"
+                        data-language="html"
+                      ><code><span class="line"><span style="color:#808080">&#x3C;</span><span style="color:#569CD6">style</span><span style="color:#808080">></span></span>
+<span class="line"><span style="color:#D7BA7D">  .tooltip-primary</span><span style="color:#D4D4D4"> {</span></span>
+<span class="line"><span style="color:#9CDCFE">    --bs-tooltip-bg</span><span style="color:#D4D4D4">: </span><span style="color:#DCDCAA">var</span><span style="color:#D4D4D4">(</span><span style="color:#9CDCFE">--bs-primary</span><span style="color:#D4D4D4">);</span></span>
+<span class="line"><span style="color:#9CDCFE">    --bs-tooltip-color</span><span style="color:#D4D4D4">: </span><span style="color:#CE9178">#fff</span><span style="color:#D4D4D4">;</span></span>
+<span class="line"><span style="color:#D4D4D4">  }</span></span>
+<span class="line"><span style="color:#D7BA7D">  .popover-danger</span><span style="color:#D4D4D4"> {</span></span>
+<span class="line"><span style="color:#9CDCFE">    --bs-popover-border-color</span><span style="color:#D4D4D4">: </span><span style="color:#DCDCAA">var</span><span style="color:#D4D4D4">(</span><span style="color:#9CDCFE">--bs-danger</span><span style="color:#D4D4D4">);</span></span>
+<span class="line"><span style="color:#9CDCFE">    --bs-popover-header-bg</span><span style="color:#D4D4D4">: </span><span style="color:#DCDCAA">var</span><span style="color:#D4D4D4">(</span><span style="color:#9CDCFE">--bs-danger</span><span style="color:#D4D4D4">);</span></span>
+<span class="line"><span style="color:#9CDCFE">    --bs-popover-header-color</span><span style="color:#D4D4D4">: </span><span style="color:#CE9178">#fff</span><span style="color:#D4D4D4">;</span></span>
+<span class="line"><span style="color:#D4D4D4">  }</span></span>
+<span class="line"><span style="color:#808080">&#x3C;/</span><span style="color:#569CD6">style</span><span style="color:#808080">></span></span>
+<span class="line"><span style="color:#808080">&#x3C;</span><span style="color:#569CD6">div</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">"d-flex flex-wrap gap-2 align-items-center"</span><span style="color:#808080">></span></span>
+<span class="line"><span style="color:#808080">  &#x3C;</span><span style="color:#569CD6">button</span><span style="color:#9CDCFE"> type</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">"button"</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">"btn btn-primary"</span><span style="color:#9CDCFE"> data-bs-toggle</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">"tooltip"</span><span style="color:#9CDCFE"> data-bs-custom-class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">"tooltip-primary"</span><span style="color:#9CDCFE"> data-bs-title</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">"Primary tooltip"</span><span style="color:#808080">></span><span style="color:#D4D4D4">Primary tooltip</span><span style="color:#808080">&#x3C;/</span><span style="color:#569CD6">button</span><span style="color:#808080">></span></span>
+<span class="line"><span style="color:#808080">  &#x3C;</span><span style="color:#569CD6">button</span><span style="color:#9CDCFE"> type</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">"button"</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">"btn btn-danger"</span><span style="color:#9CDCFE"> data-bs-toggle</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">"popover"</span><span style="color:#9CDCFE"> data-bs-placement</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">"bottom"</span><span style="color:#9CDCFE"> data-bs-custom-class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">"popover-danger"</span></span>
+<span class="line"><span style="color:#9CDCFE">    data-bs-title</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">"Delete project"</span><span style="color:#9CDCFE"> data-bs-content</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">"This cannot be undone."</span><span style="color:#808080">></span><span style="color:#D4D4D4">Danger popover</span><span style="color:#808080">&#x3C;/</span><span style="color:#569CD6">button</span><span style="color:#808080">></span></span>
+<span class="line"><span style="color:#808080">&#x3C;/</span><span style="color:#569CD6">div</span><span style="color:#808080">></span></span>
+<span class="line"><span style="color:#808080">&#x3C;</span><span style="color:#569CD6">script</span><span style="color:#808080">></span></span>
+<span class="line"><span style="color:#9CDCFE">  document</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">querySelectorAll</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">'[data-bs-toggle="tooltip"]'</span><span style="color:#D4D4D4">).</span><span style="color:#DCDCAA">forEach</span><span style="color:#D4D4D4">((</span><span style="color:#9CDCFE">el</span><span style="color:#D4D4D4">) </span><span style="color:#569CD6">=></span><span style="color:#569CD6"> new</span><span style="color:#9CDCFE"> bootstrap</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">Tooltip</span><span style="color:#D4D4D4">(</span><span style="color:#9CDCFE">el</span><span style="color:#D4D4D4">))</span></span>
+<span class="line"><span style="color:#9CDCFE">  document</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">querySelectorAll</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">'[data-bs-toggle="popover"]'</span><span style="color:#D4D4D4">).</span><span style="color:#DCDCAA">forEach</span><span style="color:#D4D4D4">((</span><span style="color:#9CDCFE">el</span><span style="color:#D4D4D4">) </span><span style="color:#569CD6">=></span><span style="color:#569CD6"> new</span><span style="color:#9CDCFE"> bootstrap</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">Popover</span><span style="color:#D4D4D4">(</span><span style="color:#9CDCFE">el</span><span style="color:#D4D4D4">))</span></span>
+<span class="line"><span style="color:#808080">&#x3C;/</span><span style="color:#569CD6">script</span><span style="color:#808080">></span></span></code></pre>
+                    </div>
+                    <h5 id="in-cards-the-sidebar-and-dynamic-content">
+                      In cards, the sidebar and dynamic content
+                    </h5>
+                    <ul>
+                      <li>
+                        <strong>Card tools.</strong> Inside
+                        <code>.card-header &gt; .card-tools</code>, AdminLTE sets
+                        <code>position: relative</code> on any
+                        <code>[data-bs-toggle=&quot;tooltip&quot;]</code>. Put the attribute on the
+                        <code>.btn-tool</code> button, and keep an <code>aria-label</code> on
+                        icon-only buttons: the tooltip is not a replacement for it.
+                      </li>
+                      <li>
+                        <strong>Clipped popups.</strong> A parent with
+                        <code>overflow: hidden</code> or <code>overflow: auto</code> (the sidebar
+                        wrapper, a scrolling table) cuts the popup off. Set
+                        <code>data-bs-container=&quot;body&quot;</code>.
+                      </li>
+                      <li>
+                        <strong>Content added later.</strong>
+                        <code>new bootstrap.Tooltip(el)</code> only reaches the elements that exist
+                        when it runs. Either initialise the new elements after inserting them, or
+                        delegate once:
+                        <code
+                          >new bootstrap.Tooltip(document.body, { selector:
+                          &#39;[data-bs-toggle=&quot;tooltip&quot;]&#39; })</code
+                        >.
+                      </li>
+                      <li>
+                        <strong>Removing elements.</strong> Call
+                        <code>bootstrap.Tooltip.getInstance(el)?.dispose()</code> before you remove
+                        a trigger that has a tooltip open, or the popup stays on screen.
+                      </li>
+                    </ul>
+                    <h5 id="accessibility">Accessibility</h5>
+                    <ul>
+                      <li>
+                        Put the trigger on something that can take keyboard focus: a button, a link
+                        with an <code>href</code>, or an element with
+                        <code>tabindex=&quot;0&quot;</code>. A <code>&lt;span&gt;</code> or
+                        <code>&lt;i&gt;</code> with a tooltip is invisible to keyboard users.
+                      </li>
+                      <li>
+                        Bootstrap adds <code>aria-describedby</code> to the trigger while the popup
+                        is open. A tooltip must only add detail. Anything a visitor needs to
+                        complete a task belongs in visible text or an <code>aria-label</code>,
+                        because hover tooltips are unreliable on touch screens.
+                      </li>
+                      <li>
+                        The popup disappears as soon as the pointer leaves the trigger, so a visitor
+                        cannot move onto it to read it. For longer text or links, use a popover (it
+                        opens on click and stays), or put the text on the page.
+                      </li>
+                      <li>
+                        Popovers opened with <code>click</code> stay open until the trigger is
+                        clicked again. Keep their content short, or use
+                        <code>data-bs-trigger=&quot;focus&quot;</code>.
+                      </li>
+                    </ul>
+                    <h5 id="migrating-from-adminlte-3">Migrating from AdminLTE 3</h5>
+                    <p>
+                      AdminLTE 3 had no tooltip or popover code of its own either; it shipped
+                      Bootstrap 4’s. What changes is Bootstrap’s side:
+                    </p>
+                    <div class="table-responsive" tabindex="0">
+                      <table>
+                        <thead>
+                          <tr>
+                            <th></th>
+                            <th>AdminLTE 3 (Bootstrap 4)</th>
+                            <th>AdminLTE 4 (Bootstrap 5)</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr>
+                            <td>Attributes</td>
+                            <td>
+                              <code>data-toggle=&quot;tooltip&quot;</code>,
+                              <code>data-placement</code>, <code>data-html</code>,
+                              <code>data-content</code>, <code>data-trigger</code>
+                            </td>
+                            <td>
+                              <code>data-bs-toggle=&quot;tooltip&quot;</code>,
+                              <code>data-bs-placement</code>, <code>data-bs-html</code>,
+                              <code>data-bs-content</code>, <code>data-bs-trigger</code>
+                            </td>
+                          </tr>
+                          <tr>
+                            <td>Text</td>
+                            <td><code>title=&quot;…&quot;</code></td>
+                            <td>
+                              <code>data-bs-title=&quot;…&quot;</code> (a
+                              <code>title</code> attribute still works)
+                            </td>
+                          </tr>
+                          <tr>
+                            <td>Initialisation</td>
+                            <td>
+                              <code>$(&#39;[data-toggle=&quot;tooltip&quot;]&#39;).tooltip()</code>
+                            </td>
+                            <td>
+                              <code>new bootstrap.Tooltip(el)</code> for each element, as above
+                            </td>
+                          </tr>
+                          <tr>
+                            <td>Positioning library</td>
+                            <td>Popper.js 1</td>
+                            <td>
+                              <code>@popperjs/core</code> 2, or <code>bootstrap.bundle.min.js</code>
+                            </td>
+                          </tr>
+                          <tr>
+                            <td>HTML allow list</td>
+                            <td><code>whiteList</code></td>
+                            <td><code>allowList</code></td>
+                          </tr>
+                          <tr>
+                            <td>Custom templates</td>
+                            <td><code>.arrow</code></td>
+                            <td><code>.tooltip-arrow</code> and <code>.popover-arrow</code></td>
+                          </tr>
+                          <tr>
+                            <td>Placement classes</td>
+                            <td><code>.bs-tooltip-left</code>, <code>.bs-tooltip-right</code></td>
+                            <td><code>.bs-tooltip-start</code>, <code>.bs-tooltip-end</code></td>
+                          </tr>
+                          <tr>
+                            <td>Colours</td>
+                            <td>SCSS variables</td>
+                            <td>Custom properties above, and a mode-aware default</td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                    <p>
+                      The old jQuery call still runs in Bootstrap 5 if jQuery is on the page, but
+                      AdminLTE 4 does not load it. If the old <code>$().tooltip()</code> line is the
+                      only reason you still ship jQuery, replace it with the loop above.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!--end::App Content-->
+      </main>
+      <!--end::App Main-->
+      <!--begin::Footer-->
+      <footer class="app-footer">
+        <!--begin::To the end-->
+        <div class="float-end d-none d-sm-inline">Anything you want</div>
+        <!--end::To the end-->
+        <!--begin::Copyright-->
+        <strong>
+          Copyright &copy; 2014-2026&nbsp;
+          <a href="https://adminlte.io" class="text-decoration-none">AdminLTE.io</a>.
+        </strong>
+        All rights reserved.
+        <!--end::Copyright-->
+      </footer>
+      <!--end::Footer-->
+    </div>
+    <!--end::App Wrapper-->
+    <!--begin::Script-->
+    <!--begin::Third Party Plugin(OverlayScrollbars)-->
+    <script
+      src="https://cdn.jsdelivr.net/npm/overlayscrollbars@2.17.1/browser/overlayscrollbars.browser.es6.min.js"
+      crossorigin="anonymous"
+    ></script>
+    <!--end::Third Party Plugin(OverlayScrollbars)--><!--begin::Required Plugin(popperjs for Bootstrap 5)-->
+    <script
+      src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
+      crossorigin="anonymous"
+    ></script>
+    <!--end::Required Plugin(popperjs for Bootstrap 5)--><!--begin::Required Plugin(Bootstrap 5)-->
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.min.js"
+      crossorigin="anonymous"
+    ></script>
+    <!--end::Required Plugin(Bootstrap 5)--><!--begin::Required Plugin(AdminLTE)-->
+    <script src="../../js/adminlte.js"></script>
+    <!--end::Required Plugin(AdminLTE)-->
+    <!--begin::OverlayScrollbars Configure-->
+    <script>
+      const SELECTOR_SIDEBAR_WRAPPER = '.sidebar-wrapper';
+      const Default = {
+        scrollbarTheme: 'os-theme-light',
+        scrollbarAutoHide: 'leave',
+        scrollbarClickScroll: true,
+      };
+      document.addEventListener('DOMContentLoaded', function () {
+        const sidebarWrapper = document.querySelector(SELECTOR_SIDEBAR_WRAPPER);
+
+        // Disable OverlayScrollbars on mobile devices to prevent touch interference
+        const isMobile = window.innerWidth <= 992;
+
+        if (
+          sidebarWrapper &&
+          globalThis.OverlayScrollbarsGlobal?.OverlayScrollbars !== undefined &&
+          !isMobile
+        ) {
+          OverlayScrollbarsGlobal.OverlayScrollbars(sidebarWrapper, {
+            scrollbars: {
+              theme: Default.scrollbarTheme,
+              autoHide: Default.scrollbarAutoHide,
+              clickScroll: Default.scrollbarClickScroll,
+            },
+          });
+        }
+      });
+    </script>
+    <!--end::OverlayScrollbars Configure-->
+
+    <!--begin::Color Mode Toggle-->
+    <!-- The light/dark/auto switcher ships in adminlte.js as the ColorMode
+     module (since 4.1) — no page script needed. Only the no-flash snippet
+     in <head> stays inline, because it must run before first paint. -->
+    <!--end::Color Mode Toggle-->
+
+    <script>
+      document.addEventListener('DOMContentLoaded', () => {
+        'use strict';
+        for (const pre of document.querySelectorAll('.docs-page pre.astro-code')) {
+          const wrapper = document.createElement('div');
+          wrapper.className = 'docs-code';
+          pre.before(wrapper);
+          wrapper.append(pre);
+
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'btn btn-sm docs-copy';
+          button.innerHTML =
+            '<i class="bi bi-clipboard" aria-hidden="true"></i> <span aria-live="polite">Copy</span>';
+          wrapper.prepend(button);
+        }
+
+        // Live examples (_example.astro): size each iframe to its content and
+        // keep its colour mode in step with the page.
+        const frames = [...document.querySelectorAll('.docs-example-frame')];
+        const syncFrame = (frame) => {
+          const root = frame.contentDocument?.querySelector('.docs-example-root');
+          if (!root) {
+            return;
+          }
+
+          frame.contentDocument.documentElement.setAttribute(
+            'data-bs-theme',
+            document.documentElement.getAttribute('data-bs-theme') || 'light',
+          );
+          frame.style.height = Math.ceil(root.getBoundingClientRect().height) + 'px';
+        };
+
+        const watchFrame = (frame) => {
+          syncFrame(frame);
+          const root = frame.contentDocument?.querySelector('.docs-example-root');
+          if (root) {
+            new ResizeObserver(() => syncFrame(frame)).observe(root);
+          }
+        };
+
+        for (const frame of frames) {
+          if (
+            frame.contentDocument?.readyState === 'complete' &&
+            frame.contentDocument.querySelector('.docs-example-root')
+          ) {
+            watchFrame(frame);
+          }
+
+          frame.addEventListener('load', () => watchFrame(frame));
+        }
+
+        new MutationObserver(() => {
+          for (const frame of frames) {
+            syncFrame(frame);
+          }
+        }).observe(document.documentElement, {
+          attributes: true,
+          attributeFilter: ['data-bs-theme'],
+        });
+
+        document.addEventListener('click', async (event) => {
+          const button = event.target.closest('.docs-copy');
+          if (!button) {
+            return;
+          }
+
+          const label = button.querySelector('span');
+          const code = button.parentElement.querySelector('pre').textContent.replace(/\n$/, '');
+          try {
+            await navigator.clipboard.writeText(code);
+            label.textContent = 'Copied';
+          } catch {
+            label.textContent = 'Press Ctrl+C';
+            const range = document.createRange();
+            range.selectNodeContents(button.parentElement.querySelector('pre'));
+            const selection = globalThis.getSelection();
+            selection.removeAllRanges();
+            selection.addRange(range);
+          }
+
+          setTimeout(() => {
+            label.textContent = 'Copy';
+          }, 2000);
+        });
+      });
+    </script>
+
+    <!--email_on-->
+
+    <!--end::Script-->
+  </body>
+  <!--end::Body-->
+</html>

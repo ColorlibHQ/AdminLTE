@@ -49,6 +49,13 @@ const PAGES = [
   '/docs/components/info-box.html',
   '/docs/components/small-box.html',
   '/docs/components/timeline.html',
+  '/docs/components/alerts.html',
+  '/docs/components/direct-chat.html',
+  '/docs/components/progress.html',
+  '/docs/components/ribbons.html',
+  '/docs/components/sidebar-menu.html',
+  '/docs/components/toasts.html',
+  '/docs/components/tooltips-popovers.html',
   '/docs/colors.html'
 ]
 

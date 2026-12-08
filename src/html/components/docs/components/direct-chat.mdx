@@ -1,0 +1,220 @@
+import Example from "@components/docs/_example.astro"
+
+The direct chat is a chat panel built on a card: a scrolling list of messages, a message box in the footer, and a contacts list that slides over the messages. This page covers the markup, the colour variants and what changed since AdminLTE 3. The behaviour, which is only the contacts toggle, is documented on the [DirectChat plugin](../javascript/direct-chat.html) page. The styles are CSS and the toggle is a single click handler in `adminlte.js`. The chat has no connection to a server: sending, receiving and scrolling to the newest message are yours to write.
+
+##### Example
+
+A `.card.direct-chat` holds a `.direct-chat-messages` list and, optionally, a `.direct-chat-contacts` pane. The button with `data-lte-toggle="chat-pane"` slides the contacts over the messages and back. Click it in the example.
+
+export const basic = `
+<div class="card direct-chat direct-chat-primary mb-0">
+  <div class="card-header">
+    <h3 class="card-title">Direct chat</h3>
+    <div class="card-tools">
+      <button type="button" class="btn btn-tool" data-lte-toggle="chat-pane" aria-label="Show or hide contacts">
+        <i class="bi bi-people-fill" aria-hidden="true"></i>
+      </button>
+    </div>
+  </div>
+  <div class="card-body">
+    <div class="direct-chat-messages" role="log" tabindex="0" aria-label="Chat messages">
+      <div class="direct-chat-msg">
+        <div class="direct-chat-infos clearfix">
+          <span class="direct-chat-name float-start">Alexander Pierce</span>
+          <span class="direct-chat-timestamp float-end">2:00 pm</span>
+        </div>
+        <img class="direct-chat-img" src="../../assets/img/user1-128x128.jpg" alt="Alexander Pierce" />
+        <div class="direct-chat-text">Is this template really for free? That is unbelievable!</div>
+      </div>
+      <div class="direct-chat-msg end">
+        <div class="direct-chat-infos clearfix">
+          <span class="direct-chat-name float-end">Sarah Bullock</span>
+          <span class="direct-chat-timestamp float-start">2:05 pm</span>
+        </div>
+        <img class="direct-chat-img" src="../../assets/img/user3-128x128.jpg" alt="Sarah Bullock" />
+        <div class="direct-chat-text">You better believe it!</div>
+      </div>
+      <div class="direct-chat-msg">
+        <div class="direct-chat-infos clearfix">
+          <span class="direct-chat-name float-start">Alexander Pierce</span>
+          <span class="direct-chat-timestamp float-end">5:37 pm</span>
+        </div>
+        <img class="direct-chat-img" src="../../assets/img/user1-128x128.jpg" alt="Alexander Pierce" />
+        <div class="direct-chat-text">Working with AdminLTE on a great new app! Wanna join?</div>
+      </div>
+    </div>
+    <div class="direct-chat-contacts">
+      <ul class="contacts-list">
+        <li>
+          <a href="#">
+            <img class="contacts-list-img" src="../../assets/img/user7-128x128.jpg" alt="" />
+            <div class="contacts-list-info">
+              <span class="contacts-list-name">Sarah Doe <small class="contacts-list-date float-end">2/23</small></span>
+              <span class="contacts-list-msg">I will be waiting for...</span>
+            </div>
+          </a>
+        </li>
+        <li>
+          <a href="#">
+            <img class="contacts-list-img" src="../../assets/img/user5-128x128.jpg" alt="" />
+            <div class="contacts-list-info">
+              <span class="contacts-list-name">Nora Vans <small class="contacts-list-date float-end">2/10</small></span>
+              <span class="contacts-list-msg">Where is your new...</span>
+            </div>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+  <div class="card-footer">
+    <form action="#" method="post">
+      <div class="input-group">
+        <input type="text" name="message" placeholder="Type a message" aria-label="Message" class="form-control" />
+        <button type="submit" class="btn btn-primary">Send</button>
+      </div>
+    </form>
+  </div>
+</div>
+`
+
+<Example title="Direct chat" code={basic} lte />
+
+##### Anatomy
+
+| Class | Description |
+|---|---|
+| `.direct-chat` | Modifier on the `.card`. Removes the body padding and clips the contacts pane. |
+| `.direct-chat-messages` | The scrolling list: `250px` tall, `overflow: auto`. |
+| `.direct-chat-msg` | One message. Add `.end` for the sender's own messages, which puts the avatar and the bubble on the other side. |
+| `.direct-chat-infos` | The line above the bubble, with the name and time. Give it `.clearfix`, as both children are floated. |
+| `.direct-chat-name`, `.direct-chat-timestamp` | Name and time. Float them to opposite sides, and swap the sides in an `.end` message. |
+| `.direct-chat-img` | The `40px` round avatar, floated to the start (to the end in an `.end` message). |
+| `.direct-chat-text` | The bubble, with an arrow pointing at the avatar. |
+| `.direct-chat-contacts` | The contacts pane, which sits off to the side until `.direct-chat-contacts-open` is added to the `.direct-chat`. |
+| `.contacts-list` | The list inside it. Each `<li>` holds `.contacts-list-img`, `.contacts-list-info`, `.contacts-list-name`, `.contacts-list-date` and `.contacts-list-msg`. |
+| `.direct-chat-contacts-light` | Modifier on `.direct-chat-contacts`: a light pane in place of the inverse (dark in light mode) default. |
+| `.timestamp-light`, `.timestamp-dark` | Modifiers on `.direct-chat`: make the timestamps lighter or darker. |
+
+The messages area is a fixed `250px`; set `.direct-chat-messages` and `.direct-chat-contacts` to a different `height` (both together) for a taller chat. `.direct-chat-contacts` is positioned over the body, so it follows whatever height the body has.
+
+##### Colours
+
+The bubbles for `.end` messages take their colour from the `.direct-chat-{color}` modifier on the card, and the others stay neutral. The text colour is chosen for contrast. Without a modifier, `.end` bubbles are neutral too.
+
+export const colours = `
+<div class="row g-3">
+  <div class="col-md-6">
+    <div class="card direct-chat direct-chat-success mb-0">
+      <div class="card-header"><h3 class="card-title">direct-chat-success</h3></div>
+      <div class="card-body">
+        <div class="direct-chat-messages" style="height: 130px" role="log" tabindex="0" aria-label="Success chat messages">
+          <div class="direct-chat-msg">
+            <img class="direct-chat-img" src="../../assets/img/user1-128x128.jpg" alt="Alexander Pierce" />
+            <div class="direct-chat-text">Did the deploy finish?</div>
+          </div>
+          <div class="direct-chat-msg end">
+            <img class="direct-chat-img" src="../../assets/img/user3-128x128.jpg" alt="Sarah Bullock" />
+            <div class="direct-chat-text">Yes, all green.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="card direct-chat direct-chat-warning mb-0">
+      <div class="card-header"><h3 class="card-title">direct-chat-warning</h3></div>
+      <div class="card-body">
+        <div class="direct-chat-messages" style="height: 130px" role="log" tabindex="0" aria-label="Warning chat messages">
+          <div class="direct-chat-msg">
+            <img class="direct-chat-img" src="../../assets/img/user1-128x128.jpg" alt="Alexander Pierce" />
+            <div class="direct-chat-text">Can you look at the invoice?</div>
+          </div>
+          <div class="direct-chat-msg end">
+            <img class="direct-chat-img" src="../../assets/img/user3-128x128.jpg" alt="Sarah Bullock" />
+            <div class="direct-chat-text">On it.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+`
+
+<Example title="Direct chat colours" code={colours} />
+
+`.direct-chat-{color}` exists for each theme colour and sets `--lte-direct-chat-bg` and `--lte-direct-chat-color`. Set the two properties on your own class to use any other colour:
+
+```css
+.direct-chat-brand {
+  --lte-direct-chat-bg: #6f42c1;
+  --lte-direct-chat-color: #fff;
+}
+```
+
+##### Adding messages from JavaScript
+
+Append a `.direct-chat-msg` to the list and scroll to the bottom. Use `textContent` for the message, so what a user types can never be inserted as HTML:
+
+```js
+function addMessage(list, { name, time, avatar, text, own }) {
+  const msg = document.createElement("div")
+  msg.className = "direct-chat-msg" + (own ? " end" : "")
+
+  const infos = document.createElement("div")
+  infos.className = "direct-chat-infos clearfix"
+  const nameEl = document.createElement("span")
+  nameEl.className = "direct-chat-name " + (own ? "float-end" : "float-start")
+  nameEl.textContent = name
+  const timeEl = document.createElement("span")
+  timeEl.className = "direct-chat-timestamp " + (own ? "float-start" : "float-end")
+  timeEl.textContent = time
+  infos.append(nameEl, timeEl)
+
+  const img = document.createElement("img")
+  img.className = "direct-chat-img"
+  img.src = avatar
+  img.alt = name
+
+  const bubble = document.createElement("div")
+  bubble.className = "direct-chat-text"
+  bubble.textContent = text
+
+  msg.append(infos, img, bubble)
+  list.append(msg)
+  list.scrollTop = list.scrollHeight
+}
+
+addMessage(document.querySelector(".direct-chat-messages"), {
+  name: "Sarah Bullock", time: "2:05 pm", avatar: "user3.jpg", text: "On my way.", own: true
+})
+```
+
+Because `.direct-chat-messages` has `role="log"`, a screen reader announces each message that is added.
+
+##### Contacts toggle
+
+`data-lte-toggle="chat-pane"` on any button inside the `.direct-chat` toggles the `.direct-chat-contacts-open` class on that card, and fires `expanded.lte.direct-chat` or `collapsed.lte.direct-chat`. To open the pane from your own code, use `new DirectChat(el).toggle()` or toggle the class yourself. The [DirectChat plugin page](../javascript/direct-chat.html) has the events and the programmatic API.
+
+The toggle does not set `aria-expanded`, and the contacts list stays in the tab order while it is slid out of view. If the pane is more than a decoration in your app, set `aria-expanded` on the button yourself in an `expanded.lte.direct-chat` and `collapsed.lte.direct-chat` listener, and give the button an `aria-label`.
+
+##### Accessibility
+
+- Give `.direct-chat-messages` `role="log"`, an `aria-label` and `tabindex="0"`, as in the example. The log role makes new messages announced, and the tabindex lets a keyboard user scroll the list.
+- Give every avatar an `alt` (the person's name) or an empty `alt` when the name is shown next to it, and the message input an `aria-label` or a visible label.
+- Icon-only buttons need `aria-label`. A `title` alone is not read reliably.
+- Mark each message's sender in text, not only by the side it is on: the name in `.direct-chat-name` does that.
+- In a live chat, do not move focus away from the message box when a message arrives.
+
+##### Migrating from AdminLTE 3
+
+| | AdminLTE 3 | AdminLTE 4 |
+|---|---|---|
+| Own messages | `.direct-chat-msg.right`, with `.float-right` and `.float-left` on the name and time | `.direct-chat-msg.end`, with `.float-end` and `.float-start` |
+| Contacts toggle | `data-widget="chat-pane-toggle"` | `data-lte-toggle="chat-pane"` |
+| The toggle button | `<button class="btn btn-tool" title="Contacts" …><i class="fas fa-comments"></i></button>` | The same button with a Bootstrap Icons `<i>`; add an `aria-label` |
+| JavaScript | jQuery: `$('[data-widget="chat-pane-toggle"]').DirectChat('toggle')`, event `toggled.lte.directchat` | `DirectChat` class, events `expanded.lte.direct-chat` and `collapsed.lte.direct-chat` |
+| Message box | `.input-group-append` around the button | Bootstrap 5 has no `-append`: the button goes directly in `.input-group` |
+| Colours | `.direct-chat-primary` and the other named colours | The same classes, now driven by `--lte-direct-chat-bg` and `--lte-direct-chat-color` |
+| Dark mode | Overrides in `.dark-mode` | Automatic with `data-bs-theme="dark"` |
+
+The stylesheet still has a `.chat-pane-open` rule, a leftover. Neither version's JavaScript toggles it. `.direct-chat-contacts-open` is the class to style.

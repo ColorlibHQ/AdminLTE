@@ -1,0 +1,136 @@
+import Example from "@components/docs/_example.astro"
+
+AdminLTE 4 uses Bootstrap 5's alert unchanged: the classes and `data-bs-*` attributes below are Bootstrap's, and AdminLTE's CSS and colour modes style it. AdminLTE 4 adds no alert styles of its own. This page shows the patterns an admin panel needs (icons, dismissing, messages added from JavaScript) and what changed from AdminLTE 3, whose alerts were solid blocks of colour. Bootstrap's [alert reference](https://getbootstrap.com/docs/5.3/components/alerts/) has the full list.
+
+##### Example
+
+An alert is a `.alert` plus one colour class and `role="alert"`. Use `.alert-link` for links inside it, so they take the alert's colour.
+
+export const basic = `
+<div class="alert alert-primary" role="alert">
+  A simple primary alert with <a href="#" class="alert-link">an example link</a>.
+</div>
+<div class="alert alert-secondary" role="alert">Secondary: neutral information.</div>
+<div class="alert alert-success" role="alert">Success: your changes have been saved.</div>
+<div class="alert alert-danger" role="alert">Danger: the payment could not be processed.</div>
+<div class="alert alert-warning" role="alert">Warning: your trial ends in three days.</div>
+<div class="alert alert-info" role="alert">Info: a new version is available.</div>
+<div class="alert alert-light" role="alert">Light: a quiet note.</div>
+<div class="alert alert-dark" role="alert">Dark: an emphasised note.</div>
+`
+
+<Example title="Alerts" code={basic} />
+
+Each colour sets a subtle background, a border and a text colour from the same theme colour, and all of them switch with `data-bs-theme="dark"`.
+
+##### Icon and heading
+
+Use `.d-flex` for an icon beside the text, and `.alert-heading` with a paragraph for a longer message. Icons are decorative, so hide them from assistive technology and begin the text with the status word.
+
+export const icons = `
+<div class="alert alert-success d-flex align-items-center" role="alert">
+  <i class="bi bi-check-circle-fill flex-shrink-0 me-2" aria-hidden="true"></i>
+  <div>Success: the report was exported.</div>
+</div>
+<div class="alert alert-warning" role="alert">
+  <h4 class="alert-heading fs-5"><i class="bi bi-exclamation-triangle-fill me-2" aria-hidden="true"></i>Storage almost full</h4>
+  <p>You have used 92% of your plan. Uploads stop at 100%.</p>
+  <hr>
+  <p class="mb-0">Remove old exports or <a href="#" class="alert-link">upgrade your plan</a>.</p>
+</div>
+`
+
+<Example title="Alerts with an icon and a heading" code={icons} />
+
+##### Dismissing
+
+Add `.alert-dismissible`, `.fade` and `.show` to the alert and a `.btn-close` with `data-bs-dismiss="alert"` as its last child. Bootstrap's JavaScript removes the alert when the button is clicked; there is nothing to initialise.
+
+export const dismissible = `
+<div class="alert alert-info alert-dismissible fade show" role="alert">
+  <strong>Heads up.</strong> Your session expires in ten minutes.
+  <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+</div>
+`
+
+<Example title="Dismissible alert" code={dismissible} js />
+
+Dismissing removes the element from the page, so it will not come back on reload unless your server renders it again. Bootstrap fires `close.bs.alert` before and `closed.bs.alert` after, and `bootstrap.Alert.getOrCreateInstance(el).close()` closes one from code.
+
+##### Alerts added from JavaScript
+
+Screen readers announce a `role="alert"` element that is inserted after the page loads, but only if the region that holds it was already there. Keep an empty container in the page and add the alert to it:
+
+```html
+<div id="alert-area" aria-live="polite"></div>
+```
+
+```js
+function showAlert(message, type = "success") {
+  const alert = document.createElement("div")
+  alert.className = "alert alert-" + type + " alert-dismissible fade show"
+  alert.setAttribute("role", "alert")
+
+  const text = document.createElement("span")
+  text.textContent = message // not innerHTML: the message may come from user input
+
+  const close = document.createElement("button")
+  close.type = "button"
+  close.className = "btn-close"
+  close.dataset.bsDismiss = "alert"
+  close.setAttribute("aria-label", "Close")
+
+  alert.append(text, close)
+  document.getElementById("alert-area").append(alert)
+}
+```
+
+For a message that disappears by itself, or floats above the page, use a [toast](toasts.html) instead.
+
+##### Solid alerts
+
+AdminLTE 3 drew every alert as a solid block with white text. Bootstrap 5 does not. To get the solid look for one alert, use a `.text-bg-*` utility in place of the colour class:
+
+export const solid = `
+<div class="alert text-bg-danger d-flex align-items-center" role="alert">
+  <i class="bi bi-slash-circle me-2" aria-hidden="true"></i>
+  <div>Access denied: <a href="#" class="alert-link text-reset">ask an administrator</a> for permission.</div>
+</div>
+<div class="alert text-bg-success mb-0" role="alert">Saved. <a href="#" class="alert-link text-reset">Undo</a></div>
+`
+
+<Example title="Solid alerts" code={solid} />
+
+`.text-bg-*` sets the background and a readable text colour, in both colour modes. `.text-reset` keeps the link in that text colour. The utility does not change the border, which is transparent unless you add a colour class.
+
+##### Class reference
+
+| Class | Description |
+|---|---|
+| `.alert` | Required. Padding, border and radius. |
+| `.alert-{color}` | `primary`, `secondary`, `success`, `danger`, `warning`, `info`, `light` or `dark`. |
+| `.alert-heading` | Heading colour inherits the alert's text colour. |
+| `.alert-link` | Bold link in the alert's colour. |
+| `.alert-dismissible` | Makes room on the trailing edge for the close button. |
+| `.fade.show` | Fade out on dismiss. |
+
+Custom properties on `.alert`: `--bs-alert-bg`, `--bs-alert-color`, `--bs-alert-border-color`, `--bs-alert-link-color`, `--bs-alert-padding-x`, `--bs-alert-padding-y`, `--bs-alert-border-radius`.
+
+##### Accessibility
+
+- `role="alert"` announces the message immediately and interrupts the screen reader. Use it for messages that follow an action or an error. A note that is just part of the page needs no role: use a [callout](callout.html).
+- Colour is not enough. Begin the text with "Success", "Warning" or "Error", or add an icon with a text alternative.
+- The `.btn-close` needs `aria-label="Close"`. Keyboard users reach it with Tab.
+- Do not leave a dismissible alert the only place an error is described: once closed, it is gone.
+
+##### Migrating from AdminLTE 3
+
+| | AdminLTE 3 | AdminLTE 4 |
+|---|---|---|
+| Colour | `.alert-danger` was solid with white text. `.alert-default-danger` was the light version. | `.alert-danger` is the light (subtle) version. For solid, use `.alert.text-bg-danger`. |
+| Close button | `<button class="close" data-dismiss="alert">&times;</button>` | `<button class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>` |
+| Icon and title | `<h5><i class="icon fas fa-ban"></i> Alert!</h5>` (`.alert .icon` had a right margin) | `.alert-heading` with a Bootstrap Icons `<i>` and `.me-2` |
+| Links | Every `<a>` in an alert was white and underlined | `.alert-link` |
+| Dark mode | `.dark-mode` overrides | Automatic with `data-bs-theme="dark"` |
+
+To convert a page, do the solid ones first: replace each `alert alert-{color}` with `alert text-bg-{color}` where you want to keep the solid look. Then replace `alert-default-{color}` with `alert-{color}`.

@@ -607,15 +607,45 @@
                     </a>
                   </li>
                   <li class="nav-item">
+                    <a href="../../docs/components/alerts.html" class="nav-link">
+                      <i class="nav-icon bi bi-circle"></i>
+                      <p>Alerts</p>
+                    </a>
+                  </li>
+                  <li class="nav-item">
                     <a href="../../docs/components/callout.html" class="nav-link">
                       <i class="nav-icon bi bi-circle"></i>
                       <p>Callout</p>
                     </a>
                   </li>
                   <li class="nav-item">
+                    <a href="../../docs/components/direct-chat.html" class="nav-link">
+                      <i class="nav-icon bi bi-circle"></i>
+                      <p>Direct Chat</p>
+                    </a>
+                  </li>
+                  <li class="nav-item">
                     <a href="../../docs/components/info-box.html" class="nav-link">
                       <i class="nav-icon bi bi-circle"></i>
                       <p>Info Box</p>
+                    </a>
+                  </li>
+                  <li class="nav-item">
+                    <a href="../../docs/components/progress.html" class="nav-link">
+                      <i class="nav-icon bi bi-circle"></i>
+                      <p>Progress</p>
+                    </a>
+                  </li>
+                  <li class="nav-item">
+                    <a href="../../docs/components/ribbons.html" class="nav-link">
+                      <i class="nav-icon bi bi-circle"></i>
+                      <p>Ribbons</p>
+                    </a>
+                  </li>
+                  <li class="nav-item">
+                    <a href="../../docs/components/sidebar-menu.html" class="nav-link">
+                      <i class="nav-icon bi bi-circle"></i>
+                      <p>Sidebar Menu</p>
                     </a>
                   </li>
                   <li class="nav-item">
@@ -628,6 +658,18 @@
                     <a href="../../docs/components/timeline.html" class="nav-link">
                       <i class="nav-icon bi bi-circle"></i>
                       <p>Timeline</p>
+                    </a>
+                  </li>
+                  <li class="nav-item">
+                    <a href="../../docs/components/toasts.html" class="nav-link">
+                      <i class="nav-icon bi bi-circle"></i>
+                      <p>Toasts</p>
+                    </a>
+                  </li>
+                  <li class="nav-item">
+                    <a href="../../docs/components/tooltips-popovers.html" class="nav-link">
+                      <i class="nav-icon bi bi-circle"></i>
+                      <p>Tooltips and Popovers</p>
                     </a>
                   </li>
                   <li class="nav-item">
@@ -823,79 +865,11 @@
                     </p>
                     <p>
                       The <a href="callout.html">callout</a>, <a href="info-box.html">info box</a>,
-                      <a href="small-box.html">small box</a> and
-                      <a href="timeline.html">timeline</a> have pages of their own, with live
+                      <a href="small-box.html">small box</a>, <a href="timeline.html">timeline</a>,
+                      <a href="ribbons.html">ribbons</a>, <a href="progress.html">progress bars</a>,
+                      <a href="toasts.html">toasts</a> and
+                      <a href="direct-chat.html">direct chat</a> have pages of their own, with live
                       examples.
-                    </p>
-                    <h5 id="ribbons">Ribbons</h5>
-                    <p>
-                      A diagonal banner pinned to the top corner of a positioned ancestor. See the
-                      <a href="../../UI/ribbons.html">ribbons demo</a>.
-                    </p>
-                    <pre
-                      class="astro-code dark-plus"
-                      style="background-color: #1e1e1e; color: #d4d4d4; overflow-x: auto"
-                      tabindex="0"
-                      data-language="html"
-                    ><code><span class="line"><span style="color:#808080">&lt;</span><span style="color:#569CD6">div</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;card&quot;</span><span style="color:#808080">&gt;</span></span>
-<span class="line"><span style="color:#808080">  &lt;</span><span style="color:#569CD6">div</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;ribbon-wrapper&quot;</span><span style="color:#808080">&gt;</span></span>
-<span class="line"><span style="color:#808080">    &lt;</span><span style="color:#569CD6">div</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;ribbon text-bg-primary&quot;</span><span style="color:#808080">&gt;</span><span style="color:#D4D4D4">New</span><span style="color:#808080">&lt;/</span><span style="color:#569CD6">div</span><span style="color:#808080">&gt;</span></span>
-<span class="line"><span style="color:#808080">  &lt;/</span><span style="color:#569CD6">div</span><span style="color:#808080">&gt;</span></span>
-<span class="line"><span style="color:#808080">  &lt;</span><span style="color:#569CD6">div</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;card-body&quot;</span><span style="color:#808080">&gt;</span><span style="color:#D4D4D4">…</span><span style="color:#808080">&lt;/</span><span style="color:#569CD6">div</span><span style="color:#808080">&gt;</span></span>
-<span class="line"><span style="color:#808080">&lt;/</span><span style="color:#569CD6">div</span><span style="color:#808080">&gt;</span></span></code></pre>
-                    <div class="table-responsive" tabindex="0">
-                      <table>
-                        <thead>
-                          <tr>
-                            <th>Class</th>
-                            <th>Description</th>
-                          </tr>
-                        </thead>
-                        <tbody>
-                          <tr>
-                            <td><code>.ribbon-wrapper</code></td>
-                            <td>
-                              The square that clips the banner. Must sit inside something positioned
-                              — <code>.card</code> already is; anything else needs
-                              <code>.position-relative</code>.
-                            </td>
-                          </tr>
-                          <tr>
-                            <td><code>.ribbon</code></td>
-                            <td>
-                              The banner itself. Colour comes from a
-                              <code>.text-bg-*</code> utility.
-                            </td>
-                          </tr>
-                          <tr>
-                            <td><code>.ribbon-wrapper.ribbon-lg</code></td>
-                            <td>Larger corner, <code>1rem</code> text.</td>
-                          </tr>
-                          <tr>
-                            <td><code>.ribbon-wrapper.ribbon-xl</code></td>
-                            <td>Largest corner, <code>1.25rem</code> text.</td>
-                          </tr>
-                        </tbody>
-                      </table>
-                    </div>
-                    <p>
-                      The banner’s width is derived from <code>--lte-ribbon-size</code>, so
-                      overriding that one property rescales the whole thing:
-                    </p>
-                    <pre
-                      class="astro-code dark-plus"
-                      style="background-color: #1e1e1e; color: #d4d4d4; overflow-x: auto"
-                      tabindex="0"
-                      data-language="css"
-                    ><code><span class="line"><span style="color:#D7BA7D">.ribbon-wrapper.ribbon-custom</span><span style="color:#D4D4D4"> {</span></span>
-<span class="line"><span style="color:#9CDCFE">  --lte-ribbon-size</span><span style="color:#D4D4D4">: </span><span style="color:#B5CEA8">90px</span><span style="color:#D4D4D4">;</span></span>
-<span class="line"><span style="color:#9CDCFE">  --lte-ribbon-width</span><span style="color:#D4D4D4">: </span><span style="color:#B5CEA8">130px</span><span style="color:#D4D4D4">;</span></span>
-<span class="line"><span style="color:#D4D4D4">}</span></span></code></pre>
-                    <p>
-                      Keep labels short. The banner is clipped to the corner square, so only about
-                      <code>64px</code> of it is readable at the default size — roughly six
-                      characters. <code>.ribbon-lg</code> and <code>.ribbon-xl</code> give you more
-                      room. In RTL the corner and the rotation both mirror, with no extra markup.
                     </p>
                     <h5 id="social-and-post-widgets">Social and post widgets</h5>
                     <p>
@@ -976,67 +950,12 @@
                       <code>$lte-widget-user-image-size</code>); the footer’s top padding is derived
                       from them, so changing one value keeps the overlap correct.
                     </p>
-                    <h5 id="progress-bars">Progress bars</h5>
-                    <p>Extra sizes on top of Bootstrap’s <code>.progress</code>.</p>
-                    <div class="table-responsive" tabindex="0">
-                      <table>
-                        <thead>
-                          <tr>
-                            <th>Class</th>
-                            <th>Height</th>
-                          </tr>
-                        </thead>
-                        <tbody>
-                          <tr>
-                            <td><code>.progress-sm</code></td>
-                            <td><code>10px</code></td>
-                          </tr>
-                          <tr>
-                            <td><code>.progress-xs</code></td>
-                            <td><code>7px</code></td>
-                          </tr>
-                          <tr>
-                            <td><code>.progress-xxs</code></td>
-                            <td><code>3px</code></td>
-                          </tr>
-                        </tbody>
-                      </table>
-                    </div>
-                    <p>
-                      <code>.progress.vertical</code> turns a bar on its side, and
-                      <code>.progress-group</code> pairs a bar with a label row.
-                    </p>
-                    <h5 id="toasts">Toasts</h5>
-                    <p>
-                      <code>.toast-{color}</code> themes a Bootstrap toast per
-                      <code>$theme-colors</code>: coloured header, subtle body, matching border. The
-                      close button flips to its white variant on dark headers automatically, in both
-                      colour modes.
-                    </p>
-                    <pre
-                      class="astro-code dark-plus"
-                      style="background-color: #1e1e1e; color: #d4d4d4; overflow-x: auto"
-                      tabindex="0"
-                      data-language="html"
-                    ><code><span class="line"><span style="color:#808080">&lt;</span><span style="color:#569CD6">div</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;toast toast-success&quot;</span><span style="color:#9CDCFE"> role</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;alert&quot;</span><span style="color:#9CDCFE"> aria-live</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;assertive&quot;</span><span style="color:#9CDCFE"> aria-atomic</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;true&quot;</span><span style="color:#808080">&gt;</span></span>
-<span class="line"><span style="color:#808080">  &lt;</span><span style="color:#569CD6">div</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;toast-header&quot;</span><span style="color:#808080">&gt;</span></span>
-<span class="line"><span style="color:#808080">    &lt;</span><span style="color:#569CD6">strong</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;me-auto&quot;</span><span style="color:#808080">&gt;</span><span style="color:#D4D4D4">Saved</span><span style="color:#808080">&lt;/</span><span style="color:#569CD6">strong</span><span style="color:#808080">&gt;</span></span>
-<span class="line"><span style="color:#808080">    &lt;</span><span style="color:#569CD6">button</span><span style="color:#9CDCFE"> type</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;button&quot;</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;btn-close&quot;</span><span style="color:#9CDCFE"> data-bs-dismiss</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;toast&quot;</span><span style="color:#9CDCFE"> aria-label</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;Close&quot;</span><span style="color:#808080">&gt;&lt;/</span><span style="color:#569CD6">button</span><span style="color:#808080">&gt;</span></span>
-<span class="line"><span style="color:#808080">  &lt;/</span><span style="color:#569CD6">div</span><span style="color:#808080">&gt;</span></span>
-<span class="line"><span style="color:#808080">  &lt;</span><span style="color:#569CD6">div</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;toast-body&quot;</span><span style="color:#808080">&gt;</span><span style="color:#D4D4D4">Your changes have been saved.</span><span style="color:#808080">&lt;/</span><span style="color:#569CD6">div</span><span style="color:#808080">&gt;</span></span>
-<span class="line"><span style="color:#808080">&lt;/</span><span style="color:#569CD6">div</span><span style="color:#808080">&gt;</span></span></code></pre>
                     <h5 id="image-sizes">Image sizes</h5>
                     <p>
                       <code>.img-size-32</code>, <code>.img-size-50</code> and
                       <code>.img-size-64</code> set a width in pixels and leave the height
                       automatic. They exist for avatars in dropdowns and lists, where a Bootstrap
                       sizing utility would need two classes.
-                    </p>
-                    <h5 id="direct-chat">Direct chat</h5>
-                    <p>
-                      The chat panel has its own page — see the
-                      <a href="../javascript/direct-chat.html">DirectChat plugin</a> for its markup
-                      and the contacts-pane toggle.
                     </p>
                   </div>
                 </div>
@@ -1188,7 +1107,7 @@
           }
 
           const label = button.querySelector('span');
-          const code = button.parentElement.querySelector('pre').innerText.replace(/\n$/, '');
+          const code = button.parentElement.querySelector('pre').textContent.replace(/\n$/, '');
           try {
             await navigator.clipboard.writeText(code);
             label.textContent = 'Copied';

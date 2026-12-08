@@ -607,15 +607,45 @@
                     </a>
                   </li>
                   <li class="nav-item">
+                    <a href="../../docs/components/alerts.html" class="nav-link">
+                      <i class="nav-icon bi bi-circle"></i>
+                      <p>Alerts</p>
+                    </a>
+                  </li>
+                  <li class="nav-item">
                     <a href="../../docs/components/callout.html" class="nav-link">
                       <i class="nav-icon bi bi-circle"></i>
                       <p>Callout</p>
                     </a>
                   </li>
                   <li class="nav-item">
+                    <a href="../../docs/components/direct-chat.html" class="nav-link active">
+                      <i class="nav-icon bi bi-circle"></i>
+                      <p>Direct Chat</p>
+                    </a>
+                  </li>
+                  <li class="nav-item">
                     <a href="../../docs/components/info-box.html" class="nav-link">
                       <i class="nav-icon bi bi-circle"></i>
                       <p>Info Box</p>
+                    </a>
+                  </li>
+                  <li class="nav-item">
+                    <a href="../../docs/components/progress.html" class="nav-link">
+                      <i class="nav-icon bi bi-circle"></i>
+                      <p>Progress</p>
+                    </a>
+                  </li>
+                  <li class="nav-item">
+                    <a href="../../docs/components/ribbons.html" class="nav-link">
+                      <i class="nav-icon bi bi-circle"></i>
+                      <p>Ribbons</p>
+                    </a>
+                  </li>
+                  <li class="nav-item">
+                    <a href="../../docs/components/sidebar-menu.html" class="nav-link">
+                      <i class="nav-icon bi bi-circle"></i>
+                      <p>Sidebar Menu</p>
                     </a>
                   </li>
                   <li class="nav-item">
@@ -628,6 +658,18 @@
                     <a href="../../docs/components/timeline.html" class="nav-link">
                       <i class="nav-icon bi bi-circle"></i>
                       <p>Timeline</p>
+                    </a>
+                  </li>
+                  <li class="nav-item">
+                    <a href="../../docs/components/toasts.html" class="nav-link">
+                      <i class="nav-icon bi bi-circle"></i>
+                      <p>Toasts</p>
+                    </a>
+                  </li>
+                  <li class="nav-item">
+                    <a href="../../docs/components/tooltips-popovers.html" class="nav-link">
+                      <i class="nav-icon bi bi-circle"></i>
+                      <p>Tooltips and Popovers</p>
                     </a>
                   </li>
                   <li class="nav-item">
@@ -815,6 +857,11 @@
                 <div class="card">
                   <div class="card-body">
                     <p>The DirectChat plugin toggles the contacts pane in a direct chat widget.</p>
+                    <p>
+                      This page covers the toggle: the data attribute, events and API. For the
+                      chat’s markup, colour variants and accessibility, see the
+                      <a href="../components/direct-chat.html">Direct chat</a> component page.
+                    </p>
                     <h5 id="usage">Usage</h5>
                     <p>This plugin is activated via data attributes.</p>
                     <p><strong>Data API</strong></p>
@@ -1076,7 +1123,7 @@
           }
 
           const label = button.querySelector('span');
-          const code = button.parentElement.querySelector('pre').innerText.replace(/\n$/, '');
+          const code = button.parentElement.querySelector('pre').textContent.replace(/\n$/, '');
           try {
             await navigator.clipboard.writeText(code);
             label.textContent = 'Copied';

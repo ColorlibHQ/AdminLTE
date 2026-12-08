@@ -1,0 +1,174 @@
+import Example from "@components/docs/_example.astro"
+
+The sidebar menu is the navigation list in the AdminLTE sidebar: links with icons, section headings, badges, and submenus that open and close. The submenu behaviour is the Treeview plugin. This page is the reference for the menu's markup and CSS: the classes, the colour custom properties, the compact and indented variants, and what changed since AdminLTE 3. The [Treeview plugin page](../javascript/treeview.html) covers the options, events and programmatic API, and the [Main Sidebar page](main-sidebar.html) shows the whole sidebar around the menu and how to mark the current page.
+
+##### Example
+
+A `<ul class="nav sidebar-menu flex-column" data-lte-toggle="treeview">` inside `.sidebar-wrapper`, inside `.app-sidebar`. An item with a submenu holds a nested `<ul class="nav nav-treeview">`. Click the items in the example.
+
+export const basic = `
+<aside class="app-sidebar bg-body-secondary shadow" data-bs-theme="dark">
+  <div class="sidebar-wrapper">
+    <nav aria-label="Example navigation">
+      <ul class="nav sidebar-menu flex-column" data-lte-toggle="treeview">
+        <li class="nav-header">REPORTS</li>
+        <li class="nav-item">
+          <a href="#" class="nav-link active" aria-current="page">
+            <i class="nav-icon bi bi-speedometer"></i>
+            <p>Dashboard</p>
+          </a>
+        </li>
+        <li class="nav-item menu-open">
+          <a href="#" class="nav-link">
+            <i class="nav-icon bi bi-bar-chart"></i>
+            <p>Analytics <i class="nav-arrow bi bi-chevron-right"></i></p>
+          </a>
+          <ul class="nav nav-treeview">
+            <li class="nav-item">
+              <a href="#" class="nav-link"><i class="nav-icon bi bi-circle"></i><p>Sales</p></a>
+            </li>
+            <li class="nav-item">
+              <a href="#" class="nav-link">
+                <i class="nav-icon bi bi-circle"></i>
+                <p>Traffic <span class="nav-badge badge text-bg-secondary me-3">6</span></p>
+              </a>
+            </li>
+          </ul>
+        </li>
+        <li class="nav-item">
+          <a href="#" class="nav-link">
+            <i class="nav-icon bi bi-gear"></i>
+            <p>Settings <i class="nav-arrow bi bi-chevron-right"></i></p>
+          </a>
+          <ul class="nav nav-treeview">
+            <li class="nav-item">
+              <a href="#" class="nav-link"><i class="nav-icon bi bi-circle"></i><p>Profile</p></a>
+            </li>
+            <li class="nav-item">
+              <a href="#" class="nav-link"><i class="nav-icon bi bi-circle"></i><p>Billing</p></a>
+            </li>
+          </ul>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</aside>
+`
+
+<Example title="Sidebar menu" code={basic} lte bodyClass="p-0" />
+
+##### Anatomy
+
+| Element | Description |
+|---|---|
+| `.sidebar-menu` | On the top-level `<ul>`, with `.nav.flex-column`. Colours, link layout and the submenu rules are scoped to it. |
+| `data-lte-toggle="treeview"` | On the same `<ul>`. Starts the [Treeview plugin](../javascript/treeview.html). Without it the submenus never open. |
+| `.nav-header` | A section heading: an `<li>` in the list, not a link. It is hidden while the sidebar is collapsed to its mini rail. |
+| `.nav-item` | One entry. |
+| `.nav-link` | The link or toggle. Add `.active` for the current page. |
+| `.nav-icon` | A fixed `1.5rem` slot for the icon, so the labels line up. Any icon font or an inline `<svg>` works. |
+| `<p>` | The label, inside `.nav-link`. In the mini sidebar it collapses to nothing while the icon stays. Keep the text and the arrow inside it. |
+| `.nav-arrow` | The chevron at the end of a link that has a submenu. It rotates when the item is open. |
+| `.nav-badge` | A badge at the end of the link. Use it with Bootstrap's `.badge` and a `.text-bg-*` class. Add `.me-3` when the same link has an arrow. |
+| `.nav-treeview` | The submenu `<ul>`, nested inside the `.nav-item`. Hidden until its item has `.menu-open`. Submenus can be nested to any depth. |
+| `.menu-open` | On a `.nav-item`: its submenu is open. The Treeview plugin adds and removes it. Write it into the markup for an item that should start open. |
+
+The first-level links and the submenu links have different colours. First-level links highlight their whole row when open (`.menu-open > .nav-link`) and when `.active`. Submenu links use the `--lte-sidebar-submenu-*` colours.
+
+##### Colours
+
+The menu reads its colours from custom properties on `.app-sidebar`, and `[data-bs-theme="dark"]` switches them to the dark set. Override them on `.app-sidebar` (or on one `data-bs-theme` block) to restyle the menu without touching the Sass:
+
+| Custom property | Colours |
+|---|---|
+| `--lte-sidebar-color` | First-level link text |
+| `--lte-sidebar-hover-color`, `--lte-sidebar-hover-bg` | First-level link on hover, focus and while its submenu is open |
+| `--lte-sidebar-menu-active-color`, `--lte-sidebar-menu-active-bg` | First-level link with `.active` |
+| `--lte-sidebar-submenu-bg` | Background of a first-level submenu |
+| `--lte-sidebar-submenu-color` | Submenu link text |
+| `--lte-sidebar-submenu-hover-color`, `--lte-sidebar-submenu-hover-bg` | Submenu link on hover and focus |
+| `--lte-sidebar-submenu-active-color`, `--lte-sidebar-submenu-active-bg` | Submenu link with `.active` |
+| `--lte-sidebar-header-color` | `.nav-header` text |
+
+export const colours = `
+<style>
+  .app-sidebar.sidebar-brand-colours {
+    --lte-sidebar-menu-active-bg: #6f42c1;
+    --lte-sidebar-menu-active-color: #fff;
+    --lte-sidebar-submenu-bg: rgba(255, 255, 255, .06);
+  }
+</style>
+<aside class="app-sidebar sidebar-brand-colours bg-body-secondary" data-bs-theme="dark">
+  <div class="sidebar-wrapper">
+    <nav aria-label="Recoloured example navigation">
+      <ul class="nav sidebar-menu flex-column" data-lte-toggle="treeview">
+        <li class="nav-item menu-open">
+          <a href="#" class="nav-link active">
+            <i class="nav-icon bi bi-folder2-open"></i>
+            <p>Projects <i class="nav-arrow bi bi-chevron-right"></i></p>
+          </a>
+          <ul class="nav nav-treeview">
+            <li class="nav-item"><a href="#" class="nav-link"><i class="nav-icon bi bi-circle"></i><p>Active</p></a></li>
+            <li class="nav-item"><a href="#" class="nav-link"><i class="nav-icon bi bi-circle"></i><p>Archived</p></a></li>
+          </ul>
+        </li>
+        <li class="nav-item"><a href="#" class="nav-link"><i class="nav-icon bi bi-people"></i><p>Team</p></a></li>
+      </ul>
+    </nav>
+  </div>
+</aside>
+`
+
+<Example title="Recoloured sidebar menu" code={colours} lte bodyClass="p-0" />
+
+##### Compact and indented menus
+
+Two classes change the spacing. Put them on `<body>`, next to `sidebar-mini` and the other layout classes, so the mini-sidebar rules can see them.
+
+| Class | Effect |
+|---|---|
+| `.nav-compact` | Links lose their rounded corners and the gap between them. |
+| `.nav-indent` | Submenus are indented by the sidebar's horizontal padding, so nesting shows. Without it, every level lines up with the first. |
+
+They can be combined.
+
+##### Opening and closing
+
+`data-accordion` and `data-animation-speed` go on the `<ul>`:
+
+```html
+<!-- Keep several submenus open at once, and slide faster -->
+<ul class="nav sidebar-menu flex-column" data-lte-toggle="treeview" data-accordion="false" data-animation-speed="150">
+```
+
+The plugin sets `aria-expanded` on each link that has a submenu, `true` or `false` as it opens and closes. The initial values are set when the page loads, so a screen reader announces "collapsed" or "expanded" before any click. The API, events (`expanded.lte.treeview` and the others) and the cancelable `expand` and `collapse` events are on the [Treeview plugin page](../javascript/treeview.html).
+
+A link with `href="#"` that opens a submenu does not scroll the page: the plugin cancels the click. A link with a real `href` and a submenu navigates, and the page it opens has to render the submenu open (write `.menu-open` in the markup).
+
+##### Treeview outside the sidebar
+
+The plugin works on any list with `data-lte-toggle="treeview"`: `.nav-item` and `.nav-treeview` are the hooks it looks for. The rules that hide a submenu and show it under `.menu-open` come from `.sidebar-menu`, so that class is enough to make a menu in a card or a page body open and close. The colours, link layout and the arrow's position come from `.sidebar-wrapper` and `.app-sidebar`, so outside the sidebar you style those yourself.
+
+##### Accessibility
+
+- Put the menu in `<nav aria-label="…">` and keep it a plain list. Do not add `role="menu"` or `role="menuitem"`. They tell screen readers to expect application-menu behaviour such as arrow-key navigation, which the sidebar does not provide. AdminLTE 3's markup had `role="menu"`; remove it.
+- Mark the current page with `.active` and `aria-current="page"`, and keep the open trail visible with `.menu-open` on its parents. The [Main Sidebar page](main-sidebar.html#marking-the-current-page) has the code.
+- An icon-only mini sidebar still has the link text in `<p>`, so the links keep their names. Do not remove the `<p>` to save space.
+- Icons are decoration: leave them without text, and mark them `aria-hidden="true"` if your icon font would otherwise be read.
+- Make submenu toggles real links or buttons, so they can take keyboard focus. The plugin handles the click, and Enter on a focused `<a>` fires a click.
+
+##### Migrating from AdminLTE 3
+
+| | AdminLTE 3 | AdminLTE 4 |
+|---|---|---|
+| Root `<ul>` | `class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu"` | `class="nav sidebar-menu flex-column" data-lte-toggle="treeview"`, with no `role="menu"` |
+| Arrow | `<i class="right fas fa-angle-left"></i>` | `<i class="nav-arrow bi bi-chevron-right"></i>` |
+| Badge | `<span class="right badge badge-danger">` | `<span class="nav-badge badge text-bg-danger me-3">` |
+| Icons | Font Awesome | Bootstrap Icons, or any icon font or SVG in `.nav-icon` |
+| Indented submenus | `.nav-child-indent` | `.nav-indent` |
+| Compact | `.nav-compact` | `.nav-compact` (on `<body>`) |
+| Other style classes | `.nav-flat`, `.nav-legacy` | Removed |
+| Options | `trigger`, `expandSidebar`, `sidebarButtonSelector`, `animationSpeed`, `accordion` | `animationSpeed` and `accordion` only (`data-animation-speed`, `data-accordion`) |
+| Several treeviews on a page | Each besides the main one needed an `id` | Not needed |
+| JavaScript | `$('ul').Treeview(options)` (optional) | None: the plugin starts itself from the data attributes |
+| Colours | SCSS variables and `.dark-mode` overrides | `--lte-sidebar-*` custom properties, and `data-bs-theme="dark"` on the sidebar |

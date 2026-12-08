@@ -15254,12 +15254,12 @@ html.maximized-card {
 }
 
 .end > .direct-chat-text {
-  color: var(--lte-direct-chat-color);
-  background-color: var(--lte-direct-chat-bg);
-  border-color: var(--lte-direct-chat-bg);
+  color: var(--lte-direct-chat-color, var(--bs-emphasis-color));
+  background-color: var(--lte-direct-chat-bg, var(--bs-secondary-bg));
+  border-color: var(--lte-direct-chat-bg, var(--bs-border-color));
 }
 .end > .direct-chat-text::after, .end > .direct-chat-text::before {
-  border-right-color: var(--lte-direct-chat-bg);
+  border-right-color: var(--lte-direct-chat-bg, var(--bs-border-color));
 }
 
 .direct-chat-primary {
