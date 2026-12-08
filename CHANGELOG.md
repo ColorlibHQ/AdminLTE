@@ -13,13 +13,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - **Buttons:** the four styles in every theme, `.btn-styled`, sizes down to `.btn-xs`, icon buttons, a busy state, toggle buttons, groups and toolbars, and menus with icons, descriptions, a selected item and nested submenus.
   - **Overlays:** dialogs in every size, with a static backdrop, non-modal, dark, scrollable, with a form, swapped one for another, opened with no script through the browser's `commandfor` attribute, and in each animation. Also drawers on every edge, a bottom sheet, a translucent drawer, one that leaves the page scrolling, and a responsive `lg:drawer` that is a panel on a wide screen. Tooltips, popovers and stacked toasts complete the page, plus a dialog that holds a menu, a popover and a toast above it.
   - **Navigation:** tabs, underlined and vertical tabs, fill and justify, Bootstrap 6's nav overflow (items that do not fit move to a "More" menu), scrollspy, collapse, Bootstrap 6's toggler, breadcrumbs and pagination.
+- **A Customize drawer in the demo.** The sliders in the header open a panel that sets the colour mode, the primary colour, the corner radius, the density, the sidebar tone and the text direction, shows each change on the page as it is made, and prints the markup that gives your own page the same look. The choice carries from page to page and is applied before the page paints. Every option is an attribute or a class on `<html>`, so none of them needs the drawer.
+- **`adminlte-colors.css`, rebuilt on Bootstrap 6's colour ramps.** An optional sheet of 1.9 kB (gzipped) with ten more theme colours (`theme-blue`, `theme-indigo`, `theme-violet`, `theme-purple`, `theme-pink`, `theme-orange`, `theme-amber`, `theme-lime`, `theme-teal`, `theme-brown`) that work wherever `theme-primary` does, and `data-lte-primary` to give a page, or one region of it, another primary colour: `indigo`, `violet`, `purple`, `pink`, `orange`, `teal`, `neutral` or `blue`. Each colour is set at the first ramp steps that pass WCAG AA in both colour modes. A new Colors page under UI Elements and a Colors page in the docs show them; the docs list what replaces AdminLTE 4's palette classes.
+- **`data-lte-radius`** on `<html>` scales every rounded corner at once: `0`, `sm` or `lg`. In `adminlte.css`.
+- **`data-lte-sidebar-theme="dark"`** on `<html>` makes the sidebar dark on a light page, the same as `data-bs-theme="dark"` on the `<aside>`, but reachable from a script in `<head>`. In `adminlte.css`.
+
+### Changed
+
+- The link colour is now worked out from the primary colour (`light-dark(var(--bs-primary-bg), var(--bs-primary-fg))`) instead of naming the blue ramp, so it follows a primary set at runtime. With the default primary it is the same blue.
+- `compact-mode` also works on `<html>`.
 
 ### Fixed
 
+- **The checkboxes on the Overlays page are styled again.** The form dialog and the filters drawer used Bootstrap 5's `.form-check` classes, which Bootstrap 6 no longer has.
+- The Customization docs said all of Bootstrap 6's CSS is in cascade layers. Its `:root` properties are not, and a layered override of them never wins; the page now says so.
 - **Large forms no longer freeze the page on load** ([#6174](https://github.com/ColorlibHQ/AdminLTE/issues/6174), reported by @igor-netFantom). The accessibility module looked up each field's labels one at a time, and each lookup makes the browser search the whole document. It now builds the list of labels once. The same fix shipped in 4.10.5.
 
 ### Maintenance
 
+- AdminLTE 4's palette tooling (`scripts/palette.mjs`, `src/utils/palette.mjs`, its unit test and two demo components) is removed; it described colours that AdminLTE 5 no longer ships. `tests/unit/colors.test.ts` covers the new sheet.
 - Development dependencies match 4.10.5: ESLint 10.16.0, Rollup 4.70.0, PostCSS 8.5.34, autoprefixer 10.7.1, stylelint-config-recess-order 7.10.2.
 
 ## [5.0.0-alpha.1] - 2026-12-04

@@ -66,7 +66,7 @@ try {
         for (const width of [375, 768, 1440]) {
           await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' })
           await page.setViewportSize({ width, height: 1000 })
-          for (const filename of ['index.html', 'UI/general.html', 'UI/buttons.html', 'UI/overlays.html', 'UI/navigation.html', 'tables/simple.html', 'forms/elements.html', 'docs/migration.html', 'layout/layout-rtl.html']) {
+          for (const filename of ['index.html', 'UI/general.html', 'UI/buttons.html', 'UI/overlays.html', 'UI/navigation.html', 'UI/colors.html', 'tables/simple.html', 'forms/elements.html', 'docs/migration.html', 'layout/layout-rtl.html']) {
             await checkPage(page, filename, async current => {
               const dimensions = await current.evaluate(() => ({
                 content: document.documentElement.scrollWidth,
@@ -146,6 +146,29 @@ try {
         await current.waitForFunction(() => document.querySelector('#navigationDetails').classList.contains('show'))
         await current.locator('[data-bs-target="#navigationAddress"]').click()
         await current.waitForFunction(() => !document.querySelector('#navigationAddress').disabled)
+      })
+      // The demo's Customize drawer: a choice lands on <html>, comes back
+      // before paint on the next page, and Reset clears it.
+      await checkPage(page, 'UI/colors.html', async current => {
+        const primaryBg = () => current.evaluate(() => getComputedStyle(document.querySelector('#lteCustomizer .btn-solid.theme-primary')).backgroundColor)
+        const blue = await primaryBg()
+        await current.locator('[data-bs-target="#lteCustomizer"]').first().click()
+        await current.waitForFunction(() => document.querySelector('#lteCustomizer').open)
+        await current.locator('#lteCustomizer label:has(input[name="primary"][value="teal"])').click()
+        await current.locator('#lteCustomizer label:has(input[name="radius"][value="lg"])').click()
+        await current.waitForFunction(() => document.documentElement.dataset.ltePrimary === 'teal')
+        assert.notEqual(await primaryBg(), blue, 'The primary colour should change')
+        assert.match(await current.locator('[data-lte-customizer-code]').textContent(), /data-lte-primary="teal"/)
+        await current.reload({ waitUntil: 'networkidle' })
+        assert.equal(await current.evaluate(() => document.documentElement.getAttribute('data-lte-radius')), 'lg')
+        assert.ok(await current.locator('#lteCustomizer input[value="teal"]').isChecked(), 'The form should show the stored choice')
+        await current.locator('[data-bs-target="#lteCustomizer"]').first().click()
+        await current.locator('[data-lte-customizer-reset]').click()
+        await current.waitForFunction(() => !document.documentElement.hasAttribute('data-lte-primary') && !document.documentElement.hasAttribute('data-lte-radius'))
+        assert.equal(await current.evaluate(() => localStorage.getItem('lte-customizer')), null)
+        // The preview card takes its own primary.
+        await current.locator('#colorsPreview label:has(input[value="orange"])').click()
+        await current.waitForFunction(() => document.querySelector('#colorsPreview').dataset.ltePrimary === 'orange')
       })
       await checkPage(page, 'forms/elements.html', async current => {
         await current.locator('#comboTeams').click()

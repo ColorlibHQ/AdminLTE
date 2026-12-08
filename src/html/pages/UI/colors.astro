@@ -1,0 +1,250 @@
+---
+import Page from "@components/_page.astro"
+
+// Bootstrap 6's own theme colours, then the ones adminlte-colors.css adds.
+const themeGroups = [
+  {
+    title: "Bootstrap",
+    note: "in adminlte.css",
+    themes: ["primary", "accent", "secondary", "success", "danger", "warning", "info", "inverse"]
+  },
+  {
+    title: "AdminLTE colors",
+    note: "in adminlte-colors.css",
+    themes: ["blue", "indigo", "violet", "purple", "pink", "orange", "amber", "lime", "teal", "brown"]
+  }
+]
+
+const ramps = ["blue", "indigo", "violet", "purple", "pink", "red", "orange", "amber", "yellow", "lime", "green", "teal", "cyan", "brown", "gray", "pewter"]
+const steps = ["025", "050", "100", "200", "300", "400", "500", "600", "700", "800", "900", "950", "975"]
+
+const primaries = [
+  { value: "blue", label: "Blue", theme: "blue" },
+  { value: "indigo", label: "Indigo", theme: "indigo" },
+  { value: "violet", label: "Violet", theme: "violet" },
+  { value: "purple", label: "Purple", theme: "purple" },
+  { value: "pink", label: "Pink", theme: "pink" },
+  { value: "orange", label: "Orange", theme: "orange" },
+  { value: "teal", label: "Teal", theme: "teal" },
+  { value: "neutral", label: "Neutral", theme: "inverse" }
+]
+
+const alerts = [
+  { theme: "teal", icon: "bi-check-circle", text: "Backup finished. 1,284 files were copied." },
+  { theme: "violet", icon: "bi-stars", text: "Reports can now be scheduled to run every week." },
+  { theme: "orange", icon: "bi-hourglass-split", text: "Your trial ends in 3 days." },
+  { theme: "amber", icon: "bi-lightning-charge", text: "Two invoices are waiting for approval." }
+]
+---
+
+<Page title="Colors" crumbs={["Home", "UI Elements"]}>
+  <style is:inline slot="head">
+    .colors-ramp {
+      display: grid;
+      grid-template-columns: repeat(13, minmax(0, 1fr));
+      gap: 2px;
+    }
+
+    .colors-ramp > span {
+      block-size: 1.75rem;
+      border-radius: var(--bs-radius-2);
+    }
+  </style>
+
+  <div class="callout theme-info mb-7">
+    <p>
+      Bootstrap 6 has eight theme colours. <code>adminlte-colors.css</code>
+      adds ten more, from Bootstrap's own colour ramps, and
+      <code>data-lte-primary</code> to give a page another primary colour.
+      <a href="../docs/colors.html">Read the docs</a>, or try a primary on every
+      page from <button type="button" class="btn btn-link theme-info p-0 align-baseline" data-bs-toggle="drawer" data-bs-target="#lteCustomizer">Customize</button>.
+    </p>
+  </div>
+
+  <!--begin::Row-->
+  <div class="row g-5">
+    <!--begin::Theme colours-->
+    <div class="col-12">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Theme colours</h2>
+        </div>
+        <div class="card-body p-0">
+          <div class="table-responsive" tabindex="0" role="region" aria-label="Theme colours">
+            <table class="table align-middle mb-0">
+              <thead>
+                <tr>
+                  <th scope="col">Class</th>
+                  <th scope="col">Buttons</th>
+                  <th scope="col">Badge</th>
+                  <th scope="col">Avatar</th>
+                  <th scope="col" class="w-25">Progress</th>
+                </tr>
+              </thead>
+              {themeGroups.map(group => (
+                <tbody>
+                  <tr>
+                    <th scope="rowgroup" colspan="5" class="bg-1 fs-sm fw-medium">
+                      {group.title} <span class="fg-3 fw-normal">{group.note}</span>
+                    </th>
+                  </tr>
+                  {group.themes.map((theme, index) => (
+                    <tr>
+                      <th scope="row" class="fw-normal text-nowrap"><code>theme-{theme}</code></th>
+                      <td>
+                        <div class="d-flex gap-2">
+                          <button type="button" class:list={["btn-solid btn-sm", `theme-${theme}`]}>Solid</button>
+                          <button type="button" class:list={["btn-outline btn-sm", `theme-${theme}`]}>Outline</button>
+                          <button type="button" class:list={["btn-subtle btn-sm", `theme-${theme}`]}>Subtle</button>
+                        </div>
+                      </td>
+                      <td><span class:list={["badge", `theme-${theme}`]}>{theme}</span></td>
+                      <td>
+                        <span class:list={["avatar avatar-sm avatar-subtle", `theme-${theme}`]} aria-hidden="true">
+                          {theme.slice(0, 2).toUpperCase()}
+                        </span>
+                      </td>
+                      <td>
+                        <div
+                          class:list={["progress progress-sm", `theme-${theme}`]}
+                          role="progressbar"
+                          aria-label={`${theme} progress`}
+                          aria-valuenow={40 + index * 6}
+                          aria-valuemin="0"
+                          aria-valuemax="100"
+                        >
+                          <div class="progress-bar" style={`width: ${40 + index * 6}%`}></div>
+                        </div>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              ))}
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!--end::Theme colours-->
+
+    <!--begin::Primary preview-->
+    <div class="col-12 lg:col-6">
+      <div class="card h-100" id="colorsPreview">
+        <div class="card-header">
+          <h2 class="card-title">A primary for one region</h2>
+        </div>
+        <div class="card-body vstack gap-5">
+          <fieldset>
+            <legend class="form-label">Primary color of this card</legend>
+            <div class="d-flex flex-wrap gap-2">
+              {primaries.map(primary => (
+                <label
+                  class:list={["btn-check btn-outline btn-icon btn-sm rounded-pill", `theme-${primary.theme}`]}
+                  title={primary.label}
+                >
+                  <input type="radio" name="colorsPrimary" value={primary.value} autocomplete="off" checked={primary.value === "violet"} />
+                  <i class="bi bi-circle-fill" aria-hidden="true"></i>
+                  <span class="visually-hidden">{primary.label}</span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+          <div class="d-flex flex-wrap gap-3">
+            <button type="button" class="btn-solid theme-primary">Save changes</button>
+            <button type="button" class="btn-outline theme-primary">Preview</button>
+            <button type="button" class="btn-subtle theme-primary">Share</button>
+            <span class="badge theme-primary align-self-center">New</span>
+          </div>
+          <div class="d-flex flex-wrap gap-5">
+            <div class="form-field">
+              <input type="checkbox" id="colorsPreviewCopy" class="check" checked />
+              <label for="colorsPreviewCopy">Email me a copy</label>
+            </div>
+            <div class="form-field">
+              <div class="switch">
+                <input type="checkbox" id="colorsPreviewPublish" role="switch" switch checked />
+              </div>
+              <label for="colorsPreviewPublish">Publish now</label>
+            </div>
+          </div>
+          <div class="progress" role="progressbar" aria-label="Upload" aria-valuenow="65" aria-valuemin="0" aria-valuemax="100">
+            <div class="progress-bar" style="width: 65%">65%</div>
+          </div>
+          <p class="mb-0">
+            Links follow it too: <a href="#">see the release notes</a>.
+          </p>
+        </div>
+        <div class="card-footer fs-sm fg-3">
+          <code>data-lte-primary</code> on this card. On <code>&lt;html&gt;</code> it changes the whole page.
+        </div>
+      </div>
+    </div>
+    <!--end::Primary preview-->
+
+    <!--begin::Alerts-->
+    <div class="col-12 lg:col-6">
+      <div class="card h-100">
+        <div class="card-header">
+          <h2 class="card-title">Alerts</h2>
+        </div>
+        <div class="card-body vstack gap-3">
+          {alerts.map(alert => (
+            <div class:list={["alert mb-0", `theme-${alert.theme}`]} role="alert">
+              <i class:list={["bi", alert.icon]} aria-hidden="true"></i>
+              <span>{alert.text}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+    <!--end::Alerts-->
+
+    <!--begin::Ramps-->
+    <div class="col-12">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Bootstrap's colour ramps</h2>
+        </div>
+        <div class="card-body">
+          <p class="fs-sm fg-3">
+            Sixteen ramps of thirteen steps, from <code>--bs-blue-025</code> to
+            <code>--bs-blue-975</code>. Every theme colour is built from them.
+          </p>
+          <div class="vstack gap-3">
+            {ramps.map(ramp => (
+              <div class="row g-3 align-items-center">
+                <div class="col-3 sm:col-2"><code>{ramp}</code></div>
+                <div class="col-9 sm:col-10">
+                  <div class="colors-ramp" aria-hidden="true">
+                    {steps.map(step => (
+                      <span style={`background-color: var(--bs-${ramp}-${step})`} title={`--bs-${ramp}-${step}`}></span>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+    <!--end::Ramps-->
+  </div>
+  <!--end::Row-->
+
+  <script is:inline type="module" slot="scripts">
+    // Set data-lte-primary on the preview card from the swatches.
+    const preview = document.querySelector("#colorsPreview")
+    if (preview) {
+      const update = () => {
+        const value = preview.querySelector('input[name="colorsPrimary"]:checked')?.value
+        // "blue" is set too, so the card stays blue on a page with another primary.
+        if (value) {
+          preview.setAttribute("data-lte-primary", value)
+        }
+      }
+
+      preview.addEventListener("change", update)
+      update()
+    }
+  </script>
+</Page>

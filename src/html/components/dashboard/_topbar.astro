@@ -1,6 +1,7 @@
 ---
 import { convertPathToHtml } from "../../../utils/index.js"
 import { pages } from "../../../utils/nav.js"
+import Customizer from "./_customizer.astro"
 
 // Smart path resolution: calculate relative path based on directory depth
 const pathname = Astro.url.pathname;
@@ -189,6 +190,20 @@ const colorModes = [
       </li>
       <!--end::Fullscreen Toggle-->
 
+      <!--begin::Customize Toggle (demo)-->
+      <li class="nav-item">
+        <button
+          type="button"
+          class="nav-link"
+          data-bs-toggle="drawer"
+          data-bs-target="#lteCustomizer"
+          aria-label="Customize the theme"
+        >
+          <i class="bi bi-sliders" aria-hidden="true"></i>
+        </button>
+      </li>
+      <!--end::Customize Toggle-->
+
       <!--begin::Color Mode Toggle-->
       <li class="nav-item">
         <button
@@ -288,3 +303,5 @@ const colorModes = [
   <!--end::Container-->
 </nav>
 <!--end::Header-->
+
+<Customizer />

@@ -57,6 +57,42 @@ const deploymentPath = depth === 0 ? './' : '../'.repeat(depth);
 </script>
 <!--end::Theme Init-->
 
+<!--begin::Customizer Init (demo only: applies the choices made in the Customize drawer before the page paints)-->
+<script is:inline>
+  ;(() => {
+    "use strict"
+    let settings = null
+    try {
+      settings = JSON.parse(localStorage.getItem("lte-customizer"))
+    } catch {
+      // localStorage may be unavailable, or hold something else.
+    }
+    if (!settings || typeof settings !== "object") {
+      return
+    }
+    const root = document.documentElement
+    const options = {
+      "data-lte-primary": [settings.primary, ["indigo", "violet", "purple", "pink", "orange", "teal", "neutral"]],
+      "data-lte-radius": [settings.radius, ["0", "sm", "lg"]],
+      "data-lte-sidebar-theme": [settings.sidebar, ["dark"]]
+    }
+    for (const [attribute, [value, allowed]] of Object.entries(options)) {
+      if (allowed.includes(value)) {
+        root.setAttribute(attribute, value)
+      }
+    }
+    if (settings.density === "compact") {
+      root.classList.add("compact-mode")
+    }
+    // A page written in one direction keeps it.
+    if (settings.dir === "rtl" && !root.hasAttribute("dir")) {
+      root.setAttribute("dir", "rtl")
+      root.setAttribute("data-lte-dir-resolved", "")
+    }
+  })()
+</script>
+<!--end::Customizer Init-->
+
 <!--begin::Accessibility Meta Tags-->
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
 <meta name="color-scheme" content="light dark" />
@@ -105,6 +141,12 @@ const deploymentPath = depth === 0 ? './' : '../'.repeat(depth);
 <!--begin::Required Plugin(AdminLTE)-->
 <link rel="stylesheet" href={deploymentPath + "css/adminlte.css"} />
 <!--end::Required Plugin(AdminLTE)-->
+
+<!--begin::Optional Plugin(AdminLTE colors)-->
+<!-- More theme colors (theme-teal, theme-violet…) and data-lte-primary. The
+     demo loads it for the Customize drawer; leave it out if you use neither. -->
+<link rel="stylesheet" href={deploymentPath + "css/adminlte-colors.css"} />
+<!--end::Optional Plugin(AdminLTE colors)-->
 
 {/* Cloudflare's Email Obfuscation rewrites any `package@version` it finds in a
     text node into a "[email protected]" link, which silently breaks every
