@@ -40,7 +40,7 @@
 }
 
 /* High Contrast Mode Support */
-@media (prefers-contrast: high) {
+@media (prefers-contrast: more) {
   .card {
     border: 2px solid;
   }
