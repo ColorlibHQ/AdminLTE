@@ -1,0 +1,140 @@
+import Example from "@components/docs/_example.astro"
+
+A ribbon is a diagonal banner pinned to the top corner of a card or any other box: "New", "Sale", "Beta", "Featured". Bootstrap 5 has no ribbon, so AdminLTE 4 provides one in plain CSS. It needs no JavaScript, takes its colour from Bootstrap's `.text-bg-*` utilities, and mirrors itself in right-to-left layouts. The [ribbons demo page](../../UI/ribbons.html) shows every colour on full-width cards.
+
+##### Example
+
+Put a `.ribbon-wrapper` with a `.ribbon` inside, as the first child of a card. The wrapper is the square that clips the banner; the banner holds the text.
+
+export const basic = `
+<div class="card mb-0">
+  <div class="ribbon-wrapper">
+    <div class="ribbon text-bg-primary">New</div>
+  </div>
+  <div class="card-body">
+    <h5 class="mb-1">Starter plan</h5>
+    <p class="card-text mb-0 pe-4">Five projects, one user, community support.</p>
+  </div>
+</div>
+`
+
+<Example title="Ribbon on a card" code={basic} bodyClass="p-3" />
+
+##### Colours
+
+Any `.text-bg-*` utility colours the banner, and picks readable text for it in both colour modes. Without one, the banner is `--bs-secondary-bg` with `--bs-emphasis-color` text.
+
+export const colours = `
+<div class="row g-3">
+  <div class="col-6 col-md-3"><div class="card mb-0"><div class="ribbon-wrapper"><div class="ribbon text-bg-primary">New</div></div><div class="card-body py-4"><code>primary</code></div></div></div>
+  <div class="col-6 col-md-3"><div class="card mb-0"><div class="ribbon-wrapper"><div class="ribbon text-bg-success">Sale</div></div><div class="card-body py-4"><code>success</code></div></div></div>
+  <div class="col-6 col-md-3"><div class="card mb-0"><div class="ribbon-wrapper"><div class="ribbon text-bg-warning">Beta</div></div><div class="card-body py-4"><code>warning</code></div></div></div>
+  <div class="col-6 col-md-3"><div class="card mb-0"><div class="ribbon-wrapper"><div class="ribbon text-bg-danger">Hot</div></div><div class="card-body py-4"><code>danger</code></div></div></div>
+  <div class="col-6 col-md-3"><div class="card mb-0"><div class="ribbon-wrapper"><div class="ribbon text-bg-info">Soon</div></div><div class="card-body py-4"><code>info</code></div></div></div>
+  <div class="col-6 col-md-3"><div class="card mb-0"><div class="ribbon-wrapper"><div class="ribbon text-bg-dark">Pro</div></div><div class="card-body py-4"><code>dark</code></div></div></div>
+  <div class="col-6 col-md-3"><div class="card mb-0"><div class="ribbon-wrapper"><div class="ribbon text-bg-secondary">Draft</div></div><div class="card-body py-4"><code>secondary</code></div></div></div>
+  <div class="col-6 col-md-3"><div class="card mb-0"><div class="ribbon-wrapper"><div class="ribbon">Plain</div></div><div class="card-body py-4"><code>no colour</code></div></div></div>
+</div>
+`
+
+<Example title="Ribbon colours" code={colours} />
+
+##### Sizes
+
+Add `.ribbon-lg` or `.ribbon-xl` to the wrapper for a bigger corner and bigger type, which gives longer labels room.
+
+export const sizes = `
+<div class="row g-3">
+  <div class="col-md-4">
+    <div class="card mb-0"><div class="ribbon-wrapper"><div class="ribbon text-bg-primary">New</div></div>
+      <div class="card-body" style="min-height: 7rem"><code>.ribbon-wrapper</code></div></div>
+  </div>
+  <div class="col-md-4">
+    <div class="card mb-0"><div class="ribbon-wrapper ribbon-lg"><div class="ribbon text-bg-success">Popular</div></div>
+      <div class="card-body" style="min-height: 7rem"><code>.ribbon-lg</code></div></div>
+  </div>
+  <div class="col-md-4">
+    <div class="card mb-0"><div class="ribbon-wrapper ribbon-xl"><div class="ribbon text-bg-danger">Best value</div></div>
+      <div class="card-body" style="min-height: 7rem"><code>.ribbon-xl</code></div></div>
+  </div>
+</div>
+`
+
+<Example title="Ribbon sizes" code={sizes} />
+
+| Wrapper | Corner | Text size |
+|---|---|---|
+| `.ribbon-wrapper` | `70px` | `.8rem` |
+| `.ribbon-wrapper.ribbon-lg` | `110px` | `1rem` |
+| `.ribbon-wrapper.ribbon-xl` | `145px` | `1.25rem` |
+
+Keep labels short. The banner is clipped to the corner, so at the default size about `64px` of it is readable, which is roughly six characters. A label that does not fit is cut off with an ellipsis, not wrapped.
+
+##### Outside a card
+
+The wrapper is positioned against its nearest positioned ancestor. `.card` already is, so the ribbon works there as it is. On any other box, add `.position-relative` (and `.overflow-hidden` if the box has rounded corners, so the banner is clipped to them):
+
+export const outside = `
+<div class="position-relative overflow-hidden rounded border bg-body-tertiary p-4" style="min-height: 9rem">
+  <div class="ribbon-wrapper">
+    <div class="ribbon text-bg-warning">
+      <a href="#">Offer</a>
+    </div>
+  </div>
+  <h5>Any positioned element</h5>
+  <p class="mb-0 pe-5">A ribbon can hold a link. It inherits the colour of the utility, so it stays readable in both colour modes.</p>
+</div>
+`
+
+<Example title="Ribbon outside a card" code={outside} />
+
+Inside a card, the wrapper copies the card's top-end corner radius, so the banner follows a rounded card.
+
+##### Class and custom property reference
+
+| Class | Description |
+|---|---|
+| `.ribbon-wrapper` | The clipping square, absolutely positioned at `top: 0; right: 0` (mirrored in right-to-left) with `z-index: 1`. |
+| `.ribbon` | The banner: uppercase, centred, one line, rotated 45 degrees. |
+| `.ribbon-lg`, `.ribbon-xl` | Modifiers on the wrapper, not on `.ribbon`. |
+| `.ribbon a` | A link inherits the banner's colour and has no underline. |
+
+The wrapper sets three custom properties, so one override resizes the whole ribbon:
+
+| Property | Default | Description |
+|---|---|---|
+| `--lte-ribbon-size` | `70px` | Side of the clipping square. |
+| `--lte-ribbon-width` | `91px` (1.3 times the size) | Length of the banner. Set it with the size. |
+| `--lte-ribbon-font-size` | `.8rem` | Label size. |
+
+```css
+.ribbon-wrapper.ribbon-custom {
+  --lte-ribbon-size: 90px;
+  --lte-ribbon-width: 117px;
+  --lte-ribbon-font-size: .9rem;
+}
+```
+
+If you build AdminLTE from Sass, the defaults come from `$lte-ribbon-size`, `$lte-ribbon-size-lg`, `$lte-ribbon-size-xl`, the matching `-font-size` variables, `$lte-ribbon-padding`, `$lte-ribbon-font-weight` and `$lte-ribbon-shadow`.
+
+##### Things to watch
+
+- **The corner is covered.** The wrapper sits above the card's content in its top end corner and takes clicks. Do not put card tools, a menu or a badge there. Give the card's title area `.pe-4` or more, as above.
+- **Only one per box.** A second ribbon would overlap the first.
+- **Right-to-left.** The corner and the rotation both mirror, with no extra markup.
+
+##### Accessibility
+
+- The banner is ordinary text, read in document order. Because the wrapper is absolutely positioned, you can place it after the card body in the HTML and it still draws in the corner, so a screen reader reads "New" after the card's content rather than before it. Choose the order that suits the message.
+- A long label is clipped, so state anything essential in the card's own text as well.
+- A link inside a ribbon needs a clear name, like any link. Do not use a bare "Click".
+
+##### Migrating from AdminLTE 3
+
+The structure and the size classes are the same. Only the colour classes change:
+
+| | AdminLTE 3 | AdminLTE 4 |
+|---|---|---|
+| Colour | `<div class="ribbon bg-primary">` | `<div class="ribbon text-bg-primary">`, which also sets the text colour |
+| Text size | `.text-lg` on `.ribbon` | `.ribbon-lg` or `.ribbon-xl` on the wrapper, or `--lte-ribbon-font-size` |
+| Positioned parent | `position-relative` | Same; `.card` is positioned already |

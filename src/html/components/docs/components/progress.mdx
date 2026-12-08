@@ -1,0 +1,172 @@
+import Example from "@components/docs/_example.astro"
+
+AdminLTE 4 uses Bootstrap 5's progress bar and adds three things to it: thinner heights (`.progress-sm`, `.progress-xs`, `.progress-xxs`), vertical bars (`.progress.vertical`), and `.progress-group` for a bar with a label row. All of it is CSS, so it follows dark mode and needs no JavaScript. Bootstrap's [progress reference](https://getbootstrap.com/docs/5.3/components/progress/) covers the rest, such as stacked bars.
+
+##### Example
+
+The `.progress` element is the track and carries `role="progressbar"` and the values; the `.progress-bar` inside it is the fill, and its width is the value.
+
+export const basic = `
+<div class="progress mb-3" role="progressbar" aria-label="Storage used" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100">
+  <div class="progress-bar" style="width: 25%"></div>
+</div>
+<div class="progress mb-3" role="progressbar" aria-label="Upload" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100">
+  <div class="progress-bar text-bg-success" style="width: 50%">50%</div>
+</div>
+<div class="progress mb-3" role="progressbar" aria-label="Import" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100">
+  <div class="progress-bar progress-bar-striped progress-bar-animated text-bg-warning" style="width: 75%"></div>
+</div>
+<div class="progress" role="progressbar" aria-label="Disk quota" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100">
+  <div class="progress-bar text-bg-danger" style="width: 100%">Full</div>
+</div>
+`
+
+<Example title="Progress bars" code={basic} />
+
+Colour the fill with `.text-bg-{color}`, which also sets a readable colour for a label inside the bar, or with `.bg-{color}` for a bar without text. `.progress-bar-striped` adds stripes and `.progress-bar-animated` moves them.
+
+##### Sizes
+
+`.progress` is `1rem` tall. AdminLTE adds three thinner heights, which suit tables, cards and dashboards. Labels do not fit inside the thinner bars, so put the number beside the bar instead.
+
+export const sizes = `
+<p class="mb-1">Default <small class="text-body-secondary">1rem</small></p>
+<div class="progress mb-3" role="progressbar" aria-label="Default" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100">
+  <div class="progress-bar text-bg-primary" style="width: 60%"></div>
+</div>
+<p class="mb-1"><code>.progress-sm</code> <small class="text-body-secondary">10px</small></p>
+<div class="progress progress-sm mb-3" role="progressbar" aria-label="Small" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100">
+  <div class="progress-bar text-bg-primary" style="width: 60%"></div>
+</div>
+<p class="mb-1"><code>.progress-xs</code> <small class="text-body-secondary">7px</small></p>
+<div class="progress progress-xs mb-3" role="progressbar" aria-label="Extra small" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100">
+  <div class="progress-bar text-bg-primary" style="width: 60%"></div>
+</div>
+<p class="mb-1"><code>.progress-xxs</code> <small class="text-body-secondary">3px</small></p>
+<div class="progress progress-xxs" role="progressbar" aria-label="Extra extra small" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100">
+  <div class="progress-bar text-bg-primary" style="width: 60%"></div>
+</div>
+`
+
+<Example title="Progress sizes" code={sizes} />
+
+##### Progress group
+
+`.progress-group` adds a bottom margin and nothing else. Use it, as the dashboard demo does, to put a label and a count above a thin bar. The count is floated to the trailing edge with `.float-end`.
+
+export const group = `
+<div class="progress-group">
+  Add products to cart
+  <span class="float-end"><b>160</b>/200</span>
+  <div class="progress progress-sm" role="progressbar" aria-label="Add products to cart" aria-valuenow="160" aria-valuemin="0" aria-valuemax="200">
+    <div class="progress-bar text-bg-primary" style="width: 80%"></div>
+  </div>
+</div>
+<div class="progress-group">
+  Complete purchase
+  <span class="float-end"><b>310</b>/400</span>
+  <div class="progress progress-sm" role="progressbar" aria-label="Complete purchase" aria-valuenow="310" aria-valuemin="0" aria-valuemax="400">
+    <div class="progress-bar text-bg-danger" style="width: 77.5%"></div>
+  </div>
+</div>
+<div class="progress-group">
+  Visit premium page
+  <span class="float-end"><b>480</b>/800</span>
+  <div class="progress progress-sm" role="progressbar" aria-label="Visit premium page" aria-valuenow="480" aria-valuemin="0" aria-valuemax="800">
+    <div class="progress-bar text-bg-success" style="width: 60%"></div>
+  </div>
+</div>
+`
+
+<Example title="Progress group" code={group} />
+
+Give each bar an `aria-label` that matches its visible label, and make `aria-valuemax` the real total (here `200`) rather than `100`, so the announced value is correct. The width stays a percentage of that total.
+
+##### Vertical bars
+
+`.progress.vertical` stands the track on its end: `30px` wide and `200px` tall, with `10px` of space after it. The fill is pinned to the bottom, and its height is the value. `.progress-sm`, `.progress-xs` and `.progress-xxs` narrow the track.
+
+export const vertical = `
+<div class="d-flex align-items-end">
+  <div class="progress vertical" role="progressbar" aria-label="Memory" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100">
+    <div class="progress-bar text-bg-primary" style="height: 40%"></div>
+  </div>
+  <div class="progress vertical progress-sm" role="progressbar" aria-label="CPU" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100">
+    <div class="progress-bar text-bg-success" style="height: 60%"></div>
+  </div>
+  <div class="progress vertical progress-xs" role="progressbar" aria-label="Disk" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100">
+    <div class="progress-bar text-bg-warning" style="height: 80%"></div>
+  </div>
+  <div class="progress vertical progress-xxs" role="progressbar" aria-label="Network" aria-valuenow="30" aria-valuemin="0" aria-valuemax="100">
+    <div class="progress-bar text-bg-danger" style="height: 30%"></div>
+  </div>
+</div>
+`
+
+<Example title="Vertical progress bars" code={vertical} />
+
+##### In a table
+
+A `.progress` inside a table cell has its margin removed, so the row keeps its height:
+
+export const table = `
+<table class="table align-middle mb-0">
+  <thead>
+    <tr><th>Project</th><th style="width: 40%">Progress</th><th class="text-end">Done</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Website redesign</td>
+      <td><div class="progress progress-xs" role="progressbar" aria-label="Website redesign" aria-valuenow="72" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar text-bg-success" style="width: 72%"></div></div></td>
+      <td class="text-end">72%</td>
+    </tr>
+    <tr>
+      <td>Mobile app</td>
+      <td><div class="progress progress-xs" role="progressbar" aria-label="Mobile app" aria-valuenow="35" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar text-bg-warning" style="width: 35%"></div></div></td>
+      <td class="text-end">35%</td>
+    </tr>
+  </tbody>
+</table>
+`
+
+<Example title="Progress bars in a table" code={table} />
+
+The same bar sits inside an [info box](info-box.html) (as a `.progress` below the caption) and a card footer.
+
+##### Class reference
+
+| Class | Description |
+|---|---|
+| `.progress` | The track. Carries `role="progressbar"` and the `aria-value*` attributes. |
+| `.progress-bar` | The fill. Set its `width` (or `height` when vertical). |
+| `.progress-sm` | Track height `10px`. |
+| `.progress-xs` | Track height `7px`. |
+| `.progress-xxs` | Track height `3px`. |
+| `.progress.vertical` | Vertical track, `30px` by `200px`, with the fill growing from the bottom. |
+| `.progress-group` | Wrapper with a bottom margin, for a label row above a bar. |
+
+The Bootstrap custom properties on `.progress` still apply: `--bs-progress-height`, `--bs-progress-bg`, `--bs-progress-bar-bg`, `--bs-progress-bar-color` and `--bs-progress-bar-transition`.
+
+AdminLTE sets the track's corner radius to `1px`, so bars are nearly square. Bootstrap's `--bs-progress-border-radius` is not used for that, so to get Bootstrap's rounded bar back, override the property directly:
+
+```css
+.progress { border-radius: var(--bs-border-radius); }
+```
+
+##### Accessibility
+
+- Put `role="progressbar"`, `aria-valuenow`, `aria-valuemin` and `aria-valuemax` on the `.progress` element, and name it with `aria-label` or `aria-labelledby`. A bar with no name is announced as "progress bar" with only a number.
+- Keep the value in step with the width. If you update the bar from JavaScript, update `aria-valuenow` in the same place.
+- A bar for work of unknown length has no `aria-valuenow`. Leave it off, rather than setting it to `0`.
+- Colour alone does not carry the state. Show the number or a word as well, and respect `prefers-reduced-motion` for `.progress-bar-animated` (Bootstrap turns the animation off for visitors who ask for less motion).
+
+##### Migrating from AdminLTE 3
+
+The AdminLTE classes did not change: `.progress-sm`, `.progress-xs`, `.progress-xxs`, `.progress.vertical` and `.progress-group` work as before. The differences come from Bootstrap 5:
+
+| | AdminLTE 3 (Bootstrap 4) | AdminLTE 4 (Bootstrap 5) |
+|---|---|---|
+| Fill colour | `.bg-primary`, `.bg-success` … | `.text-bg-{color}` (or `.bg-{color}`) |
+| ARIA | `role="progressbar"` and `aria-value*` on the `.progress-bar` | On the `.progress` element, with an `aria-label` |
+| Label side | `.float-right` | `.float-end` |
+| Dark mode | `.dark-mode` set the track colour | Automatic: the track follows `--bs-secondary-bg` |

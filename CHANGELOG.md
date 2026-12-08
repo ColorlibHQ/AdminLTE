@@ -10,10 +10,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - **Component pages in the docs, with live examples.** Accordion, Callout, Info box, Small box and Timeline each have a page under `docs/components/`, with rendered examples, class and custom-property tables, accessibility notes, a CSS-only version for plain Bootstrap 5.3 projects where it applies, and what changed since AdminLTE 3. The Miscellaneous page links to them instead of repeating them.
+- **More component pages in the docs.** Alerts, Direct chat, Progress, Ribbons, Sidebar menu (treeview), Toasts, and Tooltips and popovers, each with live examples, class and custom-property tables, accessibility notes and an AdminLTE 3 migration section. The tooltip page states plainly that AdminLTE ships no tooltip or popover initialisation. The Treeview and DirectChat plugin pages link to the matching component pages. The live-example frame can now load `adminlte.js` and set a minimum height.
 - **Copy buttons on every docs code block**, and docs pages can now set their own meta description. Docs pages also carry a canonical URL on adminlte.io.
 
 ### Fixed
 
+- **A direct chat message on the `.end` side is readable without a colour modifier.** `.end > .direct-chat-text` took its colours only from `.direct-chat-{color}`, so without one the bubble had no background and a text-coloured border. It now falls back to the same neutral bubble as the other messages.
 - **A callout without a colour variant is readable in dark mode.** `.callout` fell back to `--bs-gray-100` and `--bs-gray-300`, which stay light in dark mode, so a plain callout showed light text on a light background. It now falls back to `--bs-tertiary-bg` and `--bs-border-color`, which have the same values in light mode.
 - **Dashboard demo: both columns are sortable.** `index.html` only made the first `.connectedSortable` column sortable, so the right column's header showed a move cursor but its card could not be dragged, and a card dropped into the right column snapped back. Every column is now sortable, and cards move both ways.
 - **Dashboard demo: the world map follows its card's width.** jsVectorMap does not watch its container, so the map kept its first size after a window resize, a sidebar toggle or a move to the other column. A `ResizeObserver` now calls `updateSize()`.

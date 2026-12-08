@@ -194,6 +194,15 @@ const deploymentPath = depth === 0 ? './' : '../'.repeat(depth);
             </li>
             <li class="nav-item">
               <a
+                href={htmlPath + "/docs/components/alerts.html"}
+                class:list={["nav-link", page === "alerts" && "active"]}
+              >
+                <i class="nav-icon bi bi-circle"></i>
+                <p>Alerts</p>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a
                 href={htmlPath + "/docs/components/callout.html"}
                 class:list={["nav-link", page === "callout" && "active"]}
               >
@@ -203,11 +212,47 @@ const deploymentPath = depth === 0 ? './' : '../'.repeat(depth);
             </li>
             <li class="nav-item">
               <a
+                href={htmlPath + "/docs/components/direct-chat.html"}
+                class:list={["nav-link", page === "direct-chat" && "active"]}
+              >
+                <i class="nav-icon bi bi-circle"></i>
+                <p>Direct Chat</p>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a
                 href={htmlPath + "/docs/components/info-box.html"}
                 class:list={["nav-link", page === "info-box" && "active"]}
               >
                 <i class="nav-icon bi bi-circle"></i>
                 <p>Info Box</p>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a
+                href={htmlPath + "/docs/components/progress.html"}
+                class:list={["nav-link", page === "progress" && "active"]}
+              >
+                <i class="nav-icon bi bi-circle"></i>
+                <p>Progress</p>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a
+                href={htmlPath + "/docs/components/ribbons.html"}
+                class:list={["nav-link", page === "ribbons" && "active"]}
+              >
+                <i class="nav-icon bi bi-circle"></i>
+                <p>Ribbons</p>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a
+                href={htmlPath + "/docs/components/sidebar-menu.html"}
+                class:list={["nav-link", page === "sidebar-menu" && "active"]}
+              >
+                <i class="nav-icon bi bi-circle"></i>
+                <p>Sidebar Menu</p>
               </a>
             </li>
             <li class="nav-item">
@@ -226,6 +271,24 @@ const deploymentPath = depth === 0 ? './' : '../'.repeat(depth);
               >
                 <i class="nav-icon bi bi-circle"></i>
                 <p>Timeline</p>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a
+                href={htmlPath + "/docs/components/toasts.html"}
+                class:list={["nav-link", page === "toasts" && "active"]}
+              >
+                <i class="nav-icon bi bi-circle"></i>
+                <p>Toasts</p>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a
+                href={htmlPath + "/docs/components/tooltips-popovers.html"}
+                class:list={["nav-link", page === "tooltips-popovers" && "active"]}
+              >
+                <i class="nav-icon bi bi-circle"></i>
+                <p>Tooltips and Popovers</p>
               </a>
             </li>
             <li class="nav-item">

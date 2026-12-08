@@ -1,37 +1,6 @@
 The components on this page are the ones AdminLTE adds on top of Bootstrap that aren't the header, the sidebar or the [card](card.html). Each is CSS-only unless noted.
 
-The [callout](callout.html), [info box](info-box.html), [small box](small-box.html) and [timeline](timeline.html) have pages of their own, with live examples.
-
-##### Ribbons
-
-A diagonal banner pinned to the top corner of a positioned ancestor. See the [ribbons demo](../../UI/ribbons.html).
-
-```html
-<div class="card">
-  <div class="ribbon-wrapper">
-    <div class="ribbon text-bg-primary">New</div>
-  </div>
-  <div class="card-body">…</div>
-</div>
-```
-
-| Class | Description |
-|---|---|
-| `.ribbon-wrapper` | The square that clips the banner. Must sit inside something positioned — `.card` already is; anything else needs `.position-relative`. |
-| `.ribbon` | The banner itself. Colour comes from a `.text-bg-*` utility. |
-| `.ribbon-wrapper.ribbon-lg` | Larger corner, `1rem` text. |
-| `.ribbon-wrapper.ribbon-xl` | Largest corner, `1.25rem` text. |
-
-The banner's width is derived from `--lte-ribbon-size`, so overriding that one property rescales the whole thing:
-
-```css
-.ribbon-wrapper.ribbon-custom {
-  --lte-ribbon-size: 90px;
-  --lte-ribbon-width: 130px;
-}
-```
-
-Keep labels short. The banner is clipped to the corner square, so only about `64px` of it is readable at the default size — roughly six characters. `.ribbon-lg` and `.ribbon-xl` give you more room. In RTL the corner and the rotation both mirror, with no extra markup.
+The [callout](callout.html), [info box](info-box.html), [small box](small-box.html), [timeline](timeline.html), [ribbons](ribbons.html), [progress bars](progress.html), [toasts](toasts.html) and [direct chat](direct-chat.html) have pages of their own, with live examples.
 
 ##### Social and post widgets
 
@@ -56,36 +25,6 @@ Profile cards and activity-feed blocks. See the [social widgets demo](../../widg
 
 For `.widget-user`, the header's height and the avatar's size are Sass variables (`$lte-widget-user-header-height`, `$lte-widget-user-image-size`); the footer's top padding is derived from them, so changing one value keeps the overlap correct.
 
-##### Progress bars
-
-Extra sizes on top of Bootstrap's `.progress`.
-
-| Class | Height |
-|---|---|
-| `.progress-sm` | `10px` |
-| `.progress-xs` | `7px` |
-| `.progress-xxs` | `3px` |
-
-`.progress.vertical` turns a bar on its side, and `.progress-group` pairs a bar with a label row.
-
-##### Toasts
-
-`.toast-{color}` themes a Bootstrap toast per `$theme-colors`: coloured header, subtle body, matching border. The close button flips to its white variant on dark headers automatically, in both colour modes.
-
-```html
-<div class="toast toast-success" role="alert" aria-live="assertive" aria-atomic="true">
-  <div class="toast-header">
-    <strong class="me-auto">Saved</strong>
-    <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
-  </div>
-  <div class="toast-body">Your changes have been saved.</div>
-</div>
-```
-
 ##### Image sizes
 
 `.img-size-32`, `.img-size-50` and `.img-size-64` set a width in pixels and leave the height automatic. They exist for avatars in dropdowns and lists, where a Bootstrap sizing utility would need two classes.
-
-##### Direct chat
-
-The chat panel has its own page — see the [DirectChat plugin](../javascript/direct-chat.html) for its markup and the contacts-pane toggle.

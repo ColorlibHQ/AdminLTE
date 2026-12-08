@@ -1,0 +1,153 @@
+import Example from "@components/docs/_example.astro"
+
+AdminLTE 4 uses Bootstrap 5's tooltips and popovers unchanged. The CSS is part of `adminlte.css`, so both follow light and dark mode. The JavaScript is not started for you: neither Bootstrap nor AdminLTE initialises them, and `adminlte.js` contains no tooltip or popover code. Each page that uses them runs a few lines of its own, which the demo pages do as well. This page has the markup, the options and that initialisation. Bootstrap's [tooltip](https://getbootstrap.com/docs/5.3/components/tooltips/) and [popover](https://getbootstrap.com/docs/5.3/components/popovers/) references cover everything else.
+
+##### What you need to load
+
+Both components position themselves with Popper. Load either `bootstrap.bundle.min.js`, which includes it, or `@popperjs/core` before `bootstrap.min.js`. The starter page and the demo pages use the second form:
+
+```html
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.min.js"></script>
+<script src="../../dist/js/adminlte.js"></script>
+```
+
+##### Tooltips
+
+Put `data-bs-toggle="tooltip"` and the text in `data-bs-title` on a focusable element, then create one `bootstrap.Tooltip` per element. The script goes after Bootstrap's:
+
+export const tooltips = `
+<div class="d-flex flex-wrap gap-2 align-items-center">
+  <button type="button" class="btn btn-primary" data-bs-toggle="tooltip" data-bs-title="Shown above (the default)">Top</button>
+  <button type="button" class="btn btn-secondary" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="Shown below">Bottom</button>
+  <a href="#" data-bs-toggle="tooltip" data-bs-title="Inline links work too">a link</a>
+  <button type="button" class="btn btn-outline-secondary" data-bs-toggle="tooltip" data-bs-html="true" data-bs-title="<em>Tooltip</em> with <u>HTML</u>">HTML</button>
+  <span class="d-inline-block" tabindex="0" data-bs-toggle="tooltip" data-bs-title="Disabled buttons cannot show a tooltip, so the wrapper does">
+    <button type="button" class="btn btn-danger" disabled>Disabled</button>
+  </span>
+</div>
+<script>
+  document
+    .querySelectorAll('[data-bs-toggle="tooltip"]')
+    .forEach((el) => new bootstrap.Tooltip(el))
+</script>
+`
+
+<Example title="Tooltips" code={tooltips} js bodyClass="px-3 py-5" />
+
+Hover the buttons, or tab to them. The tooltip also opens on keyboard focus.
+
+##### Popovers
+
+A popover is a tooltip with a header and a body, and it opens on click. Use `data-bs-title` for the header and `data-bs-content` for the body.
+
+export const popovers = `
+<div class="d-flex flex-wrap gap-2 align-items-center">
+  <button type="button" class="btn btn-primary" data-bs-toggle="popover" data-bs-placement="bottom"
+    data-bs-title="Billing address" data-bs-content="This address appears on every invoice.">Click me</button>
+  <a tabindex="0" role="button" class="btn btn-success" data-bs-toggle="popover" data-bs-placement="right"
+    data-bs-title="Dismissible" data-bs-trigger="focus" data-bs-content="Click anywhere else to close this one.">Dismiss on next click</a>
+  <button type="button" class="btn btn-info" data-bs-toggle="popover" data-bs-placement="bottom"
+    data-bs-trigger="hover focus" data-bs-content="No header here: a popover without a title shows only the body.">Hover or focus</button>
+</div>
+<script>
+  document
+    .querySelectorAll('[data-bs-toggle="popover"]')
+    .forEach((el) => new bootstrap.Popover(el))
+</script>
+`
+
+<Example title="Popovers" code={popovers} js bodyClass="px-3 pt-4 pb-5" minHeight={170} />
+
+`data-bs-trigger="focus"` closes the popover when the visitor clicks elsewhere. It needs an element that takes focus when clicked, and Safari and Firefox on macOS do not focus a `<button>` on click, so use an `<a>` with `tabindex="0"`, as above.
+
+##### Options
+
+Pass options as `data-bs-*` attributes (kebab-case: `data-bs-custom-class`) or as the second argument: `new bootstrap.Tooltip(el, { placement: "bottom" })`. These are the options of Bootstrap 5.3, the version AdminLTE 4 is built on.
+
+| Option | Default | Description |
+|---|---|---|
+| `title` | `''` | Tooltip text, or the popover header. Read from `data-bs-title`, or from the `title` attribute, which Bootstrap moves to `data-bs-original-title` so the browser's own tooltip does not also appear. |
+| `content` | `''` | Popover only: the body text. |
+| `placement` | `'top'` (tooltip), `'right'` (popover) | `top`, `bottom`, `left`, `right` or `auto`. Popper flips it when there is no room. |
+| `trigger` | `'hover focus'` (tooltip), `'click'` (popover) | Space-separated: `click`, `hover`, `focus`, or `manual` on its own. |
+| `html` | `false` | Render `title` and `content` as HTML. The result is sanitised unless `sanitize` is `false`. |
+| `container` | `false` | Element or selector to append the popup to. Use `'body'` when a parent with `overflow: hidden` clips it. |
+| `customClass` | `''` | Extra classes on the popup, for per-instance styling. |
+| `delay` | `0` | Milliseconds, or `{ show, hide }`. |
+| `animation` | `true` | Fade in and out. |
+| `offset` | `[0, 6]` (tooltip), `[0, 8]` (popover) | `[skidding, distance]` from the trigger. |
+| `boundary` | `'clippingParents'` | The element Popper keeps the popup inside. |
+| `fallbackPlacements` | `['top','right','bottom','left']` | Order to try when the preferred placement has no room. |
+| `selector` | `false` | Delegate to matching descendants, so elements added later get the behaviour. |
+| `allowList`, `sanitize`, `sanitizeFn` | | Control what HTML is allowed when `html` is `true`. |
+| `template`, `popperConfig` | | Replace the popup's markup, or pass options to Popper. |
+
+Methods on both: `show()`, `hide()`, `toggle()`, `enable()`, `disable()`, `toggleEnabled()`, `update()`, `dispose()`, and the static `getInstance(el)` and `getOrCreateInstance(el)`. Events are `show.bs.*`, `shown.bs.*`, `hide.bs.*`, `hidden.bs.*` and `inserted.bs.*`, with `tooltip` or `popover` in place of the `*`.
+
+##### Colours and custom properties
+
+Both components are styled by custom properties set on the popup itself, so a `customClass` is enough to recolour one:
+
+| Component | Custom properties |
+|---|---|
+| Tooltip | `--bs-tooltip-bg`, `--bs-tooltip-color`, `--bs-tooltip-max-width`, `--bs-tooltip-padding-x`, `--bs-tooltip-padding-y`, `--bs-tooltip-font-size`, `--bs-tooltip-border-radius`, `--bs-tooltip-opacity` |
+| Popover | `--bs-popover-bg`, `--bs-popover-border-color`, `--bs-popover-border-width`, `--bs-popover-border-radius`, `--bs-popover-max-width`, `--bs-popover-header-bg`, `--bs-popover-header-color`, `--bs-popover-body-color`, `--bs-popover-box-shadow` |
+
+By default a tooltip is the inverse of the page: its background is `--bs-emphasis-color` and its text `--bs-body-bg`, so it is dark on a light page and light on a dark one. A popover uses the body background and a translucent border colour. Neither needs dark-mode overrides.
+
+export const coloured = `
+<style>
+  .tooltip-primary {
+    --bs-tooltip-bg: var(--bs-primary);
+    --bs-tooltip-color: #fff;
+  }
+  .popover-danger {
+    --bs-popover-border-color: var(--bs-danger);
+    --bs-popover-header-bg: var(--bs-danger);
+    --bs-popover-header-color: #fff;
+  }
+</style>
+<div class="d-flex flex-wrap gap-2 align-items-center">
+  <button type="button" class="btn btn-primary" data-bs-toggle="tooltip" data-bs-custom-class="tooltip-primary" data-bs-title="Primary tooltip">Primary tooltip</button>
+  <button type="button" class="btn btn-danger" data-bs-toggle="popover" data-bs-placement="bottom" data-bs-custom-class="popover-danger"
+    data-bs-title="Delete project" data-bs-content="This cannot be undone.">Danger popover</button>
+</div>
+<script>
+  document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach((el) => new bootstrap.Tooltip(el))
+  document.querySelectorAll('[data-bs-toggle="popover"]').forEach((el) => new bootstrap.Popover(el))
+</script>
+`
+
+<Example title="Coloured tooltip and popover" code={coloured} js bodyClass="px-3 pt-4 pb-5" minHeight={170} />
+
+##### In cards, the sidebar and dynamic content
+
+- **Card tools.** Inside `.card-header > .card-tools`, AdminLTE sets `position: relative` on any `[data-bs-toggle="tooltip"]`. Put the attribute on the `.btn-tool` button, and keep an `aria-label` on icon-only buttons: the tooltip is not a replacement for it.
+- **Clipped popups.** A parent with `overflow: hidden` or `overflow: auto` (the sidebar wrapper, a scrolling table) cuts the popup off. Set `data-bs-container="body"`.
+- **Content added later.** `new bootstrap.Tooltip(el)` only reaches the elements that exist when it runs. Either initialise the new elements after inserting them, or delegate once: `new bootstrap.Tooltip(document.body, { selector: '[data-bs-toggle="tooltip"]' })`.
+- **Removing elements.** Call `bootstrap.Tooltip.getInstance(el)?.dispose()` before you remove a trigger that has a tooltip open, or the popup stays on screen.
+
+##### Accessibility
+
+- Put the trigger on something that can take keyboard focus: a button, a link with an `href`, or an element with `tabindex="0"`. A `<span>` or `<i>` with a tooltip is invisible to keyboard users.
+- Bootstrap adds `aria-describedby` to the trigger while the popup is open. A tooltip must only add detail. Anything a visitor needs to complete a task belongs in visible text or an `aria-label`, because hover tooltips are unreliable on touch screens.
+- The popup disappears as soon as the pointer leaves the trigger, so a visitor cannot move onto it to read it. For longer text or links, use a popover (it opens on click and stays), or put the text on the page.
+- Popovers opened with `click` stay open until the trigger is clicked again. Keep their content short, or use `data-bs-trigger="focus"`.
+
+##### Migrating from AdminLTE 3
+
+AdminLTE 3 had no tooltip or popover code of its own either; it shipped Bootstrap 4's. What changes is Bootstrap's side:
+
+| | AdminLTE 3 (Bootstrap 4) | AdminLTE 4 (Bootstrap 5) |
+|---|---|---|
+| Attributes | `data-toggle="tooltip"`, `data-placement`, `data-html`, `data-content`, `data-trigger` | `data-bs-toggle="tooltip"`, `data-bs-placement`, `data-bs-html`, `data-bs-content`, `data-bs-trigger` |
+| Text | `title="…"` | `data-bs-title="…"` (a `title` attribute still works) |
+| Initialisation | `$('[data-toggle="tooltip"]').tooltip()` | `new bootstrap.Tooltip(el)` for each element, as above |
+| Positioning library | Popper.js 1 | `@popperjs/core` 2, or `bootstrap.bundle.min.js` |
+| HTML allow list | `whiteList` | `allowList` |
+| Custom templates | `.arrow` | `.tooltip-arrow` and `.popover-arrow` |
+| Placement classes | `.bs-tooltip-left`, `.bs-tooltip-right` | `.bs-tooltip-start`, `.bs-tooltip-end` |
+| Colours | SCSS variables | Custom properties above, and a mode-aware default |
+
+The old jQuery call still runs in Bootstrap 5 if jQuery is on the page, but AdminLTE 4 does not load it. If the old `$().tooltip()` line is the only reason you still ship jQuery, replace it with the loop above.
