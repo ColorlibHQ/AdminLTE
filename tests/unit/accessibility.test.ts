@@ -244,3 +244,63 @@ describe('accessibility dropdown focus', () => {
     expect(document.activeElement?.id).toBe('toggle')
   })
 })
+
+/**
+ * #6174: label lookup is built once from the <label>s instead of reading the
+ * live `input.labels` per field (quadratic on large forms). The behaviour must
+ * match `labels`: `for=` and wrapping labels both count.
+ */
+describe('accessibility form labels', () => {
+  beforeEach(() => {
+    vi.resetModules()
+    document.body.replaceChildren()
+  })
+
+  it('marks required fields on both for= and wrapping labels', async () => {
+    document.body.innerHTML = `
+      <main><form>
+        <label for="a">A</label><input id="a" required>
+        <label>B <input id="b" required></label>
+        <label for="c">C</label><input id="c">
+      </form></main>
+    `
+    await buildManager()
+
+    const indicators = [...document.querySelectorAll('.required-indicator')]
+    expect(indicators.map(i => i.parentElement?.textContent?.trim().charAt(0))).toEqual(['A', 'B'])
+  })
+
+  it('only falls back to the placeholder for fields without any label', async () => {
+    document.body.innerHTML = `
+      <main><form>
+        <label for="named">Named</label><input id="named" placeholder="Labelled">
+        <label>Wrapped <input id="wrapped" placeholder="Wrapped"></label>
+        <input id="bare" placeholder="Search">
+        <input id="aria" placeholder="Ignored" aria-label="Kept">
+      </form></main>
+    `
+    await buildManager()
+
+    expect(document.querySelector('#named')?.hasAttribute('aria-label')).toBe(false)
+    expect(document.querySelector('#wrapped')?.hasAttribute('aria-label')).toBe(false)
+    expect(document.querySelector('#bare')?.getAttribute('aria-label')).toBe('Search')
+    expect(document.querySelector('#aria')?.getAttribute('aria-label')).toBe('Kept')
+  })
+
+  it('does not read the live input.labels list', async () => {
+    document.body.innerHTML = '<main><form><label for="x">X</label><input id="x" required placeholder="p"></form></main>'
+    const getter = vi.fn(() => [])
+    const original = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'labels')
+    Object.defineProperty(HTMLInputElement.prototype, 'labels', { configurable: true, get: getter })
+    try {
+      await buildManager()
+    } finally {
+      if (original) {
+        Object.defineProperty(HTMLInputElement.prototype, 'labels', original)
+      }
+    }
+
+    expect(getter).not.toHaveBeenCalled()
+    expect(document.querySelector('label .required-indicator')).not.toBeNull()
+  })
+})
