@@ -1,0 +1,104 @@
+---
+import { readFileSync } from "node:fs"
+import { createMarkdownProcessor } from "@astrojs/markdown-remark"
+import Head from "@components/_head.astro"
+import Footer from "@components/dashboard/_footer.astro"
+import Topbar from "@components/dashboard/_topbar.astro"
+import Sidenav from "@components/dashboard/_sidenav.astro"
+import Scripts from "@components/_scripts.astro"
+
+// Render CHANGELOG.md itself, so this page can never fall behind it. The file's
+// own "# Changelog" title and Keep a Changelog preamble are dropped: the page
+// header carries the title, and the entries start at the first "## [".
+const changelog = readFileSync(new URL("../../../../CHANGELOG.md", import.meta.url), "utf8")
+// An empty "## [Unreleased]" section is dropped too, and "## [4.10.5] - 2026-12-08"
+// reads "4.10.5 — 2026-12-08".
+const entries = changelog
+  .slice(changelog.indexOf("\n## [") + 1)
+  .replace(/^## \[Unreleased\]\s*(?=^## )/m, "")
+  .replaceAll(/^## \[([^\]]+)\] - (\S+)/gm, "## $1 — $2")
+// Same code theme as the MDX docs (see markdown.shikiConfig in astro.config.mjs).
+const processor = await createMarkdownProcessor({ shikiConfig: { theme: "dark-plus" } })
+const { code } = await processor.render(entries)
+
+const title = "Changelog | AdminLTE 4"
+const description = "Every AdminLTE 4 release, newest first: what was added, changed and fixed, with the issues and pull requests behind each change."
+const path = "../../../dist"
+const mainPage = "docs"
+const page = "changelog";
+---
+
+<!DOCTYPE html>
+<html lang="en">
+  <!--begin::Head-->
+  <head>
+    <Head title={title} description={description} path={path} />
+  </head>
+  <!--end::Head-->
+  <!--begin::Body-->
+  <body class="layout-fixed sidebar-expand-lg bg-body-tertiary docs-page">
+    <!--begin::App Wrapper-->
+    <div class="app-wrapper">
+      <Topbar path={path} />
+      <Sidenav path={path} mainPage={mainPage} page={page} />
+      <!--begin::App Main-->
+      <main class="app-main">
+        <!--begin::App Content Header-->
+        <div class="app-content-header">
+          <!--begin::Container-->
+          <div class="container-fluid">
+            <!--begin::Row-->
+            <div class="row">
+              <div class="col-sm-6">
+                <h1 class="mb-0 fs-3">Changelog</h1>
+              </div>
+              <div class="col-sm-6">
+                <nav aria-label="breadcrumb">
+                  <ol class="breadcrumb float-sm-end">
+                    <li class="breadcrumb-item"><a href="#">Docs</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">
+                      Changelog
+                    </li>
+                  </ol>
+                </nav>
+              </div>
+            </div>
+            <!--end::Row-->
+          </div>
+          <!--end::Container-->
+        </div>
+        <!--end::App Content Header-->
+        <!--begin::App Content-->
+        <div class="app-content">
+          <!--begin::Container-->
+          <div class="container-fluid">
+            <div class="row">
+              <div class="col-12">
+                <div class="card">
+                  <div class="card-body">
+                    <p>
+                      AdminLTE follows <a href="https://semver.org/" target="_blank" rel="noopener">Semantic Versioning</a>.
+                      This page is built from
+                      <a href="https://github.com/ColorlibHQ/AdminLTE/blob/master/CHANGELOG.md" target="_blank" rel="noopener"><code>CHANGELOG.md</code></a>;
+                      the download for each release is on the
+                      <a href="https://github.com/ColorlibHQ/AdminLTE/releases" target="_blank" rel="noopener">GitHub releases page</a>.
+                    </p>
+                    <Fragment set:html={code} />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!--end::Container-->
+        </div>
+        <!--end::App Content-->
+      </main>
+      <!--end::App Main-->
+      <Footer />
+    </div>
+    <!--end::App Wrapper-->
+    <!--begin::Script-->
+    <Scripts path={path} />
+    <!--end::Script-->
+  </body><!--end::Body-->
+</html>

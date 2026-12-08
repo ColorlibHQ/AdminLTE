@@ -239,6 +239,12 @@
       code {
         background: rgba(0, 0, 0, .05);
       }
+
+      // The default link blue is 3.85:1 on the light info tint; the hover shade
+      // passes AA there and on the dark tint.
+      a:not(.btn):not(.nav-link) {
+        color: var(--#{$prefix}link-hover-color);
+      }
     }
 
     //
