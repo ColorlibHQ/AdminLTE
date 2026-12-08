@@ -1,0 +1,455 @@
+---
+import Page from "@components/_page.astro"
+
+const themes = ["primary", "secondary", "success", "danger", "warning", "info", "accent", "inverse"]
+
+const buttonStyles = [
+  { name: "btn-solid", label: "Solid", note: "the main action on a screen" },
+  { name: "btn-outline", label: "Outline", note: "a second action beside it" },
+  { name: "btn-subtle", label: "Subtle", note: "actions in a toolbar or a table row" },
+  { name: "btn-text", label: "Text", note: "the quietest; no fill and no border" }
+]
+
+const statuses = [
+  { label: "Draft", description: "Only you can see it" },
+  { label: "In review", description: "Shared with the editors", selected: true },
+  { label: "Published", description: "Visible to everyone" }
+]
+---
+
+<Page title="Buttons" crumbs={["Home", "UI Elements"]}>
+  <div class="callout theme-info mb-7">
+    <p>
+      A Bootstrap 6 button takes two classes: a style
+      (<code>.btn-solid</code>, <code>.btn-outline</code>,
+      <code>.btn-subtle</code> or <code>.btn-text</code>) and a colour
+      (<code>.theme-*</code>). The colour class also works on a group, a menu
+      item, a badge or a toast.
+    </p>
+  </div>
+
+  <!--begin::Row-->
+  <div class="row g-5">
+    <!--begin::Styles-->
+    <div class="col-12">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Styles and colours</h2>
+        </div>
+        <div class="card-body vstack gap-5">
+          {buttonStyles.map(style => (
+            <div>
+              <p class="fs-sm fg-3 mb-3"><code>.{style.name}</code>: {style.note}</p>
+              <div class="d-flex flex-wrap gap-3">
+                {themes.map(theme => (
+                  <button type="button" class:list={[style.name, `theme-${theme}`]}>
+                    <span class="text-capitalize">{theme}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+          ))}
+          <div>
+            <p class="fs-sm fg-3 mb-3"><code>.btn-styled</code> adds a gradient and a shadow to a solid button</p>
+            <div class="d-flex flex-wrap gap-3">
+              {themes.slice(0, 4).map(theme => (
+                <button type="button" class:list={["btn-solid btn-styled", `theme-${theme}`]}>
+                  <span class="text-capitalize">{theme}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!--end::Styles-->
+
+    <!--begin::Sizes-->
+    <div class="col-12 xl:col-6">
+      <div class="card card-fill">
+        <div class="card-header">
+          <h2 class="card-title">Sizes and icons</h2>
+        </div>
+        <div class="card-body vstack gap-5">
+          <div class="d-flex flex-wrap align-items-center gap-3">
+            <button type="button" class="btn-solid theme-primary btn-xs">Extra small</button>
+            <button type="button" class="btn-solid theme-primary btn-sm">Small</button>
+            <button type="button" class="btn-solid theme-primary">Default</button>
+            <button type="button" class="btn-solid theme-primary btn-lg">Large</button>
+          </div>
+          <div class="d-flex flex-wrap align-items-center gap-3">
+            <button type="button" class="btn-solid theme-primary btn-icon btn-xs" aria-label="Add, extra small">
+              <i class="bi bi-plus-lg" aria-hidden="true"></i>
+            </button>
+            <button type="button" class="btn-solid theme-primary btn-icon btn-sm" aria-label="Add, small">
+              <i class="bi bi-plus-lg" aria-hidden="true"></i>
+            </button>
+            <button type="button" class="btn-solid theme-primary btn-icon" aria-label="Add">
+              <i class="bi bi-plus-lg" aria-hidden="true"></i>
+            </button>
+            <button type="button" class="btn-solid theme-primary btn-icon btn-lg" aria-label="Add, large">
+              <i class="bi bi-plus-lg" aria-hidden="true"></i>
+            </button>
+            <button type="button" class="btn-outline theme-secondary btn-icon" aria-label="Edit">
+              <i class="bi bi-pencil" aria-hidden="true"></i>
+            </button>
+            <button type="button" class="btn-subtle theme-danger btn-icon" aria-label="Delete">
+              <i class="bi bi-trash" aria-hidden="true"></i>
+            </button>
+            <button type="button" class="btn-icon" aria-label="More">
+              <i class="bi bi-three-dots" aria-hidden="true"></i>
+            </button>
+          </div>
+          <div class="d-flex flex-wrap align-items-center gap-3">
+            <button type="button" class="btn-solid theme-primary">
+              <i class="bi bi-download" aria-hidden="true"></i>
+              Export
+            </button>
+            <button type="button" class="btn-outline theme-secondary">
+              Next
+              <i class="bi bi-arrow-right" aria-hidden="true"></i>
+            </button>
+            <a class="btn-text theme-primary" href="#">A link that looks like a button</a>
+          </div>
+        </div>
+        <div class="card-footer fs-sm fg-3">
+          <code>.btn-xs</code>, <code>.btn-sm</code> and <code>.btn-lg</code>;
+          <code>.btn-icon</code> makes a square button. An icon-only button
+          needs an <code>aria-label</code>.
+        </div>
+      </div>
+    </div>
+    <!--end::Sizes-->
+
+    <!--begin::States-->
+    <div class="col-12 xl:col-6">
+      <div class="card card-fill">
+        <div class="card-header">
+          <h2 class="card-title">States</h2>
+        </div>
+        <div class="card-body vstack gap-5">
+          <div class="d-flex flex-wrap align-items-center gap-3">
+            <button type="button" class="btn-solid theme-primary" disabled>Disabled</button>
+            <button type="button" class="btn-outline theme-secondary" disabled>Disabled</button>
+            <button type="button" class="btn-solid theme-primary" id="buttonsSave">
+              <span class="spinner-border spinner-sm d-none" aria-hidden="true"></span>
+              <span role="status">Save</span>
+            </button>
+          </div>
+          <div class="d-flex flex-wrap align-items-center gap-3">
+            <button type="button" class="btn-outline theme-secondary" data-bs-toggle="button" aria-pressed="false">
+              <i class="bi bi-star" aria-hidden="true"></i>
+              Follow
+            </button>
+            <button type="button" class="btn-outline theme-secondary active" data-bs-toggle="button" aria-pressed="true">
+              <i class="bi bi-bell" aria-hidden="true"></i>
+              Notify me
+            </button>
+          </div>
+          <div class="d-flex flex-wrap align-items-center gap-3">
+            <label class="btn-check btn-outline theme-primary">
+              <input type="checkbox" autocomplete="off" checked />
+              Email
+            </label>
+            <label class="btn-check btn-outline theme-primary">
+              <input type="checkbox" autocomplete="off" />
+              SMS
+            </label>
+            <label class="btn-check btn-outline theme-primary">
+              <input type="checkbox" autocomplete="off" disabled />
+              Push
+            </label>
+          </div>
+        </div>
+        <div class="card-footer fs-sm fg-3">
+          <code>data-bs-toggle="button"</code> keeps <code>aria-pressed</code>
+          in step; <code>.btn-check</code> turns a label round a checkbox or a
+          radio into a button. The Save button shows a spinner for a moment.
+        </div>
+      </div>
+    </div>
+    <!--end::States-->
+
+    <!--begin::Groups-->
+    <div class="col-12 xl:col-6">
+      <div class="card card-fill">
+        <div class="card-header">
+          <h2 class="card-title">Groups and toolbars</h2>
+        </div>
+        <div class="card-body vstack gap-5">
+          <div class="d-flex flex-wrap gap-3">
+            <div class="btn-group" role="group" aria-label="Period">
+              <label class="btn-check btn-outline theme-secondary">
+                <input type="radio" name="buttonsPeriod" autocomplete="off" />
+                Day
+              </label>
+              <label class="btn-check btn-outline theme-secondary">
+                <input type="radio" name="buttonsPeriod" autocomplete="off" checked />
+                Week
+              </label>
+              <label class="btn-check btn-outline theme-secondary">
+                <input type="radio" name="buttonsPeriod" autocomplete="off" />
+                Month
+              </label>
+            </div>
+            <div class="btn-group btn-group-divider" role="group" aria-label="History">
+              <button type="button" class="btn-solid theme-primary">
+                <i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i>
+                Undo
+              </button>
+              <button type="button" class="btn-solid theme-primary">
+                <i class="bi bi-arrow-clockwise" aria-hidden="true"></i>
+                Redo
+              </button>
+            </div>
+          </div>
+          <div class="d-flex flex-wrap gap-3" role="toolbar" aria-label="Text formatting">
+            <div class="btn-group" role="group" aria-label="Style">
+              <button type="button" class="btn-outline theme-secondary btn-icon" aria-label="Bold"><i class="bi bi-type-bold" aria-hidden="true"></i></button>
+              <button type="button" class="btn-outline theme-secondary btn-icon" aria-label="Italic"><i class="bi bi-type-italic" aria-hidden="true"></i></button>
+              <button type="button" class="btn-outline theme-secondary btn-icon" aria-label="Underline"><i class="bi bi-type-underline" aria-hidden="true"></i></button>
+            </div>
+            <div class="btn-group" role="group" aria-label="Alignment">
+              <button type="button" class="btn-outline theme-secondary btn-icon" aria-label="Align left"><i class="bi bi-text-left" aria-hidden="true"></i></button>
+              <button type="button" class="btn-outline theme-secondary btn-icon" aria-label="Centre"><i class="bi bi-text-center" aria-hidden="true"></i></button>
+              <button type="button" class="btn-outline theme-secondary btn-icon" aria-label="Align right"><i class="bi bi-text-right" aria-hidden="true"></i></button>
+            </div>
+            <div class="btn-group btn-group-sm" role="group" aria-label="Pages">
+              <button type="button" class="btn-subtle theme-secondary">1</button>
+              <button type="button" class="btn-subtle theme-secondary">2</button>
+              <button type="button" class="btn-subtle theme-secondary">3</button>
+            </div>
+          </div>
+          <div class="d-flex flex-wrap align-items-start gap-3">
+            <div class="btn-group-vertical" role="group" aria-label="Sort order">
+              <button type="button" class="btn-outline theme-secondary">Newest first</button>
+              <button type="button" class="btn-outline theme-secondary">Oldest first</button>
+              <button type="button" class="btn-outline theme-secondary">Most viewed</button>
+            </div>
+            <div class="btn-group" role="group" aria-label="Status">
+              <button type="button" class="btn-solid theme-success">Approve</button>
+              <button type="button" class="btn-solid theme-warning">Hold</button>
+              <button type="button" class="btn-solid theme-danger">Reject</button>
+            </div>
+          </div>
+        </div>
+        <div class="card-footer fs-sm fg-3">
+          <code>.btn-group</code>, <code>.btn-group-vertical</code> and
+          <code>.btn-group-divider</code>; a <code>role="toolbar"</code>
+          holds several groups
+        </div>
+      </div>
+    </div>
+    <!--end::Groups-->
+
+    <!--begin::Menus-->
+    <div class="col-12 xl:col-6">
+      <div class="card card-fill">
+        <div class="card-header">
+          <h2 class="card-title">Menus</h2>
+        </div>
+        <div class="card-body">
+          <div class="d-flex flex-wrap gap-3">
+            <!--begin::Split button-->
+            <div class="btn-group">
+              <button type="button" class="btn-solid theme-primary">Save</button>
+              <button type="button" class="btn-solid theme-primary menu-toggle-split" data-bs-toggle="menu" aria-expanded="false">
+                <i class="bi bi-chevron-down" aria-hidden="true"></i>
+                <span class="visually-hidden">More ways to save</span>
+              </button>
+              <div class="menu">
+                <button class="menu-item" type="button">Save as draft</button>
+                <button class="menu-item" type="button">Save and close</button>
+                <hr class="menu-divider" />
+                <button class="menu-item" type="button">Save as a template</button>
+              </div>
+            </div>
+            <!--end::Split button-->
+
+            <!--begin::Icons menu-->
+            <div>
+              <button type="button" class="btn-outline theme-secondary" data-bs-toggle="menu" aria-expanded="false">
+                Actions
+                <i class="bi bi-chevron-down" aria-hidden="true"></i>
+              </button>
+              <div class="menu">
+                <div class="menu-header">Order #4821</div>
+                <button class="menu-item" type="button">
+                  <i class="menu-item-icon bi bi-eye fg-3" aria-hidden="true"></i>
+                  View
+                </button>
+                <button class="menu-item" type="button">
+                  <i class="menu-item-icon bi bi-copy fg-3" aria-hidden="true"></i>
+                  Duplicate
+                </button>
+                <button class="menu-item" type="button" disabled>
+                  <i class="menu-item-icon bi bi-truck fg-3" aria-hidden="true"></i>
+                  Ship
+                </button>
+                <hr class="menu-divider" />
+                <button class="menu-item theme-danger" type="button">
+                  <i class="menu-item-icon bi bi-trash" aria-hidden="true"></i>
+                  Delete
+                </button>
+              </div>
+            </div>
+            <!--end::Icons menu-->
+
+            <!--begin::Selected menu-->
+            <div>
+              <button type="button" class="btn-outline theme-secondary" data-bs-toggle="menu" aria-expanded="false">
+                Status
+                <i class="bi bi-chevron-down" aria-hidden="true"></i>
+              </button>
+              <div class="menu">
+                {statuses.map(status => (
+                  <button class:list={["menu-item", status.selected && "selected"]} type="button">
+                    <span class="menu-item-content">
+                      {status.label}
+                      <small class="menu-item-description">{status.description}</small>
+                    </span>
+                    <i class="menu-item-check bi bi-check-lg" aria-hidden="true"></i>
+                  </button>
+                ))}
+              </div>
+            </div>
+            <!--end::Selected menu-->
+
+            <!--begin::Submenus-->
+            <div>
+              <button type="button" class="btn-outline theme-secondary" data-bs-toggle="menu" aria-expanded="false">
+                Move to
+                <i class="bi bi-chevron-down" aria-hidden="true"></i>
+              </button>
+              <div class="menu">
+                <div class="submenu">
+                  <button class="menu-item" type="button">Marketing</button>
+                  <div class="menu">
+                    <button class="menu-item" type="button">Campaigns</button>
+                    <button class="menu-item" type="button">Newsletters</button>
+                  </div>
+                </div>
+                <div class="submenu">
+                  <button class="menu-item" type="button">Engineering</button>
+                  <div class="menu">
+                    <button class="menu-item" type="button">Backlog</button>
+                    <div class="submenu">
+                      <button class="menu-item" type="button">Releases</button>
+                      <div class="menu">
+                        <button class="menu-item" type="button">5.0</button>
+                        <button class="menu-item" type="button">4.10</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <hr class="menu-divider" />
+                <button class="menu-item" type="button">Archive</button>
+              </div>
+            </div>
+            <!--end::Submenus-->
+
+            <!--begin::Translucent menu-->
+            <div>
+              <button type="button" class="btn-text theme-secondary" data-bs-toggle="menu" data-bs-placement="bottom-end" aria-expanded="false">
+                Translucent
+                <i class="bi bi-chevron-down" aria-hidden="true"></i>
+              </button>
+              <div class="menu menu-translucent">
+                <a class="menu-item active" href="#" aria-current="page">Overview</a>
+                <a class="menu-item" href="#">Members</a>
+                <a class="menu-item" href="#">Billing</a>
+              </div>
+            </div>
+            <!--end::Translucent menu-->
+          </div>
+        </div>
+        <div class="card-footer fs-sm fg-3">
+          <code>data-bs-toggle="menu"</code> opens the <code>.menu</code> that
+          follows it. Items take <code>.menu-item-icon</code>,
+          <code>.menu-item-description</code>, <code>.selected</code> and a
+          nested <code>.submenu</code>; the arrow keys move between them.
+        </div>
+      </div>
+    </div>
+    <!--end::Menus-->
+
+    <!--begin::Block buttons-->
+    <div class="col-12 xl:col-6">
+      <div class="card card-fill">
+        <div class="card-header">
+          <h2 class="card-title">Full width</h2>
+        </div>
+        <div class="card-body vstack gap-3">
+          <button type="button" class="btn-solid theme-primary w-100">Create an account</button>
+          <button type="button" class="btn-outline theme-secondary w-100">
+            <i class="bi bi-github" aria-hidden="true"></i>
+            Continue with GitHub
+          </button>
+          <div class="d-grid gap-3 md:d-flex md:justify-content-end">
+            <button type="button" class="btn-text theme-secondary">Cancel</button>
+            <button type="button" class="btn-solid theme-primary">Continue</button>
+          </div>
+        </div>
+        <div class="card-footer fs-sm fg-3">
+          <code>.w-100</code>, or a <code>.d-grid</code> that turns into a row
+          from <code>md</code> up with <code>md:d-flex</code>
+        </div>
+      </div>
+    </div>
+    <!--end::Block buttons-->
+
+    <!--begin::Close buttons and links-->
+    <div class="col-12 xl:col-6">
+      <div class="card card-fill">
+        <div class="card-header">
+          <h2 class="card-title">Close buttons and link buttons</h2>
+        </div>
+        <div class="card-body vstack gap-5">
+          <div class="d-flex flex-wrap align-items-center gap-4">
+            <button type="button" class="btn-close" aria-label="Close"></button>
+            <button type="button" class="btn-close" disabled aria-label="Close, disabled"></button>
+            <div class="d-flex align-items-center gap-4 p-3 rounded-3 bg-inverse" data-bs-theme="dark">
+              <button type="button" class="btn-close" aria-label="Close, on a dark surface"></button>
+              <button type="button" class="btn-close" disabled aria-label="Close, on a dark surface, disabled"></button>
+            </div>
+          </div>
+          <div class="d-flex flex-wrap align-items-center gap-3">
+            {themes.slice(0, 4).map(theme => (
+              <button type="button" class:list={["btn btn-link", `theme-${theme}`]}>
+                <span class="text-capitalize">{theme}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+        <div class="card-footer fs-sm fg-3">
+          <code>.btn-close</code> draws its cross with a mask, so it takes the
+          text colour; <code>.btn.btn-link</code> looks like a link and
+          behaves like a button
+        </div>
+      </div>
+    </div>
+    <!--end::Close buttons and links-->
+  </div>
+  <!--end::Row-->
+
+  <script slot="scripts" is:inline>
+    // A busy state: show the spinner, say what is happening, and stop a
+    // second click until the work is done.
+    const save = document.querySelector('#buttonsSave')
+
+    save?.addEventListener('click', () => {
+      const spinner = save.querySelector('.spinner-border')
+      const label = save.querySelector('[role="status"]')
+
+      save.disabled = true
+      spinner.classList.remove('d-none')
+      label.textContent = 'Saving…'
+
+      setTimeout(() => {
+        save.disabled = false
+        spinner.classList.add('d-none')
+        label.textContent = 'Saved'
+      }, 1500)
+    })
+  </script>
+</Page>

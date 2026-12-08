@@ -66,7 +66,7 @@ try {
         for (const width of [375, 768, 1440]) {
           await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' })
           await page.setViewportSize({ width, height: 1000 })
-          for (const filename of ['index.html', 'UI/general.html', 'tables/simple.html', 'forms/elements.html', 'docs/migration.html', 'layout/layout-rtl.html']) {
+          for (const filename of ['index.html', 'UI/general.html', 'UI/buttons.html', 'UI/overlays.html', 'UI/navigation.html', 'tables/simple.html', 'forms/elements.html', 'docs/migration.html', 'layout/layout-rtl.html']) {
             await checkPage(page, filename, async current => {
               const dimensions = await current.evaluate(() => ({
                 content: document.documentElement.scrollWidth,
@@ -127,15 +127,25 @@ try {
         await current.waitForFunction(() => Boolean(document.querySelector('.card.collapsed-card:not(.collapsing-card)')))
       })
       // Bootstrap 6 components, driven by their data attributes alone.
-      await checkPage(page, 'UI/general.html', async current => {
-        await current.locator('[data-bs-target="#generalDialog"]').click()
-        await current.waitForFunction(() => document.querySelector('#generalDialog').open)
-        await current.locator('#generalDialog [data-bs-dismiss="dialog"]').first().click()
-        await current.waitForFunction(() => !document.querySelector('#generalDialog').open)
-        await current.locator('[data-bs-target="#pane-activity"]').click()
-        await current.waitForFunction(() => document.querySelector('#pane-activity').classList.contains('active'))
-        await current.locator('#generalToastButton').click()
-        await current.waitForFunction(() => document.querySelector('#generalToast').classList.contains('show'))
+      await checkPage(page, 'UI/overlays.html', async current => {
+        await current.locator('[data-bs-target="#dialogConfirm"]').click()
+        await current.waitForFunction(() => document.querySelector('#dialogConfirm').open)
+        await current.locator('#dialogConfirm [data-bs-dismiss="dialog"]').first().click()
+        await current.waitForFunction(() => !document.querySelector('#dialogConfirm').open)
+        await current.locator('[data-bs-target="#drawerFilters"]').click()
+        await current.waitForFunction(() => document.querySelector('#drawerFilters').open)
+        await current.locator('#drawerFilters [data-bs-dismiss="drawer"]').first().click()
+        await current.waitForFunction(() => !document.querySelector('#drawerFilters').open)
+        await current.locator('[data-demo-toast="#toastSaved"]').click()
+        await current.waitForFunction(() => document.querySelector('#toastSaved').classList.contains('show'))
+      })
+      await checkPage(page, 'UI/navigation.html', async current => {
+        await current.locator('#tabs-activity-tab').click()
+        await current.waitForFunction(() => document.querySelector('#tabs-activity').classList.contains('active'))
+        await current.locator('[data-bs-target="#navigationDetails"]').click()
+        await current.waitForFunction(() => document.querySelector('#navigationDetails').classList.contains('show'))
+        await current.locator('[data-bs-target="#navigationAddress"]').click()
+        await current.waitForFunction(() => !document.querySelector('#navigationAddress').disabled)
       })
       await checkPage(page, 'forms/elements.html', async current => {
         await current.locator('#comboTeams').click()

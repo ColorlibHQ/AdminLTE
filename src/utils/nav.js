@@ -93,6 +93,9 @@ const demoNav = prune([
     icon: 'bi-tree-fill',
     items: [
       { label: 'General', href: 'UI/general' },
+      { label: 'Buttons', href: 'UI/buttons' },
+      { label: 'Overlays', href: 'UI/overlays' },
+      { label: 'Navigation', href: 'UI/navigation' },
       { label: 'Icons', href: 'UI/icons' },
       { label: 'Timeline', href: 'UI/timeline' },
       { label: 'Ribbons', href: 'UI/ribbons' },

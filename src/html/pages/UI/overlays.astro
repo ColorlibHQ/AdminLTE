@@ -1,0 +1,671 @@
+---
+import Page from "@components/_page.astro"
+
+// Each dialog on the page is listed once here, and the launch buttons are
+// built from the same list, so a button always names a dialog that exists.
+type DemoDialog = {
+  id: string
+  label: string
+  title: string
+  text: string
+  className?: string
+  backdrop?: string
+  modal?: boolean
+  theme?: string
+}
+
+const dialogGroups: { title: string; dialogs: DemoDialog[] }[] = [
+  {
+    title: "Behaviour",
+    dialogs: [
+      { id: "dialogConfirm", label: "Confirm", title: "Archive this project?", text: "The project leaves the list and stops sending notifications. You can bring it back from the archive at any time." },
+      { id: "dialogStatic", label: "Static backdrop", backdrop: "static", title: "You have unsaved changes", text: "A click on the backdrop does not close this dialog, and neither does Escape. Choose one of the buttons." },
+      { id: "dialogNonModal", label: "Non-modal", modal: false, title: "Keyboard shortcuts", text: "A non-modal dialog has no backdrop and does not hold the focus: the page behind it still scrolls and takes clicks." },
+      { id: "dialogDark", label: "Dark", theme: "dark", title: "A dark dialog", text: "data-bs-theme=\"dark\" on the dialog gives it the dark colour mode, whatever the page uses." }
+    ]
+  },
+  {
+    title: "Size",
+    dialogs: [
+      { id: "dialogSmall", label: "Small", className: "dialog-sm", title: "Sign out?", text: "280 pixels wide." },
+      { id: "dialogLarge", label: "Large", className: "dialog-lg", title: "A large dialog", text: "800 pixels wide, and narrower on a small screen." },
+      { id: "dialogExtraLarge", label: "Extra large", className: "dialog-xl", title: "An extra large dialog", text: "1140 pixels wide, and narrower on a small screen." },
+      { id: "dialogFullscreen", label: "Fullscreen", className: "dialog-fullscreen", title: "A fullscreen dialog", text: "It covers the whole window." },
+      { id: "dialogFullscreenBelowLg", label: "Fullscreen below lg", className: "lg-down:dialog-fullscreen", title: "Fullscreen on a small screen", text: "Below the lg breakpoint this dialog covers the window. From lg up it is a normal dialog." }
+    ]
+  },
+  {
+    title: "Animation",
+    dialogs: [
+      { id: "dialogFade", label: "Fade", title: "Fade", text: "The default: the dialog fades in and out." },
+      { id: "dialogSlideDown", label: "Slide down", className: "dialog-slide-down", title: "Slide down", text: ".dialog-slide-down slides the dialog down from the top of the window." },
+      { id: "dialogSlideUp", label: "Slide up", className: "dialog-slide-up", title: "Slide up", text: ".dialog-slide-up slides the dialog up from the bottom of the window." },
+      { id: "dialogInstant", label: "Instant", className: "dialog-instant", title: "Instant", text: ".dialog-instant opens and closes with no animation." }
+    ]
+  }
+]
+
+const dialogs = dialogGroups.flatMap(group => group.dialogs)
+
+const terms = [
+  ["Your account", "You are responsible for the account and for every action taken with it. Keep the password to yourself and tell us at once if you think someone else has used it."],
+  ["Payment", "Plans are billed in advance, each month or each year. A plan that is cancelled stays active until the end of the period that has been paid for."],
+  ["Your data", "What you put in the workspace stays yours. We keep it only to run the service, and we delete it thirty days after the workspace is closed."],
+  ["Acceptable use", "Do not use the service to send spam, to store material you have no right to share, or to probe other systems for weaknesses."],
+  ["Availability", "We aim for 99.9% uptime each month and publish every incident on the status page, with what happened and what we changed."],
+  ["Changes to these terms", "We will tell you by email thirty days before a change takes effect. Using the service after that date means you accept the new terms."]
+]
+
+const drawers = [
+  { id: "drawerStart", label: "Start", className: "drawer drawer-start", title: "Navigation", text: "A drawer on the start edge: the left in a left-to-right page, the right in a right-to-left one." },
+  { id: "drawerTop", label: "Top", className: "drawer drawer-top", title: "Announcement", text: "A drawer on the top edge suits a notice that everyone should see." },
+  { id: "drawerBottom", label: "Bottom", className: "drawer drawer-bottom", title: "Cookie settings", text: "A drawer on the bottom edge." },
+  { id: "drawerFullscreen", label: "Fullscreen", className: "drawer drawer-fullscreen", title: "Search everything", text: "A drawer that covers the window, for search or a focused task." },
+  { id: "drawerTranslucent", label: "Translucent", className: "drawer drawer-end drawer-translucent", title: "Translucent", text: ".drawer-translucent blurs what is behind the panel and lets it show through." },
+  { id: "drawerScroll", label: "Page keeps scrolling", className: "drawer drawer-start", scroll: true, title: "Non-modal drawer", text: "With data-bs-scroll=\"true\" and data-bs-backdrop=\"false\" the page behind the drawer still scrolls and takes clicks." },
+  { id: "drawerStatic", label: "Static backdrop", className: "drawer drawer-end", backdrop: "static", title: "Static backdrop", text: "A click on the backdrop does not close this drawer. Use the close button." }
+]
+
+const people = [
+  { name: "Elizabeth Pierce", role: "Designer", image: "user3-128x128.jpg" },
+  { name: "Jonathan Burke", role: "Engineer", image: "user1-128x128.jpg" },
+  { name: "Nadia Carmichael", role: "Product manager", image: "user7-128x128.jpg" }
+]
+
+const placements = ["top", "end", "bottom", "start"]
+---
+
+<Page title="Overlays" crumbs={["Home", "UI Elements"]}>
+  <div class="callout theme-info mb-7">
+    <p>
+      A dialog and a drawer are native <code>&lt;dialog&gt;</code> elements:
+      the browser traps the focus, closes them on Escape and puts them in the
+      top layer, above everything else. Tooltips, popovers and menus that open
+      inside one stay above it too. None of them needs a line of script: a
+      <code>data-bs-toggle</code> attribute is enough.
+    </p>
+  </div>
+
+  <!--begin::Row-->
+  <div class="row g-5">
+    <!--begin::Dialogs-->
+    <div class="col-12 xl:col-6">
+      <div class="card card-fill">
+        <div class="card-header">
+          <h2 class="card-title">Dialogs</h2>
+        </div>
+        <div class="card-body vstack gap-5">
+          {dialogGroups.map(group => (
+            <div>
+              <p class="fs-sm fg-3 mb-3">{group.title}</p>
+              <div class="d-flex flex-wrap gap-3">
+                {group.dialogs.map((dialog, index) => (
+                  <button
+                    type="button"
+                    class:list={[index === 0 && group.title === "Behaviour" ? "btn-solid theme-primary" : "btn-outline theme-secondary"]}
+                    data-bs-toggle="dialog"
+                    data-bs-target={`#${dialog.id}`}
+                    data-bs-backdrop={dialog.backdrop}
+                    data-bs-keyboard={dialog.backdrop === "static" ? "false" : undefined}
+                    data-bs-modal={dialog.modal === false ? "false" : undefined}
+                  >{dialog.label}</button>
+                ))}
+              </div>
+            </div>
+          ))}
+          <div>
+            <p class="fs-sm fg-3 mb-3">Content</p>
+            <div class="d-flex flex-wrap gap-3">
+              <button type="button" class="btn-outline theme-secondary" data-bs-toggle="dialog" data-bs-target="#dialogScrollable">Scrollable</button>
+              <button type="button" class="btn-outline theme-secondary" data-bs-toggle="dialog" data-bs-target="#dialogForm">A form</button>
+              <button type="button" class="btn-outline theme-secondary" data-bs-toggle="dialog" data-bs-target="#dialogSwapOne">One after another</button>
+              <button type="button" class="btn-outline theme-secondary" data-bs-toggle="dialog" data-bs-target="#dialogNested">Overlays inside</button>
+              <button type="button" class="btn-outline theme-secondary" commandfor="dialogInvoker" command="show-modal">No script</button>
+            </div>
+          </div>
+        </div>
+        <div class="card-footer fs-sm fg-3">
+          <code>.dialog</code> with <code>.dialog-sm</code> to
+          <code>.dialog-2xl</code>, <code>.dialog-fullscreen</code>,
+          <code>.dialog-scrollable</code> and the animation classes.
+          <em>No script</em> opens with the browser's own
+          <code>commandfor</code> and <code>command</code> attributes.
+        </div>
+      </div>
+    </div>
+    <!--end::Dialogs-->
+
+    <!--begin::Drawers-->
+    <div class="col-12 xl:col-6">
+      <div class="card card-fill">
+        <div class="card-header">
+          <h2 class="card-title">Drawers</h2>
+        </div>
+        <div class="card-body vstack gap-5">
+          <div>
+            <p class="fs-sm fg-3 mb-3">Placement and style</p>
+            <div class="d-flex flex-wrap gap-3">
+              <button type="button" class="btn-solid theme-primary" data-bs-toggle="drawer" data-bs-target="#drawerFilters">Filters</button>
+              <button type="button" class="btn-outline theme-secondary" data-bs-toggle="drawer" data-bs-target="#drawerSheet">Bottom sheet</button>
+              {drawers.map(drawer => (
+                <button type="button" class="btn-outline theme-secondary" data-bs-toggle="drawer" data-bs-target={`#${drawer.id}`}>{drawer.label}</button>
+              ))}
+            </div>
+          </div>
+          <div>
+            <p class="fs-sm fg-3 mb-3">Responsive: a panel from <code>lg</code> up, a drawer below it</p>
+            <div class="d-flex gap-5 align-items-start">
+              <ul class="list-group flex-grow-1">
+                {people.map(person => (
+                  <li class="list-group-item d-flex align-items-center gap-3">
+                    <span class="avatar avatar-sm">
+                      <img class="avatar-img" src={`../assets/img/${person.image}`} alt="" />
+                    </span>
+                    <span class="flex-grow-1">{person.name}</span>
+                    <span class="fs-sm fg-3">{person.role}</span>
+                  </li>
+                ))}
+              </ul>
+              <dialog class="lg:drawer drawer-end overlays-panel" id="drawerResponsive" aria-labelledby="drawerResponsiveLabel">
+                <div class="drawer-header">
+                  <h3 class="drawer-title h6" id="drawerResponsiveLabel">Team details</h3>
+                  <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close"></button>
+                </div>
+                <!-- From lg up the header is hidden and the body is a flex
+                     row: one wrapper keeps the content in a column. -->
+                <div class="drawer-body fs-sm">
+                  <div>
+                    <p class="fw-medium mb-2">Design team</p>
+                    <p class="mb-2"><strong>3</strong> members</p>
+                    <p class="mb-0 fg-3">Created 12 March. Billed to the design budget.</p>
+                  </div>
+                </div>
+              </dialog>
+            </div>
+            <button type="button" class="btn-outline theme-secondary mt-3 lg:d-none" data-bs-toggle="drawer" data-bs-target="#drawerResponsive">
+              <i class="bi bi-layout-sidebar-reverse" aria-hidden="true"></i>
+              Team details
+            </button>
+          </div>
+        </div>
+        <div class="card-footer fs-sm fg-3">
+          <code>.drawer</code> with <code>.drawer-start</code>,
+          <code>-end</code>, <code>-top</code>, <code>-bottom</code> or
+          <code>-fullscreen</code>. <code>.lg:drawer</code> is a drawer only
+          below <code>lg</code>. Swipe towards the edge to close one on a touch
+          screen.
+        </div>
+      </div>
+    </div>
+    <!--end::Drawers-->
+
+    <!--begin::Tooltips-->
+    <div class="col-12 xl:col-6">
+      <div class="card card-fill">
+        <div class="card-header">
+          <h2 class="card-title">Tooltips</h2>
+        </div>
+        <div class="card-body vstack gap-5">
+          <div class="d-flex flex-wrap gap-3">
+            {placements.map(placement => (
+              <button
+                type="button"
+                class="btn-outline theme-secondary"
+                data-bs-toggle="tooltip"
+                data-bs-placement={placement}
+                data-bs-title={`Tooltip on the ${placement}`}
+              ><span class="text-capitalize">{placement}</span></button>
+            ))}
+          </div>
+          <div class="d-flex flex-wrap align-items-center gap-3">
+            <button type="button" class="btn-subtle theme-secondary btn-icon" aria-label="Copy the link" data-bs-toggle="tooltip" data-bs-title="Copy the link">
+              <i class="bi bi-link-45deg" aria-hidden="true"></i>
+            </button>
+            <button type="button" class="btn-subtle theme-secondary btn-icon" aria-label="Download" data-bs-toggle="tooltip" data-bs-title="Download">
+              <i class="bi bi-download" aria-hidden="true"></i>
+            </button>
+            <button
+              type="button"
+              class="btn-outline theme-secondary"
+              data-bs-toggle="tooltip"
+              data-bs-html="true"
+              data-bs-title="See the <a href='../docs/introduction.html'>documentation</a>."
+            >Move onto the tip</button>
+          </div>
+          <p class="mb-0">
+            A tooltip on a
+            <a href="#" data-bs-toggle="tooltip" data-bs-title="Shown on hover and on focus">link in a sentence</a>
+            opens on hover and on keyboard focus.
+          </p>
+        </div>
+        <div class="card-footer fs-sm fg-3">
+          <code>data-bs-toggle="tooltip"</code> with
+          <code>data-bs-title</code> and <code>data-bs-placement</code>.
+          <code>start</code> and <code>end</code> follow the reading direction.
+        </div>
+      </div>
+    </div>
+    <!--end::Tooltips-->
+
+    <!--begin::Popovers-->
+    <div class="col-12 xl:col-6">
+      <div class="card card-fill">
+        <div class="card-header">
+          <h2 class="card-title">Popovers</h2>
+        </div>
+        <div class="card-body vstack gap-5">
+          <div class="d-flex flex-wrap gap-3">
+            {placements.map(placement => (
+              <button
+                type="button"
+                class="btn-outline theme-secondary"
+                data-bs-toggle="popover"
+                data-bs-placement={placement}
+                data-bs-title="Popover"
+                data-bs-content={`Opens on the ${placement}, and closes on a second click or on Escape.`}
+              ><span class="text-capitalize">{placement}</span></button>
+            ))}
+          </div>
+          <div class="d-flex flex-wrap align-items-center gap-3">
+            <a
+              tabindex="0"
+              class="btn-solid theme-primary"
+              role="button"
+              data-bs-toggle="popover"
+              data-bs-trigger="focus"
+              data-bs-title="Closes on the next click"
+              data-bs-content="A click anywhere else closes this popover."
+            >Closes on the next click</a>
+            <span>
+              Monthly active users
+              <button
+                type="button"
+                class="btn-text theme-secondary btn-icon btn-sm"
+                aria-label="What counts as active"
+                data-bs-toggle="popover"
+                data-bs-title="Active user"
+                data-bs-content="Someone who signed in at least once in the last 30 days."
+              ><i class="bi bi-info-circle" aria-hidden="true"></i></button>
+            </span>
+          </div>
+        </div>
+        <div class="card-footer fs-sm fg-3">
+          <code>data-bs-toggle="popover"</code> with a title and
+          <code>data-bs-content</code>. <code>data-bs-trigger="focus"</code>
+          needs an <code>&lt;a tabindex="0"&gt;</code>.
+        </div>
+      </div>
+    </div>
+    <!--end::Popovers-->
+
+    <!--begin::Toasts-->
+    <div class="col-12">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Toasts</h2>
+        </div>
+        <div class="card-body">
+          <div class="row g-5">
+            <div class="col-12 lg:col-6 xl:col-4">
+              <div class="toast-container position-static">
+                <div class="toast show" role="status" aria-live="polite" aria-atomic="true" data-bs-autohide="false">
+                  <div class="toast-header">
+                    <i class="bi bi-bag-check me-2" aria-hidden="true"></i>
+                    <strong class="me-auto">Orders</strong>
+                    <small class="fg-3">2 min ago</small>
+                    <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+                  </div>
+                  <div class="toast-body">Order #4821 was paid.</div>
+                </div>
+                <div class="toast show" role="status" aria-live="polite" aria-atomic="true" data-bs-autohide="false">
+                  <div class="d-flex align-items-center">
+                    <div class="toast-body flex-grow-1">Three files were moved to the archive.</div>
+                    <button type="button" class="btn-text theme-primary btn-sm me-2">Undo</button>
+                    <button type="button" class="btn-close me-3" data-bs-dismiss="toast" aria-label="Close"></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-12 lg:col-6 xl:col-4">
+              <div class="toast-container position-static">
+                <div class="toast theme-success show" role="status" aria-live="polite" aria-atomic="true" data-bs-autohide="false">
+                  <div class="toast-body">
+                    <i class="bi bi-check-circle me-2" aria-hidden="true"></i>
+                    The invoice was sent.
+                  </div>
+                </div>
+                <div class="toast theme-danger show" role="status" aria-live="polite" aria-atomic="true" data-bs-autohide="false">
+                  <div class="toast-header">
+                    <i class="bi bi-x-octagon me-2" aria-hidden="true"></i>
+                    <strong class="me-auto">Payment failed</strong>
+                    <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+                  </div>
+                  <div class="toast-body">
+                    The card was declined.
+                    <div class="hstack gap-2 mt-3">
+                      <button type="button" class="btn-solid btn-sm">Update the card</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-12 xl:col-4">
+              <div class="toast-container position-static">
+                <div class="toast show" data-bs-theme="dark" role="status" aria-live="polite" aria-atomic="true" data-bs-autohide="false">
+                  <div class="toast-header">
+                    <i class="bi bi-moon-stars me-2" aria-hidden="true"></i>
+                    <strong class="me-auto">Dark</strong>
+                    <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+                  </div>
+                  <div class="toast-body">data-bs-theme="dark" on the toast.</div>
+                </div>
+                <div class="toast toast-translucent show" role="status" aria-live="polite" aria-atomic="true" data-bs-autohide="false">
+                  <div class="toast-body">.toast-translucent blurs what is behind it.</div>
+                </div>
+              </div>
+              <div class="d-flex flex-wrap gap-3 mt-5">
+                <button type="button" class="btn-solid theme-primary" data-demo-toast="#toastSaved">Show a toast</button>
+                <button type="button" class="btn-outline theme-danger" data-demo-toast="#toastError">Show an error</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="card-footer fs-sm fg-3">
+          <code>.toast</code> with <code>.theme-*</code>,
+          <code>.toast-translucent</code> or <code>data-bs-theme</code>, in a
+          <code>.toast-container</code> that stacks them. The two buttons call
+          <code>Toast.show()</code>; both toasts can be on screen at once.
+        </div>
+      </div>
+    </div>
+    <!--end::Toasts-->
+  </div>
+  <!--end::Row-->
+
+  <!--begin::Dialogs from the list-->
+  {dialogs.map(dialog => (
+    <dialog
+      class:list={["dialog", dialog.className]}
+      id={dialog.id}
+      aria-labelledby={`${dialog.id}Label`}
+      data-bs-theme={dialog.theme}
+    >
+      <div class="dialog-header">
+        <h2 class="dialog-title h5" id={`${dialog.id}Label`}>{dialog.title}</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
+      </div>
+      <div class="dialog-body">
+        <p class="mb-0">{dialog.text}</p>
+      </div>
+      <div class="dialog-footer">
+        <button type="button" class="btn-outline theme-secondary" data-bs-dismiss="dialog">Cancel</button>
+        <button type="button" class="btn-solid theme-primary" data-bs-dismiss="dialog">OK</button>
+      </div>
+    </dialog>
+  ))}
+  <!--end::Dialogs from the list-->
+
+  <!--begin::Scrollable dialog-->
+  <dialog class="dialog dialog-scrollable" id="dialogScrollable" aria-labelledby="dialogScrollableLabel">
+    <div class="dialog-header">
+      <h2 class="dialog-title h5" id="dialogScrollableLabel">Terms of service</h2>
+      <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
+    </div>
+    <div class="dialog-body" tabindex="0" role="region" aria-label="Terms of service text">
+      {terms.map(([heading, text]) => (
+        <>
+          <h3 class="h6">{heading}</h3>
+          <p>{text}</p>
+          <p>{text}</p>
+        </>
+      ))}
+    </div>
+    <div class="dialog-footer">
+      <button type="button" class="btn-outline theme-secondary" data-bs-dismiss="dialog">Decline</button>
+      <button type="button" class="btn-solid theme-primary" data-bs-dismiss="dialog">Accept</button>
+    </div>
+  </dialog>
+  <!--end::Scrollable dialog-->
+
+  <!--begin::Form dialog-->
+  <dialog class="dialog" id="dialogForm" aria-labelledby="dialogFormLabel">
+    <form method="dialog">
+      <div class="dialog-header">
+        <h2 class="dialog-title h5" id="dialogFormLabel">New project</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
+      </div>
+      <div class="dialog-body vstack gap-4">
+        <div>
+          <label class="form-label" for="dialogFormName">Name</label>
+          <input class="form-control" id="dialogFormName" name="name" required autofocus />
+        </div>
+        <div>
+          <label class="form-label" for="dialogFormDescription">Description</label>
+          <textarea class="form-control" id="dialogFormDescription" name="description" rows="3"></textarea>
+        </div>
+        <label class="form-check">
+          <input class="form-check-input" type="checkbox" name="private" checked />
+          <span class="form-check-label">Only members can see it</span>
+        </label>
+      </div>
+      <div class="dialog-footer">
+        <button type="button" class="btn-outline theme-secondary" data-bs-dismiss="dialog">Cancel</button>
+        <button type="submit" class="btn-solid theme-primary">Create</button>
+      </div>
+    </form>
+  </dialog>
+  <!--end::Form dialog-->
+
+  <!--begin::Swapping dialogs-->
+  <dialog class="dialog" id="dialogSwapOne" aria-labelledby="dialogSwapOneLabel">
+    <div class="dialog-header">
+      <h2 class="dialog-title h5" id="dialogSwapOneLabel">Step 1 of 2: choose a plan</h2>
+      <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
+    </div>
+    <div class="dialog-body">
+      <p class="mb-0">
+        A toggle inside an open dialog swaps it for the next one. The backdrop
+        stays in place, so the window does not flash between them.
+      </p>
+    </div>
+    <div class="dialog-footer">
+      <button type="button" class="btn-outline theme-secondary" data-bs-dismiss="dialog">Cancel</button>
+      <button type="button" class="btn-solid theme-primary" data-bs-toggle="dialog" data-bs-target="#dialogSwapTwo">Next</button>
+    </div>
+  </dialog>
+  <dialog class="dialog" id="dialogSwapTwo" aria-labelledby="dialogSwapTwoLabel">
+    <div class="dialog-header">
+      <h2 class="dialog-title h5" id="dialogSwapTwoLabel">Step 2 of 2: confirm</h2>
+      <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
+    </div>
+    <div class="dialog-body">
+      <p class="mb-0">The Team plan, billed every year: $480.</p>
+    </div>
+    <div class="dialog-footer">
+      <button type="button" class="btn-outline theme-secondary" data-bs-toggle="dialog" data-bs-target="#dialogSwapOne">Back</button>
+      <button type="button" class="btn-solid theme-primary" data-bs-dismiss="dialog">Subscribe</button>
+    </div>
+  </dialog>
+  <!--end::Swapping dialogs-->
+
+  <!--begin::Overlays inside a dialog-->
+  <dialog class="dialog" id="dialogNested" aria-labelledby="dialogNestedLabel">
+    <div class="dialog-header">
+      <h2 class="dialog-title h5" id="dialogNestedLabel">Overlays inside a dialog</h2>
+      <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
+    </div>
+    <div class="dialog-body">
+      <p>Each of these opens above the dialog.</p>
+      <div class="d-flex flex-wrap gap-3">
+        <button type="button" class="btn-outline theme-secondary" data-bs-toggle="tooltip" data-bs-title="A tooltip inside a dialog">Tooltip</button>
+        <button type="button" class="btn-outline theme-secondary" data-bs-toggle="popover" data-bs-title="Popover" data-bs-content="The first Escape closes this popover, the second closes the dialog.">Popover</button>
+        <div>
+          <button type="button" class="btn-outline theme-secondary" data-bs-toggle="menu" aria-expanded="false">
+            Menu
+            <i class="bi bi-chevron-down" aria-hidden="true"></i>
+          </button>
+          <div class="menu">
+            <button class="menu-item" type="button">Rename</button>
+            <button class="menu-item" type="button">Duplicate</button>
+          </div>
+        </div>
+        <button type="button" class="btn-outline theme-secondary" data-demo-toast="#toastInDialog">Toast</button>
+      </div>
+    </div>
+    <div class="dialog-footer">
+      <button type="button" class="btn-solid theme-primary" data-bs-dismiss="dialog">Done</button>
+    </div>
+    <!-- A modal dialog is in the top layer: a toast has to be inside it to
+         show above it. -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-5">
+      <div class="toast" id="toastInDialog" role="status" aria-live="polite" aria-atomic="true">
+        <div class="toast-body">A toast inside the dialog.</div>
+      </div>
+    </div>
+  </dialog>
+  <!--end::Overlays inside a dialog-->
+
+  <!--begin::Dialog opened by the browser-->
+  <dialog class="dialog" id="dialogInvoker" aria-labelledby="dialogInvokerLabel">
+    <div class="dialog-header">
+      <h2 class="dialog-title h5" id="dialogInvokerLabel">Opened by the browser</h2>
+      <button type="button" class="btn-close" commandfor="dialogInvoker" command="close" aria-label="Close"></button>
+    </div>
+    <div class="dialog-body">
+      <p class="mb-0">
+        The button that opened this dialog has
+        <code>commandfor="dialogInvoker" command="show-modal"</code>. No
+        Bootstrap script took part.
+      </p>
+    </div>
+    <div class="dialog-footer">
+      <button type="button" class="btn-solid theme-primary" commandfor="dialogInvoker" command="close">Close</button>
+    </div>
+  </dialog>
+  <!--end::Dialog opened by the browser-->
+
+  <!--begin::Filters drawer-->
+  <dialog class="drawer drawer-end" id="drawerFilters" aria-labelledby="drawerFiltersLabel">
+    <div class="drawer-header">
+      <h2 class="drawer-title h5" id="drawerFiltersLabel">Filters</h2>
+      <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close"></button>
+    </div>
+    <div class="drawer-body vstack gap-5">
+      <fieldset>
+        <legend class="form-label">Status</legend>
+        <div class="vstack gap-2">
+          <label class="form-check">
+            <input class="form-check-input" type="checkbox" checked />
+            <span class="form-check-label">Paid</span>
+          </label>
+          <label class="form-check">
+            <input class="form-check-input" type="checkbox" checked />
+            <span class="form-check-label">Pending</span>
+          </label>
+          <label class="form-check">
+            <input class="form-check-input" type="checkbox" />
+            <span class="form-check-label">Refunded</span>
+          </label>
+        </div>
+      </fieldset>
+      <div>
+        <label class="form-label" for="drawerFiltersCustomer">Customer</label>
+        <input class="form-control" id="drawerFiltersCustomer" placeholder="Name or email" />
+      </div>
+      <div>
+        <label class="form-label" for="drawerFiltersAmount">Minimum amount</label>
+        <input class="form-range" type="range" id="drawerFiltersAmount" min="0" max="1000" step="50" value="200" />
+      </div>
+    </div>
+    <div class="drawer-footer">
+      <button type="button" class="btn-outline theme-secondary" data-bs-dismiss="drawer">Reset</button>
+      <button type="button" class="btn-solid theme-primary" data-bs-dismiss="drawer">Show 128 orders</button>
+    </div>
+  </dialog>
+  <!--end::Filters drawer-->
+
+  <!--begin::Bottom sheet-->
+  <dialog class="drawer drawer-bottom drawer-sheet" id="drawerSheet" aria-labelledby="drawerSheetLabel">
+    <div class="drawer-header">
+      <h2 class="drawer-title h5" id="drawerSheetLabel">Share</h2>
+      <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close"></button>
+    </div>
+    <div class="drawer-body">
+      <div class="d-flex flex-wrap gap-3">
+        <button type="button" class="btn-subtle theme-secondary"><i class="bi bi-link-45deg" aria-hidden="true"></i> Copy the link</button>
+        <button type="button" class="btn-subtle theme-secondary"><i class="bi bi-envelope" aria-hidden="true"></i> Email</button>
+        <button type="button" class="btn-subtle theme-secondary"><i class="bi bi-slack" aria-hidden="true"></i> Slack</button>
+      </div>
+    </div>
+  </dialog>
+  <!--end::Bottom sheet-->
+
+  <!--begin::Drawers from the list-->
+  {drawers.map(drawer => (
+    <dialog
+      class={drawer.className}
+      id={drawer.id}
+      aria-labelledby={`${drawer.id}Label`}
+      data-bs-scroll={drawer.scroll ? "true" : undefined}
+      data-bs-backdrop={drawer.scroll ? "false" : drawer.backdrop}
+    >
+      <div class="drawer-header">
+        <h2 class="drawer-title h5" id={`${drawer.id}Label`}>{drawer.title}</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close"></button>
+      </div>
+      <div class="drawer-body">
+        <p class="mb-0">{drawer.text}</p>
+      </div>
+    </dialog>
+  ))}
+  <!--end::Drawers from the list-->
+
+  <!--begin::Live toasts-->
+  <div class="toast-container position-fixed top-0 end-0 p-5">
+    <div class="toast" id="toastSaved" role="status" aria-live="polite" aria-atomic="true">
+      <div class="toast-header">
+        <i class="bi bi-check-circle fg-success me-2" aria-hidden="true"></i>
+        <strong class="me-auto">Saved</strong>
+        <small class="fg-3">just now</small>
+        <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+      </div>
+      <div class="toast-body">Your changes were saved.</div>
+    </div>
+    <div class="toast theme-danger" id="toastError" role="alert" aria-live="assertive" aria-atomic="true">
+      <div class="d-flex align-items-center">
+        <div class="toast-body flex-grow-1">The export could not be finished.</div>
+        <button type="button" class="btn-close me-3" data-bs-dismiss="toast" aria-label="Close"></button>
+      </div>
+    </div>
+  </div>
+  <!--end::Live toasts-->
+
+  <style is:global>
+    /* The responsive drawer, from lg up, is a panel beside the list. */
+    @media (min-width: 1024px) {
+      .overlays-panel {
+        flex: 0 0 14rem;
+        padding: var(--bs-spacer-4);
+        border: var(--bs-border-width) solid var(--bs-border-color);
+        border-radius: var(--bs-radius-5);
+      }
+    }
+  </style>
+
+  <!-- Bootstrap 6 is an ES module and puts nothing on window: import the
+       component you call. The URL is the one the page already loads, so the
+       browser does not fetch it twice. -->
+  <script type="module" slot="scripts" is:inline>
+    import { Toast } from 'https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js'
+
+    for (const button of document.querySelectorAll('[data-demo-toast]')) {
+      button.addEventListener('click', () => {
+        const toast = document.querySelector(button.dataset.demoToast)
+
+        if (toast) {
+          Toast.getOrCreateInstance(toast).show()
+        }
+      })
+    }
+  </script>
+</Page>

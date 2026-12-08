@@ -1,0 +1,465 @@
+---
+import Page from "@components/_page.astro"
+
+const tabStyles = [
+  {
+    id: "tabs",
+    className: "nav-tabs",
+    label: "Tabs",
+    panes: [
+      { id: "overview", label: "Overview", text: "Tabs switch between panels that belong together. The first panel is shown when the page loads." },
+      { id: "activity", label: "Activity", text: "Each tab is a button that names the panel it controls, so a keyboard and a screen reader can follow it. The arrow keys move between tabs." },
+      { id: "settings", label: "Settings", text: "Swap .nav-tabs for .nav-pills or .nav-underline and nothing else changes." }
+    ]
+  },
+  {
+    id: "underline",
+    className: "nav-underline",
+    label: "Underlined tabs",
+    panes: [
+      { id: "all", label: "All", text: "128 orders this month." },
+      { id: "open", label: "Open", text: "14 orders are waiting to be shipped." },
+      { id: "closed", label: "Closed", text: "114 orders were delivered." }
+    ]
+  }
+]
+
+const verticalTabs = [
+  { id: "profile", label: "Profile", icon: "bi-person", text: "Your name, photo and the email address other members see." },
+  { id: "security", label: "Security", icon: "bi-shield-lock", text: "Password, two-step verification and the devices that are signed in." },
+  { id: "billing", label: "Billing", icon: "bi-credit-card", text: "The plan, the card on file and every past invoice." },
+  { id: "notifications", label: "Notifications", icon: "bi-bell", text: "Which emails we send, and how often." }
+]
+
+const overflowItems = ["Overview", "Orders", "Customers", "Products", "Invoices", "Reports", "Integrations", "Team", "Settings", "Help"]
+
+const sections = [
+  { id: "spyIntroduction", label: "Introduction", text: "Scrollspy watches a scrolling area and marks the link of the section that is in view. Scroll this box and watch the links." },
+  { id: "spyInstall", label: "Installation", text: "Add data-bs-spy=\"scroll\" to the scrolling element and data-bs-target with a selector for the navigation. Every link points at the id of a section." },
+  { id: "spyUsage", label: "Usage", text: "The scrolling element needs a height and overflow-y: auto, and a tabindex so that it can be scrolled with the keyboard." },
+  { id: "spyOptions", label: "Options", text: "data-bs-smooth-scroll=\"true\" scrolls smoothly to a section when its link is clicked. rootMargin and threshold tune when a section counts as in view." },
+  { id: "spyEvents", label: "Events", text: "activate.bs.scrollspy fires on the scrolling element each time a new section becomes active." }
+]
+
+const breadcrumbs = [
+  ["Home", "Library"],
+  ["Home", "Projects", "AdminLTE", "Releases"]
+]
+
+const rows = [
+  { name: "Invoice #1042", amount: "$1,200.00", late: true },
+  { name: "Invoice #1043", amount: "$480.00", late: false },
+  { name: "Invoice #1044", amount: "$2,350.00", late: true }
+]
+---
+
+<Page title="Navigation" crumbs={["Home", "UI Elements"]}>
+  <div class="callout theme-info mb-7">
+    <p>
+      The parts that move a user around a page or between pages. Tabs,
+      overflow, scrollspy, collapse and toggler all run from
+      <code>data-bs-*</code> attributes, with no code on the page.
+    </p>
+  </div>
+
+  <!--begin::Row-->
+  <div class="row g-5">
+    <!--begin::Tabs-->
+    {tabStyles.map(style => (
+      <div class="col-12 xl:col-6">
+        <div class="card card-fill">
+          <div class="card-header">
+            <h2 class="card-title">{style.label}</h2>
+          </div>
+          <div class="card-body">
+            <ul class:list={["nav mb-4", style.className]} role="tablist">
+              {style.panes.map((pane, index) => (
+                <li class="nav-item" role="presentation">
+                  <button
+                    class:list={["nav-link", index === 0 && "active"]}
+                    id={`${style.id}-${pane.id}-tab`}
+                    data-bs-toggle="tab"
+                    data-bs-target={`#${style.id}-${pane.id}`}
+                    type="button"
+                    role="tab"
+                    aria-controls={`${style.id}-${pane.id}`}
+                    aria-selected={index === 0 ? "true" : "false"}
+                  >{pane.label}</button>
+                </li>
+              ))}
+            </ul>
+            <div class="tab-content">
+              {style.panes.map((pane, index) => (
+                <div
+                  class:list={["tab-pane", index === 0 && "show active"]}
+                  id={`${style.id}-${pane.id}`}
+                  role="tabpanel"
+                  aria-labelledby={`${style.id}-${pane.id}-tab`}
+                  tabindex="0"
+                >
+                  <p class="mb-0">{pane.text}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+          <div class="card-footer fs-sm fg-3">
+            <code>.nav.{style.className}</code> with
+            <code>data-bs-toggle="tab"</code> on each button
+          </div>
+        </div>
+      </div>
+    ))}
+    <!--end::Tabs-->
+
+    <!--begin::Vertical tabs-->
+    <div class="col-12 xl:col-6">
+      <div class="card card-fill">
+        <div class="card-header">
+          <h2 class="card-title">Vertical tabs</h2>
+        </div>
+        <div class="card-body">
+          <div class="d-flex flex-column gap-5 md:flex-row md:align-items-start">
+            <div class="nav nav-pills nav-pills-vertical flex-shrink-0" role="tablist" aria-orientation="vertical">
+              {verticalTabs.map((tab, index) => (
+                <button
+                  class:list={["nav-link justify-content-start", index === 0 && "active"]}
+                  id={`vertical-${tab.id}-tab`}
+                  data-bs-toggle="tab"
+                  data-bs-target={`#vertical-${tab.id}`}
+                  type="button"
+                  role="tab"
+                  aria-controls={`vertical-${tab.id}`}
+                  aria-selected={index === 0 ? "true" : "false"}
+                >
+                  <i class:list={["bi me-2", tab.icon]} aria-hidden="true"></i>
+                  {tab.label}
+                </button>
+              ))}
+            </div>
+            <div class="tab-content flex-grow-1">
+              {verticalTabs.map((tab, index) => (
+                <div
+                  class:list={["tab-pane", index === 0 && "show active"]}
+                  id={`vertical-${tab.id}`}
+                  role="tabpanel"
+                  aria-labelledby={`vertical-${tab.id}-tab`}
+                  tabindex="0"
+                >
+                  <h3 class="h6">{tab.label}</h3>
+                  <p class="mb-0 fg-2">{tab.text}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+        <div class="card-footer fs-sm fg-3">
+          <code>.nav-pills-vertical</code> with
+          <code>aria-orientation="vertical"</code>; the list stacks above the
+          panel below <code>md</code>
+        </div>
+      </div>
+    </div>
+    <!--end::Vertical tabs-->
+
+    <!--begin::Fill and justify-->
+    <div class="col-12 xl:col-6">
+      <div class="card card-fill">
+        <div class="card-header">
+          <h2 class="card-title">Pills, fill and justify</h2>
+        </div>
+        <div class="card-body vstack gap-5">
+          <nav class="nav nav-pills" aria-label="Pills">
+            <a class="nav-link active" aria-current="page" href="#">Active</a>
+            <a class="nav-link" href="#">Link</a>
+            <a class="nav-link" href="#">Another</a>
+            <a class="nav-link disabled" aria-disabled="true">Disabled</a>
+          </nav>
+          <nav class="nav nav-pills nav-fill" aria-label="Filled pills">
+            <a class="nav-link active" aria-current="page" href="#">Active</a>
+            <a class="nav-link" href="#">A much longer link</a>
+            <a class="nav-link" href="#">Link</a>
+          </nav>
+          <nav class="nav nav-pills nav-justified" aria-label="Justified pills">
+            <a class="nav-link active" aria-current="page" href="#">Active</a>
+            <a class="nav-link" href="#">A much longer link</a>
+            <a class="nav-link" href="#">Link</a>
+          </nav>
+        </div>
+        <div class="card-footer fs-sm fg-3">
+          <code>.nav-fill</code> shares the width out by content;
+          <code>.nav-justified</code> makes every item the same width
+        </div>
+      </div>
+    </div>
+    <!--end::Fill and justify-->
+
+    <!--begin::Nav overflow-->
+    <div class="col-12">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Navigation that never wraps</h2>
+        </div>
+        <div class="card-body vstack gap-5">
+          <div class="nav-overflow" data-bs-toggle="nav-overflow">
+            <ul class="nav nav-underline">
+              {overflowItems.map((item, index) => (
+                <li class:list={["nav-item", index === 0 && "nav-overflow-keep"]}>
+                  <a class:list={["nav-link", index === 0 && "active"]} aria-current={index === 0 ? "page" : undefined} href="#">{item}</a>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div class="nav-overflow" data-bs-toggle="nav-overflow">
+            <ul class="nav nav-pills">
+              {overflowItems.concat(["Audit log", "API keys", "Webhooks"]).map((item, index) => (
+                <li class="nav-item">
+                  <a class:list={["nav-link", index === 1 && "active"]} aria-current={index === 1 ? "page" : undefined} href="#">{item}</a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+        <div class="card-footer fs-sm fg-3">
+          Wrap a <code>.nav</code> in
+          <code>.nav-overflow[data-bs-toggle="nav-overflow"]</code> and the
+          items that do not fit move to a <em>More</em> menu. Narrow the window
+          to see it. <code>.nav-overflow-keep</code> keeps an item in the row.
+        </div>
+      </div>
+    </div>
+    <!--end::Nav overflow-->
+
+    <!--begin::Scrollspy-->
+    <div class="col-12 xl:col-6">
+      <div class="card card-fill">
+        <div class="card-header">
+          <h2 class="card-title">Scrollspy</h2>
+        </div>
+        <div class="card-body">
+          <div class="row g-5">
+            <div class="col-12 sm:col-4">
+              <nav class="nav nav-pills sm:flex-column" id="navigationSpyNav" aria-label="Sections">
+                {sections.map(section => (
+                  <a class="nav-link" href={`#${section.id}`}>{section.label}</a>
+                ))}
+              </nav>
+            </div>
+            <div class="col-12 sm:col-8">
+              <div
+                class="navigation-spy overflow-y-auto"
+                data-bs-spy="scroll"
+                data-bs-target="#navigationSpyNav"
+                data-bs-smooth-scroll="true"
+                tabindex="0"
+                role="region"
+                aria-label="Sections, scrolling"
+              >
+                {sections.map(section => (
+                  <section id={section.id} class="pb-5">
+                    <h3 class="h6">{section.label}</h3>
+                    <p>{section.text}</p>
+                    <p class="mb-0 fg-3">{section.text}</p>
+                  </section>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="card-footer fs-sm fg-3">
+          <code>data-bs-spy="scroll"</code> on the scrolling element, and
+          <code>data-bs-target</code> naming the navigation
+        </div>
+      </div>
+    </div>
+    <!--end::Scrollspy-->
+
+    <!--begin::Collapse and toggler-->
+    <div class="col-12 xl:col-6">
+      <div class="card card-fill">
+        <div class="card-header">
+          <h2 class="card-title">Collapse and toggler</h2>
+        </div>
+        <div class="card-body vstack gap-5">
+          <div>
+            <button
+              class="btn-outline theme-secondary"
+              type="button"
+              data-bs-toggle="collapse"
+              data-bs-target="#navigationDetails"
+              aria-expanded="false"
+              aria-controls="navigationDetails"
+            >
+              Shipping details
+              <i class="bi bi-chevron-down" aria-hidden="true"></i>
+            </button>
+            <div class="collapse" id="navigationDetails">
+              <div class="pt-4">
+                <dl class="row mb-0 fs-sm">
+                  <dt class="col-4">Carrier</dt>
+                  <dd class="col-8">DHL Express</dd>
+                  <dt class="col-4">Tracking</dt>
+                  <dd class="col-8">JD014600006281</dd>
+                  <dt class="col-4">Arrives</dt>
+                  <dd class="col-8 mb-0">Thursday, 10 December</dd>
+                </dl>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <button
+              class="btn-outline theme-secondary"
+              type="button"
+              data-bs-toggle="toggler"
+              data-bs-target=".navigation-late"
+              aria-pressed="false"
+            >Highlight late invoices</button>
+            <ul class="list-group mt-3">
+              {rows.map(row => (
+                <li
+                  class:list={["list-group-item d-flex justify-content-between", row.late && "navigation-late"]}
+                  data-bs-attribute={row.late ? "class" : undefined}
+                  data-bs-value={row.late ? "bg-subtle-warning" : undefined}
+                >
+                  <span>{row.name}</span>
+                  <span>{row.amount}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <button
+              class="btn-outline theme-secondary"
+              type="button"
+              data-bs-toggle="toggler"
+              data-bs-target="#navigationAddress"
+              aria-pressed="false"
+            >
+              <i class="bi bi-pencil" aria-hidden="true"></i>
+              Edit the address
+            </button>
+            <fieldset class="mt-3" id="navigationAddress" disabled="true" data-bs-attribute="disabled" data-bs-value="true">
+              <legend class="visually-hidden">Address</legend>
+              <div class="row g-3">
+                <div class="col-12 md:col-8">
+                  <label class="form-label" for="navigationStreet">Street</label>
+                  <input class="form-control" id="navigationStreet" value="1600 Amphitheatre Parkway" />
+                </div>
+                <div class="col-12 md:col-4">
+                  <label class="form-label" for="navigationPostcode">Postcode</label>
+                  <input class="form-control" id="navigationPostcode" value="94043" />
+                </div>
+              </div>
+            </fieldset>
+          </div>
+        </div>
+        <div class="card-footer fs-sm fg-3">
+          <code>data-bs-toggle="collapse"</code> shows and hides an element;
+          <code>data-bs-toggle="toggler"</code> switches a class or an
+          attribute, here a highlight and a fieldset's
+          <code>disabled</code>.
+        </div>
+      </div>
+    </div>
+    <!--end::Collapse and toggler-->
+
+    <!--begin::Breadcrumbs-->
+    <div class="col-12 xl:col-6">
+      <div class="card card-fill">
+        <div class="card-header">
+          <h2 class="card-title">Breadcrumbs</h2>
+        </div>
+        <div class="card-body vstack gap-4">
+          {breadcrumbs.map((trail, index) => (
+            <nav aria-label={`Breadcrumb example ${index + 1}`}>
+              <ol class="breadcrumb">
+                {trail.map(crumb => (
+                  <>
+                    <li class="breadcrumb-item">
+                      <a class="breadcrumb-link" href="#">{crumb}</a>
+                    </li>
+                    <li class="breadcrumb-divider"></li>
+                  </>
+                ))}
+                <li class="breadcrumb-item" aria-current="page">
+                  <a class="breadcrumb-link active" href="#">Current page</a>
+                </li>
+              </ol>
+            </nav>
+          ))}
+        </div>
+        <div class="card-footer fs-sm fg-3">
+          <code>.breadcrumb</code>; the divider is a
+          <code>.breadcrumb-divider</code> item of its own
+        </div>
+      </div>
+    </div>
+    <!--end::Breadcrumbs-->
+
+    <!--begin::Pagination-->
+    <div class="col-12 xl:col-6">
+      <div class="card card-fill">
+        <div class="card-header">
+          <h2 class="card-title">Pagination</h2>
+        </div>
+        <div class="card-body vstack gap-5">
+          <nav aria-label="Example pages">
+            <ul class="pagination mb-0">
+              <li class="page-item"><a class="page-link disabled" aria-disabled="true">Previous</a></li>
+              <li class="page-item"><a class="page-link active" href="#" aria-current="page">1</a></li>
+              <li class="page-item"><a class="page-link" href="#">2</a></li>
+              <li class="page-item"><a class="page-link" href="#">3</a></li>
+              <li class="page-item"><a class="page-link" href="#">Next</a></li>
+            </ul>
+          </nav>
+          <nav aria-label="Example pages, small">
+            <ul class="pagination pagination-sm mb-0">
+              <li class="page-item">
+                <a class="page-link" href="#" aria-label="Previous page"><i class="bi bi-chevron-left" aria-hidden="true"></i></a>
+              </li>
+              <li class="page-item"><a class="page-link" href="#">1</a></li>
+              <li class="page-item"><a class="page-link active" href="#" aria-current="page">2</a></li>
+              <li class="page-item"><a class="page-link" href="#">3</a></li>
+              <li class="page-item"><span class="page-link disabled">…</span></li>
+              <li class="page-item"><a class="page-link" href="#">12</a></li>
+              <li class="page-item">
+                <a class="page-link" href="#" aria-label="Next page"><i class="bi bi-chevron-right" aria-hidden="true"></i></a>
+              </li>
+            </ul>
+          </nav>
+          <nav aria-label="Example pages, large">
+            <ul class="pagination pagination-lg mb-0">
+              <li class="page-item"><a class="page-link" href="#">1</a></li>
+              <li class="page-item"><a class="page-link" href="#">2</a></li>
+              <li class="page-item"><a class="page-link active" href="#" aria-current="page">3</a></li>
+            </ul>
+          </nav>
+        </div>
+        <div class="card-footer fs-sm fg-3">
+          <code>.pagination</code>, <code>.pagination-sm</code> and
+          <code>.pagination-lg</code>; mark the current page with
+          <code>.active</code> and <code>aria-current="page"</code>
+        </div>
+      </div>
+    </div>
+    <!--end::Pagination-->
+  </div>
+  <!--end::Row-->
+
+  <style is:global>
+    .navigation-spy {
+      block-size: 16rem;
+    }
+  </style>
+
+  <!-- Toggler switches the targets and leaves the button alone. A button that
+       switches something on and off says so with aria-pressed. -->
+  <script slot="scripts" is:inline>
+    for (const button of document.querySelectorAll('button[data-bs-toggle="toggler"][aria-pressed]')) {
+      button.addEventListener('click', () => {
+        button.setAttribute('aria-pressed', button.getAttribute('aria-pressed') === 'true' ? 'false' : 'true')
+      })
+    }
+  </script>
+</Page>

@@ -5,13 +5,6 @@ const img = (file: string) => "../assets/img/" + file
 
 const themes = ["primary", "secondary", "success", "danger", "warning", "info", "accent", "inverse"]
 
-const buttonStyles = [
-  { name: "btn-solid", label: "Solid" },
-  { name: "btn-outline", label: "Outline" },
-  { name: "btn-subtle", label: "Subtle" },
-  { name: "btn-text", label: "Text" }
-]
-
 const alerts = [
   { theme: "success", icon: "bi-check-circle", text: "Your changes were saved." },
   { theme: "info", icon: "bi-info-circle", text: "A new version is ready to install." },
@@ -23,12 +16,6 @@ const faqs = [
   { question: "Does it need JavaScript?", answer: "No. Each item is a native details element, and the shared name attribute closes the others when one opens.", open: true },
   { question: "Can more than one be open?", answer: "Yes. Leave out the name attribute and every item opens and closes on its own.", open: false },
   { question: "Can it take a colour?", answer: "Add a theme class to .accordion and the open item is tinted with it.", open: false }
-]
-
-const tabs = [
-  { id: "overview", label: "Overview", text: "Tabs switch between panels that belong together. The first panel is shown when the page loads." },
-  { id: "activity", label: "Activity", text: "Each tab is a button that names the panel it controls, so a keyboard and a screen reader can follow it." },
-  { id: "settings", label: "Settings", text: "Swap .nav-tabs for .nav-pills and nothing else changes." }
 ]
 
 const sources = [
@@ -53,72 +40,15 @@ const avatarSizes = ["avatar-xs", "avatar-sm", "", "avatar-lg", "avatar-xl"]
     <p>
       These are Bootstrap 6 components, as AdminLTE ships them. Colour comes
       from one family of classes, <code>.theme-primary</code> to
-      <code>.theme-inverse</code>, on the component itself. The components
-      that open and close need no code: a <code>data-bs-toggle</code>
-      attribute is enough.
+      <code>.theme-inverse</code>, on the component itself. Buttons and menus,
+      overlays, and navigation have pages of their own:
+      <a href="buttons.html">Buttons</a>, <a href="overlays.html">Overlays</a>
+      and <a href="navigation.html">Navigation</a>.
     </p>
   </div>
 
   <!--begin::Row-->
   <div class="row g-5">
-    <!--begin::Buttons-->
-    <div class="col-12">
-      <div class="card">
-        <div class="card-header">
-          <h2 class="card-title">Buttons</h2>
-        </div>
-        <div class="card-body vstack gap-5">
-          {buttonStyles.map(style => (
-            <div>
-              <p class="fs-sm fg-3 mb-3"><code>.{style.name}</code></p>
-              <div class="d-flex flex-wrap gap-3">
-                {themes.map(theme => (
-                  <button type="button" class:list={[style.name, `theme-${theme}`]}>
-                    <span class="text-capitalize">{theme}</span>
-                  </button>
-                ))}
-              </div>
-            </div>
-          ))}
-          <div class="row g-5">
-            <div class="col-12 lg:col-4">
-              <p class="fs-sm fg-3 mb-3">Sizes</p>
-              <div class="d-flex flex-wrap align-items-center gap-3">
-                <button type="button" class="btn-solid theme-primary btn-sm">Small</button>
-                <button type="button" class="btn-solid theme-primary">Default</button>
-                <button type="button" class="btn-solid theme-primary btn-lg">Large</button>
-              </div>
-            </div>
-            <div class="col-12 lg:col-4">
-              <p class="fs-sm fg-3 mb-3">With an icon, icon only, disabled</p>
-              <div class="d-flex flex-wrap align-items-center gap-3">
-                <button type="button" class="btn-solid theme-primary">
-                  <i class="bi bi-download" aria-hidden="true"></i>
-                  Export
-                </button>
-                <button type="button" class="btn-outline theme-secondary btn-icon" aria-label="Edit">
-                  <i class="bi bi-pencil" aria-hidden="true"></i>
-                </button>
-                <button type="button" class="btn-icon" aria-label="More">
-                  <i class="bi bi-three-dots" aria-hidden="true"></i>
-                </button>
-                <button type="button" class="btn-solid theme-primary" disabled>Disabled</button>
-              </div>
-            </div>
-            <div class="col-12 lg:col-4">
-              <p class="fs-sm fg-3 mb-3">Group</p>
-              <div class="btn-group" role="group" aria-label="Period">
-                <button type="button" class="btn-outline theme-secondary">Day</button>
-                <button type="button" class="btn-outline theme-secondary active" aria-pressed="true">Week</button>
-                <button type="button" class="btn-outline theme-secondary">Month</button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-    <!--end::Buttons-->
-
     <!--begin::Badges and chips-->
     <div class="col-12 xl:col-6">
       <div class="card card-fill">
@@ -298,177 +228,6 @@ const avatarSizes = ["avatar-xs", "avatar-sm", "", "avatar-lg", "avatar-xl"]
     </div>
     <!--end::Accordion-->
 
-    <!--begin::Tabs-->
-    <div class="col-12 xl:col-6">
-      <div class="card card-fill">
-        <div class="card-header">
-          <h2 class="card-title">Tabs</h2>
-        </div>
-        <div class="card-body">
-          <ul class="nav nav-tabs mb-4" role="tablist">
-            {tabs.map((tab, index) => (
-              <li class="nav-item" role="presentation">
-                <button
-                  class:list={["nav-link", index === 0 && "active"]}
-                  id={`tab-${tab.id}`}
-                  data-bs-toggle="tab"
-                  data-bs-target={`#pane-${tab.id}`}
-                  type="button"
-                  role="tab"
-                  aria-controls={`pane-${tab.id}`}
-                  aria-selected={index === 0 ? "true" : "false"}
-                >{tab.label}</button>
-              </li>
-            ))}
-          </ul>
-          <div class="tab-content mb-6">
-            {tabs.map((tab, index) => (
-              <div
-                class:list={["tab-pane", index === 0 && "show active"]}
-                id={`pane-${tab.id}`}
-                role="tabpanel"
-                aria-labelledby={`tab-${tab.id}`}
-                tabindex="0"
-              >
-                <p class="mb-0">{tab.text}</p>
-              </div>
-            ))}
-          </div>
-          <ul class="nav nav-pills" aria-label="Pills">
-            <li class="nav-item"><a class="nav-link active" aria-current="page" href="#">Active</a></li>
-            <li class="nav-item"><a class="nav-link" href="#">Link</a></li>
-            <li class="nav-item"><a class="nav-link" href="#">Another</a></li>
-            <li class="nav-item"><a class="nav-link disabled" aria-disabled="true">Disabled</a></li>
-          </ul>
-        </div>
-        <div class="card-footer fs-sm fg-3">
-          <code>.nav.nav-tabs</code> with <code>data-bs-toggle="tab"</code>,
-          and <code>.nav.nav-pills</code>
-        </div>
-      </div>
-    </div>
-    <!--end::Tabs-->
-
-    <!--begin::Overlays-->
-    <div class="col-12 xl:col-6">
-      <div class="card card-fill">
-        <div class="card-header">
-          <h2 class="card-title">Dialog, drawer, menu, tooltip and popover</h2>
-        </div>
-        <div class="card-body">
-          <div class="d-flex flex-wrap gap-3">
-            <button type="button" class="btn-solid theme-primary" data-bs-toggle="dialog" data-bs-target="#generalDialog">
-              Open a dialog
-            </button>
-            <button type="button" class="btn-outline theme-secondary" data-bs-toggle="drawer" data-bs-target="#generalDrawer">
-              Open a drawer
-            </button>
-            <div>
-              <button type="button" class="btn-outline theme-secondary" data-bs-toggle="menu" aria-expanded="false">
-                Open a menu
-                <i class="bi bi-chevron-down" aria-hidden="true"></i>
-              </button>
-              <div class="menu">
-                <div class="menu-header fw-medium">Order #4821</div>
-                <a class="menu-item" href="#">View</a>
-                <a class="menu-item" href="#">Duplicate</a>
-                <hr class="menu-divider" />
-                <a class="menu-item theme-danger" href="#">Delete</a>
-              </div>
-            </div>
-            <button
-              type="button"
-              class="btn-outline theme-secondary"
-              data-bs-toggle="tooltip"
-              data-bs-title="Shown on hover and on focus"
-            >
-              Tooltip
-            </button>
-            <button
-              type="button"
-              class="btn-outline theme-secondary"
-              data-bs-toggle="popover"
-              data-bs-title="Popover"
-              data-bs-content="Opens on a click, and can hold a sentence or two."
-            >
-              Popover
-            </button>
-          </div>
-
-          <!--begin::Dialog-->
-          <dialog class="dialog" id="generalDialog" aria-labelledby="generalDialogLabel">
-            <div class="dialog-header">
-              <h2 class="dialog-title" id="generalDialogLabel">Archive this project?</h2>
-              <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
-            </div>
-            <div class="dialog-body">
-              <p class="mb-0">
-                The project leaves the list and stops sending notifications.
-                You can bring it back from the archive at any time.
-              </p>
-            </div>
-            <div class="dialog-footer">
-              <button type="button" class="btn-outline theme-secondary" data-bs-dismiss="dialog">Cancel</button>
-              <button type="button" class="btn-solid theme-primary" data-bs-dismiss="dialog">Archive</button>
-            </div>
-          </dialog>
-          <!--end::Dialog-->
-
-          <!--begin::Drawer-->
-          <dialog class="drawer drawer-end" id="generalDrawer" aria-labelledby="generalDrawerLabel">
-            <div class="drawer-header">
-              <h2 class="drawer-title h5" id="generalDrawerLabel">Filters</h2>
-              <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close"></button>
-            </div>
-            <div class="drawer-body">
-              <p class="mb-0">
-                A drawer slides in from an edge of the window. Use it for
-                filters, details, or a form that should not take the user
-                away from the page.
-              </p>
-            </div>
-          </dialog>
-          <!--end::Drawer-->
-        </div>
-        <div class="card-footer fs-sm fg-3">
-          A dialog and a drawer are both native <code>&lt;dialog&gt;</code>
-          elements: <code>.dialog</code> and <code>.drawer</code>.
-        </div>
-      </div>
-    </div>
-    <!--end::Overlays-->
-
-    <!--begin::Toasts-->
-    <div class="col-12 xl:col-6">
-      <div class="card card-fill">
-        <div class="card-header">
-          <h2 class="card-title">Toasts</h2>
-        </div>
-        <div class="card-body">
-          <div class="toast-container position-static mb-5">
-            <div class="toast show" role="status" aria-live="polite" aria-atomic="true" data-bs-autohide="false">
-              <div class="toast-header">
-                <i class="bi bi-bag-check me-2" aria-hidden="true"></i>
-                <strong class="me-auto">Orders</strong>
-                <small class="fg-3">2 min ago</small>
-                <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
-              </div>
-              <div class="toast-body">Order #4821 was paid.</div>
-            </div>
-            <div class="toast theme-success show" role="status" aria-live="polite" aria-atomic="true" data-bs-autohide="false">
-              <div class="toast-body">A toast with a theme class and no header.</div>
-            </div>
-          </div>
-          <button type="button" class="btn-solid theme-primary" id="generalToastButton">Show a toast</button>
-        </div>
-        <div class="card-footer fs-sm fg-3">
-          <code>.toast</code>, shown with <code>Toast.show()</code>. The
-          button on this page calls it from a few lines of script.
-        </div>
-      </div>
-    </div>
-    <!--end::Toasts-->
-
     <!--begin::Progress-->
     <div class="col-12 xl:col-6">
       <div class="card card-fill">
@@ -592,70 +351,6 @@ const avatarSizes = ["avatar-xs", "avatar-sm", "", "avatar-lg", "avatar-xl"]
     </div>
     <!--end::Loading states-->
 
-    <!--begin::Pagination-->
-    <div class="col-12 xl:col-6">
-      <div class="card card-fill">
-        <div class="card-header">
-          <h2 class="card-title">Pagination</h2>
-        </div>
-        <div class="card-body vstack gap-5">
-          <nav aria-label="Example pages">
-            <ul class="pagination mb-0">
-              <li class="page-item"><a class="page-link" href="#">Previous</a></li>
-              <li class="page-item"><a class="page-link" href="#">1</a></li>
-              <li class="page-item"><a class="page-link active" href="#" aria-current="page">2</a></li>
-              <li class="page-item"><a class="page-link" href="#">3</a></li>
-              <li class="page-item"><a class="page-link" href="#">Next</a></li>
-            </ul>
-          </nav>
-          <nav aria-label="Example pages, small">
-            <ul class="pagination pagination-sm mb-0">
-              <li class="page-item">
-                <a class="page-link" href="#" aria-label="Previous page"><i class="bi bi-chevron-left" aria-hidden="true"></i></a>
-              </li>
-              <li class="page-item"><a class="page-link active" href="#" aria-current="page">1</a></li>
-              <li class="page-item"><a class="page-link" href="#">2</a></li>
-              <li class="page-item"><a class="page-link" href="#">3</a></li>
-              <li class="page-item">
-                <a class="page-link" href="#" aria-label="Next page"><i class="bi bi-chevron-right" aria-hidden="true"></i></a>
-              </li>
-            </ul>
-          </nav>
-        </div>
-        <div class="card-footer fs-sm fg-3">
-          <code>.pagination</code>, <code>.pagination-sm</code> and
-          <code>.pagination-lg</code>
-        </div>
-      </div>
-    </div>
-    <!--end::Pagination-->
   </div>
   <!--end::Row-->
-
-  <!--begin::Live toast-->
-  <div class="toast-container position-fixed bottom-0 end-0 p-5">
-    <div class="toast" id="generalToast" role="status" aria-live="polite" aria-atomic="true">
-      <div class="toast-header">
-        <i class="bi bi-check-circle me-2" aria-hidden="true"></i>
-        <strong class="me-auto">Saved</strong>
-        <small class="fg-3">just now</small>
-        <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
-      </div>
-      <div class="toast-body">Your changes were saved.</div>
-    </div>
-  </div>
-  <!--end::Live toast-->
-
-  <!-- Bootstrap 6 is an ES module and puts nothing on window: import the
-       component you call. The URL is the one the page already loads, so the
-       browser does not fetch it twice. -->
-  <script type="module" slot="scripts" is:inline>
-    import { Toast } from 'https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js'
-
-    const toast = document.querySelector('#generalToast')
-
-    document.querySelector('#generalToastButton')?.addEventListener('click', () => {
-      Toast.getOrCreateInstance(toast).show()
-    })
-  </script>
 </Page>

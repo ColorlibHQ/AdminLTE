@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **Three component pages under UI Elements.** General UI was one long page; its buttons, overlays and navigation now have pages of their own, each showing more of Bootstrap 6. All three use `adminlte.css` as it is: no stylesheet grew.
+  - **Buttons:** the four styles in every theme, `.btn-styled`, sizes down to `.btn-xs`, icon buttons, a busy state, toggle buttons, groups and toolbars, and menus with icons, descriptions, a selected item and nested submenus.
+  - **Overlays:** dialogs in every size, with a static backdrop, non-modal, dark, scrollable, with a form, swapped one for another, opened with no script through the browser's `commandfor` attribute, and in each animation. Also drawers on every edge, a bottom sheet, a translucent drawer, one that leaves the page scrolling, and a responsive `lg:drawer` that is a panel on a wide screen. Tooltips, popovers and stacked toasts complete the page, plus a dialog that holds a menu, a popover and a toast above it.
+  - **Navigation:** tabs, underlined and vertical tabs, fill and justify, Bootstrap 6's nav overflow (items that do not fit move to a "More" menu), scrollspy, collapse, Bootstrap 6's toggler, breadcrumbs and pagination.
+
 ### Fixed
 
 - **Large forms no longer freeze the page on load** ([#6174](https://github.com/ColorlibHQ/AdminLTE/issues/6174), reported by @igor-netFantom). The accessibility module looked up each field's labels one at a time, and each lookup makes the browser search the whole document. It now builds the list of labels once. The same fix shipped in 4.10.5.
