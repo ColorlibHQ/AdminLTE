@@ -157,7 +157,7 @@
     "prettier": "^3.10.1",
     "prettier-plugin-astro": "^1.1.2",
     "rimraf": "^6.1.4",
-    "rollup": "^4.68.8",
+    "rollup": "^4.70.0",
     "rtlcss": "^4.4.0",
     "sass": "^1.108.2",
     "shx": "^0.4.0",
