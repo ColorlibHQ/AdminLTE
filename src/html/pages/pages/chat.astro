@@ -155,6 +155,9 @@ const messages: Message[] = [
         display: block;
         margin-top: .15rem;
       }
+      .chat-message.me .chat-time {
+        opacity: 1;
+      }
       .chat-composer {
         padding: .75rem;
         border-top: 1px solid var(--bs-border-color);
@@ -212,7 +215,7 @@ const messages: Message[] = [
                           class:list={[
                             "chat-avatar",
                             `bg-${c.color}-subtle`,
-                            `text-${c.color}`,
+                            `text-${c.color}-emphasis`,
                             c.online && "online"
                           ]}
                         >
@@ -228,7 +231,7 @@ const messages: Message[] = [
                             >
                               {c.name}
                             </p>
-                            <small class="text-secondary flex-shrink-0 ms-2">
+                            <small class="text-body-secondary flex-shrink-0 ms-2">
                               {c.time}
                             </small>
                           </div>
@@ -236,7 +239,7 @@ const messages: Message[] = [
                             <small
                               class:list={[
                                 "text-truncate",
-                                c.unread > 0 ? "fw-semibold" : "text-secondary"
+                                c.unread > 0 ? "fw-semibold" : "text-body-secondary"
                               ]}
                             >
                               {c.last}
@@ -257,12 +260,12 @@ const messages: Message[] = [
               <!-- Conversation -->
               <section class="chat-conversation">
                 <header class="chat-header">
-                  <span class="chat-avatar bg-primary-subtle text-primary online">
+                  <span class="chat-avatar bg-primary-subtle text-primary-emphasis online">
                     OB
                   </span>
                   <div class="flex-grow-1">
                     <p class="mb-0 fw-semibold">Olivia Bennett</p>
-                    <small class="text-success">
+                    <small class="text-success-emphasis">
                       <i
                         class="bi bi-circle-fill"
                         style="font-size: .5rem;"
@@ -284,7 +287,7 @@ const messages: Message[] = [
                   </div>
                 </header>
 
-                <div class="chat-messages" id="chat-messages">
+                <div class="chat-messages" id="chat-messages" role="log" tabindex="0" aria-label="Chat messages">
                   {
                     messages.map((m) => (
                       <div class:list={["chat-message", m.who]}>
