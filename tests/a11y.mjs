@@ -45,6 +45,7 @@ const PAGES = [
   '/pages/search-results.html',
   '/pages/chat.html',
   '/mailbox/read.html',
+  '/mailbox/compose.html',
   '/UI/timeline.html',
   '/docs/components/miscellaneous.html',
   '/docs/components/accordion.html',
