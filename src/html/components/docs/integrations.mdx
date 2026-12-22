@@ -225,6 +225,53 @@ The theme tracks Select2 4.1.x markup (it also covers the 4.0.x choice-remove ma
 </script>
 ```
 
+###### Dynamic multi-step forms (JSON) — SurveyJS Form Library
+
+[SurveyJS](https://surveyjs.io) Form Library renders a whole form from a JSON schema: multi-page flows, conditional fields, validators, repeatable rows and calculated values. Reach for it when a form outgrows hand-written markup — onboarding wizards, request forms, anything driven by data from your backend.
+
+```html
+// The two SurveyJS stylesheets must load after adminlte.min.css.
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/survey-core@3.3.1/survey-core.min.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/survey-core@3.3.1/themes/adapters/bootstrap-default.min.css" />
+<script src="https://cdn.jsdelivr.net/npm/survey-core@3.3.1/survey.core.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/survey-js-ui@3.3.1/survey-js-ui.min.js"></script>
+
+<style>
+  /* Sit flush inside an AdminLTE .card-body */
+  #access-request .sd-root-modern { background: transparent; }
+  #access-request .sd-body,
+  #access-request .sd-page { padding: 0; max-width: none; }
+  #access-request .sd-page__content,
+  #access-request .sd-footer { padding-inline: 0; }
+  #access-request .sd-element--with-frame { box-shadow: none; padding: 0; border: 0; background: transparent; }
+  #access-request .sd-root-modern { --sjs-font-family: var(--bs-body-font-family); --sjs-primary-backcolor: var(--bs-primary); }  
+</style>
+
+<div id="access-request"></div>
+
+<script>
+  Survey.setupThemeAdapter("bootstrap")
+
+  const survey = new Survey.Model({
+    showQuestionNumbers: "off",
+    completeText: "Send request",
+    elements: [
+      { type: "text", name: "email", title: "Work email", inputType: "email", isRequired: true,
+        validators: [{ type: "email" }] },
+      { type: "dropdown", name: "role", title: "Role", isRequired: true,
+        choices: ["Viewer", "Editor", "Admin"] },
+      { type: "comment", name: "reason", title: "Why do you need admin access?",
+        visibleIf: "{role} = 'Admin'", isRequired: true },
+      { type: "boolean", name: "terms", titleLocation: "hidden", renderAs: "checkbox",
+        label: "I accept the acceptable use policy", isRequired: true }
+    ]
+  })
+
+  survey.onComplete.add((sender) => console.log(sender.data))
+  survey.render(document.getElementById("access-request"))
+</script>
+```
+
 ##### File handling
 
 ###### File uploader — Dropzone
