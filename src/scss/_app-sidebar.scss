@@ -284,6 +284,13 @@
 }
 
 .sidebar-mini.sidebar-collapse.nav-indent {
+
+  // No indentation for nav-treeview in collapsed mini sidebar mode
+  .app-sidebar .nav-treeview {
+    padding-left: 0;
+  }
+
+  // On hover, show the indentation for nav-treeview items
   .app-sidebar:hover {
     .nav-treeview {
       padding-left: 0;
