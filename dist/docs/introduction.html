@@ -30,7 +30,7 @@
         let resolved = 'light';
         if (stored === 'dark' || stored === 'light') {
           resolved = stored;
-        } else if (authored === 'dark' || authored === 'light') {
+        } else if (stored !== 'auto' && (authored === 'dark' || authored === 'light')) {
           resolved = authored;
         } else if (globalThis.matchMedia('(prefers-color-scheme: dark)').matches) {
           resolved = 'dark';
@@ -780,6 +780,12 @@
                 </a>
               </li>
               <li class="nav-item">
+                <a href="../docs/changelog.html" class="nav-link">
+                  <i class="nav-icon bi bi-clock-history"></i>
+                  <p>Changelog</p>
+                </a>
+              </li>
+              <li class="nav-item">
                 <a href="../docs/how-to-contribute.html" class="nav-link">
                   <i class="nav-icon bi bi-people"></i>
                   <p>Contributing</p>
@@ -1009,10 +1015,12 @@
                       style="background-color: #1e1e1e; color: #d4d4d4; overflow-x: auto"
                       tabindex="0"
                       data-language="bash"
-                    ><code><span class="line"><span style="color:#DCDCAA">composer</span><span style="color:#CE9178"> require</span><span style="color:#CE9178"> &quot;almasaeed2010/adminlte=4.0.0&quot;</span></span></code></pre>
+                    ><code><span class="line"><span style="color:#DCDCAA">composer</span><span style="color:#CE9178"> require</span><span style="color:#CE9178"> &quot;almasaeed2010/adminlte:^4&quot;</span></span></code></pre>
                     <p>
                       The package is published from the same source tree — you get the
-                      <code>dist/</code> folder ready to serve.
+                      <code>dist/</code> folder ready to serve. <code>^4</code> takes every 4.x
+                      release; pin an exact version instead if you want each upgrade to be a
+                      deliberate change.
                     </p>
                     <h2 id="prerequisites">Prerequisites</h2>
                     <div class="table-responsive" tabindex="0">
@@ -1031,9 +1039,14 @@
                             <td>5.3.9 (pinned in <code>package.json</code>)</td>
                           </tr>
                           <tr>
-                            <td>Node.js</td>
-                            <td>18 LTS</td>
-                            <td>22 LTS (used by CI)</td>
+                            <td>Node.js (installing the package)</td>
+                            <td>20</td>
+                            <td>24 LTS</td>
+                          </tr>
+                          <tr>
+                            <td>Node.js (building from source)</td>
+                            <td>22.22.3, 24.16.0 or 26.3.0</td>
+                            <td>24 LTS (CI tests 22, 24 and 26)</td>
                           </tr>
                           <tr>
                             <td>Browser</td>
@@ -1072,11 +1085,13 @@
                     </ul>
                     <h2 id="releases-and-changelog">Releases and changelog</h2>
                     <p>
-                      Always grab the latest from the
+                      Every release, newest first, is on the
+                      <a href="changelog.html">Changelog</a> page, built from the repository’s
+                      <code>CHANGELOG.md</code>. Downloads (a zip of <code>dist/</code> for each
+                      version) are on the
                       <a href="https://github.com/ColorlibHQ/AdminLTE/releases"
                         >GitHub releases page</a
-                      >
-                      — that’s where the changelog lives.
+                      >.
                     </p>
                     <p>
                       Legacy releases:

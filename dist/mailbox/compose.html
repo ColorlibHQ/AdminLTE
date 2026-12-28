@@ -29,7 +29,7 @@
         let resolved = 'light';
         if (stored === 'dark' || stored === 'light') {
           resolved = stored;
-        } else if (authored === 'dark' || authored === 'light') {
+        } else if (stored !== 'auto' && (authored === 'dark' || authored === 'light')) {
           resolved = authored;
         } else if (globalThis.matchMedia('(prefers-color-scheme: dark)').matches) {
           resolved = 'dark';
@@ -1182,7 +1182,7 @@
                       placeholder="Write your message&hellip;"
                       style="min-height: 16rem"
                     ></textarea>
-                    <small class="text-secondary">
+                    <small class="text-body-secondary">
                       Hook up a rich-text editor such as
                       <a href="https://quilljs.com/" target="_blank" rel="noopener">Quill</a>
                       or
@@ -1201,7 +1201,7 @@
                   </div>
                 </form>
               </div>
-              <div class="card-footer d-flex gap-2">
+              <div class="card-footer bg-body d-flex gap-2">
                 <button class="btn btn-primary" type="button">
                   <i class="bi bi-send me-1" aria-hidden="true"></i>Send
                 </button>

@@ -58,17 +58,26 @@
     document.addEventListener('turbo:before-render', teardown);
     document.addEventListener('turbo:load', runLifecycleCallbacks);
     const slideTimers = new WeakMap();
+    const SLIDE_PROPERTIES = ['height', 'padding-top', 'padding-bottom', 'margin-top', 'margin-bottom'];
     const cancelSlide = (target) => {
-        const timers = slideTimers.get(target) ?? [];
-        for (const timer of timers) {
-            globalThis.clearTimeout(timer);
-        }
+        globalThis.clearTimeout(slideTimers.get(target));
         slideTimers.delete(target);
     };
     const clearSlideStyles = (target) => {
-        for (const property of ['height', 'padding-top', 'padding-bottom', 'margin-top', 'margin-bottom', 'overflow', 'transition-duration', 'transition-property']) {
+        for (const property of [...SLIDE_PROPERTIES, 'box-sizing', 'overflow', 'transition-duration', 'transition-property']) {
             target.style.removeProperty(property);
         }
+    };
+    const zeroSlideStyles = (target) => {
+        for (const property of SLIDE_PROPERTIES) {
+            target.style.setProperty(property, '0');
+        }
+    };
+    const startSlide = (target, duration) => {
+        const { offsetHeight } = target;
+        target.style.transitionProperty = 'height, margin, padding';
+        target.style.transitionDuration = `${duration}ms`;
+        return offsetHeight;
     };
     const slideUp = (target, duration = 500) => {
         cancelSlide(target);
@@ -77,26 +86,19 @@
             clearSlideStyles(target);
             return;
         }
-        target.style.transitionProperty = 'height, margin, padding';
-        target.style.transitionDuration = `${duration}ms`;
         target.style.boxSizing = 'border-box';
         target.style.height = `${target.offsetHeight}px`;
         target.style.overflow = 'hidden';
-        const stepTimer = globalThis.setTimeout(() => {
-            target.style.height = '0';
-            target.style.paddingTop = '0';
-            target.style.paddingBottom = '0';
-            target.style.marginTop = '0';
-            target.style.marginBottom = '0';
-        }, 1);
-        const cleanupTimer = globalThis.setTimeout(() => {
+        startSlide(target, duration);
+        zeroSlideStyles(target);
+        slideTimers.set(target, globalThis.setTimeout(() => {
             target.style.display = 'none';
             clearSlideStyles(target);
             slideTimers.delete(target);
-        }, duration);
-        slideTimers.set(target, [stepTimer, cleanupTimer]);
+        }, duration));
     };
     const slideDown = (target, duration = 500) => {
+        const startHeight = slideTimers.has(target) ? target.offsetHeight : 0;
         cancelSlide(target);
         clearSlideStyles(target);
         target.style.removeProperty('display');
@@ -109,27 +111,19 @@
             return;
         }
         const height = target.offsetHeight;
+        target.style.boxSizing = 'border-box';
         target.style.overflow = 'hidden';
-        target.style.height = '0';
-        target.style.paddingTop = '0';
-        target.style.paddingBottom = '0';
-        target.style.marginTop = '0';
-        target.style.marginBottom = '0';
-        const stepTimer = globalThis.setTimeout(() => {
-            target.style.boxSizing = 'border-box';
-            target.style.transitionProperty = 'height, margin, padding';
-            target.style.transitionDuration = `${duration}ms`;
-            target.style.height = `${height}px`;
-            target.style.removeProperty('padding-top');
-            target.style.removeProperty('padding-bottom');
-            target.style.removeProperty('margin-top');
-            target.style.removeProperty('margin-bottom');
-        }, 1);
-        const cleanupTimer = globalThis.setTimeout(() => {
+        zeroSlideStyles(target);
+        target.style.height = `${startHeight}px`;
+        startSlide(target, duration);
+        for (const property of SLIDE_PROPERTIES) {
+            target.style.removeProperty(property);
+        }
+        target.style.height = `${height}px`;
+        slideTimers.set(target, globalThis.setTimeout(() => {
             clearSlideStyles(target);
             slideTimers.delete(target);
-        }, duration);
-        slideTimers.set(target, [stepTimer, cleanupTimer]);
+        }, duration));
     };
 
     const CLASS_NAME_HOLD_TRANSITIONS = 'hold-transition';
@@ -226,6 +220,13 @@
         removeTrigger: SELECTOR_DATA_REMOVE,
         maximizeTrigger: SELECTOR_DATA_MAXIMIZE
     };
+    const setAriaExpanded$1 = (card, expanded) => {
+        card.querySelectorAll(SELECTOR_DATA_COLLAPSE).forEach(trigger => {
+            if (trigger.closest(SELECTOR_CARD) === card) {
+                trigger.setAttribute('aria-expanded', String(expanded));
+            }
+        });
+    };
     class CardWidget extends BaseComponent {
         static get NAME() {
             return NAME$5;
@@ -239,6 +240,7 @@
         _parent;
         _config;
         _removing = false;
+        _timer;
         constructor(element, config = {}) {
             super(element);
             this._parent = element.closest(SELECTOR_CARD);
@@ -247,8 +249,11 @@
             }
             this._config = { ...Default$1, ...config };
         }
+        _isCollapsed() {
+            return Boolean(this._parent?.matches(`.${CLASS_NAME_COLLAPSED}, .${CLASS_NAME_COLLAPSING}`));
+        }
         collapse() {
-            if (!this._parent) {
+            if (!this._parent || this._isCollapsed()) {
                 return;
             }
             if (dispatchCustomEvent(this._parent, EVENT_COLLAPSE$2, { cancelable: true }).defaultPrevented) {
@@ -256,13 +261,15 @@
             }
             this._parent.classList.add(CLASS_NAME_COLLAPSING);
             this._parent.classList.remove(CLASS_NAME_EXPANDING);
+            setAriaExpanded$1(this._parent, false);
             const elm = this._parent.querySelectorAll(`:scope > ${SELECTOR_CARD_BODY}, :scope > ${SELECTOR_CARD_FOOTER}`);
             elm.forEach(el => {
                 if (el instanceof HTMLElement) {
                     slideUp(el, this._config.animationSpeed);
                 }
             });
-            setTimeout(() => {
+            clearTimeout(this._timer);
+            this._timer = setTimeout(() => {
                 if (this._parent?.classList.contains(CLASS_NAME_COLLAPSING)) {
                     this._parent.classList.add(CLASS_NAME_COLLAPSED);
                     this._parent.classList.remove(CLASS_NAME_COLLAPSING);
@@ -271,7 +278,7 @@
             }, this._config.animationSpeed);
         }
         expand() {
-            if (!this._parent) {
+            if (!this._parent || !this._isCollapsed()) {
                 return;
             }
             if (dispatchCustomEvent(this._parent, EVENT_EXPAND$1, { cancelable: true }).defaultPrevented) {
@@ -279,13 +286,15 @@
             }
             this._parent.classList.add(CLASS_NAME_EXPANDING);
             this._parent.classList.remove(CLASS_NAME_COLLAPSING, CLASS_NAME_COLLAPSED);
+            setAriaExpanded$1(this._parent, true);
             const elm = this._parent.querySelectorAll(`:scope > ${SELECTOR_CARD_BODY}, :scope > ${SELECTOR_CARD_FOOTER}`);
             elm.forEach(el => {
                 if (el instanceof HTMLElement) {
                     slideDown(el, this._config.animationSpeed);
                 }
             });
-            setTimeout(() => {
+            clearTimeout(this._timer);
+            this._timer = setTimeout(() => {
                 if (this._parent?.classList.contains(CLASS_NAME_EXPANDING)) {
                     this._parent.classList.remove(CLASS_NAME_EXPANDING);
                     dispatchCustomEvent(this._parent, EVENT_EXPANDED$2);
@@ -312,7 +321,7 @@
             }, this._config.animationSpeed);
         }
         toggle() {
-            if (this._parent?.classList.contains(CLASS_NAME_COLLAPSED) || this._parent?.classList.contains(CLASS_NAME_COLLAPSING)) {
+            if (this._isCollapsed()) {
                 this.expand();
                 return;
             }
@@ -399,6 +408,11 @@
             widget.toggleMaximize();
         }
     });
+    onDOMContentLoaded(() => {
+        document.querySelectorAll(SELECTOR_CARD).forEach(card => {
+            setAriaExpanded$1(card, !card.classList.contains(CLASS_NAME_COLLAPSED));
+        });
+    });
 
     const NAME$4 = 'treeview';
     const EVENT_KEY$5 = `.lte.${NAME$4}`;
@@ -431,11 +445,15 @@
             return this.getInstance(element) ?? new this(element, config);
         }
         _config;
+        _timer;
         constructor(element, config = {}) {
             super(element);
             this._config = { ...Default, ...config };
         }
         open() {
+            if (this._element.classList.contains(CLASS_NAME_MENU_OPEN$1)) {
+                return;
+            }
             if (dispatchCustomEvent(this._element, EVENT_EXPAND, { cancelable: true }).defaultPrevented) {
                 return;
             }
@@ -443,12 +461,7 @@
                 const openMenuList = this._element.parentElement?.querySelectorAll(`${SELECTOR_NAV_ITEM$1}.${CLASS_NAME_MENU_OPEN$1}`);
                 openMenuList?.forEach(openMenu => {
                     if (!this._element.contains(openMenu)) {
-                        openMenu.classList.remove(CLASS_NAME_MENU_OPEN$1);
-                        setAriaExpanded(openMenu, false);
-                        const childElement = openMenu?.querySelector(SELECTOR_TREEVIEW_MENU$1);
-                        if (childElement) {
-                            slideUp(childElement, this._config.animationSpeed);
-                        }
+                        Treeview.getOrCreateInstance(openMenu, this._config).close();
                     }
                 });
             }
@@ -458,13 +471,12 @@
             if (childElement) {
                 slideDown(childElement, this._config.animationSpeed);
             }
-            setTimeout(() => {
-                if (this._element.classList.contains(CLASS_NAME_MENU_OPEN$1)) {
-                    dispatchCustomEvent(this._element, EVENT_EXPANDED$1);
-                }
-            }, this._config.animationSpeed);
+            this._dispatchWhenDone(EVENT_EXPANDED$1);
         }
         close() {
+            if (!this._element.classList.contains(CLASS_NAME_MENU_OPEN$1)) {
+                return;
+            }
             if (dispatchCustomEvent(this._element, EVENT_COLLAPSE$1, { cancelable: true }).defaultPrevented) {
                 return;
             }
@@ -474,11 +486,7 @@
             if (childElement) {
                 slideUp(childElement, this._config.animationSpeed);
             }
-            setTimeout(() => {
-                if (!this._element.classList.contains(CLASS_NAME_MENU_OPEN$1)) {
-                    dispatchCustomEvent(this._element, EVENT_COLLAPSED$2);
-                }
-            }, this._config.animationSpeed);
+            this._dispatchWhenDone(EVENT_COLLAPSED$2);
         }
         toggle() {
             if (this._element.classList.contains(CLASS_NAME_MENU_OPEN$1)) {
@@ -487,6 +495,12 @@
             else {
                 this.open();
             }
+        }
+        _dispatchWhenDone(eventName) {
+            clearTimeout(this._timer);
+            this._timer = setTimeout(() => {
+                dispatchCustomEvent(this._element, eventName);
+            }, this._config.animationSpeed);
         }
     }
     document.addEventListener('click', event => {
@@ -500,7 +514,8 @@
         }
         const targetItem = target.closest(SELECTOR_NAV_ITEM$1);
         const targetLink = target.closest(SELECTOR_NAV_LINK$1);
-        if (!targetItem?.querySelector(SELECTOR_TREEVIEW_MENU$1)) {
+        const submenu = targetItem?.querySelector(SELECTOR_TREEVIEW_MENU$1);
+        if (!targetItem || !submenu || submenu.contains(target)) {
             return;
         }
         if (target.getAttribute('href') === '#' || targetLink?.getAttribute('href') === '#') {
@@ -661,6 +676,7 @@
     const SELECTOR_APP_SIDEBAR = '.app-sidebar';
     const SELECTOR_APP_WRAPPER = '.app-wrapper';
     const SELECTOR_SIDEBAR_EXPAND = `[class*="${CLASS_NAME_SIDEBAR_EXPAND}"]`;
+    const SELECTOR_SKIP_LINK = 'a.skip-link';
     const SELECTOR_SIDEBAR_TOGGLE = '[data-lte-toggle="sidebar"]';
     const STORAGE_KEY_SIDEBAR_STATE = 'lte.sidebar.state';
     const Defaults = {
@@ -678,6 +694,7 @@
             return this.getInstance(element) ?? new this(element, config);
         }
         _config;
+        _collapsedByWidth = false;
         constructor(element, config = {}) {
             super(element);
             this._config = { ...Defaults, ...config };
@@ -694,14 +711,21 @@
         isMobileSize() {
             return globalThis.innerWidth <= this._config.sidebarBreakpoint;
         }
+        _isHidden() {
+            return this.isCollapsed() && (this.isMobileSize() || !this.isMiniMode());
+        }
+        _syncToggles() {
+            document.querySelectorAll(SELECTOR_SIDEBAR_TOGGLE).forEach(toggle => {
+                toggle.setAttribute('aria-expanded', String(!this.isCollapsed()));
+            });
+        }
         expand() {
             if (dispatchCustomEvent(this._element, EVENT_OPEN, { cancelable: true }).defaultPrevented) {
                 return;
             }
             document.body.classList.remove(CLASS_NAME_SIDEBAR_COLLAPSE);
-            if (this.isMobileSize()) {
-                document.body.classList.add(CLASS_NAME_SIDEBAR_OPEN);
-            }
+            document.body.classList.toggle(CLASS_NAME_SIDEBAR_OPEN, this.isMobileSize());
+            this._syncToggles();
             dispatchCustomEvent(this._element, EVENT_OPENED);
         }
         collapse() {
@@ -710,6 +734,12 @@
             }
             document.body.classList.remove(CLASS_NAME_SIDEBAR_OPEN);
             document.body.classList.add(CLASS_NAME_SIDEBAR_COLLAPSE);
+            this._syncToggles();
+            const sidebar = document.querySelector(SELECTOR_APP_SIDEBAR);
+            if (this._isHidden() && sidebar?.contains(document.activeElement)) {
+                const toggles = [...document.querySelectorAll(SELECTOR_SIDEBAR_TOGGLE)];
+                toggles.find(toggle => !sidebar.contains(toggle))?.focus({ preventScroll: true });
+            }
             dispatchCustomEvent(this._element, EVENT_COLLAPSED);
         }
         toggle() {
@@ -720,7 +750,7 @@
             else {
                 this.collapse();
             }
-            if (this._config.enablePersistence && this.isCollapsed() !== wasCollapsed) {
+            if (this._config.enablePersistence && !this.isMobileSize() && this.isCollapsed() !== wasCollapsed) {
                 this.saveSidebarState(this.isCollapsed() ? CLASS_NAME_SIDEBAR_COLLAPSE : CLASS_NAME_SIDEBAR_OPEN);
             }
         }
@@ -731,25 +761,24 @@
             }
             const content = globalThis.getComputedStyle(sidebarExpand, '::before')
                 .getPropertyValue('content');
-            if (!content || content === 'none') {
+            const breakpoint = /\d+(?:\.\d+)?/.exec(content);
+            if (!breakpoint) {
                 return;
             }
-            const breakpointValue = Number(content.replace(/[^\d.-]/g, ''));
-            if (Number.isNaN(breakpointValue)) {
-                return;
-            }
-            this._config = { ...this._config, sidebarBreakpoint: breakpointValue };
+            this._config = { ...this._config, sidebarBreakpoint: Number(breakpoint[0]) };
         }
         updateStateByResponsiveLogic() {
             if (this.isMobileSize()) {
                 if (!this.isExplicitlyOpen()) {
+                    this._collapsedByWidth ||= !this.isCollapsed();
                     this.collapse();
                 }
             }
             else {
-                if (!(this.isMiniMode() && this.isCollapsed())) {
+                if (this._collapsedByWidth || !(this.isMiniMode() && this.isCollapsed())) {
                     this.expand();
                 }
+                this._collapsedByWidth = false;
             }
         }
         saveSidebarState(state) {
@@ -803,6 +832,7 @@
             else if (!this.isCollapsed()) {
                 this.updateStateByResponsiveLogic();
             }
+            this._syncToggles();
         }
     }
     document.addEventListener('click', event => {
@@ -810,14 +840,33 @@
         if (!(target instanceof Element)) {
             return;
         }
+        const sidebar = document.querySelector(SELECTOR_APP_SIDEBAR);
+        const skipLink = target.closest(SELECTOR_SKIP_LINK);
+        if (sidebar && skipLink) {
+            const pushMenu = PushMenu.getOrCreateInstance(sidebar);
+            if (pushMenu._isHidden() && sidebar.contains(document.getElementById(skipLink.hash.slice(1)))) {
+                pushMenu.expand();
+            }
+            return;
+        }
         const button = target.closest(SELECTOR_SIDEBAR_TOGGLE);
         if (!button) {
             return;
         }
         event.preventDefault();
-        const sidebar = document.querySelector(SELECTOR_APP_SIDEBAR);
         if (sidebar) {
             PushMenu.getOrCreateInstance(sidebar).toggle();
+        }
+    });
+    document.addEventListener('keydown', event => {
+        const { target } = event;
+        const pushMenu = PushMenu.getInstance(document.querySelector(SELECTOR_APP_SIDEBAR));
+        if (event.key === 'Escape' &&
+            !event.defaultPrevented &&
+            pushMenu?.isExplicitlyOpen() &&
+            !(target instanceof HTMLInputElement && target.value) &&
+            !document.querySelector('body.modal-open, dialog[open], .offcanvas.show, .dropdown-menu.show')) {
+            pushMenu.collapse();
         }
     });
     onDOMContentLoaded(() => {
@@ -839,7 +888,12 @@
         pushMenu.init();
         const breakpointQuery = globalThis.matchMedia(`(max-width: ${pushMenu._config.sidebarBreakpoint}px)`);
         breakpointQuery.addEventListener('change', () => {
-            pushMenu.updateStateByResponsiveLogic();
+            if (pushMenu._config.enablePersistence && !pushMenu.isMobileSize()) {
+                pushMenu.loadSidebarState();
+            }
+            else {
+                pushMenu.updateStateByResponsiveLogic();
+            }
         }, { signal: getLifecycleSignal() });
         const appWrapper = document.querySelector(SELECTOR_APP_WRAPPER);
         let sidebarOverlay = appWrapper?.querySelector(`:scope > .${CLASS_NAME_SIDEBAR_OVERLAY}`);
@@ -952,7 +1006,7 @@
             if (isDisabled()) {
                 return;
             }
-            const theme = this.getPreferredTheme();
+            const theme = this.getStoredTheme() ?? this.getMarkupTheme() ?? 'auto';
             this._applyTheme(theme);
             this._showActiveTheme(theme);
         }
@@ -977,8 +1031,7 @@
             }
             const preferred = colorMode.getStoredTheme() ?? colorMode.getMarkupTheme();
             if (!preferred || preferred === 'auto') {
-                colorMode._applyTheme('auto');
-                colorMode._showActiveTheme(preferred ?? 'auto');
+                colorMode.init();
             }
         }, { signal: getLifecycleSignal() });
     });
@@ -1118,7 +1171,8 @@
     });
     document.addEventListener('keydown', event => {
         const target = event.target;
-        if (event.key === 'Escape' && target instanceof HTMLInputElement && target.matches(SELECTOR_DATA_TOGGLE)) {
+        if (event.key === 'Escape' && target instanceof HTMLInputElement && target.matches(SELECTOR_DATA_TOGGLE) && target.value) {
+            event.preventDefault();
             target.value = '';
             SidebarSearch.getOrCreateInstance(target).clear();
         }
@@ -1132,9 +1186,16 @@
     });
 
     class AccessibilityManager {
+        static running = null;
+        static getOrCreate(config) {
+            const { running } = this;
+            return running && !running.signal.aborted ? running : new this(config);
+        }
         config;
         liveRegion = null;
         focusHistory = [];
+        announceTimer;
+        fieldErrorAnnounced = false;
         signal = getLifecycleSignal();
         constructor(config = {}) {
             this.config = {
@@ -1145,6 +1206,7 @@
                 reducedMotion: true,
                 ...config
             };
+            AccessibilityManager.running = this;
             this.init();
         }
         init() {
@@ -1168,7 +1230,7 @@
             this.initFormAccessibility();
         }
         createLiveRegion() {
-            if (this.liveRegion)
+            if (this.liveRegion?.isConnected)
                 return;
             const existingRegion = document.getElementById('live-region');
             if (existingRegion) {
@@ -1231,6 +1293,9 @@
             this.initDropdownFocusManagement();
         }
         handleEscapeKey(event) {
+            if (event.defaultPrevented) {
+                return;
+            }
             const activeModal = document.querySelector('.modal.show');
             if (activeModal) {
                 return;
@@ -1244,7 +1309,10 @@
         }
         initKeyboardNavigation() {
             document.addEventListener('keydown', (event) => {
-                const target = event.target;
+                const { target } = event;
+                if (!(target instanceof HTMLElement) || event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) {
+                    return;
+                }
                 if (target.matches('input, textarea, select, [contenteditable], [contenteditable] *')) {
                     return;
                 }
@@ -1300,18 +1368,6 @@
             if (prefersReducedMotion) {
                 document.body.classList.add('reduce-motion');
                 document.documentElement.style.scrollBehavior = 'auto';
-                if (!document.getElementById('adminlte-reduce-motion')) {
-                    const style = document.createElement('style');
-                    style.id = 'adminlte-reduce-motion';
-                    style.textContent = `
-          *, *::before, *::after {
-            animation-duration: 0.01ms !important;
-            animation-iteration-count: 1 !important;
-            transition-duration: 0.01ms !important;
-          }
-        `;
-                    document.head.append(style);
-                }
             }
         }
         initErrorAnnouncements() {
@@ -1320,6 +1376,9 @@
                     mutation.addedNodes.forEach((node) => {
                         if (node.nodeType === Node.ELEMENT_NODE) {
                             const element = node;
+                            if (element.matches('[role="alert"], [role="status"], [aria-live], [data-lte-error]')) {
+                                return;
+                            }
                             if (element.matches('.alert-danger, .invalid-feedback, .error')) {
                                 this.announce(element.textContent || 'Error occurred', 'assertive');
                             }
@@ -1358,7 +1417,7 @@
                 if (!table.querySelector('caption') && table.hasAttribute('title')) {
                     const caption = document.createElement('caption');
                     caption.textContent = table.getAttribute('title') || '';
-                    table.insertBefore(caption, table.firstChild);
+                    table.prepend(caption);
                 }
             });
         }
@@ -1409,9 +1468,9 @@
                 }
             });
         }
-        findOwnFeedback(input, generatedId) {
+        findOwnFeedback(input) {
             const isFeedback = (element) => element instanceof HTMLElement &&
-                element.id !== generatedId &&
+                element.dataset.lteError === undefined &&
                 element.matches('.invalid-feedback, .invalid-tooltip');
             const describedIds = (input.getAttribute('aria-describedby') || '').split(/\s+/);
             for (const id of describedIds) {
@@ -1437,7 +1496,7 @@
             }
             const errorId = `${input.id || input.name}-error`;
             const errorElement = document.getElementById(errorId);
-            if (!errorElement) {
+            if (errorElement?.dataset.lteError === undefined) {
                 return;
             }
             errorElement.textContent = '';
@@ -1454,14 +1513,14 @@
                 input.id = accessibilityUtils.generateId('field');
             }
             const errorId = `${input.id || input.name}-error`;
-            const ownFeedback = this.findOwnFeedback(input, errorId);
+            const ownFeedback = this.findOwnFeedback(input);
             if (ownFeedback) {
                 if (!input.classList.contains('is-invalid')) {
                     input.dataset.lteInvalid = '';
                     input.classList.add('is-invalid');
                 }
                 const message = ownFeedback.textContent?.trim() || input.validationMessage;
-                this.announce(`Error in ${input.labels?.[0]?.textContent || input.name}: ${message}`, 'assertive');
+                this.announceFieldError(input, message);
                 return;
             }
             let errorElement = document.getElementById(errorId);
@@ -1469,9 +1528,9 @@
                 errorElement = document.createElement('div');
                 errorElement.id = errorId;
                 errorElement.className = 'invalid-feedback';
-                errorElement.setAttribute('role', 'alert');
                 input.parentNode?.append(errorElement);
             }
+            errorElement.dataset.lteError = '';
             errorElement.textContent = input.validationMessage;
             const describedBy = (input.getAttribute('aria-describedby') || '').split(/\s+/).filter(Boolean);
             if (!describedBy.includes(errorId)) {
@@ -1482,7 +1541,17 @@
                 input.dataset.lteInvalid = '';
                 input.classList.add('is-invalid');
             }
-            this.announce(`Error in ${input.labels?.[0]?.textContent || input.name}: ${input.validationMessage}`, 'assertive');
+            this.announceFieldError(input, input.validationMessage);
+        }
+        announceFieldError(input, message) {
+            if (this.fieldErrorAnnounced) {
+                return;
+            }
+            this.fieldErrorAnnounced = true;
+            setTimeout(() => {
+                this.fieldErrorAnnounced = false;
+            }, 0);
+            this.announce(`Error in ${input.labels?.[0]?.textContent || input.name}: ${message}`, 'assertive');
         }
         initModalFocusManagement() {
             document.addEventListener('show.bs.modal', () => {
@@ -1529,13 +1598,12 @@
             }, { signal: this.signal });
         }
         announce(message, priority = 'polite') {
-            if (!this.liveRegion) {
-                this.createLiveRegion();
-            }
+            this.createLiveRegion();
             if (this.liveRegion) {
                 this.liveRegion.setAttribute('aria-live', priority);
                 this.liveRegion.textContent = message;
-                setTimeout(() => {
+                clearTimeout(this.announceTimer);
+                this.announceTimer = setTimeout(() => {
                     if (this.liveRegion) {
                         this.liveRegion.textContent = '';
                     }
@@ -1546,7 +1614,8 @@
             const element = document.querySelector(selector);
             if (element) {
                 element.focus();
-                element.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                const { matches: reduceMotion } = globalThis.matchMedia('(prefers-reduced-motion: reduce)');
+                element.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
             }
         }
         trapFocus(container) {
@@ -1597,9 +1666,7 @@
             }
         }
     }
-    const initAccessibility = (config) => {
-        return new AccessibilityManager(config);
-    };
+    const initAccessibility = (config) => AccessibilityManager.getOrCreate(config);
     const parseColorChannels = (color) => {
         const hexMatch = /^#([\da-f]{3}|[\da-f]{6})$/i.exec(color.trim());
         if (hexMatch) {
@@ -1650,14 +1717,7 @@
     };
 
     onDOMContentLoaded(() => {
-        const accessibilityManager = initAccessibility({
-            announcements: true,
-            skipLinks: true,
-            focusManagement: true,
-            keyboardNavigation: true,
-            reducedMotion: true
-        });
-        accessibilityManager.addLandmarks();
+        initAccessibility().addLandmarks();
     });
 
     exports.CardWidget = CardWidget;
@@ -1668,6 +1728,7 @@
     exports.PushMenu = PushMenu;
     exports.SidebarSearch = SidebarSearch;
     exports.Treeview = Treeview;
+    exports.accessibilityUtils = accessibilityUtils;
     exports.initAccessibility = initAccessibility;
     exports.initialize = initialize;
     exports.teardown = teardown;

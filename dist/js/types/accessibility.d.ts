@@ -10,9 +10,13 @@ export interface AccessibilityConfig {
     reducedMotion: boolean;
 }
 export declare class AccessibilityManager {
+    private static running;
+    static getOrCreate(config?: Partial<AccessibilityConfig>): AccessibilityManager;
     private config;
     private liveRegion;
     private focusHistory;
+    private announceTimer;
+    private fieldErrorAnnounced;
     private readonly signal;
     constructor(config?: Partial<AccessibilityConfig>);
     private init;
@@ -30,6 +34,7 @@ export declare class AccessibilityManager {
     private findOwnFeedback;
     private clearFormError;
     private handleFormError;
+    private announceFieldError;
     private initModalFocusManagement;
     private initDropdownFocusManagement;
     announce(message: string, priority?: 'polite' | 'assertive'): void;

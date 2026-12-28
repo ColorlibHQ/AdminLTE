@@ -30,7 +30,7 @@
         let resolved = 'light';
         if (stored === 'dark' || stored === 'light') {
           resolved = stored;
-        } else if (authored === 'dark' || authored === 'light') {
+        } else if (stored !== 'auto' && (authored === 'dark' || authored === 'light')) {
           resolved = authored;
         } else if (globalThis.matchMedia('(prefers-color-scheme: dark)').matches) {
           resolved = 'dark';
@@ -780,6 +780,12 @@
                 </a>
               </li>
               <li class="nav-item">
+                <a href="../docs/changelog.html" class="nav-link">
+                  <i class="nav-icon bi bi-clock-history"></i>
+                  <p>Changelog</p>
+                </a>
+              </li>
+              <li class="nav-item">
                 <a href="../docs/how-to-contribute.html" class="nav-link">
                   <i class="nav-icon bi bi-people"></i>
                   <p>Contributing</p>
@@ -1108,7 +1114,7 @@
 <span class="line"><span style="color:#569CD6">    const</span><span style="color:#4FC1FF"> authored</span><span style="color:#D4D4D4"> = </span><span style="color:#9CDCFE">root</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">getAttribute</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">&quot;data-bs-theme&quot;</span><span style="color:#D4D4D4">)</span></span>
 <span class="line"><span style="color:#569CD6">    let</span><span style="color:#9CDCFE"> resolved</span><span style="color:#D4D4D4"> = </span><span style="color:#CE9178">&quot;light&quot;</span></span>
 <span class="line"><span style="color:#C586C0">    if</span><span style="color:#D4D4D4"> (</span><span style="color:#9CDCFE">stored</span><span style="color:#D4D4D4"> === </span><span style="color:#CE9178">&quot;dark&quot;</span><span style="color:#D4D4D4"> || </span><span style="color:#9CDCFE">stored</span><span style="color:#D4D4D4"> === </span><span style="color:#CE9178">&quot;light&quot;</span><span style="color:#D4D4D4">) </span><span style="color:#9CDCFE">resolved</span><span style="color:#D4D4D4"> = </span><span style="color:#9CDCFE">stored</span></span>
-<span class="line"><span style="color:#C586C0">    else</span><span style="color:#C586C0"> if</span><span style="color:#D4D4D4"> (</span><span style="color:#9CDCFE">authored</span><span style="color:#D4D4D4"> === </span><span style="color:#CE9178">&quot;dark&quot;</span><span style="color:#D4D4D4"> || </span><span style="color:#9CDCFE">authored</span><span style="color:#D4D4D4"> === </span><span style="color:#CE9178">&quot;light&quot;</span><span style="color:#D4D4D4">) </span><span style="color:#9CDCFE">resolved</span><span style="color:#D4D4D4"> = </span><span style="color:#9CDCFE">authored</span></span>
+<span class="line"><span style="color:#C586C0">    else</span><span style="color:#C586C0"> if</span><span style="color:#D4D4D4"> (</span><span style="color:#9CDCFE">stored</span><span style="color:#D4D4D4"> !== </span><span style="color:#CE9178">&quot;auto&quot;</span><span style="color:#D4D4D4"> &amp;&amp; (</span><span style="color:#9CDCFE">authored</span><span style="color:#D4D4D4"> === </span><span style="color:#CE9178">&quot;dark&quot;</span><span style="color:#D4D4D4"> || </span><span style="color:#9CDCFE">authored</span><span style="color:#D4D4D4"> === </span><span style="color:#CE9178">&quot;light&quot;</span><span style="color:#D4D4D4">)) </span><span style="color:#9CDCFE">resolved</span><span style="color:#D4D4D4"> = </span><span style="color:#9CDCFE">authored</span></span>
 <span class="line"><span style="color:#C586C0">    else</span><span style="color:#C586C0"> if</span><span style="color:#D4D4D4"> (</span><span style="color:#DCDCAA">matchMedia</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">&quot;(prefers-color-scheme: dark)&quot;</span><span style="color:#D4D4D4">).</span><span style="color:#9CDCFE">matches</span><span style="color:#D4D4D4">) </span><span style="color:#9CDCFE">resolved</span><span style="color:#D4D4D4"> = </span><span style="color:#CE9178">&quot;dark&quot;</span></span>
 <span class="line"><span style="color:#9CDCFE">    root</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">setAttribute</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">&quot;data-bs-theme&quot;</span><span style="color:#D4D4D4">, </span><span style="color:#9CDCFE">resolved</span><span style="color:#D4D4D4">)</span></span>
 <span class="line"><span style="color:#9CDCFE">    root</span><span style="color:#D4D4D4">.</span><span style="color:#9CDCFE">style</span><span style="color:#D4D4D4">.</span><span style="color:#9CDCFE">colorScheme</span><span style="color:#D4D4D4"> = </span><span style="color:#9CDCFE">resolved</span></span>

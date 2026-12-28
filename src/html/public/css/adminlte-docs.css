@@ -291,6 +291,9 @@
 .docs-page .card > .card-body blockquote code {
   background: rgba(0, 0, 0, 0.05);
 }
+.docs-page .card > .card-body blockquote a:not(.btn):not(.nav-link) {
+  color: var(--bs-link-hover-color);
+}
 .docs-page .card > .card-body a:not(.btn):not(.nav-link) {
   color: var(--bs-link-color);
   text-decoration: underline;

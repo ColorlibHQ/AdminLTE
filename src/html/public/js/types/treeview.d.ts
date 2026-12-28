@@ -19,9 +19,11 @@ declare class Treeview extends BaseComponent {
     static getInstance(element: Element | null | undefined): Treeview | null;
     static getOrCreateInstance(element: HTMLElement, config?: Partial<Config>): Treeview;
     _config: Config;
+    _timer: ReturnType<typeof setTimeout> | undefined;
     constructor(element: HTMLElement, config?: Partial<Config>);
     open(): void;
     close(): void;
     toggle(): void;
+    _dispatchWhenDone(eventName: string): void;
 }
 export default Treeview;

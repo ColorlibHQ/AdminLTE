@@ -30,7 +30,7 @@
         let resolved = 'light';
         if (stored === 'dark' || stored === 'light') {
           resolved = stored;
-        } else if (authored === 'dark' || authored === 'light') {
+        } else if (stored !== 'auto' && (authored === 'dark' || authored === 'light')) {
           resolved = authored;
         } else if (globalThis.matchMedia('(prefers-color-scheme: dark)').matches) {
           resolved = 'dark';
@@ -780,6 +780,12 @@
                 </a>
               </li>
               <li class="nav-item">
+                <a href="../../docs/changelog.html" class="nav-link">
+                  <i class="nav-icon bi bi-clock-history"></i>
+                  <p>Changelog</p>
+                </a>
+              </li>
+              <li class="nav-item">
                 <a href="../../docs/how-to-contribute.html" class="nav-link">
                   <i class="nav-icon bi bi-people"></i>
                   <p>Contributing</p>
@@ -920,22 +926,14 @@
                     </div>
                     <h5 id="configuration">Configuration</h5>
                     <p>
-                      The module is initialized in <code>adminlte.ts</code> with all features
-                      enabled by default:
+                      <code>adminlte.js</code> starts the module when the page has loaded, with
+                      every feature on. There is one manager at a time, so the options
+                      (<code>announcements</code>, <code>skipLinks</code>,
+                      <code>focusManagement</code>, <code>keyboardNavigation</code>,
+                      <code>reducedMotion</code>) count only for the call that creates it. A later
+                      <code>initAccessibility()</code> returns the manager that is running and
+                      ignores its options.
                     </p>
-                    <pre
-                      class="astro-code dark-plus"
-                      style="background-color: #1e1e1e; color: #d4d4d4; overflow-x: auto"
-                      tabindex="0"
-                      data-language="js"
-                    ><code><span class="line"><span style="color:#DCDCAA">initAccessibility</span><span style="color:#D4D4D4">({</span></span>
-<span class="line"><span style="color:#9CDCFE">  announcements:</span><span style="color:#569CD6"> true</span><span style="color:#D4D4D4">,</span></span>
-<span class="line"><span style="color:#9CDCFE">  skipLinks:</span><span style="color:#569CD6"> true</span><span style="color:#D4D4D4">,</span></span>
-<span class="line"><span style="color:#9CDCFE">  focusManagement:</span><span style="color:#569CD6"> true</span><span style="color:#D4D4D4">,</span></span>
-<span class="line"><span style="color:#9CDCFE">  keyboardNavigation:</span><span style="color:#569CD6"> true</span><span style="color:#D4D4D4">,</span></span>
-<span class="line"><span style="color:#9CDCFE">  reducedMotion:</span><span style="color:#569CD6"> true</span></span>
-<span class="line"><span style="color:#D4D4D4">})</span></span></code></pre>
-                    <p>Set any option to <code>false</code> to disable that feature.</p>
                     <h5 id="public-api">Public API</h5>
                     <pre
                       class="astro-code dark-plus"
@@ -944,6 +942,7 @@
                       data-language="js"
                     ><code><span class="line"><span style="color:#C586C0">import</span><span style="color:#D4D4D4"> { </span><span style="color:#9CDCFE">initAccessibility</span><span style="color:#D4D4D4"> } </span><span style="color:#C586C0">from</span><span style="color:#CE9178"> &#39;admin-lte&#39;</span></span>
 <span class="line"></span>
+<span class="line"><span style="color:#6A9955">// The manager adminlte.js started when the page loaded</span></span>
 <span class="line"><span style="color:#569CD6">const</span><span style="color:#4FC1FF"> a11y</span><span style="color:#D4D4D4"> = </span><span style="color:#DCDCAA">initAccessibility</span><span style="color:#D4D4D4">()</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:#6A9955">// Announce a message to screen readers</span></span>
@@ -997,6 +996,10 @@
                         Otherwise it appends a <code>.invalid-feedback</code> with the browser’s
                         <code>validationMessage</code>, and links it to the field with
                         <code>aria-describedby</code>.
+                      </li>
+                      <li>
+                        When several fields are invalid at once, it announces the first, which is
+                        the one the browser moves focus to.
                       </li>
                       <li>
                         When the value becomes valid again (on <code>input</code> or
@@ -1065,6 +1068,16 @@
                       <li>
                         Modal Escape key handling is deferred to Bootstrap to respect
                         <code>keyboard: false</code> and stacked modals.
+                      </li>
+                      <li>
+                        Arrow-key navigation leaves alone any key pressed with <kbd>Alt</kbd>,
+                        <kbd>Ctrl</kbd> or <kbd>⌘</kbd>, and any key press your own code has handled
+                        with <code>event.preventDefault()</code>.
+                      </li>
+                      <li>
+                        An added alert with <code>role=&quot;alert&quot;</code>,
+                        <code>role=&quot;status&quot;</code> or <code>aria-live</code> is left to
+                        the browser, which reads it out by itself.
                       </li>
                       <li>
                         Form validation announcements work automatically for any input with HTML5

@@ -30,7 +30,7 @@
         let resolved = 'light';
         if (stored === 'dark' || stored === 'light') {
           resolved = stored;
-        } else if (authored === 'dark' || authored === 'light') {
+        } else if (stored !== 'auto' && (authored === 'dark' || authored === 'light')) {
           resolved = authored;
         } else if (globalThis.matchMedia('(prefers-color-scheme: dark)').matches) {
           resolved = 'dark';
@@ -780,6 +780,12 @@
                 </a>
               </li>
               <li class="nav-item">
+                <a href="../../docs/changelog.html" class="nav-link">
+                  <i class="nav-icon bi bi-clock-history"></i>
+                  <p>Changelog</p>
+                </a>
+              </li>
+              <li class="nav-item">
                 <a href="../../docs/how-to-contribute.html" class="nav-link">
                   <i class="nav-icon bi bi-people"></i>
                   <p>Contributing</p>
@@ -1032,6 +1038,11 @@
                       All treeview events bubble, so one listener on <code>document</code> covers
                       every menu.
                     </p>
+                    <p>
+                      A submenu that the accordion closes, because another one was opened, fires
+                      <code>collapse</code> and <code>collapsed</code> too. Cancelling
+                      <code>collapse</code> keeps it open.
+                    </p>
                     <pre
                       class="astro-code dark-plus"
                       style="background-color: #1e1e1e; color: #d4d4d4; overflow-x: auto"
@@ -1071,14 +1082,15 @@
                             <td>
                               Expands the submenu. If <code>accordion</code> is <code>true</code>,
                               closes sibling submenus first. Fires
-                              <code>expanded.lte.treeview</code>.
+                              <code>expanded.lte.treeview</code>. Does nothing if it is open.
                             </td>
                           </tr>
                           <tr>
                             <td><code>close()</code></td>
                             <td><code>void</code></td>
                             <td>
-                              Collapses the submenu. Fires <code>collapsed.lte.treeview</code>.
+                              Collapses the submenu. Fires <code>collapsed.lte.treeview</code>. Does
+                              nothing if it is closed.
                             </td>
                           </tr>
                           <tr>

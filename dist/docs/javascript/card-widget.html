@@ -30,7 +30,7 @@
         let resolved = 'light';
         if (stored === 'dark' || stored === 'light') {
           resolved = stored;
-        } else if (authored === 'dark' || authored === 'light') {
+        } else if (stored !== 'auto' && (authored === 'dark' || authored === 'light')) {
           resolved = authored;
         } else if (globalThis.matchMedia('(prefers-color-scheme: dark)').matches) {
           resolved = 'dark';
@@ -780,6 +780,12 @@
                 </a>
               </li>
               <li class="nav-item">
+                <a href="../../docs/changelog.html" class="nav-link">
+                  <i class="nav-icon bi bi-clock-history"></i>
+                  <p>Changelog</p>
+                </a>
+              </li>
+              <li class="nav-item">
                 <a href="../../docs/how-to-contribute.html" class="nav-link">
                   <i class="nav-icon bi bi-people"></i>
                   <p>Contributing</p>
@@ -1071,7 +1077,8 @@
                             <td><code>void</code></td>
                             <td>
                               Slides up body and footer, adds <code>collapsed-card</code>. Fires
-                              <code>collapsed.lte.card-widget</code>.
+                              <code>collapsed.lte.card-widget</code>. Does nothing if the card is
+                              collapsed.
                             </td>
                           </tr>
                           <tr>
@@ -1079,7 +1086,8 @@
                             <td><code>void</code></td>
                             <td>
                               Slides down body and footer, removes <code>collapsed-card</code>.
-                              Fires <code>expanded.lte.card-widget</code>.
+                              Fires <code>expanded.lte.card-widget</code>. Does nothing if the card
+                              is open.
                             </td>
                           </tr>
                           <tr>
@@ -1128,6 +1136,10 @@
                     </div>
                     <h5 id="notes">Notes</h5>
                     <ul>
+                      <li>
+                        The card’s collapse buttons get <code>aria-expanded</code>, at load and on
+                        every change.
+                      </li>
                       <li>
                         Nested cards are handled correctly: collapsing a parent card does not affect
                         child cards.

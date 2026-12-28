@@ -7,5 +7,5 @@ import FullScreen from './fullscreen.js';
 import PushMenu from './push-menu.js';
 import ColorMode from './color-mode.js';
 import SidebarSearch from './sidebar-search.js';
-import { initAccessibility } from './accessibility.js';
-export { Layout, CardWidget, Treeview, DirectChat, FullScreen, PushMenu, ColorMode, SidebarSearch, initAccessibility, initialize, teardown };
+import { accessibilityUtils, initAccessibility } from './accessibility.js';
+export { Layout, CardWidget, Treeview, DirectChat, FullScreen, PushMenu, ColorMode, SidebarSearch, accessibilityUtils, initAccessibility, initialize, teardown };

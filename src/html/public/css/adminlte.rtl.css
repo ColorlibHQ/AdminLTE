@@ -13467,6 +13467,19 @@ textarea.form-control-lg {
 }
 
 .sidebar-collapse:not(.sidebar-mini) .app-sidebar {
+  transition: min-width 0.3s ease-in-out, max-width 0.3s ease-in-out, margin-right 0.3s ease-in-out, margin-left 0.3s ease-in-out, visibility 0.3s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sidebar-collapse:not(.sidebar-mini) .app-sidebar {
+    transition: none;
+  }
+}
+.sidebar-collapse:not(.sidebar-mini) .app-sidebar,
+.sidebar-collapse:not(.sidebar-mini) .app-sidebar .logo-xs,
+.sidebar-collapse:not(.sidebar-mini) .app-sidebar .logo-xl {
+  visibility: hidden;
+}
+.sidebar-collapse:not(.sidebar-mini) .app-sidebar {
   margin-right: calc(var(--lte-sidebar-width) * -1);
 }
 
@@ -13526,6 +13539,21 @@ textarea.form-control-lg {
   .sidebar-expand-sm .app-sidebar .sidebar-wrapper {
     overflow-x: hidden;
     overflow-y: auto;
+  }
+  .sidebar-expand-sm:not(.sidebar-open) .app-sidebar {
+    transition: min-width 0.3s ease-in-out, max-width 0.3s ease-in-out, margin-right 0.3s ease-in-out, margin-left 0.3s ease-in-out, visibility 0.3s;
+  }
+}
+@media (max-width: 575.98px) and (prefers-reduced-motion: reduce) {
+  .sidebar-expand-sm:not(.sidebar-open) .app-sidebar {
+    transition: none;
+  }
+}
+@media (max-width: 575.98px) {
+  .sidebar-expand-sm:not(.sidebar-open) .app-sidebar,
+  .sidebar-expand-sm:not(.sidebar-open) .app-sidebar .logo-xs,
+  .sidebar-expand-sm:not(.sidebar-open) .app-sidebar .logo-xl {
+    visibility: hidden;
   }
   .sidebar-expand-sm.sidebar-open .app-sidebar {
     margin-right: 0;
@@ -13600,6 +13628,21 @@ textarea.form-control-lg {
     overflow-x: hidden;
     overflow-y: auto;
   }
+  .sidebar-expand-md:not(.sidebar-open) .app-sidebar {
+    transition: min-width 0.3s ease-in-out, max-width 0.3s ease-in-out, margin-right 0.3s ease-in-out, margin-left 0.3s ease-in-out, visibility 0.3s;
+  }
+}
+@media (max-width: 767.98px) and (prefers-reduced-motion: reduce) {
+  .sidebar-expand-md:not(.sidebar-open) .app-sidebar {
+    transition: none;
+  }
+}
+@media (max-width: 767.98px) {
+  .sidebar-expand-md:not(.sidebar-open) .app-sidebar,
+  .sidebar-expand-md:not(.sidebar-open) .app-sidebar .logo-xs,
+  .sidebar-expand-md:not(.sidebar-open) .app-sidebar .logo-xl {
+    visibility: hidden;
+  }
   .sidebar-expand-md.sidebar-open .app-sidebar {
     margin-right: 0;
   }
@@ -13672,6 +13715,21 @@ textarea.form-control-lg {
   .sidebar-expand-lg .app-sidebar .sidebar-wrapper {
     overflow-x: hidden;
     overflow-y: auto;
+  }
+  .sidebar-expand-lg:not(.sidebar-open) .app-sidebar {
+    transition: min-width 0.3s ease-in-out, max-width 0.3s ease-in-out, margin-right 0.3s ease-in-out, margin-left 0.3s ease-in-out, visibility 0.3s;
+  }
+}
+@media (max-width: 991.98px) and (prefers-reduced-motion: reduce) {
+  .sidebar-expand-lg:not(.sidebar-open) .app-sidebar {
+    transition: none;
+  }
+}
+@media (max-width: 991.98px) {
+  .sidebar-expand-lg:not(.sidebar-open) .app-sidebar,
+  .sidebar-expand-lg:not(.sidebar-open) .app-sidebar .logo-xs,
+  .sidebar-expand-lg:not(.sidebar-open) .app-sidebar .logo-xl {
+    visibility: hidden;
   }
   .sidebar-expand-lg.sidebar-open .app-sidebar {
     margin-right: 0;
@@ -13746,6 +13804,21 @@ textarea.form-control-lg {
     overflow-x: hidden;
     overflow-y: auto;
   }
+  .sidebar-expand-xl:not(.sidebar-open) .app-sidebar {
+    transition: min-width 0.3s ease-in-out, max-width 0.3s ease-in-out, margin-right 0.3s ease-in-out, margin-left 0.3s ease-in-out, visibility 0.3s;
+  }
+}
+@media (max-width: 1199.98px) and (prefers-reduced-motion: reduce) {
+  .sidebar-expand-xl:not(.sidebar-open) .app-sidebar {
+    transition: none;
+  }
+}
+@media (max-width: 1199.98px) {
+  .sidebar-expand-xl:not(.sidebar-open) .app-sidebar,
+  .sidebar-expand-xl:not(.sidebar-open) .app-sidebar .logo-xs,
+  .sidebar-expand-xl:not(.sidebar-open) .app-sidebar .logo-xl {
+    visibility: hidden;
+  }
   .sidebar-expand-xl.sidebar-open .app-sidebar {
     margin-right: 0;
   }
@@ -13819,6 +13892,21 @@ textarea.form-control-lg {
     overflow-x: hidden;
     overflow-y: auto;
   }
+  .sidebar-expand-xxl:not(.sidebar-open) .app-sidebar {
+    transition: min-width 0.3s ease-in-out, max-width 0.3s ease-in-out, margin-right 0.3s ease-in-out, margin-left 0.3s ease-in-out, visibility 0.3s;
+  }
+}
+@media (max-width: 1399.98px) and (prefers-reduced-motion: reduce) {
+  .sidebar-expand-xxl:not(.sidebar-open) .app-sidebar {
+    transition: none;
+  }
+}
+@media (max-width: 1399.98px) {
+  .sidebar-expand-xxl:not(.sidebar-open) .app-sidebar,
+  .sidebar-expand-xxl:not(.sidebar-open) .app-sidebar .logo-xs,
+  .sidebar-expand-xxl:not(.sidebar-open) .app-sidebar .logo-xl {
+    visibility: hidden;
+  }
   .sidebar-expand-xxl.sidebar-open .app-sidebar {
     margin-right: 0;
   }
@@ -13888,6 +13976,19 @@ textarea.form-control-lg {
 .sidebar-expand .app-sidebar .sidebar-wrapper {
   overflow-x: hidden;
   overflow-y: auto;
+}
+.sidebar-expand:not(.sidebar-open) .app-sidebar {
+  transition: min-width 0.3s ease-in-out, max-width 0.3s ease-in-out, margin-right 0.3s ease-in-out, margin-left 0.3s ease-in-out, visibility 0.3s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sidebar-expand:not(.sidebar-open) .app-sidebar {
+    transition: none;
+  }
+}
+.sidebar-expand:not(.sidebar-open) .app-sidebar,
+.sidebar-expand:not(.sidebar-open) .app-sidebar .logo-xs,
+.sidebar-expand:not(.sidebar-open) .app-sidebar .logo-xl {
+  visibility: hidden;
 }
 .sidebar-expand.sidebar-open .app-sidebar {
   margin-right: 0;
@@ -16079,6 +16180,7 @@ fieldset legend {
     height: auto !important;
   }
   .app-sidebar {
+    visibility: visible !important;
     min-width: 200px !important;
     max-width: 200px !important;
     max-height: none !important;
