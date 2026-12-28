@@ -123,7 +123,9 @@
     },
     "nodemon": {
       "minimatch": "^11.0.8"
-    }
+    },
+    "css-select": "^7.0.0",
+    "css-what": "^8.1.0"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
