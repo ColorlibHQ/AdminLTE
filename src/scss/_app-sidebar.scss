@@ -291,7 +291,7 @@
   }
 
   // On hover, show the indentation for nav-treeview items
-  .app-sidebar:hover {
+  &:not(.sidebar-without-hover) .app-sidebar:hover {
     .nav-treeview {
       padding-left: 0;
 
