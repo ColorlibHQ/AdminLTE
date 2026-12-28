@@ -191,6 +191,32 @@ describe('ColorMode theme precedence', () => {
   })
 })
 
+const pressed = () => [...document.querySelectorAll('[aria-pressed="true"]')]
+  .map(toggle => toggle.getAttribute('data-bs-theme-value'))
+
+describe('ColorMode toggles and other tabs', () => {
+  it('marks "auto" while nothing is stored or declared', async () => {
+    document.body.innerHTML = ['light', 'dark', 'auto'].map(value => `<button data-bs-theme-value="${value}"></button>`).join('')
+    setOsPreference(true)
+
+    await loadColorMode()
+
+    expect(currentTheme()).toBe('dark')
+    expect(pressed()).toEqual(['auto'])
+  })
+
+  it('applies a choice made in another tab', async () => {
+    buildToggles()
+    await loadColorMode()
+
+    localStorage.setItem('lte-theme', 'dark')
+    globalThis.dispatchEvent(Object.assign(new Event('storage'), { key: 'lte-theme' }))
+
+    expect(currentTheme()).toBe('dark')
+    expect(pressed()).toEqual(['dark'])
+  })
+})
+
 describe('ColorMode OS preference changes', () => {
   it('follows the OS while nothing is stored or declared', async () => {
     await loadColorMode()

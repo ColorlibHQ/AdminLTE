@@ -14,8 +14,22 @@ export interface AccessibilityConfig {
 }
 
 export class AccessibilityManager {
+  // The manager of the current lifecycle, if one is running.
+  private static running: AccessibilityManager | null = null
+
+  // Listeners would answer every event twice if two managers ran at once, so
+  // there is one per lifecycle and `config` only counts for the call that
+  // creates it.
+  static getOrCreate(config?: Partial<AccessibilityConfig>): AccessibilityManager {
+    const { running } = this
+
+    return running && !running.signal.aborted ? running : new this(config)
+  }
+
   private config: AccessibilityConfig
   private liveRegion: HTMLElement | null = null
+  private announceTimer: ReturnType<typeof setTimeout> | undefined
+  private fieldErrorAnnounced = false
   // Listeners bound to `document` survive Turbo's <body> swap, so they are
   // registered with this signal and torn down before the next re-init.
   private readonly signal: AbortSignal = getLifecycleSignal()
@@ -30,6 +44,7 @@ export class AccessibilityManager {
       ...config
     }
 
+    AccessibilityManager.running = this
     this.init()
   }
 
@@ -61,7 +76,7 @@ export class AccessibilityManager {
 
   // WCAG 4.1.3: Status Messages
   private createLiveRegion(): void {
-    if (this.liveRegion) return
+    if (this.liveRegion?.isConnected) return
 
     // Adopt an existing region instead of appending a duplicate: Turbo caches
     // the <body> including JS-injected nodes, so a region created before a
@@ -121,7 +136,7 @@ export class AccessibilityManager {
       return
     }
 
-    document.body.insertBefore(skipLinksContainer, document.body.firstChild)
+    document.body.prepend(skipLinksContainer)
   }
 
   // Finds the element each skip link goes to, makes it focusable, and returns
@@ -180,6 +195,10 @@ export class AccessibilityManager {
   }
 
   private handleEscapeKey(event: KeyboardEvent): void {
+    if (event.defaultPrevented) {
+      return
+    }
+
     // An open dialog owns Escape: the browser closes it, and Bootstrap decides
     // whether a static one may close at all.
     if (document.querySelector('dialog[open]')) {
@@ -205,7 +224,13 @@ export class AccessibilityManager {
   private initKeyboardNavigation(): void {
     // Add keyboard support for custom components
     document.addEventListener('keydown', (event) => {
-      const target = event.target as HTMLElement
+      const { target } = event
+
+      // Leave alone what a component has handled already, and the browser's own
+      // shortcuts: Alt+Left is "back".
+      if (!(target instanceof HTMLElement) || event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) {
+        return
+      }
 
       // Never intercept keys inside editable controls: arrow keys must keep
       // moving the caret in e.g. a navbar search input.
@@ -284,21 +309,6 @@ export class AccessibilityManager {
       
       // Disable smooth scrolling
       document.documentElement.style.scrollBehavior = 'auto'
-      
-      // Reduce animation duration. The <head> survives Turbo navigations, so
-      // only inject the override stylesheet once to avoid stacking duplicates.
-      if (!document.getElementById('adminlte-reduce-motion')) {
-        const style = document.createElement('style')
-        style.id = 'adminlte-reduce-motion'
-        style.textContent = `
-          *, *::before, *::after {
-            animation-duration: 0.01ms !important;
-            animation-iteration-count: 1 !important;
-            transition-duration: 0.01ms !important;
-          }
-        `
-        document.head.append(style)
-      }
     }
   }
 
@@ -309,7 +319,14 @@ export class AccessibilityManager {
         mutation.addedNodes.forEach((node) => {
           if (node.nodeType === Node.ELEMENT_NODE) {
             const element = node as Element
-            
+
+            // Skip a message that is announced without help: the browser reads
+            // out a live region of the page's own, and handleFormError() has
+            // already announced the one it adds, with the field's name.
+            if (element.matches('[role="alert"], [role="status"], [aria-live], [data-lte-error]')) {
+              return
+            }
+
             // Check for error messages. A Bootstrap 6 alert takes its colour
             // from a theme class.
             if (element.matches('.alert.theme-danger, .invalid-feedback, .error')) {
@@ -362,7 +379,7 @@ export class AccessibilityManager {
       if (!table.querySelector('caption') && table.hasAttribute('title')) {
         const caption = document.createElement('caption')
         caption.textContent = table.getAttribute('title') || ''
-        table.insertBefore(caption, table.firstChild)
+        table.prepend(caption)
       }
     })
   }
@@ -446,10 +463,10 @@ export class AccessibilityManager {
   // A message the page already provides for this field: a Bootstrap
   // `.invalid-feedback` / `.invalid-tooltip` beside it, beside its wrapper or
   // anywhere in its `.form-field`, or one it points to via aria-describedby.
-  private findOwnFeedback(input: HTMLInputElement, generatedId: string): HTMLElement | null {
+  private findOwnFeedback(input: HTMLInputElement): HTMLElement | null {
     const isFeedback = (element: Element | null): element is HTMLElement =>
       element instanceof HTMLElement &&
-      element.id !== generatedId &&
+      element.dataset.lteError === undefined &&
       element.matches('.invalid-feedback, .invalid-tooltip')
 
     const describedIds = (input.getAttribute('aria-describedby') || '').split(/\s+/)
@@ -484,7 +501,9 @@ export class AccessibilityManager {
 
     const errorId = `${input.id || input.name}-error`
     const errorElement = document.getElementById(errorId)
-    if (!errorElement) {
+    // The page may have an element with that id itself, holding a message from
+    // the server for instance. Only one this module wrote to is cleared.
+    if (errorElement?.dataset.lteError === undefined) {
       return
     }
 
@@ -505,14 +524,14 @@ export class AccessibilityManager {
     // the element so repeated `invalid` events reuse the same error node
     // instead of appending a new orphaned one each time.
     if (!input.id && !input.name) {
-      input.id = accessibilityUtils.generateId('field')
+      input.id = `field-${Math.random().toString(36).slice(2, 11)}`
     }
 
     const errorId = `${input.id || input.name}-error`
 
     // Only mark the field and announce when the page already has its own
     // message for it; appending a second, generated one would show both.
-    const ownFeedback = this.findOwnFeedback(input, errorId)
+    const ownFeedback = this.findOwnFeedback(input)
     if (ownFeedback) {
       // Only take ownership of a class the page hadn't set itself (e.g. a
       // server-side error), so clearing it later can't remove the page's state.
@@ -522,7 +541,7 @@ export class AccessibilityManager {
       }
 
       const message = ownFeedback.textContent?.trim() || input.validationMessage
-      this.announce(`Error in ${input.labels?.[0]?.textContent || input.name}: ${message}`, 'assertive')
+      this.announceFieldError(input, message)
       return
     }
 
@@ -532,7 +551,6 @@ export class AccessibilityManager {
       errorElement = document.createElement('div')
       errorElement.id = errorId
       errorElement.className = 'invalid-feedback'
-      errorElement.setAttribute('role', 'alert')
 
       // Append the message as the last child of the parent, or of the
       // wrapper's parent when the control has one. Bootstrap 6 shows a
@@ -543,6 +561,7 @@ export class AccessibilityManager {
       host?.append(errorElement)
     }
     
+    errorElement.dataset.lteError = ''
     errorElement.textContent = input.validationMessage
     // Append to any existing aria-describedby (e.g. help text) instead of
     // clobbering it.
@@ -557,7 +576,23 @@ export class AccessibilityManager {
       input.classList.add('is-invalid')
     }
 
-    this.announce(`Error in ${input.labels?.[0]?.textContent || input.name}: ${input.validationMessage}`, 'assertive')
+    this.announceFieldError(input, input.validationMessage)
+  }
+
+  // Submitting a form reports every invalid field at once, and the browser
+  // moves focus to the first. Announce that one; each announcement replaces the
+  // one before it, so only the last field would be heard otherwise.
+  private announceFieldError(input: HTMLInputElement, message: string): void {
+    if (this.fieldErrorAnnounced) {
+      return
+    }
+
+    this.fieldErrorAnnounced = true
+    setTimeout(() => {
+      this.fieldErrorAnnounced = false
+    }, 0)
+
+    this.announce(`Error in ${input.labels?.[0]?.textContent || input.name}: ${message}`, 'assertive')
   }
 
   // Menu focus management
@@ -605,16 +640,16 @@ export class AccessibilityManager {
 
   // Public API methods
   public announce(message: string, priority: 'polite' | 'assertive' = 'polite'): void {
-    if (!this.liveRegion) {
-      this.createLiveRegion()
-    }
-    
+    this.createLiveRegion()
+
     if (this.liveRegion) {
       this.liveRegion.setAttribute('aria-live', priority)
       this.liveRegion.textContent = message
       
-      // Clear after announcement
-      setTimeout(() => {
+      // Clear after announcement. An earlier message's timer must not cut this
+      // one short.
+      clearTimeout(this.announceTimer)
+      this.announceTimer = setTimeout(() => {
         if (this.liveRegion) {
           this.liveRegion.textContent = ''
         }
@@ -628,7 +663,8 @@ export class AccessibilityManager {
       element.focus()
       
       // Ensure element is visible
-      element.scrollIntoView({ behavior: 'smooth', block: 'center' })
+      const { matches: reduceMotion } = globalThis.matchMedia('(prefers-reduced-motion: reduce)')
+      element.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' })
     }
   }
 
@@ -695,71 +731,6 @@ export class AccessibilityManager {
   }
 }
 
-// Initialize accessibility when DOM is ready
-export const initAccessibility = (config?: Partial<AccessibilityConfig>): AccessibilityManager => {
-  return new AccessibilityManager(config)
-}
-
-// Parse a CSS color into RGB channels. Supports rgb()/rgba() strings and
-// 3- or 6-digit hex notation; anything else falls back to black.
-const parseColorChannels = (color: string): number[] => {
-  const hexMatch = /^#([\da-f]{3}|[\da-f]{6})$/i.exec(color.trim())
-  if (hexMatch) {
-    let hex = hexMatch[1]
-    if (hex.length === 3) {
-      hex = [...hex].map(character => character + character).join('')
-    }
-
-    return [
-      Number.parseInt(hex.slice(0, 2), 16),
-      Number.parseInt(hex.slice(2, 4), 16),
-      Number.parseInt(hex.slice(4, 6), 16)
-    ]
-  }
-
-  return color.match(/\d+/g)?.map(Number) || [0, 0, 0]
-}
-
-// Utility function for luminance calculation
-const getLuminance = (color: string): number => {
-  const [r, g, b] = parseColorChannels(color).map(c => {
-    c = c / 255
-    return c <= 0.039_28 ? c / 12.92 : (c + 0.055) ** 2.4 / (1.055 ** 2.4)
-  })
-  return 0.2126 * r + 0.7152 * g + 0.0722 * b
-}
-
-// Export utility functions
-export const accessibilityUtils = {
-  // WCAG 1.4.3: Contrast checking utility
-  checkColorContrast: (foreground: string, background: string): { ratio: number; passes: boolean } => {
-    const l1 = getLuminance(foreground)
-    const l2 = getLuminance(background)
-    const ratio = (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05)
-    
-    return {
-      ratio: Math.round(ratio * 100) / 100,
-      passes: ratio >= 4.5
-    }
-  },
-
-  // Generate unique IDs for accessibility
-  generateId: (prefix: string = 'a11y'): string => {
-    return `${prefix}-${Math.random().toString(36).slice(2, 11)}`
-  },
-
-  // Check if element is focusable
-  isFocusable: (element: HTMLElement): boolean => {
-    const focusableSelectors = [
-      'a[href]',
-      'button:not([disabled])',
-      'input:not([disabled])',
-      'select:not([disabled])',
-      'textarea:not([disabled])',
-      '[tabindex]:not([tabindex="-1"])',
-      '[contenteditable="true"]'
-    ]
-    
-    return focusableSelectors.some(selector => element.matches(selector))
-  }
-} 
+// The running manager, or a new one when there is none
+export const initAccessibility = (config?: Partial<AccessibilityConfig>): AccessibilityManager =>
+  AccessibilityManager.getOrCreate(config)

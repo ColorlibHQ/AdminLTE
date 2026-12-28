@@ -64,8 +64,8 @@ Treeview.getOrCreateInstance(item).open()
 
 | Method | Effect |
 |---|---|
-| `open()` | Opens the submenu. |
-| `close()` | Closes it. |
+| `open()` | Opens the submenu. Does nothing if it is open. |
+| `close()` | Closes it. Does nothing if it is closed. |
 | `toggle()` | Switches between the two. |
 
 `Treeview.getOrCreateInstance(item, config)` accepts `accordion` and `animationSpeed` for an item that has not been clicked yet.
@@ -88,4 +88,4 @@ document.addEventListener("expanded.lte.treeview", event => {
 })
 ```
 
-A submenu that the accordion closes, because another one was opened, does not fire `collapse` or `collapsed`.
+A submenu that the accordion closes, because another one was opened, fires `collapse` and `collapsed` too. Cancelling `collapse` keeps it open.

@@ -238,6 +238,37 @@ describe('accessibility form errors', () => {
     expect(input.classList.contains('is-invalid')).toBe(true)
   })
 
+  it('leaves the text of a page element with the generated id alone', async () => {
+    document.body.innerHTML = '<main><div><input id="mail" required><p id="mail-error" class="invalid-feedback">Already registered.</p></div></main>'
+    await buildManager()
+    const input = document.querySelector('#mail') as HTMLInputElement
+    setValid(input, true)
+    input.dispatchEvent(new Event('input'))
+    setValid(input, false)
+    input.dispatchEvent(new Event('invalid'))
+
+    expect(document.querySelector('#mail-error')?.textContent).toBe('Already registered.')
+  })
+
+  it('announces the first of several invalid fields, by name', async () => {
+    document.body.innerHTML = `
+      <main>
+        <div><label for="one">First</label><input id="one" required></div>
+        <div><label for="two">Second</label><input id="two" required></div>
+      </main>
+    `
+    await buildManager()
+    for (const input of document.querySelectorAll('input')) {
+      setValid(input, false)
+      input.dispatchEvent(new Event('invalid'))
+    }
+
+    // The observer reports the added messages in a microtask.
+    await Promise.resolve()
+
+    expect(document.querySelector('#live-region')?.textContent).toMatch(/^Error in First.*Please fill out this field\.$/)
+  })
+
   it('skips fields with the disable-adminlte-validations class', async () => {
     document.body.innerHTML = '<main><div><input id="skip" class="disable-adminlte-validations" required></div></main>'
     await buildManager()
@@ -291,6 +322,15 @@ describe('accessibility announcements', () => {
     const announce = await addAlert('success', 'Saved.')
 
     expect(announce).toHaveBeenCalledWith('Saved.', 'polite')
+  })
+
+  it('leaves a live region of the page\'s own to the browser', async () => {
+    const announce = await addAlert('danger', 'The payment failed.')
+    announce.mockClear()
+    document.querySelector('main')?.insertAdjacentHTML('beforeend', '<div class="alert theme-danger" role="alert">Again.</div>')
+    await Promise.resolve()
+
+    expect(announce).not.toHaveBeenCalled()
   })
 
   it('does not announce an alert of another colour', async () => {
@@ -412,5 +452,67 @@ describe('accessibility form labels', () => {
 
     expect(getter).not.toHaveBeenCalled()
     expect(document.querySelector('label .required-indicator')).not.toBeNull()
+  })
+})
+
+/**
+ * Keys: the handlers sit on `document`, so they see key presses meant for the
+ * browser and ones a component has already dealt with.
+ */
+const press = (target: Element, init: KeyboardEventInit) => {
+  const event = new KeyboardEvent('keydown', { bubbles: true, cancelable: true, ...init })
+  target.dispatchEvent(event)
+  return event
+}
+
+describe('accessibility keyboard handling', () => {
+  beforeEach(() => {
+    vi.resetModules()
+    document.body.replaceChildren()
+  })
+
+  it('moves along a nav with the arrow keys, but leaves Alt+Left to the browser', async () => {
+    document.body.innerHTML = '<nav class="nav"><a href="#a" id="a">A</a><a href="#b" id="b">B</a></nav>'
+    for (const link of document.querySelectorAll('a')) {
+      Object.defineProperty(link, 'offsetParent', { value: document.body })
+    }
+
+    const { initAccessibility } = await import('../../src/ts/accessibility')
+    initAccessibility()
+    const link = document.querySelector('#b') as HTMLElement
+    link.focus()
+
+    expect(press(link, { key: 'ArrowLeft', altKey: true }).defaultPrevented).toBe(false)
+    expect(document.activeElement?.id).toBe('b')
+    expect(press(link, { key: 'ArrowLeft' }).defaultPrevented).toBe(true)
+    expect(document.activeElement?.id).toBe('a')
+  })
+
+  it('does not click a role="button" that handled the key itself', async () => {
+    document.body.innerHTML = '<div role="button" tabindex="0"></div>'
+    const { initAccessibility } = await import('../../src/ts/accessibility')
+    initAccessibility()
+    const button = document.querySelector('[role="button"]') as HTMLElement
+    const clicked = vi.fn()
+    button.addEventListener('click', clicked)
+
+    press(button, { key: 'Enter' })
+    expect(clicked).toHaveBeenCalledTimes(1)
+
+    button.addEventListener('keydown', event => {
+      event.preventDefault()
+    })
+    press(button, { key: 'Enter' })
+    expect(clicked).toHaveBeenCalledTimes(1)
+  })
+
+  it('initAccessibility() returns the running manager, and a new one after teardown', async () => {
+    const { initAccessibility } = await import('../../src/ts/accessibility')
+    const { teardown } = await import('../../src/ts/util/index')
+    const manager = initAccessibility()
+
+    expect(initAccessibility({ skipLinks: false })).toBe(manager)
+    teardown()
+    expect(initAccessibility()).not.toBe(manager)
   })
 })

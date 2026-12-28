@@ -21,16 +21,7 @@ onDOMContentLoaded(() => {
    * Initialize Accessibility Features - WCAG 2.1 AA Compliance
    * --------------------------------------------------------
    */
-  const accessibilityManager = initAccessibility({
-    announcements: true,
-    skipLinks: true,
-    focusManagement: true,
-    keyboardNavigation: true,
-    reducedMotion: true
-  })
-
-  // Add semantic landmarks
-  accessibilityManager.addLandmarks()
+  initAccessibility().addLandmarks()
 })
 
 export {

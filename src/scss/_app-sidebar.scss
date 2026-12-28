@@ -98,6 +98,16 @@ $lte-sidebar-tokens: defaults(
   }
 }
 
+// A sidebar that has slid out of view: its links must not take focus or be read
+// out. Listing `visibility` as a transition here, and not on `.app-sidebar`,
+// hides it once it has finished sliding out but shows it at once when it opens,
+// so focus can move into it straight away. Only the property is set: the
+// duration stays 0 where the shell holds its transitions.
+@mixin lte-sidebar-hidden() {
+  visibility: hidden;
+  transition-property: min-width, max-width, margin, box-shadow, visibility;
+}
+
 @layer components {
   .app-sidebar {
     @include tokens($lte-sidebar-tokens);
@@ -116,7 +126,7 @@ $lte-sidebar-tokens: defaults(
     background-color: var(--lte-sidebar-bg);
     border-inline-end: var(--border-width) solid var(--lte-sidebar-border-color);
     @include transition-props(
-      "min-width, max-width, margin, box-shadow",
+      (min-width, max-width, margin, box-shadow),
       var(--lte-transition-duration),
       var(--lte-transition-timing)
     );
@@ -415,6 +425,7 @@ $lte-sidebar-tokens: defaults(
           // grid.
           &.sidebar-collapse:not(.sidebar-mini) .app-sidebar {
             margin-inline-start: calc(-1 * var(--lte-sidebar-width));
+            @include lte-sidebar-hidden();
           }
         }
 
@@ -435,6 +446,10 @@ $lte-sidebar-tokens: defaults(
             min-width: var(--lte-sidebar-width);
             max-width: min(var(--lte-sidebar-width), 85vw);
             margin-inline: calc(-1 * var(--lte-sidebar-width)) 0;
+          }
+
+          &:not(.sidebar-open) .app-sidebar {
+            @include lte-sidebar-hidden();
           }
 
           &.sidebar-open {

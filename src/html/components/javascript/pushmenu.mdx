@@ -19,8 +19,10 @@ PushMenu sets two classes on `<body>`. The stylesheet does the rest.
 
 - **The breakpoint** is read from the stylesheet, so it always matches the `sidebar-expand` class on `<body>`: with `lg:sidebar-expand`, the sidebar is an overlay below 1024px.
 - **When the page loads**, the sidebar is open above the breakpoint and closed below it. A page that has `sidebar-collapse` on `<body>` already is left collapsed.
-- **When the window crosses the breakpoint**, the state is set again: closed going down, open going up. With `sidebar-mini`, a collapsed sidebar stays collapsed going up. Resizing that does not cross the breakpoint changes nothing.
-- **Below the breakpoint**, a `.sidebar-overlay` covers the page while the sidebar is open. PushMenu adds that element to `.app-wrapper` itself. A click or a tap on it closes the sidebar.
+- **When the window crosses the breakpoint**, the state is set again: closed going down, open going up. With `sidebar-mini`, a sidebar that was collapsed before the window became narrow is collapsed again going up. Resizing that does not cross the breakpoint changes nothing.
+- **Below the breakpoint**, a `.sidebar-overlay` covers the page while the sidebar is open. PushMenu adds that element to `.app-wrapper` itself. A click or a tap on it closes the sidebar, and so does <kbd>Esc</kbd>.
+- **While the sidebar is out of view**, its links cannot take focus and are not read out. If focus was in the sidebar when it closed, it moves to the toggle button. The "Skip to navigation" link opens the sidebar first.
+- **Toggle buttons** get `aria-expanded`, at load and on every change.
 
 ## Options
 
@@ -37,7 +39,7 @@ Set these as attributes on `.app-sidebar`:
 
 ### Remembering the state
 
-With persistence on, each toggle stores the result in `localStorage` under `lte.sidebar.state`. On the next load above the breakpoint, the stored state is applied. Below the breakpoint the sidebar always starts closed.
+With persistence on, each toggle above the breakpoint stores the result in `localStorage` under `lte.sidebar.state`. The stored state is applied on the next load above the breakpoint, and when the window becomes wide again. Below the breakpoint the sidebar always starts closed, and opening it there stores nothing.
 
 - Only a toggle is stored. A state set by `expand()`, by `collapse()` or by resizing is not.
 - With persistence off, the stored value is removed when the page loads.
@@ -59,7 +61,7 @@ pushMenu.collapse()
 |---|---|
 | `expand()` | Opens the sidebar. |
 | `collapse()` | Collapses the sidebar. |
-| `toggle()` | Switches between the two, and stores the result if persistence is on. |
+| `toggle()` | Switches between the two, and stores the result if persistence is on and the window is above the breakpoint. |
 | `isCollapsed()` | `true` if `<body>` has `sidebar-collapse`. |
 | `isExplicitlyOpen()` | `true` if `<body>` has `sidebar-open`. |
 | `isMiniMode()` | `true` if `<body>` has `sidebar-mini`. |

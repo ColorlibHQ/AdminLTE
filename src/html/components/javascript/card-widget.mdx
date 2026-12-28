@@ -64,6 +64,8 @@ Add `collapsed-card` to the card:
 | `maximized-card` | Fills the window. The class is also set on `<html>`. |
 | `was-collapsed` | The card was collapsed when it was maximized. |
 
+The card's collapse buttons get `aria-expanded`, at load and on every change.
+
 While a card is maximized its collapse button is hidden, and a card that was collapsed shows its body.
 
 ## Methods
@@ -80,8 +82,8 @@ CardWidget.getOrCreateInstance(card).collapse()
 
 | Method | Effect |
 |---|---|
-| `collapse()` | Collapses the card. |
-| `expand()` | Opens it. |
+| `collapse()` | Collapses the card. Does nothing if it is collapsed. |
+| `expand()` | Opens it. Does nothing if it is open. |
 | `toggle()` | Switches between the two. |
 | `maximize()` | Makes the card fill the window. |
 | `minimize()` | Puts it back. |

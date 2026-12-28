@@ -87,7 +87,7 @@ A switcher does not have to be a menu. Three buttons work the same way:
     const authored = root.getAttribute("data-bs-theme")
     let resolved = "light"
     if (stored === "dark" || stored === "light") resolved = stored
-    else if (authored === "dark" || authored === "light") resolved = authored
+    else if (stored !== "auto" && (authored === "dark" || authored === "light")) resolved = authored
     else if (matchMedia("(prefers-color-scheme: dark)").matches) resolved = "dark"
 
     root.setAttribute("data-bs-theme", resolved)
@@ -132,7 +132,9 @@ document.addEventListener("changed.lte.color-mode", event => {
 })
 ```
 
-The event is not dispatched when the page loads, nor when the operating system's preference changes while the choice is `auto`.
+A choice made in one tab is applied in the site's other open tabs as well.
+
+The event is not dispatched when the page loads, when another tab made the choice, nor when the operating system's preference changes while the choice is `auto`.
 
 ## Opting out
 

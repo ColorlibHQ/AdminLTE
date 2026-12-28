@@ -42,6 +42,7 @@ const CLASS_NAME_SIDEBAR_OPEN = 'sidebar-open'
 const SELECTOR_APP_SIDEBAR = '.app-sidebar'
 const SELECTOR_APP_WRAPPER = '.app-wrapper'
 const SELECTOR_SIDEBAR_EXPAND = `[class*="${CLASS_NAME_SIDEBAR_EXPAND}"]`
+const SELECTOR_SKIP_LINK = 'a.skip-link'
 const SELECTOR_SIDEBAR_TOGGLE = '[data-lte-toggle="sidebar"]'
 
 const STORAGE_KEY_SIDEBAR_STATE = 'lte.sidebar.state'
@@ -109,6 +110,12 @@ class PushMenu extends BaseComponent {
   _config: Config
 
   /**
+   * Whether the sidebar is collapsed only because the window became narrow. It
+   * then opens again when the window is wide, even in mini mode.
+   */
+  _collapsedByWidth = false
+
+  /**
    * @param element The sidebar element to attach to.
    * @param config Overrides merged over the defaults.
    */
@@ -155,6 +162,23 @@ class PushMenu extends BaseComponent {
   }
 
   /**
+   * Check if the sidebar is collapsed out of view, rather than to the icon rail
+   * (which only exists on big screens).
+   */
+  _isHidden(): boolean {
+    return this.isCollapsed() && (this.isMobileSize() || !this.isMiniMode())
+  }
+
+  /**
+   * Reflect the state on the toggle buttons (WCAG 4.1.2).
+   */
+  _syncToggles(): void {
+    document.querySelectorAll(SELECTOR_SIDEBAR_TOGGLE).forEach(toggle => {
+      toggle.setAttribute('aria-expanded', String(!this.isCollapsed()))
+    })
+  }
+
+  /**
    * Expand the sidebar menu.
    */
   expand(): void {
@@ -169,9 +193,8 @@ class PushMenu extends BaseComponent {
 
     document.body.classList.remove(CLASS_NAME_SIDEBAR_COLLAPSE)
 
-    if (this.isMobileSize()) {
-      document.body.classList.add(CLASS_NAME_SIDEBAR_OPEN)
-    }
+    document.body.classList.toggle(CLASS_NAME_SIDEBAR_OPEN, this.isMobileSize())
+    this._syncToggles()
 
     dispatchCustomEvent(this._element, EVENT_OPENED)
   }
@@ -191,6 +214,13 @@ class PushMenu extends BaseComponent {
 
     document.body.classList.remove(CLASS_NAME_SIDEBAR_OPEN)
     document.body.classList.add(CLASS_NAME_SIDEBAR_COLLAPSE)
+    this._syncToggles()
+
+    // Focus must not stay behind in a sidebar that is out of view.
+    if (this._isHidden() && this._element.contains(document.activeElement)) {
+      const toggles = [...document.querySelectorAll<HTMLElement>(SELECTOR_SIDEBAR_TOGGLE)]
+      toggles.find(toggle => !this._element.contains(toggle))?.focus({ preventScroll: true })
+    }
 
     dispatchCustomEvent(this._element, EVENT_COLLAPSED)
   }
@@ -210,11 +240,13 @@ class PushMenu extends BaseComponent {
     }
 
     // If persistence is enabled and the state actually changed, save the
-    // resulting state to localStorage. A listener may have vetoed the action
+    // resulting state to localStorage. On mobile sizes the sidebar is an
+    // overlay that always starts closed; opening it there says nothing about
+    // how the sidebar should look on a big screen, so it is not saved. A listener may have vetoed the action
     // through the cancelable before-event; the stored preference is then left
     // untouched rather than overwritten with a state the user did not choose.
 
-    if (this._config.enablePersistence && this.isCollapsed() !== wasCollapsed) {
+    if (this._config.enablePersistence && !this.isMobileSize() && this.isCollapsed() !== wasCollapsed) {
       this.saveSidebarState(
         this.isCollapsed() ? CLASS_NAME_SIDEBAR_COLLAPSE : CLASS_NAME_SIDEBAR_OPEN
       )
@@ -245,17 +277,16 @@ class PushMenu extends BaseComponent {
     // Update the config.sidebarBreakpoint value by extracting the numeric
     // value from the content string.
 
-    if (!content || content === 'none') {
+    // Anything without a number in it ("none", "normal", an empty string or a
+    // decorative ::before of the page's own) says nothing about a breakpoint.
+
+    const breakpoint = /\d+(?:\.\d+)?/.exec(content)
+
+    if (!breakpoint) {
       return
     }
 
-    const breakpointValue = Number(content.replace(/[^\d.-]/g, ''))
-
-    if (Number.isNaN(breakpointValue)) {
-      return
-    }
-
-    this._config = { ...this._config, sidebarBreakpoint: breakpointValue }
+    this._config = { ...this._config, sidebarBreakpoint: Number(breakpoint[0]) }
   }
 
   /**
@@ -268,15 +299,18 @@ class PushMenu extends BaseComponent {
       // by the user to prevent unintended collapse on scroll or resize events.
 
       if (!this.isExplicitlyOpen()) {
+        this._collapsedByWidth ||= !this.isCollapsed()
         this.collapse()
       }
     } else {
       // On big screen sizes, keep the sidebar expanded unless in mini mode and
       // explicitly collapsed.
 
-      if (!(this.isMiniMode() && this.isCollapsed())) {
+      if (this._collapsedByWidth || !(this.isMiniMode() && this.isCollapsed())) {
         this.expand()
       }
+
+      this._collapsedByWidth = false
     }
   }
 
@@ -376,6 +410,8 @@ class PushMenu extends BaseComponent {
     } else if (!this.isCollapsed()) {
       this.updateStateByResponsiveLogic()
     }
+
+    this._syncToggles()
   }
 }
 
@@ -398,6 +434,23 @@ document.addEventListener('click', event => {
     return
   }
 
+  const sidebar = document.querySelector<HTMLElement>(SELECTOR_APP_SIDEBAR)
+
+  // "Skip to navigation" cannot move focus into a sidebar that is out of view:
+  // bring it into view first, then let the browser follow the link.
+
+  const skipLink = target.closest<HTMLAnchorElement>(SELECTOR_SKIP_LINK)
+
+  if (sidebar && skipLink) {
+    const pushMenu = PushMenu.getOrCreateInstance(sidebar)
+
+    if (pushMenu._isHidden() && sidebar.contains(document.getElementById(skipLink.hash.slice(1)))) {
+      pushMenu.expand()
+    }
+
+    return
+  }
+
   const button = target.closest(SELECTOR_SIDEBAR_TOGGLE)
 
   if (!button) {
@@ -406,10 +459,25 @@ document.addEventListener('click', event => {
 
   event.preventDefault()
 
-  const sidebar = document.querySelector(SELECTOR_APP_SIDEBAR) as HTMLElement | null
-
   if (sidebar) {
     PushMenu.getOrCreateInstance(sidebar).toggle()
+  }
+})
+
+// Escape closes the sidebar while it is open over the page. An open dialog, a
+// key press something else handled and a field with text in it (where Escape
+// means "clear") come first.
+
+document.addEventListener('keydown', event => {
+  const { target } = event
+  const pushMenu = PushMenu.getInstance(document.querySelector(SELECTOR_APP_SIDEBAR))
+
+  if (event.key === 'Escape' &&
+    !event.defaultPrevented &&
+    pushMenu?.isExplicitlyOpen() &&
+    !(target instanceof HTMLInputElement && target.value) &&
+    !document.querySelector('dialog[open], .menu.show')) {
+    pushMenu.collapse()
   }
 })
 
@@ -453,7 +521,11 @@ onDOMContentLoaded(() => {
   const breakpointQuery = globalThis.matchMedia(`(max-width: ${pushMenu._config.sidebarBreakpoint}px)`)
 
   breakpointQuery.addEventListener('change', () => {
-    pushMenu.updateStateByResponsiveLogic()
+    if (pushMenu._config.enablePersistence && !pushMenu.isMobileSize()) {
+      pushMenu.loadSidebarState()
+    } else {
+      pushMenu.updateStateByResponsiveLogic()
+    }
   }, { signal: getLifecycleSignal() })
 
   // Create the sidebar overlay element and append it to the app wrapper.

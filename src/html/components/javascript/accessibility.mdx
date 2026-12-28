@@ -46,7 +46,7 @@ The following are announced through it:
 | A success alert (`alert theme-success`), or an element with the class `success`, is added to the page | Read when the screen reader is idle (`polite`). |
 | A form field fails the browser's validation | Read at once; see Forms below. |
 
-Alerts of the other colours are not announced. Give one `role="alert"` or `role="status"` if it has to be.
+Alerts of the other colours are not announced. Give one `role="alert"` or `role="status"` if it has to be. An element with either role, or with `aria-live`, is left to the browser, which reads it out by itself.
 
 ### Keyboard
 
@@ -57,7 +57,7 @@ Alerts of the other colours are not announced. Give one `role="alert"` or `role=
 | <kbd>Esc</kbd> | Anywhere outside an open Bootstrap menu | Closes the menu. Not while a `<dialog>` is open. |
 | <kbd>Enter</kbd>, <kbd>Space</kbd> | On a `data-bs-toggle="menu"` button | After the menu opens, focus moves to its first item. A menu opened with the pointer leaves focus where it was. |
 
-The arrow keys are left alone inside form fields and inside Bootstrap's menus, which handle them already.
+The arrow keys are left alone inside form fields and inside Bootstrap's menus, which handle them already. So is any key pressed with <kbd>Alt</kbd>, <kbd>Ctrl</kbd> or <kbd>⌘</kbd>, and any key press your own code has handled with `event.preventDefault()`.
 
 ### Reduced motion
 
@@ -77,7 +77,7 @@ For each `<input>`, `<select>` and `<textarea>` on the page when it loads:
 
 - a field with no label, no `aria-label` and no `aria-labelledby` gets its `placeholder` as `aria-label`;
 - the label of a `required` field gets a visually hidden " (required)";
-- when the browser reports the field invalid, the field gets `is-invalid` and the error is announced. If the field has its own `.invalid-feedback` or `.invalid-tooltip`, beside it, in its `.form-field` or named in `aria-describedby`, that text is announced. If it has none, one is created with the browser's message and linked with `aria-describedby`. It goes after the field, or after the wrapper of a field that has one (an input group, a switch, a floating label, an adorned control);
+- when the browser reports the field invalid, the field gets `is-invalid` and the error is announced. If the field has its own `.invalid-feedback` or `.invalid-tooltip`, beside it, in its `.form-field` or named in `aria-describedby`, that text is announced. If it has none, one is created with the browser's message and linked with `aria-describedby`. When several fields are invalid at once, the first is announced, which is the one the browser moves focus to. A created message goes after the field, or after the wrapper of a field that has one (an input group, a switch, a floating label, an adorned control);
 - when the field becomes valid again, the class and the created message are cleared.
 
 To leave a field's validation alone, give it the class `disable-adminlte-validations`:
@@ -105,18 +105,12 @@ Tables and fields are looked at once, when the page loads. Ones added later are 
 | `trapFocus(container)` | Keeps <kbd>Tab</kbd> inside `container`, cycling from its last focusable element to its first. The elements are read once, when it is called. |
 | `addLandmarks()` | Runs the landmark repairs again. |
 
-The manager the script creates for itself is not exported, so create one for your own use, with the parts that are already running turned off:
+Call it with no arguments to get the manager the script created when the page loaded:
 
 ```js
 import { initAccessibility } from "admin-lte"
 
-const a11y = initAccessibility({
-  announcements: false,
-  skipLinks: false,
-  focusManagement: false,
-  keyboardNavigation: false,
-  reducedMotion: false
-})
+const a11y = initAccessibility()
 
 a11y.announce("3 orders updated")
 a11y.announce("The upload failed", "assertive")
@@ -130,7 +124,7 @@ a11y.announce("The upload failed", "assertive")
 | `keyboardNavigation` | `true` | The arrow keys, and <kbd>Enter</kbd> and <kbd>Space</kbd> on `role="button"`. |
 | `reducedMotion` | `true` | The reduced-motion check. |
 
-The options apply to the manager you create. The one the script creates always has all five on. Whatever the options, a new manager also runs the table and form passes again and watches for added messages; on a page where they have run once, that changes nothing.
+There is one manager at a time, so the options count only for the call that creates it. The script creates one with all five on as soon as the page has loaded; a later call returns that manager and ignores its options.
 
 ## Classes
 

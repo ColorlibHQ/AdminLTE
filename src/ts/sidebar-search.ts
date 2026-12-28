@@ -233,7 +233,9 @@ document.addEventListener('input', event => {
 document.addEventListener('keydown', event => {
   const target = event.target
 
-  if (event.key === 'Escape' && target instanceof HTMLInputElement && target.matches(SELECTOR_DATA_TOGGLE)) {
+  if (event.key === 'Escape' && target instanceof HTMLInputElement && target.matches(SELECTOR_DATA_TOGGLE) && target.value) {
+    // Handled: the same key press must not also close an open sidebar.
+    event.preventDefault()
     target.value = ''
     SidebarSearch.getOrCreateInstance(target).clear()
   }

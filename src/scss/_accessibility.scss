@@ -59,6 +59,7 @@
   .reduce-motion {
     scroll-behavior: auto;
 
+    &,
     *,
     *::before,
     *::after {
@@ -105,6 +106,7 @@
     }
 
     .app-sidebar {
+      visibility: visible !important;
       height: auto !important;
       margin-inline-start: 0 !important;
     }
