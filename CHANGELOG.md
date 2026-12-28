@@ -47,7 +47,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Maintenance
 
 - AdminLTE 4's palette tooling (`scripts/palette.mjs`, `src/utils/palette.mjs`, its unit test and two demo components) is removed; it described colours that AdminLTE 5 no longer ships. `tests/unit/colors.test.ts` covers the new sheet.
-- Development dependencies match 4.10.5: ESLint 10.16.0, Rollup 4.70.0, PostCSS 8.5.34, autoprefixer 10.7.1, stylelint-config-recess-order 7.10.2.
+- Every development dependency is at its latest release, among them Sass 2.3.0, Rollup 5.2.1, Astro 7.5.3, ESLint 10.17.0, eslint-plugin-unicorn 81.0.2, Stylelint 18.3.0 and Playwright 1.66.1. The compiled CSS and JavaScript are the same before and after, apart from spaces around `/` that Sass 2 writes. TypeScript stays at 6.0.3 until typescript-eslint and `@astrojs/check` support 7.
+- The demo loads Chart.js 4.6.4 and Source Sans 3 6.0.1 from the CDN, and the docs name FullCalendar 7.2.0 and jsvectormap 1.7.1. FilePond stays at 4: version 5 is a rewrite with a different API.
+- `css-select` and `css-what` are overridden to patched versions, as in 4.x. `npm audit` reports nothing.
+- Unused code is removed: the `CardWidget` options `collapseTrigger`, `removeTrigger` and `maximizeTrigger`, which were never read, and helpers that the package never exported (`accessibilityUtils`, `slideToggle`, `hasDataAttribute`, `getLastElement`, `safePropertyAccess`).
 
 ## [5.0.0-alpha.1] - 2026-12-04
 
