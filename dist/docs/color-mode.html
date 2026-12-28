@@ -30,7 +30,7 @@
         let resolved = 'light';
         if (stored === 'dark' || stored === 'light') {
           resolved = stored;
-        } else if (authored === 'dark' || authored === 'light') {
+        } else if (stored !== 'auto' && (authored === 'dark' || authored === 'light')) {
           resolved = authored;
         } else if (globalThis.matchMedia('(prefers-color-scheme: dark)').matches) {
           resolved = 'dark';
@@ -114,8 +114,8 @@
     <!--begin::Fonts-->
     <link
       rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/@fontsource-variable/source-sans-3@5.3.1/index.css"
-      integrity="sha256-xFoR/UzWc6ck+vYpOq9FttDuD1GEBjJhDK+PoqvBAlk="
+      href="https://cdn.jsdelivr.net/npm/@fontsource-variable/source-sans-3@6.0.1/index.css"
+      integrity="sha256-5wDlB+4iJhFW1bMEuMRi/7ZR6QyNjtjphGlPi1ISs4g="
       crossorigin="anonymous"
       media="print"
       onload="this.media = 'all'"
@@ -1293,7 +1293,7 @@
 <span class="line"><span style="color:#569CD6">    const</span><span style="color:#4FC1FF"> authored</span><span style="color:#D4D4D4"> = </span><span style="color:#9CDCFE">root</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">getAttribute</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">&quot;data-bs-theme&quot;</span><span style="color:#D4D4D4">)</span></span>
 <span class="line"><span style="color:#569CD6">    let</span><span style="color:#9CDCFE"> resolved</span><span style="color:#D4D4D4"> = </span><span style="color:#CE9178">&quot;light&quot;</span></span>
 <span class="line"><span style="color:#C586C0">    if</span><span style="color:#D4D4D4"> (</span><span style="color:#9CDCFE">stored</span><span style="color:#D4D4D4"> === </span><span style="color:#CE9178">&quot;dark&quot;</span><span style="color:#D4D4D4"> || </span><span style="color:#9CDCFE">stored</span><span style="color:#D4D4D4"> === </span><span style="color:#CE9178">&quot;light&quot;</span><span style="color:#D4D4D4">) </span><span style="color:#9CDCFE">resolved</span><span style="color:#D4D4D4"> = </span><span style="color:#9CDCFE">stored</span></span>
-<span class="line"><span style="color:#C586C0">    else</span><span style="color:#C586C0"> if</span><span style="color:#D4D4D4"> (</span><span style="color:#9CDCFE">authored</span><span style="color:#D4D4D4"> === </span><span style="color:#CE9178">&quot;dark&quot;</span><span style="color:#D4D4D4"> || </span><span style="color:#9CDCFE">authored</span><span style="color:#D4D4D4"> === </span><span style="color:#CE9178">&quot;light&quot;</span><span style="color:#D4D4D4">) </span><span style="color:#9CDCFE">resolved</span><span style="color:#D4D4D4"> = </span><span style="color:#9CDCFE">authored</span></span>
+<span class="line"><span style="color:#C586C0">    else</span><span style="color:#C586C0"> if</span><span style="color:#D4D4D4"> (</span><span style="color:#9CDCFE">stored</span><span style="color:#D4D4D4"> !== </span><span style="color:#CE9178">&quot;auto&quot;</span><span style="color:#D4D4D4"> &amp;&amp; (</span><span style="color:#9CDCFE">authored</span><span style="color:#D4D4D4"> === </span><span style="color:#CE9178">&quot;dark&quot;</span><span style="color:#D4D4D4"> || </span><span style="color:#9CDCFE">authored</span><span style="color:#D4D4D4"> === </span><span style="color:#CE9178">&quot;light&quot;</span><span style="color:#D4D4D4">)) </span><span style="color:#9CDCFE">resolved</span><span style="color:#D4D4D4"> = </span><span style="color:#9CDCFE">authored</span></span>
 <span class="line"><span style="color:#C586C0">    else</span><span style="color:#C586C0"> if</span><span style="color:#D4D4D4"> (</span><span style="color:#DCDCAA">matchMedia</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">&quot;(prefers-color-scheme: dark)&quot;</span><span style="color:#D4D4D4">).</span><span style="color:#9CDCFE">matches</span><span style="color:#D4D4D4">) </span><span style="color:#9CDCFE">resolved</span><span style="color:#D4D4D4"> = </span><span style="color:#CE9178">&quot;dark&quot;</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:#9CDCFE">    root</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">setAttribute</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">&quot;data-bs-theme&quot;</span><span style="color:#D4D4D4">, </span><span style="color:#9CDCFE">resolved</span><span style="color:#D4D4D4">)</span></span>
@@ -1350,9 +1350,11 @@
 <span class="line"><span style="color:#9CDCFE">  event</span><span style="color:#D4D4D4">.</span><span style="color:#9CDCFE">detail</span><span style="color:#D4D4D4">.</span><span style="color:#9CDCFE">theme</span><span style="color:#6A9955"> // the choice: &quot;light&quot; | &quot;dark&quot; | &quot;auto&quot;</span></span>
 <span class="line"><span style="color:#9CDCFE">  event</span><span style="color:#D4D4D4">.</span><span style="color:#9CDCFE">detail</span><span style="color:#D4D4D4">.</span><span style="color:#9CDCFE">resolved</span><span style="color:#6A9955"> // what was applied: &quot;light&quot; | &quot;dark&quot;</span></span>
 <span class="line"><span style="color:#D4D4D4">})</span></span></code></pre>
+                <p>A choice made in one tab is applied in the site’s other open tabs as well.</p>
                 <p>
-                  The event is not dispatched when the page loads, nor when the operating system’s
-                  preference changes while the choice is <code>auto</code>.
+                  The event is not dispatched when the page loads, when another tab made the choice,
+                  nor when the operating system’s preference changes while the choice is
+                  <code>auto</code>.
                 </p>
                 <h2 id="opting-out">Opting out</h2>
                 <p>

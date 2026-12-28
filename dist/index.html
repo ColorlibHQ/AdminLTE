@@ -30,7 +30,7 @@
         let resolved = 'light';
         if (stored === 'dark' || stored === 'light') {
           resolved = stored;
-        } else if (authored === 'dark' || authored === 'light') {
+        } else if (stored !== 'auto' && (authored === 'dark' || authored === 'light')) {
           resolved = authored;
         } else if (globalThis.matchMedia('(prefers-color-scheme: dark)').matches) {
           resolved = 'dark';
@@ -114,8 +114,8 @@
     <!--begin::Fonts-->
     <link
       rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/@fontsource-variable/source-sans-3@5.3.1/index.css"
-      integrity="sha256-xFoR/UzWc6ck+vYpOq9FttDuD1GEBjJhDK+PoqvBAlk="
+      href="https://cdn.jsdelivr.net/npm/@fontsource-variable/source-sans-3@6.0.1/index.css"
+      integrity="sha256-5wDlB+4iJhFW1bMEuMRi/7ZR6QyNjtjphGlPi1ISs4g="
       crossorigin="anonymous"
       media="print"
       onload="this.media = 'all'"
@@ -1960,8 +1960,8 @@
 
     <!--begin::Third Party Plugin(Chart.js)-->
     <script
-      src="https://cdn.jsdelivr.net/npm/chart.js@4.6.2/dist/chart.umd.min.js"
-      integrity="sha256-PyiPTyaILCa1iTH7WGqbTzA3C13jjWncAFsL0FsI4RM="
+      src="https://cdn.jsdelivr.net/npm/chart.js@4.6.4/dist/chart.umd.min.js"
+      integrity="sha256-NytI59TYiSW2IJFQ5giWZPb6hmW93yZdmZZJjE2fHy8="
       crossorigin="anonymous"
     ></script>
     <!--end::Third Party Plugin(Chart.js)-->

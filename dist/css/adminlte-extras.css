@@ -766,7 +766,7 @@
     scroll-snap-type: none;
   }
   .carousel-fade .carousel-item {
-    grid-area: 1/1;
+    grid-area: 1 / 1;
     width: 100%;
     visibility: hidden;
     opacity: 0;

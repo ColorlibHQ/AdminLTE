@@ -30,7 +30,7 @@
         let resolved = 'light';
         if (stored === 'dark' || stored === 'light') {
           resolved = stored;
-        } else if (authored === 'dark' || authored === 'light') {
+        } else if (stored !== 'auto' && (authored === 'dark' || authored === 'light')) {
           resolved = authored;
         } else if (globalThis.matchMedia('(prefers-color-scheme: dark)').matches) {
           resolved = 'dark';
@@ -114,8 +114,8 @@
     <!--begin::Fonts-->
     <link
       rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/@fontsource-variable/source-sans-3@5.3.1/index.css"
-      integrity="sha256-xFoR/UzWc6ck+vYpOq9FttDuD1GEBjJhDK+PoqvBAlk="
+      href="https://cdn.jsdelivr.net/npm/@fontsource-variable/source-sans-3@6.0.1/index.css"
+      integrity="sha256-5wDlB+4iJhFW1bMEuMRi/7ZR6QyNjtjphGlPi1ISs4g="
       crossorigin="anonymous"
       media="print"
       onload="this.media = 'all'"
@@ -1286,6 +1286,10 @@
                   </table>
                 </div>
                 <p>
+                  The card’s collapse buttons get <code>aria-expanded</code>, at load and on every
+                  change.
+                </p>
+                <p>
                   While a card is maximized its collapse button is hidden, and a card that was
                   collapsed shows its body.
                 </p>
@@ -1312,11 +1316,11 @@
                     <tbody>
                       <tr>
                         <td><code>collapse()</code></td>
-                        <td>Collapses the card.</td>
+                        <td>Collapses the card. Does nothing if it is collapsed.</td>
                       </tr>
                       <tr>
                         <td><code>expand()</code></td>
-                        <td>Opens it.</td>
+                        <td>Opens it. Does nothing if it is open.</td>
                       </tr>
                       <tr>
                         <td><code>toggle()</code></td>

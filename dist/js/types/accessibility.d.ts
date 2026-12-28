@@ -10,8 +10,12 @@ export interface AccessibilityConfig {
     reducedMotion: boolean;
 }
 export declare class AccessibilityManager {
+    private static running;
+    static getOrCreate(config?: Partial<AccessibilityConfig>): AccessibilityManager;
     private config;
     private liveRegion;
+    private announceTimer;
+    private fieldErrorAnnounced;
     private readonly signal;
     constructor(config?: Partial<AccessibilityConfig>);
     private init;
@@ -30,6 +34,7 @@ export declare class AccessibilityManager {
     private findOwnFeedback;
     private clearFormError;
     private handleFormError;
+    private announceFieldError;
     private initMenuFocusManagement;
     announce(message: string, priority?: 'polite' | 'assertive'): void;
     focusElement(selector: string): void;
@@ -37,11 +42,3 @@ export declare class AccessibilityManager {
     addLandmarks(): void;
 }
 export declare const initAccessibility: (config?: Partial<AccessibilityConfig>) => AccessibilityManager;
-export declare const accessibilityUtils: {
-    checkColorContrast: (foreground: string, background: string) => {
-        ratio: number;
-        passes: boolean;
-    };
-    generateId: (prefix?: string) => string;
-    isFocusable: (element: HTMLElement) => boolean;
-};

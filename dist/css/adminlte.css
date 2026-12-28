@@ -449,11 +449,11 @@
   --bs-radius-9: 1rem;
   --bs-radius-pill: 50rem;
   --bs-box-shadow: 0 .125rem .25rem -.0625rem oklch(from var(--bs-sc, var(--bs-shadow-color)) l c h / calc(.04 * var(--bs-shadow-strength) * var(--bs-so, 1))), 0 .375rem .75rem -.125rem oklch(from var(--bs-sc, var(--bs-shadow-color)) l c h / calc(.05 * var(--bs-shadow-strength) * var(--bs-so, 1))), 0 .75rem 1.5rem -.25rem oklch(from var(--bs-sc, var(--bs-shadow-color)) l c h / calc(.06 * var(--bs-shadow-strength) * var(--bs-so, 1)));
-  --bs-box-shadow-xs: 0 0.0625rem 0.125rem oklch(from var(--bs-sc, var(--bs-shadow-color)) l c h/calc(0.04 * var(--bs-shadow-strength) * var(--bs-so, 1)));
+  --bs-box-shadow-xs: 0 0.0625rem 0.125rem oklch(from var(--bs-sc, var(--bs-shadow-color)) l c h / calc(0.04 * var(--bs-shadow-strength) * var(--bs-so, 1)));
   --bs-box-shadow-sm: 0 .0625rem .125rem oklch(from var(--bs-sc, var(--bs-shadow-color)) l c h / calc(.04 * var(--bs-shadow-strength) * var(--bs-so, 1))), 0 .125rem .375rem -.0625rem oklch(from var(--bs-sc, var(--bs-shadow-color)) l c h / calc(.05 * var(--bs-shadow-strength) * var(--bs-so, 1)));
   --bs-box-shadow-lg: 0 .125rem .375rem -.0625rem oklch(from var(--bs-sc, var(--bs-shadow-color)) l c h / calc(.05 * var(--bs-shadow-strength) * var(--bs-so, 1))), 0 .375rem 1rem -.1875rem oklch(from var(--bs-sc, var(--bs-shadow-color)) l c h / calc(.06 * var(--bs-shadow-strength) * var(--bs-so, 1))), 0 .75rem 2rem -.375rem oklch(from var(--bs-sc, var(--bs-shadow-color)) l c h / calc(.07 * var(--bs-shadow-strength) * var(--bs-so, 1))), 0 1.5rem 3.5rem -.75rem oklch(from var(--bs-sc, var(--bs-shadow-color)) l c h / calc(.08 * var(--bs-shadow-strength) * var(--bs-so, 1)));
   --bs-box-shadow-xl: 0 .1875rem .5rem -.0625rem oklch(from var(--bs-sc, var(--bs-shadow-color)) l c h / calc(.05 * var(--bs-shadow-strength) * var(--bs-so, 1))), 0 .5rem 1.25rem -.1875rem oklch(from var(--bs-sc, var(--bs-shadow-color)) l c h / calc(.06 * var(--bs-shadow-strength) * var(--bs-so, 1))), 0 1rem 2.5rem -.375rem oklch(from var(--bs-sc, var(--bs-shadow-color)) l c h / calc(.07 * var(--bs-shadow-strength) * var(--bs-so, 1))), 0 2rem 5rem -.75rem oklch(from var(--bs-sc, var(--bs-shadow-color)) l c h / calc(.09 * var(--bs-shadow-strength) * var(--bs-so, 1)));
-  --bs-box-shadow-inset: inset 0 1px 2px light-dark(oklch(from var(--bs-sc, var(--bs-shadow-color)) l c h/calc(8% * var(--bs-so, 1))), oklch(from var(--bs-sc, var(--bs-shadow-color)) l c h/calc(26% * var(--bs-so, 1))));
+  --bs-box-shadow-inset: inset 0 1px 2px light-dark(oklch(from var(--bs-sc, var(--bs-shadow-color)) l c h / calc(8% * var(--bs-so, 1))), oklch(from var(--bs-sc, var(--bs-shadow-color)) l c h / calc(26% * var(--bs-so, 1))));
   --bs-z-n1: -1;
   --bs-z-0: 0;
   --bs-z-1: 1;
@@ -3332,40 +3332,40 @@
     gap: var(--bs-gap);
   }
   .g-col-1 {
-    grid-column: auto/span 1;
+    grid-column: auto / span 1;
   }
   .g-col-2 {
-    grid-column: auto/span 2;
+    grid-column: auto / span 2;
   }
   .g-col-3 {
-    grid-column: auto/span 3;
+    grid-column: auto / span 3;
   }
   .g-col-4 {
-    grid-column: auto/span 4;
+    grid-column: auto / span 4;
   }
   .g-col-5 {
-    grid-column: auto/span 5;
+    grid-column: auto / span 5;
   }
   .g-col-6 {
-    grid-column: auto/span 6;
+    grid-column: auto / span 6;
   }
   .g-col-7 {
-    grid-column: auto/span 7;
+    grid-column: auto / span 7;
   }
   .g-col-8 {
-    grid-column: auto/span 8;
+    grid-column: auto / span 8;
   }
   .g-col-9 {
-    grid-column: auto/span 9;
+    grid-column: auto / span 9;
   }
   .g-col-10 {
-    grid-column: auto/span 10;
+    grid-column: auto / span 10;
   }
   .g-col-11 {
-    grid-column: auto/span 11;
+    grid-column: auto / span 11;
   }
   .g-col-12 {
-    grid-column: auto/span 12;
+    grid-column: auto / span 12;
   }
   .g-start-1 {
     grid-column-start: 1;
@@ -3402,40 +3402,40 @@
   }
   @container (width >= 576px) {
     .sm\:g-col-1 {
-      grid-column: auto/span 1;
+      grid-column: auto / span 1;
     }
     .sm\:g-col-2 {
-      grid-column: auto/span 2;
+      grid-column: auto / span 2;
     }
     .sm\:g-col-3 {
-      grid-column: auto/span 3;
+      grid-column: auto / span 3;
     }
     .sm\:g-col-4 {
-      grid-column: auto/span 4;
+      grid-column: auto / span 4;
     }
     .sm\:g-col-5 {
-      grid-column: auto/span 5;
+      grid-column: auto / span 5;
     }
     .sm\:g-col-6 {
-      grid-column: auto/span 6;
+      grid-column: auto / span 6;
     }
     .sm\:g-col-7 {
-      grid-column: auto/span 7;
+      grid-column: auto / span 7;
     }
     .sm\:g-col-8 {
-      grid-column: auto/span 8;
+      grid-column: auto / span 8;
     }
     .sm\:g-col-9 {
-      grid-column: auto/span 9;
+      grid-column: auto / span 9;
     }
     .sm\:g-col-10 {
-      grid-column: auto/span 10;
+      grid-column: auto / span 10;
     }
     .sm\:g-col-11 {
-      grid-column: auto/span 11;
+      grid-column: auto / span 11;
     }
     .sm\:g-col-12 {
-      grid-column: auto/span 12;
+      grid-column: auto / span 12;
     }
     .sm\:g-start-1 {
       grid-column-start: 1;
@@ -3473,40 +3473,40 @@
   }
   @container (width >= 768px) {
     .md\:g-col-1 {
-      grid-column: auto/span 1;
+      grid-column: auto / span 1;
     }
     .md\:g-col-2 {
-      grid-column: auto/span 2;
+      grid-column: auto / span 2;
     }
     .md\:g-col-3 {
-      grid-column: auto/span 3;
+      grid-column: auto / span 3;
     }
     .md\:g-col-4 {
-      grid-column: auto/span 4;
+      grid-column: auto / span 4;
     }
     .md\:g-col-5 {
-      grid-column: auto/span 5;
+      grid-column: auto / span 5;
     }
     .md\:g-col-6 {
-      grid-column: auto/span 6;
+      grid-column: auto / span 6;
     }
     .md\:g-col-7 {
-      grid-column: auto/span 7;
+      grid-column: auto / span 7;
     }
     .md\:g-col-8 {
-      grid-column: auto/span 8;
+      grid-column: auto / span 8;
     }
     .md\:g-col-9 {
-      grid-column: auto/span 9;
+      grid-column: auto / span 9;
     }
     .md\:g-col-10 {
-      grid-column: auto/span 10;
+      grid-column: auto / span 10;
     }
     .md\:g-col-11 {
-      grid-column: auto/span 11;
+      grid-column: auto / span 11;
     }
     .md\:g-col-12 {
-      grid-column: auto/span 12;
+      grid-column: auto / span 12;
     }
     .md\:g-start-1 {
       grid-column-start: 1;
@@ -3544,40 +3544,40 @@
   }
   @container (width >= 1024px) {
     .lg\:g-col-1 {
-      grid-column: auto/span 1;
+      grid-column: auto / span 1;
     }
     .lg\:g-col-2 {
-      grid-column: auto/span 2;
+      grid-column: auto / span 2;
     }
     .lg\:g-col-3 {
-      grid-column: auto/span 3;
+      grid-column: auto / span 3;
     }
     .lg\:g-col-4 {
-      grid-column: auto/span 4;
+      grid-column: auto / span 4;
     }
     .lg\:g-col-5 {
-      grid-column: auto/span 5;
+      grid-column: auto / span 5;
     }
     .lg\:g-col-6 {
-      grid-column: auto/span 6;
+      grid-column: auto / span 6;
     }
     .lg\:g-col-7 {
-      grid-column: auto/span 7;
+      grid-column: auto / span 7;
     }
     .lg\:g-col-8 {
-      grid-column: auto/span 8;
+      grid-column: auto / span 8;
     }
     .lg\:g-col-9 {
-      grid-column: auto/span 9;
+      grid-column: auto / span 9;
     }
     .lg\:g-col-10 {
-      grid-column: auto/span 10;
+      grid-column: auto / span 10;
     }
     .lg\:g-col-11 {
-      grid-column: auto/span 11;
+      grid-column: auto / span 11;
     }
     .lg\:g-col-12 {
-      grid-column: auto/span 12;
+      grid-column: auto / span 12;
     }
     .lg\:g-start-1 {
       grid-column-start: 1;
@@ -3615,40 +3615,40 @@
   }
   @container (width >= 1280px) {
     .xl\:g-col-1 {
-      grid-column: auto/span 1;
+      grid-column: auto / span 1;
     }
     .xl\:g-col-2 {
-      grid-column: auto/span 2;
+      grid-column: auto / span 2;
     }
     .xl\:g-col-3 {
-      grid-column: auto/span 3;
+      grid-column: auto / span 3;
     }
     .xl\:g-col-4 {
-      grid-column: auto/span 4;
+      grid-column: auto / span 4;
     }
     .xl\:g-col-5 {
-      grid-column: auto/span 5;
+      grid-column: auto / span 5;
     }
     .xl\:g-col-6 {
-      grid-column: auto/span 6;
+      grid-column: auto / span 6;
     }
     .xl\:g-col-7 {
-      grid-column: auto/span 7;
+      grid-column: auto / span 7;
     }
     .xl\:g-col-8 {
-      grid-column: auto/span 8;
+      grid-column: auto / span 8;
     }
     .xl\:g-col-9 {
-      grid-column: auto/span 9;
+      grid-column: auto / span 9;
     }
     .xl\:g-col-10 {
-      grid-column: auto/span 10;
+      grid-column: auto / span 10;
     }
     .xl\:g-col-11 {
-      grid-column: auto/span 11;
+      grid-column: auto / span 11;
     }
     .xl\:g-col-12 {
-      grid-column: auto/span 12;
+      grid-column: auto / span 12;
     }
     .xl\:g-start-1 {
       grid-column-start: 1;
@@ -3686,40 +3686,40 @@
   }
   @container (width >= 1536px) {
     .\32 xl\:g-col-1 {
-      grid-column: auto/span 1;
+      grid-column: auto / span 1;
     }
     .\32 xl\:g-col-2 {
-      grid-column: auto/span 2;
+      grid-column: auto / span 2;
     }
     .\32 xl\:g-col-3 {
-      grid-column: auto/span 3;
+      grid-column: auto / span 3;
     }
     .\32 xl\:g-col-4 {
-      grid-column: auto/span 4;
+      grid-column: auto / span 4;
     }
     .\32 xl\:g-col-5 {
-      grid-column: auto/span 5;
+      grid-column: auto / span 5;
     }
     .\32 xl\:g-col-6 {
-      grid-column: auto/span 6;
+      grid-column: auto / span 6;
     }
     .\32 xl\:g-col-7 {
-      grid-column: auto/span 7;
+      grid-column: auto / span 7;
     }
     .\32 xl\:g-col-8 {
-      grid-column: auto/span 8;
+      grid-column: auto / span 8;
     }
     .\32 xl\:g-col-9 {
-      grid-column: auto/span 9;
+      grid-column: auto / span 9;
     }
     .\32 xl\:g-col-10 {
-      grid-column: auto/span 10;
+      grid-column: auto / span 10;
     }
     .\32 xl\:g-col-11 {
-      grid-column: auto/span 11;
+      grid-column: auto / span 11;
     }
     .\32 xl\:g-col-12 {
-      grid-column: auto/span 12;
+      grid-column: auto / span 12;
     }
     .\32 xl\:g-start-1 {
       grid-column-start: 1;
@@ -4973,7 +4973,7 @@
     grid-column: 2;
   }
   .form-field:has(> .check, > .radio, > .switch) > .form-label {
-    grid-column: 1/-1;
+    grid-column: 1 / -1;
   }
   .form-field-content {
     display: flex;
@@ -10512,7 +10512,7 @@
     box-shadow: 0 .125rem .25rem -.0625rem oklch(from var(--bs-sc, var(--bs-shadow-color)) l c h / calc(.04 * var(--bs-shadow-strength) * var(--bs-so, 1))), 0 .375rem .75rem -.125rem oklch(from var(--bs-sc, var(--bs-shadow-color)) l c h / calc(.05 * var(--bs-shadow-strength) * var(--bs-so, 1))), 0 .75rem 1.5rem -.25rem oklch(from var(--bs-sc, var(--bs-shadow-color)) l c h / calc(.06 * var(--bs-shadow-strength) * var(--bs-so, 1)));
   }
   .shadow-xs {
-    box-shadow: 0 0.0625rem 0.125rem oklch(from var(--bs-sc, var(--bs-shadow-color)) l c h/calc(0.04 * var(--bs-shadow-strength) * var(--bs-so, 1)));
+    box-shadow: 0 0.0625rem 0.125rem oklch(from var(--bs-sc, var(--bs-shadow-color)) l c h / calc(0.04 * var(--bs-shadow-strength) * var(--bs-so, 1)));
   }
   .shadow-sm {
     box-shadow: 0 .0625rem .125rem oklch(from var(--bs-sc, var(--bs-shadow-color)) l c h / calc(.04 * var(--bs-shadow-strength) * var(--bs-so, 1))), 0 .125rem .375rem -.0625rem oklch(from var(--bs-sc, var(--bs-shadow-color)) l c h / calc(.05 * var(--bs-shadow-strength) * var(--bs-so, 1)));
@@ -18545,7 +18545,7 @@
     .app-sidebar {
       transition-timing-function: var(--lte-transition-timing);
       transition-duration: var(--lte-transition-duration);
-      transition-property: "min-width, max-width, margin, box-shadow";
+      transition-property: min-width, max-width, margin, box-shadow;
     }
   }
   [data-lte-sidebar-theme=dark] .app-sidebar {
@@ -18816,6 +18816,8 @@
     }
     :is(.sm\:sidebar-expand, .sidebar-expand-sm).sidebar-collapse:not(.sidebar-mini) .app-sidebar {
       margin-inline-start: calc(-1 * var(--lte-sidebar-width));
+      visibility: hidden;
+      transition-property: min-width, max-width, margin, box-shadow, visibility;
     }
   }
   @media (width < 576px) {
@@ -18830,6 +18832,10 @@
       min-width: var(--lte-sidebar-width);
       max-width: min(var(--lte-sidebar-width), 85vw);
       margin-inline: calc(-1 * var(--lte-sidebar-width)) 0;
+    }
+    :is(.sm\:sidebar-expand, .sidebar-expand-sm):not(.sidebar-open) .app-sidebar {
+      visibility: hidden;
+      transition-property: min-width, max-width, margin, box-shadow, visibility;
     }
     :is(.sm\:sidebar-expand, .sidebar-expand-sm).sidebar-open .app-sidebar {
       margin-inline-start: 0;
@@ -18920,6 +18926,8 @@
     }
     :is(.md\:sidebar-expand, .sidebar-expand-md).sidebar-collapse:not(.sidebar-mini) .app-sidebar {
       margin-inline-start: calc(-1 * var(--lte-sidebar-width));
+      visibility: hidden;
+      transition-property: min-width, max-width, margin, box-shadow, visibility;
     }
   }
   @media (width < 768px) {
@@ -18934,6 +18942,10 @@
       min-width: var(--lte-sidebar-width);
       max-width: min(var(--lte-sidebar-width), 85vw);
       margin-inline: calc(-1 * var(--lte-sidebar-width)) 0;
+    }
+    :is(.md\:sidebar-expand, .sidebar-expand-md):not(.sidebar-open) .app-sidebar {
+      visibility: hidden;
+      transition-property: min-width, max-width, margin, box-shadow, visibility;
     }
     :is(.md\:sidebar-expand, .sidebar-expand-md).sidebar-open .app-sidebar {
       margin-inline-start: 0;
@@ -19024,6 +19036,8 @@
     }
     :is(.lg\:sidebar-expand, .sidebar-expand-lg).sidebar-collapse:not(.sidebar-mini) .app-sidebar {
       margin-inline-start: calc(-1 * var(--lte-sidebar-width));
+      visibility: hidden;
+      transition-property: min-width, max-width, margin, box-shadow, visibility;
     }
   }
   @media (width < 1024px) {
@@ -19038,6 +19052,10 @@
       min-width: var(--lte-sidebar-width);
       max-width: min(var(--lte-sidebar-width), 85vw);
       margin-inline: calc(-1 * var(--lte-sidebar-width)) 0;
+    }
+    :is(.lg\:sidebar-expand, .sidebar-expand-lg):not(.sidebar-open) .app-sidebar {
+      visibility: hidden;
+      transition-property: min-width, max-width, margin, box-shadow, visibility;
     }
     :is(.lg\:sidebar-expand, .sidebar-expand-lg).sidebar-open .app-sidebar {
       margin-inline-start: 0;
@@ -19128,6 +19146,8 @@
     }
     :is(.xl\:sidebar-expand, .sidebar-expand-xl).sidebar-collapse:not(.sidebar-mini) .app-sidebar {
       margin-inline-start: calc(-1 * var(--lte-sidebar-width));
+      visibility: hidden;
+      transition-property: min-width, max-width, margin, box-shadow, visibility;
     }
   }
   @media (width < 1280px) {
@@ -19142,6 +19162,10 @@
       min-width: var(--lte-sidebar-width);
       max-width: min(var(--lte-sidebar-width), 85vw);
       margin-inline: calc(-1 * var(--lte-sidebar-width)) 0;
+    }
+    :is(.xl\:sidebar-expand, .sidebar-expand-xl):not(.sidebar-open) .app-sidebar {
+      visibility: hidden;
+      transition-property: min-width, max-width, margin, box-shadow, visibility;
     }
     :is(.xl\:sidebar-expand, .sidebar-expand-xl).sidebar-open .app-sidebar {
       margin-inline-start: 0;
@@ -19232,6 +19256,8 @@
     }
     :is(.\32 xl\:sidebar-expand, .sidebar-expand-2xl).sidebar-collapse:not(.sidebar-mini) .app-sidebar {
       margin-inline-start: calc(-1 * var(--lte-sidebar-width));
+      visibility: hidden;
+      transition-property: min-width, max-width, margin, box-shadow, visibility;
     }
   }
   @media (width < 1536px) {
@@ -19246,6 +19272,10 @@
       min-width: var(--lte-sidebar-width);
       max-width: min(var(--lte-sidebar-width), 85vw);
       margin-inline: calc(-1 * var(--lte-sidebar-width)) 0;
+    }
+    :is(.\32 xl\:sidebar-expand, .sidebar-expand-2xl):not(.sidebar-open) .app-sidebar {
+      visibility: hidden;
+      transition-property: min-width, max-width, margin, box-shadow, visibility;
     }
     :is(.\32 xl\:sidebar-expand, .sidebar-expand-2xl).sidebar-open .app-sidebar {
       margin-inline-start: 0;
@@ -20216,7 +20246,7 @@
     min-width: 0;
   }
   .user-block > img {
-    grid-row: 1/span 2;
+    grid-row: 1 / span 2;
     width: var(--lte-user-block-avatar-size);
     height: var(--lte-user-block-avatar-size);
     object-fit: cover;
@@ -20593,6 +20623,7 @@
   .reduce-motion {
     scroll-behavior: auto;
   }
+  .reduce-motion,
   .reduce-motion *,
   .reduce-motion *::before,
   .reduce-motion *::after {
@@ -20623,6 +20654,7 @@
       overflow: visible !important;
     }
     .app-sidebar {
+      visibility: visible !important;
       height: auto !important;
       margin-inline-start: 0 !important;
     }

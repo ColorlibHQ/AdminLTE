@@ -30,7 +30,7 @@
         let resolved = 'light';
         if (stored === 'dark' || stored === 'light') {
           resolved = stored;
-        } else if (authored === 'dark' || authored === 'light') {
+        } else if (stored !== 'auto' && (authored === 'dark' || authored === 'light')) {
           resolved = authored;
         } else if (globalThis.matchMedia('(prefers-color-scheme: dark)').matches) {
           resolved = 'dark';
@@ -114,8 +114,8 @@
     <!--begin::Fonts-->
     <link
       rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/@fontsource-variable/source-sans-3@5.3.1/index.css"
-      integrity="sha256-xFoR/UzWc6ck+vYpOq9FttDuD1GEBjJhDK+PoqvBAlk="
+      href="https://cdn.jsdelivr.net/npm/@fontsource-variable/source-sans-3@6.0.1/index.css"
+      integrity="sha256-5wDlB+4iJhFW1bMEuMRi/7ZR6QyNjtjphGlPi1ISs4g="
       crossorigin="anonymous"
       media="print"
       onload="this.media = 'all'"
@@ -1281,7 +1281,8 @@
                 <p>
                   Alerts of the other colours are not announced. Give one
                   <code>role=&quot;alert&quot;</code> or <code>role=&quot;status&quot;</code> if it
-                  has to be.
+                  has to be. An element with either role, or with <code>aria-live</code>, is left to
+                  the browser, which reads it out by itself.
                 </p>
                 <h3 id="keyboard">Keyboard</h3>
                 <div class="table-responsive" tabindex="0">
@@ -1331,7 +1332,9 @@
                 </div>
                 <p>
                   The arrow keys are left alone inside form fields and inside Bootstrap’s menus,
-                  which handle them already.
+                  which handle them already. So is any key pressed with <kbd>Alt</kbd>,
+                  <kbd>Ctrl</kbd> or <kbd>⌘</kbd>, and any key press your own code has handled with
+                  <code>event.preventDefault()</code>.
                 </p>
                 <h3 id="reduced-motion">Reduced motion</h3>
                 <p>
@@ -1374,9 +1377,10 @@
                     <code>.invalid-feedback</code> or <code>.invalid-tooltip</code>, beside it, in
                     its <code>.form-field</code> or named in <code>aria-describedby</code>, that
                     text is announced. If it has none, one is created with the browser’s message and
-                    linked with <code>aria-describedby</code>. It goes after the field, or after the
-                    wrapper of a field that has one (an input group, a switch, a floating label, an
-                    adorned control);
+                    linked with <code>aria-describedby</code>. When several fields are invalid at
+                    once, the first is announced, which is the one the browser moves focus to. A
+                    created message goes after the field, or after the wrapper of a field that has
+                    one (an input group, a switch, a floating label, an adorned control);
                   </li>
                   <li>
                     when the field becomes valid again, the class and the created message are
@@ -1446,8 +1450,8 @@
                   </table>
                 </div>
                 <p>
-                  The manager the script creates for itself is not exported, so create one for your
-                  own use, with the parts that are already running turned off:
+                  Call it with no arguments to get the manager the script created when the page
+                  loaded:
                 </p>
                 <pre
                   class="astro-code dark-plus"
@@ -1456,13 +1460,7 @@
                   data-language="js"
                 ><code><span class="line"><span style="color:#C586C0">import</span><span style="color:#D4D4D4"> { </span><span style="color:#9CDCFE">initAccessibility</span><span style="color:#D4D4D4"> } </span><span style="color:#C586C0">from</span><span style="color:#CE9178"> &quot;admin-lte&quot;</span></span>
 <span class="line"></span>
-<span class="line"><span style="color:#569CD6">const</span><span style="color:#4FC1FF"> a11y</span><span style="color:#D4D4D4"> = </span><span style="color:#DCDCAA">initAccessibility</span><span style="color:#D4D4D4">({</span></span>
-<span class="line"><span style="color:#9CDCFE">  announcements:</span><span style="color:#569CD6"> false</span><span style="color:#D4D4D4">,</span></span>
-<span class="line"><span style="color:#9CDCFE">  skipLinks:</span><span style="color:#569CD6"> false</span><span style="color:#D4D4D4">,</span></span>
-<span class="line"><span style="color:#9CDCFE">  focusManagement:</span><span style="color:#569CD6"> false</span><span style="color:#D4D4D4">,</span></span>
-<span class="line"><span style="color:#9CDCFE">  keyboardNavigation:</span><span style="color:#569CD6"> false</span><span style="color:#D4D4D4">,</span></span>
-<span class="line"><span style="color:#9CDCFE">  reducedMotion:</span><span style="color:#569CD6"> false</span></span>
-<span class="line"><span style="color:#D4D4D4">})</span></span>
+<span class="line"><span style="color:#569CD6">const</span><span style="color:#4FC1FF"> a11y</span><span style="color:#D4D4D4"> = </span><span style="color:#DCDCAA">initAccessibility</span><span style="color:#D4D4D4">()</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:#9CDCFE">a11y</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">announce</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">&quot;3 orders updated&quot;</span><span style="color:#D4D4D4">)</span></span>
 <span class="line"><span style="color:#9CDCFE">a11y</span><span style="color:#D4D4D4">.</span><span style="color:#DCDCAA">announce</span><span style="color:#D4D4D4">(</span><span style="color:#CE9178">&quot;The upload failed&quot;</span><span style="color:#D4D4D4">, </span><span style="color:#CE9178">&quot;assertive&quot;</span><span style="color:#D4D4D4">)</span></span></code></pre>
@@ -1514,10 +1512,9 @@
                   </table>
                 </div>
                 <p>
-                  The options apply to the manager you create. The one the script creates always has
-                  all five on. Whatever the options, a new manager also runs the table and form
-                  passes again and watches for added messages; on a page where they have run once,
-                  that changes nothing.
+                  There is one manager at a time, so the options count only for the call that
+                  creates it. The script creates one with all five on as soon as the page has
+                  loaded; a later call returns that manager and ignores its options.
                 </p>
                 <h2 id="classes">Classes</h2>
                 <div class="table-responsive" tabindex="0">

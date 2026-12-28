@@ -61,19 +61,6 @@ declare const teardown: () => void;
  * `DOMContentLoaded` pass below still replays against the complete DOM.
  */
 declare const initialize: () => void;
-/**
- * Check if an element has a specific data attribute using ES2022 Object.hasOwn()
- */
-declare const hasDataAttribute: (element: HTMLElement, attribute: string) => boolean;
-/**
- * Get the last element from a NodeList using ES2022 Array.at()
- */
-declare const getLastElement: <T extends Element>(elements: NodeListOf<T> | T[]) => T | undefined;
-/**
- * Safe property access with better error handling
- */
-declare const safePropertyAccess: (obj: Record<string, unknown>, property: string) => unknown;
 declare const slideUp: (target: HTMLElement, duration?: number) => void;
 declare const slideDown: (target: HTMLElement, duration?: number) => void;
-declare const slideToggle: (target: HTMLElement, duration?: number) => void;
-export { onDOMContentLoaded, getLifecycleSignal, initialize, teardown, slideUp, slideDown, slideToggle, hasDataAttribute, getLastElement, safePropertyAccess };
+export { onDOMContentLoaded, getLifecycleSignal, initialize, teardown, slideUp, slideDown };
