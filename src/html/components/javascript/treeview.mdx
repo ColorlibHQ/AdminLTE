@@ -79,6 +79,8 @@ Configure via `data-*` attributes on the parent `<ul>`:
 
 All treeview events bubble, so one listener on `document` covers every menu.
 
+A submenu that the accordion closes, because another one was opened, fires `collapse` and `collapsed` too. Cancelling `collapse` keeps it open.
+
 ```js
 document.addEventListener("expanded.lte.treeview", (e) => {
   console.log("Opened submenu inside:", e.target)
@@ -102,8 +104,8 @@ tv.toggle()  // toggle
 
 | Method | Returns | Description |
 |---|---|---|
-| `open()` | `void` | Expands the submenu. If `accordion` is `true`, closes sibling submenus first. Fires `expanded.lte.treeview`. |
-| `close()` | `void` | Collapses the submenu. Fires `collapsed.lte.treeview`. |
+| `open()` | `void` | Expands the submenu. If `accordion` is `true`, closes sibling submenus first. Fires `expanded.lte.treeview`. Does nothing if it is open. |
+| `close()` | `void` | Collapses the submenu. Fires `collapsed.lte.treeview`. Does nothing if it is closed. |
 | `toggle()` | `void` | Calls `open()` or `close()` based on current state. |
 
 ##### Example

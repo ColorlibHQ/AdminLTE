@@ -7,7 +7,7 @@ import FullScreen from './fullscreen.js'
 import PushMenu from './push-menu.js'
 import ColorMode from './color-mode.js'
 import SidebarSearch from './sidebar-search.js'
-import { initAccessibility } from './accessibility.js'
+import { accessibilityUtils, initAccessibility } from './accessibility.js'
 
 /**
  * AdminLTE v4.10.5
@@ -21,16 +21,7 @@ onDOMContentLoaded(() => {
    * Initialize Accessibility Features - WCAG 2.1 AA Compliance
    * --------------------------------------------------------
    */
-  const accessibilityManager = initAccessibility({
-    announcements: true,
-    skipLinks: true,
-    focusManagement: true,
-    keyboardNavigation: true,
-    reducedMotion: true
-  })
-
-  // Add semantic landmarks
-  accessibilityManager.addLandmarks()
+  initAccessibility().addLandmarks()
 })
 
 export {
@@ -42,6 +33,7 @@ export {
   PushMenu,
   ColorMode,
   SidebarSearch,
+  accessibilityUtils,
   initAccessibility,
   initialize,
   teardown

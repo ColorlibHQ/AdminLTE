@@ -28,7 +28,7 @@ AdminLTE 4 is built with accessibility in mind and aims for **WCAG 2.1 AA** conf
 - **Arrow-key navigation** in menus and dropdowns — only when focus is on a menu item; never intercepts keys inside inputs, textareas, selects, or contenteditable elements
 - **Reduced motion** — `prefers-reduced-motion` disables smooth scrolling and shortens animations; `prefers-contrast: more` styles in the CSS
 - **Theme-flash prevention** and dark mode via Bootstrap color modes, respecting `prefers-color-scheme` (#6043)
-- **Form error identification** (WCAG 3.3.1/3.3.2) — validation errors get an `invalid-feedback` node wired via `aria-describedby` (appended to existing descriptions, not replacing them) and are announced assertively
+- **Form error identification** (WCAG 3.3.1/3.3.2) — validation errors get an `invalid-feedback` node wired via `aria-describedby` (appended to existing descriptions, not replacing them) and are announced assertively, the first invalid field when there are several
 
 ### Explicit non-goals
 
@@ -49,13 +49,8 @@ These are known, tracked limitations — pull requests welcome:
 ```typescript
 import { initAccessibility, accessibilityUtils } from 'admin-lte'
 
-const accessibility = initAccessibility({
-  announcements: true,      // live region + automatic alert announcements
-  skipLinks: true,          // inject skip links
-  focusManagement: true,    // modal focus restore, Escape handling
-  keyboardNavigation: true, // arrow keys in menus
-  reducedMotion: true       // respect prefers-reduced-motion
-})
+// Returns the manager adminlte.js started when the page loaded
+const accessibility = initAccessibility()
 
 accessibility.announce('Data saved successfully', 'polite')
 accessibility.focusElement('#error-summary')

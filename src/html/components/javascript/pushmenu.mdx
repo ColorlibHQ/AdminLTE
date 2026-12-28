@@ -29,8 +29,10 @@ Configure the sidebar via data attributes on the `.app-sidebar` element:
 
 ##### Responsive Behavior
 
-- **Desktop** (above breakpoint): Sidebar is expanded by default. Collapse is remembered if persistence is enabled.
-- **Mobile** (at or below breakpoint): Sidebar is collapsed by default. An overlay appears when the sidebar is open, clicking it collapses the sidebar.
+- **Desktop** (above breakpoint): Sidebar is expanded by default. Collapse is remembered if persistence is enabled. With `sidebar-mini`, a sidebar that was collapsed before the window became narrow is collapsed again when it is made wide.
+- **Mobile** (at or below breakpoint): Sidebar is collapsed by default. An overlay appears when the sidebar is open, clicking it or pressing <kbd>Esc</kbd> collapses the sidebar.
+- **Out of view**: while the sidebar is hidden, its links cannot take focus and are not read out. If focus was in the sidebar when it closed, it moves to the toggle button. The "Skip to navigation" link opens the sidebar first.
+- **Toggle buttons** get `aria-expanded`, at load and on every change.
 
 ##### CSS Classes
 
@@ -74,7 +76,7 @@ const sidebar = new PushMenu(document.querySelector('[data-lte-toggle="sidebar"]
 
 | Method | Returns | Description |
 |---|---|---|
-| `toggle()` | `void` | Expands or collapses the sidebar based on current state. Persists state if `enablePersistence` is `true`. |
+| `toggle()` | `void` | Expands or collapses the sidebar based on current state. Persists state if `enablePersistence` is `true` and the window is above the breakpoint. |
 | `expand()` | `void` | Expands the sidebar. Fires `open.lte.push-menu`. |
 | `collapse()` | `void` | Collapses the sidebar. Fires `collapse.lte.push-menu`. |
 | `isCollapsed()` | `boolean` | `true` if `<body>` has `sidebar-collapse` class. |
@@ -92,6 +94,8 @@ When `enablePersistence` is enabled, the plugin reads/writes `localStorage.getIt
 
 - `"sidebar-open"` — user wants the sidebar expanded
 - `"sidebar-collapse"` — user wants it collapsed
+
+The state is stored and applied only above the breakpoint. Below it the sidebar always starts closed, and opening it there stores nothing.
 
 ##### Example
 

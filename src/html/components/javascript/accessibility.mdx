@@ -14,25 +14,14 @@ The Accessibility module provides WCAG 2.1 AA compliance features that are autom
 
 ##### Configuration
 
-The module is initialized in `adminlte.ts` with all features enabled by default:
-
-```js
-initAccessibility({
-  announcements: true,
-  skipLinks: true,
-  focusManagement: true,
-  keyboardNavigation: true,
-  reducedMotion: true
-})
-```
-
-Set any option to `false` to disable that feature.
+`adminlte.js` starts the module when the page has loaded, with every feature on. There is one manager at a time, so the options (`announcements`, `skipLinks`, `focusManagement`, `keyboardNavigation`, `reducedMotion`) count only for the call that creates it. A later `initAccessibility()` returns the manager that is running and ignores its options.
 
 ##### Public API
 
 ```js
 import { initAccessibility } from 'admin-lte'
 
+// The manager adminlte.js started when the page loaded
 const a11y = initAccessibility()
 
 // Announce a message to screen readers
@@ -72,6 +61,7 @@ When a field with HTML5 validation attributes (`required`, `type="email"`, `patt
 - It adds `.is-invalid` to the field and announces the error to screen readers.
 - If the page already has its own message for the field, the module uses that message. It looks for a `.invalid-feedback` or `.invalid-tooltip` next to the field, next to its `.input-group` or `.form-check`, or referenced by the field's `aria-describedby`. The module adds nothing in that case.
 - Otherwise it appends a `.invalid-feedback` with the browser's `validationMessage`, and links it to the field with `aria-describedby`.
+- When several fields are invalid at once, it announces the first, which is the one the browser moves focus to.
 - When the value becomes valid again (on `input` or `change`), the module removes the `.is-invalid` it added and clears its generated message. An `.is-invalid` your own code set, such as a server-side error, stays until your code removes it.
 
 To handle a field's validation yourself, add the `disable-adminlte-validations` class to it:
@@ -95,4 +85,6 @@ To handle a field's validation yourself, add the `disable-adminlte-validations` 
 
 - The module integrates with Bootstrap's modal and dropdown events for focus management.
 - Modal Escape key handling is deferred to Bootstrap to respect `keyboard: false` and stacked modals.
+- Arrow-key navigation leaves alone any key pressed with <kbd>Alt</kbd>, <kbd>Ctrl</kbd> or <kbd>⌘</kbd>, and any key press your own code has handled with `event.preventDefault()`.
+- An added alert with `role="alert"`, `role="status"` or `aria-live` is left to the browser, which reads it out by itself.
 - Form validation announcements work automatically for any input with HTML5 validation attributes.

@@ -7,6 +7,30 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **`initAccessibility()` returns the manager that is already running.** It used to start a second one beside it, so every key press and form error was handled twice, and there was no way to reach the first. Call it with no arguments to use `announce()`.
+- **Treeview fires `collapse` and `collapsed` for submenus the accordion closes**, and cancelling `collapse` keeps such a submenu open. `open()` on an open submenu and `close()` on a closed one do nothing, and the same goes for `expand()` and `collapse()` on a card; they used to run the animation and fire the events again.
+- **PushMenu stores the sidebar's state only above the breakpoint.** Opening the overlay in a narrow window no longer overwrites the choice made in a wide one.
+
+### Fixed
+
+- **Sidebar submenus and cards slide open and closed again.** Most of the time the animation did not play and the content jumped: the start and end of the slide reached the browser in the same frame.
+- **A sidebar that is out of view can no longer take focus.** On a small screen, and in a collapsed sidebar without `sidebar-mini`, <kbd>Tab</kbd> went through its invisible links. <kbd>Esc</kbd> now closes the sidebar when it is open over the page, focus returns to the toggle button, "Skip to navigation" opens the sidebar first, and toggle buttons and card collapse buttons carry `aria-expanded`. The closed sidebar also no longer casts its shadow along the edge of the page.
+- **<kbd>Alt</kbd>+<kbd>←</kbd> works in the header and the sidebar.** The arrow-key navigation took it, and every other arrow shortcut with a modifier key, away from the browser.
+- **`accessibilityUtils` can be imported from `admin-lte`**, as the docs have always said. It was never exported.
+- An element with `role="button"` whose own script handles <kbd>Enter</kbd> or <kbd>Space</kbd> is no longer activated twice.
+- **Form errors.** A message the page supplies in an element with the id `<field>-error`, from the server for instance, is no longer erased at the first key press. The announcement keeps the name of the field, and with several invalid fields it is the first that is announced, not the last. An announcement is no longer cut short by the one before it.
+- Three quick clicks on a card's collapse button no longer cut the slide short.
+- With `sidebar-mini`, a sidebar that was open is open again after the window has been narrow and is made wide. It used to come back as the icon rail.
+- A click on the empty space inside an open submenu no longer closes it.
+- The colour-mode menu marks "Auto" while no choice has been made. It marked Light or Dark, whichever the system was set to. The demo pages no longer flash the page's declared theme to a visitor who chose Auto; if you copied the theme snippet into your own `<head>`, take the new version from the Color Mode docs.
+- Reduced motion no longer adds a `<style>` element to the page, which a strict Content Security Policy blocks.
+
+### Maintenance
+
+- The gzip budgets for the JavaScript files are 12.5 kB and 9 kB (minified), up from 12 kB and 8.5 kB. The fixes above add about 0.5 kB.
+
 ## [4.10.5] - 2026-12-08
 
 ### Added

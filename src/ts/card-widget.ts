@@ -8,6 +8,7 @@
 
 import { BaseComponent, dispatchCustomEvent } from './base-component'
 import {
+  onDOMContentLoaded,
   slideUp,
   slideDown
 } from './util/index'
@@ -60,6 +61,18 @@ const Default: Config = {
   maximizeTrigger: SELECTOR_DATA_MAXIMIZE
 }
 
+/**
+ * Reflect the card's state on its collapse buttons (WCAG 4.1.2), leaving out
+ * those of a card nested inside it.
+ */
+const setAriaExpanded = (card: Element, expanded: boolean): void => {
+  card.querySelectorAll(SELECTOR_DATA_COLLAPSE).forEach(trigger => {
+    if (trigger.closest(SELECTOR_CARD) === card) {
+      trigger.setAttribute('aria-expanded', String(expanded))
+    }
+  })
+}
+
 class CardWidget extends BaseComponent {
   static get NAME(): string {
     return NAME
@@ -76,6 +89,7 @@ class CardWidget extends BaseComponent {
   _parent: HTMLElement | undefined
   _config: Config
   _removing = false
+  _timer: ReturnType<typeof setTimeout> | undefined
 
   constructor(element: HTMLElement, config: Partial<Config> = {}) {
     super(element)
@@ -88,8 +102,13 @@ class CardWidget extends BaseComponent {
     this._config = { ...Default, ...config }
   }
 
+  // Collapsed, or on the way there.
+  _isCollapsed(): boolean {
+    return Boolean(this._parent?.matches(`.${CLASS_NAME_COLLAPSED}, .${CLASS_NAME_COLLAPSING}`))
+  }
+
   collapse() {
-    if (!this._parent) {
+    if (!this._parent || this._isCollapsed()) {
       return
     }
 
@@ -99,6 +118,7 @@ class CardWidget extends BaseComponent {
 
     this._parent.classList.add(CLASS_NAME_COLLAPSING)
     this._parent.classList.remove(CLASS_NAME_EXPANDING)
+    setAriaExpanded(this._parent, false)
 
     // Only target direct children to avoid affecting nested cards
     const elm = this._parent.querySelectorAll(`:scope > ${SELECTOR_CARD_BODY}, :scope > ${SELECTOR_CARD_FOOTER}`)
@@ -109,7 +129,9 @@ class CardWidget extends BaseComponent {
       }
     })
 
-    setTimeout(() => {
+    // One timer per card: an earlier slide's must not end this one early.
+    clearTimeout(this._timer)
+    this._timer = setTimeout(() => {
       // Guard against a stale timer: if expand() ran while this collapse
       // was still animating, the card must not end up marked collapsed.
       if (this._parent?.classList.contains(CLASS_NAME_COLLAPSING)) {
@@ -121,7 +143,7 @@ class CardWidget extends BaseComponent {
   }
 
   expand() {
-    if (!this._parent) {
+    if (!this._parent || !this._isCollapsed()) {
       return
     }
 
@@ -131,6 +153,7 @@ class CardWidget extends BaseComponent {
 
     this._parent.classList.add(CLASS_NAME_EXPANDING)
     this._parent.classList.remove(CLASS_NAME_COLLAPSING, CLASS_NAME_COLLAPSED)
+    setAriaExpanded(this._parent, true)
 
     // Only target direct children to avoid affecting nested cards
     const elm = this._parent.querySelectorAll(`:scope > ${SELECTOR_CARD_BODY}, :scope > ${SELECTOR_CARD_FOOTER}`)
@@ -141,7 +164,8 @@ class CardWidget extends BaseComponent {
       }
     })
 
-    setTimeout(() => {
+    clearTimeout(this._timer)
+    this._timer = setTimeout(() => {
       // Same stale-timer guard as collapse(), in the other direction.
       if (this._parent?.classList.contains(CLASS_NAME_EXPANDING)) {
         this._parent.classList.remove(CLASS_NAME_EXPANDING)
@@ -184,7 +208,7 @@ class CardWidget extends BaseComponent {
   toggle() {
     // A card mid-collapse counts as collapsed so a second click during the
     // animation reverses it instead of being swallowed.
-    if (this._parent?.classList.contains(CLASS_NAME_COLLAPSED) || this._parent?.classList.contains(CLASS_NAME_COLLAPSING)) {
+    if (this._isCollapsed()) {
       this.expand()
       return
     }
@@ -304,6 +328,14 @@ document.addEventListener('click', event => {
   } else {
     widget.toggleMaximize()
   }
+})
+
+// Stamp the starting state, so assistive tech knows the button is a disclosure
+// before it is first used.
+onDOMContentLoaded(() => {
+  document.querySelectorAll(SELECTOR_CARD).forEach(card => {
+    setAriaExpanded(card, !card.classList.contains(CLASS_NAME_COLLAPSED))
+  })
 })
 
 export default CardWidget
