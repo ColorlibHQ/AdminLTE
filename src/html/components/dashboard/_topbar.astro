@@ -33,27 +33,27 @@ const isDocsPage = pathname.includes("/docs/")
       {isDocsPage ?
         <>
           <li class="nav-item d-none d-md-block">
-            <a href={htmlPath + "/docs/introduction.html"} class="nav-link">
+            <a href={htmlPath + "/docs/introduction.html"} class="nav-link text-nowrap">
               <i class="bi bi-book me-1" aria-hidden="true" />
               Documentation
             </a>
           </li>
           <li class="nav-item d-none d-md-block">
-            <a href={htmlPath + "/index.html"} class="nav-link">
+            <a href={htmlPath + "/index.html"} class="nav-link text-nowrap">
               <i class="bi bi-arrow-left me-1" aria-hidden="true" />
-              Back to live preview
+              Live preview
             </a>
           </li>
         </> :
         <>
           <li class="nav-item d-none d-md-block">
-            <a href={htmlPath + "/index.html"} class="nav-link">
+            <a href={htmlPath + "/index.html"} class="nav-link text-nowrap">
               <i class="bi bi-grid-1x2 me-1" aria-hidden="true" />
               Live preview
             </a>
           </li>
           <li class="nav-item d-none d-md-block">
-            <a href={htmlPath + "/docs/introduction.html"} class="nav-link">
+            <a href={htmlPath + "/docs/introduction.html"} class="nav-link text-nowrap">
               <i class="bi bi-book me-1" aria-hidden="true" />
               Documentation
             </a>
@@ -343,7 +343,7 @@ const isDocsPage = pathname.includes("/docs/")
             class="user-image rounded-circle shadow"
             alt="Alexander Pierce"
           />
-          <span class="d-none d-xl-inline">Alexander Pierce</span>
+          <span class="d-none d-xxl-inline text-nowrap">Alexander Pierce</span>
         </a>
         <ul class="dropdown-menu dropdown-menu-lg dropdown-menu-end">
           <!--begin::User Image-->

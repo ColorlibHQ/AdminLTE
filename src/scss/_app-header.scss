@@ -50,6 +50,11 @@
   --#{$lte-prefix}search-field-focus-width: #{$lte-search-field-focus-width};
   @include lte-search-field();
 
+  // In a crowded header the search field gives way first, so that neither it
+  // nor the wider field it becomes on focus pushes the page sideways.
+  flex-shrink: 1000;
+  min-width: 0;
+
   .navbar-search-field {
     position: relative;
     width: var(--#{$lte-prefix}search-field-width);

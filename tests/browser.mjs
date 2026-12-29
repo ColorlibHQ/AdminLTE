@@ -129,6 +129,27 @@ try {
         })
         assert.equal(Math.round(top), 0, 'Sticky content should stick inside a fixed layout')
       })
+      // The header is most crowded just above `lg`, where the sidebar appears,
+      // and just above `xl`, where the search field does (it widens on focus).
+      for (const width of [992, 1200]) {
+        await page.goto('about:blank')
+        await page.setViewportSize({ width, height: 1000 })
+        await checkPage(page, 'docs/introduction.html', async current => {
+          const search = current.locator('#navbar-search-input')
+          if (await search.isVisible()) await search.focus()
+          await current.waitForTimeout(300)
+          // A second line adds some 24px; Firefox counts 6px for the avatar.
+          const { overflow, wrapped } = await current.evaluate(() => ({
+            overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+            wrapped: [...document.querySelectorAll('.app-header .nav-link')].filter(link => link.scrollHeight > link.clientHeight + 12).length
+          }))
+          assert.equal(overflow, 0, `The header should fit at ${width}px`)
+          assert.equal(wrapped, 0, `Header links should stay on one line at ${width}px`)
+        })
+      }
+
+      await page.goto('about:blank')
+      await page.setViewportSize({ width: 1440, height: 1000 })
       // Submenus must slide, not jump: count the heights the browser paints.
       await page.emulateMedia({ reducedMotion: 'no-preference' })
       await checkPage(page, 'index.html', async current => {

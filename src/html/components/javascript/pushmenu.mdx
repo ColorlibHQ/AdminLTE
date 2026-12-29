@@ -18,11 +18,11 @@ Configure the sidebar via data attributes on the `.app-sidebar` element:
 
 | Attribute | Default | Description |
 |-----------|---------|-------------|
-| `data-sidebar-breakpoint` | `991.98` | Screen width (px) below which the sidebar is considered mobile. |
+| `data-sidebar-breakpoint` | `991.98` | Screen width (px) below which the sidebar is considered mobile. Used only when no `sidebar-expand-*` class is on the page; that class sets the breakpoint itself. |
 | `data-enable-persistence` | `false` | Save sidebar state to localStorage across page loads. |
 
 ```html
-<aside class="app-sidebar" data-enable-persistence="true" data-sidebar-breakpoint="768">
+<aside class="app-sidebar" data-enable-persistence="true">
   <!-- sidebar content -->
 </aside>
 ```

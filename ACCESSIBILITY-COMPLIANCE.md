@@ -42,7 +42,7 @@ These are known, tracked limitations — pull requests welcome:
 - **Drag-and-drop demos (kanban, sortable dashboard cards) have no keyboard alternative.** SortableJS does not provide one; treat these demos as visual examples only (WCAG 2.5.7 gap).
 - **Touch target sizes are not enforced globally.** Card tool buttons are smaller than 44×44 px; an opt-in `.touch-target` utility class exists in `_accessibility.scss`.
 - **Color contrast is not guaranteed for every Bootstrap color utility combination** you may compose. The `accessibilityUtils.checkColorContrast()` helper (supports `rgb()`/hex) can verify your combinations.
-- **No automated accessibility tests run in CI yet** (axe/pa11y integration is on the roadmap). Claims in this document are verified manually and are point-in-time.
+- **Automated checks cover part of WCAG only.** CI runs axe-core on a set of demo and docs pages, in light and dark mode, and fails on serious and critical findings. The other claims in this document are verified manually and are point-in-time.
 
 ## 🔧 JavaScript API
 
