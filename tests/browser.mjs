@@ -116,6 +116,19 @@ try {
         await collapse.click()
         await current.waitForFunction(() => Boolean(document.querySelector('.card.collapsed-card:not(.collapsing-card)')))
       })
+      // The page scrolls, not `.app-main`, so sticky content sticks to the viewport.
+      await checkPage(page, 'layout/fixed-sidebar.html', async current => {
+        const top = await current.evaluate(() => {
+          const card = document.createElement('div')
+          card.className = 'card'
+          card.style.height = '3000px'
+          card.innerHTML = '<div class="card-body"><h2 class="sticky-top">Contents</h2></div>'
+          document.querySelector('.app-content').prepend(card)
+          document.documentElement.scrollTop = 900
+          return card.querySelector('.sticky-top').getBoundingClientRect().top
+        })
+        assert.equal(Math.round(top), 0, 'Sticky content should stick inside a fixed layout')
+      })
       // Submenus must slide, not jump: count the heights the browser paints.
       await page.emulateMedia({ reducedMotion: 'no-preference' })
       await checkPage(page, 'index.html', async current => {

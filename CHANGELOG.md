@@ -12,9 +12,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **`initAccessibility()` returns the manager that is already running.** It used to start a second one beside it, so every key press and form error was handled twice, and there was no way to reach the first. Call it with no arguments to use `announce()`.
 - **Treeview fires `collapse` and `collapsed` for submenus the accordion closes**, and cancelling `collapse` keeps such a submenu open. `open()` on an open submenu and `close()` on a closed one do nothing, and the same goes for `expand()` and `collapse()` on a card; they used to run the animation and fire the events again.
 - **PushMenu stores the sidebar's state only above the breakpoint.** Opening the overlay in a narrow window no longer overwrites the choice made in a wide one.
+- **With `layout-fixed`, `.app-main` no longer sets `overflow: auto` on wide screens** (see the `position: sticky` fix below). Content wider than the page now scrolls the whole page sideways, as it already did on small screens and without `layout-fixed`; it used to give `.app-main` a scrollbar at its bottom edge. Wrap wide tables in `.table-responsive`. If you gave `.app-wrapper` a fixed height so that `.app-main` scrolls by itself, add `overflow: auto` to `.app-main` in your own CSS.
 
 ### Fixed
 
+- **`position: sticky` and `.sticky-top` work inside `.app-main` with `layout-fixed`** ([#6196](https://github.com/ColorlibHQ/AdminLTE/issues/6196), first reported by @devsware in [#3692](https://github.com/ColorlibHQ/AdminLTE/issues/3692#issuecomment-5854246923)). On wide screens `.app-main` had `overflow: auto`, so a sticky table of contents in a card scrolled away with the page.
 - **Sidebar submenus and cards slide open and closed again.** Most of the time the animation did not play and the content jumped: the start and end of the slide reached the browser in the same frame.
 - **A sidebar that is out of view can no longer take focus.** On a small screen, and in a collapsed sidebar without `sidebar-mini`, <kbd>Tab</kbd> went through its invisible links. <kbd>Esc</kbd> now closes the sidebar when it is open over the page, focus returns to the toggle button, "Skip to navigation" opens the sidebar first, and toggle buttons and card collapse buttons carry `aria-expanded`. The closed sidebar also no longer casts its shadow along the edge of the page.
 - **<kbd>Alt</kbd>+<kbd>←</kbd> works in the header and the sidebar.** The arrow-key navigation took it, and every other arrow shortcut with a modifier key, away from the browser.
@@ -26,10 +28,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A click on the empty space inside an open submenu no longer closes it.
 - The colour-mode menu marks "Auto" while no choice has been made. It marked Light or Dark, whichever the system was set to. The demo pages no longer flash the page's declared theme to a visitor who chose Auto; if you copied the theme snippet into your own `<head>`, take the new version from the Color Mode docs.
 - Reduced motion no longer adds a `<style>` element to the page, which a strict Content Security Policy blocks.
+- Demo pages: the muted text and the outline buttons on the chat and mailbox pages have enough contrast in both colour modes, and the chat's message list is a labelled log that can be scrolled from the keyboard ([#6185](https://github.com/ColorlibHQ/AdminLTE/pull/6185) by @DU8866-nice, [#6186](https://github.com/ColorlibHQ/AdminLTE/pull/6186), [#6187](https://github.com/ColorlibHQ/AdminLTE/pull/6187)).
+- General UI demo: the Navbar example no longer runs out of its card.
+
+### Documentation
+
+- The changelog has a page in the docs, and the version numbers in the Introduction, Deployment and Layout Blueprint pages are kept current by the release script ([#6184](https://github.com/ColorlibHQ/AdminLTE/pull/6184)).
+- Layout Blueprint explains when `position: sticky` does not stick, and Getting Started names `fixed-header`, not `layout-fixed`, as the class that pins the header.
 
 ### Maintenance
 
 - The gzip budgets for the JavaScript files are 12.5 kB and 9 kB (minified), up from 12 kB and 8.5 kB. The fixes above add about 0.5 kB.
+- `css-select` and `css-what` are overridden to patched versions ([#6194](https://github.com/ColorlibHQ/AdminLTE/pull/6194)).
 
 ## [4.10.5] - 2026-12-08
 

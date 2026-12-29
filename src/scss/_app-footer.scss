@@ -21,9 +21,8 @@
     z-index: $lte-zindex-fixed-footer;
   }
 
-  // When layout-fixed is used, app-main has overflow: auto which prevents
-  // position: sticky from working on the footer. Ensure the grid keeps the
-  // footer pinned at the bottom while app-main scrolls independently.
+  // Let the grid row shrink below its content, so a page that gives the wrapper
+  // a height of its own keeps the footer in view.
   &.layout-fixed {
     .app-main {
       min-height: 0;

@@ -522,8 +522,9 @@
             position: relative;
           }
           .app-main {
+            // No `overflow` here: the page scrolls, not `.app-main`, and any value
+            // but `visible` would stop `position: sticky` from working inside it.
             flex: 1 1 auto;
-            overflow: auto;
           }
           .app-sidebar {
             position: sticky;

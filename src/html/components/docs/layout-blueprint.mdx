@@ -114,7 +114,7 @@ Layout behaviour is mostly controlled by classes on `<body>`, not `.app-wrapper`
 
 | Class | What it does |
 |---|---|
-| `layout-fixed` | Sidebar gets its own scrollbar; only `.app-main` scrolls with the page |
+| `layout-fixed` | Sidebar stays in view with its own scrollbar while the page scrolls |
 | `fixed-header` | Sticky `.app-header` at the top; sidebar also pins (since v4.0.0) |
 | `fixed-footer` | Sticky `.app-footer` at the bottom |
 | `sidebar-expand-{sm,md,lg,xl,xxl}` | Breakpoint at which the sidebar transitions from off-canvas (mobile) to inline (desktop). `lg` is the default in the demos. |
@@ -151,7 +151,8 @@ These are managed by the [PushMenu plugin](javascript/pushmenu.html) — you don
 - **Forgetting `.container-fluid` inside `.app-content`** — the content lands flush against the screen edge. Wrap your content cards in a container.
 - **Putting the sidebar toggle outside `.app-header`** — it'll still work, but the styling expects the navbar context.
 - **Mixing `.app-*` and `.main-*` classes** — `.main-*` is the AdminLTE 3 naming. Don't combine them. See [Migration from v3](migration.html).
-- **Using `position: fixed` on something inside `.app-main`** — `layout-fixed` already gives `.app-main` `overflow: auto`. Children with `position: fixed` may behave unexpectedly. Use sticky positioning instead.
+- **`position: sticky` that does not stick** — an ancestor with `overflow: auto` or `overflow: hidden` stops it. `.app-main` sets no `overflow`, so `.sticky-top` works inside it and inside a card; check your own wrappers, `.table-responsive` included. With `fixed-header`, give the element a `top` below the header, such as `top: 4.5rem`.
+- **Content wider than the page** — a wide table or a long unbroken line makes the whole page scroll sideways. Wrap it in `.table-responsive` or an element with `overflow-x: auto`.
 - **Hardcoding sidebar width in custom CSS** — the sidebar width is exposed via the SCSS variable `$lte-sidebar-width`. If you need to know it from JavaScript, read the rendered `.app-sidebar` element's computed width.
 
 ##### Where to next
