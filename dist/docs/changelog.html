@@ -139,15 +139,15 @@
             </li>
 
             <li class="nav-item d-none d-md-block">
-              <a href="../docs/introduction.html" class="nav-link">
+              <a href="../docs/introduction.html" class="nav-link text-nowrap">
                 <i class="bi bi-book me-1" aria-hidden="true"></i>
                 Documentation
               </a>
             </li>
             <li class="nav-item d-none d-md-block">
-              <a href="../index.html" class="nav-link">
+              <a href="../index.html" class="nav-link text-nowrap">
                 <i class="bi bi-arrow-left me-1" aria-hidden="true"></i>
-                Back to live preview
+                Live preview
               </a>
             </li>
           </ul>
@@ -424,7 +424,7 @@
                   class="user-image rounded-circle shadow"
                   alt="Alexander Pierce"
                 />
-                <span class="d-none d-xl-inline">Alexander Pierce</span>
+                <span class="d-none d-xxl-inline text-nowrap">Alexander Pierce</span>
               </a>
               <ul class="dropdown-menu dropdown-menu-lg dropdown-menu-end">
                 <!--begin::User Image-->
@@ -887,7 +887,7 @@
                         >GitHub releases page</a
                       >.
                     </p>
-                    <h2 id="unreleased">[Unreleased]</h2>
+                    <h2 id="4106--2026-12-29">4.10.6 — 2026-12-29</h2>
                     <h3 id="changed">Changed</h3>
                     <ul>
                       <li>
@@ -916,9 +916,35 @@
                         Opening the overlay in a narrow window no longer overwrites the choice made
                         in a wide one.
                       </li>
+                      <li>
+                        <strong
+                          >With <code>layout-fixed</code>, <code>.app-main</code> no longer sets
+                          <code>overflow: auto</code> on wide screens</strong
+                        >
+                        (see the <code>position: sticky</code> fix below). Content wider than the
+                        page now scrolls the whole page sideways, as it already did on small screens
+                        and without <code>layout-fixed</code>; it used to give
+                        <code>.app-main</code> a scrollbar at its bottom edge. Wrap wide tables in
+                        <code>.table-responsive</code>. If you gave <code>.app-wrapper</code> a
+                        fixed height so that <code>.app-main</code> scrolls by itself, add
+                        <code>overflow: auto</code> to <code>.app-main</code> in your own CSS.
+                      </li>
                     </ul>
                     <h3 id="fixed">Fixed</h3>
                     <ul>
+                      <li>
+                        <strong
+                          ><code>position: sticky</code> and <code>.sticky-top</code> work inside
+                          <code>.app-main</code> with <code>layout-fixed</code></strong
+                        >
+                        (<a href="https://github.com/ColorlibHQ/AdminLTE/issues/6196">#6196</a>,
+                        first reported by @devsware in
+                        <a
+                          href="https://github.com/ColorlibHQ/AdminLTE/issues/3692#issuecomment-5854246923"
+                          >#3692</a
+                        >). On wide screens <code>.app-main</code> had <code>overflow: auto</code>,
+                        so a sticky table of contents in a card scrolled away with the page.
+                      </li>
                       <li>
                         <strong>Sidebar submenus and cards slide open and closed again.</strong>
                         Most of the time the animation did not play and the content jumped: the
@@ -981,12 +1007,70 @@
                         Reduced motion no longer adds a <code>&#x3C;style></code> element to the
                         page, which a strict Content Security Policy blocks.
                       </li>
+                      <li>
+                        Demo pages: the muted text and the outline buttons on the chat and mailbox
+                        pages have enough contrast in both colour modes, and the chat’s message list
+                        is a labelled log that can be scrolled from the keyboard (<a
+                          href="https://github.com/ColorlibHQ/AdminLTE/pull/6185"
+                          >#6185</a
+                        >
+                        by @DU8866-nice,
+                        <a href="https://github.com/ColorlibHQ/AdminLTE/pull/6186">#6186</a>,
+                        <a href="https://github.com/ColorlibHQ/AdminLTE/pull/6187">#6187</a>).
+                      </li>
+                      <li>
+                        <strong
+                          >The header’s search field no longer makes the page scroll
+                          sideways.</strong
+                        >
+                        It widens on focus and did not shrink, so just above the
+                        <code>xl</code> breakpoint a full header pushed the page up to 41px too
+                        wide. The field now takes the room that is left. In the demo header, links
+                        stay on one line and the user’s name shows from <code>xxl</code> up.
+                      </li>
+                      <li>
+                        <strong
+                          ><code>nav-indent</code> with a collapsed
+                          <code>sidebar-mini</code>:</strong
+                        >
+                        submenu icons line up with the top level in the icon rail, and with
+                        <code>sidebar-without-hover</code> they stay that way on hover (<a
+                          href="https://github.com/ColorlibHQ/AdminLTE/pull/6193"
+                          >#6193</a
+                        >
+                        by @dfsmania).
+                      </li>
+                      <li>General UI demo: the Navbar example no longer runs out of its card.</li>
+                    </ul>
+                    <h3 id="documentation">Documentation</h3>
+                    <ul>
+                      <li>
+                        The changelog has a page in the docs, and the version numbers in the
+                        Introduction, Deployment and Layout Blueprint pages are kept current by the
+                        release script (<a href="https://github.com/ColorlibHQ/AdminLTE/pull/6184"
+                          >#6184</a
+                        >).
+                      </li>
+                      <li>
+                        Layout Blueprint explains when <code>position: sticky</code> does not stick,
+                        and Getting Started names <code>fixed-header</code>, not
+                        <code>layout-fixed</code>, as the class that pins the header. The PushMenu
+                        page says that a <code>sidebar-expand-*</code> class takes precedence over
+                        <code>data-sidebar-breakpoint</code>, and the accessibility statement that
+                        axe runs in CI.
+                      </li>
                     </ul>
                     <h3 id="maintenance">Maintenance</h3>
                     <ul>
                       <li>
                         The gzip budgets for the JavaScript files are 12.5 kB and 9 kB (minified),
                         up from 12 kB and 8.5 kB. The fixes above add about 0.5 kB.
+                      </li>
+                      <li>
+                        <code>css-select</code> and <code>css-what</code> are overridden to patched
+                        versions (<a href="https://github.com/ColorlibHQ/AdminLTE/pull/6194"
+                          >#6194</a
+                        >).
                       </li>
                     </ul>
                     <h2 id="4105--2026-12-08">4.10.5 — 2026-12-08</h2>
@@ -1177,7 +1261,7 @@
                         logout route.
                       </li>
                     </ul>
-                    <h3 id="documentation">Documentation</h3>
+                    <h3 id="documentation-1">Documentation</h3>
                     <ul>
                       <li>
                         CardWidget: the events fire on the card, not on the button that was clicked,

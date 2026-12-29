@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [4.10.6] - 2026-12-29
+
 ### Changed
 
 - **`initAccessibility()` returns the manager that is already running.** It used to start a second one beside it, so every key press and form error was handled twice, and there was no way to reach the first. Call it with no arguments to use `announce()`.
@@ -29,12 +31,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The colour-mode menu marks "Auto" while no choice has been made. It marked Light or Dark, whichever the system was set to. The demo pages no longer flash the page's declared theme to a visitor who chose Auto; if you copied the theme snippet into your own `<head>`, take the new version from the Color Mode docs.
 - Reduced motion no longer adds a `<style>` element to the page, which a strict Content Security Policy blocks.
 - Demo pages: the muted text and the outline buttons on the chat and mailbox pages have enough contrast in both colour modes, and the chat's message list is a labelled log that can be scrolled from the keyboard ([#6185](https://github.com/ColorlibHQ/AdminLTE/pull/6185) by @DU8866-nice, [#6186](https://github.com/ColorlibHQ/AdminLTE/pull/6186), [#6187](https://github.com/ColorlibHQ/AdminLTE/pull/6187)).
+- **The header's search field no longer makes the page scroll sideways.** It widens on focus and did not shrink, so just above the `xl` breakpoint a full header pushed the page up to 41px too wide. The field now takes the room that is left. In the demo header, links stay on one line and the user's name shows from `xxl` up.
+- **`nav-indent` with a collapsed `sidebar-mini`:** submenu icons line up with the top level in the icon rail, and with `sidebar-without-hover` they stay that way on hover ([#6193](https://github.com/ColorlibHQ/AdminLTE/pull/6193) by @dfsmania).
 - General UI demo: the Navbar example no longer runs out of its card.
 
 ### Documentation
 
 - The changelog has a page in the docs, and the version numbers in the Introduction, Deployment and Layout Blueprint pages are kept current by the release script ([#6184](https://github.com/ColorlibHQ/AdminLTE/pull/6184)).
-- Layout Blueprint explains when `position: sticky` does not stick, and Getting Started names `fixed-header`, not `layout-fixed`, as the class that pins the header.
+- Layout Blueprint explains when `position: sticky` does not stick, and Getting Started names `fixed-header`, not `layout-fixed`, as the class that pins the header. The PushMenu page says that a `sidebar-expand-*` class takes precedence over `data-sidebar-breakpoint`, and the accessibility statement that axe runs in CI.
 
 ### Maintenance
 

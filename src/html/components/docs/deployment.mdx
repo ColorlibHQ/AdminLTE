@@ -57,8 +57,8 @@ The dist artefacts have content hashes in their filenames *only if you wire it u
 1. **Short cache + version query string** (simple, works without a build pipeline):
 
    ```html
-   <link rel="stylesheet" href="/dist/css/adminlte.min.css?v=4.10.5" />
-   <script src="/dist/js/adminlte.min.js?v=4.10.5"></script>
+   <link rel="stylesheet" href="/dist/css/adminlte.min.css?v=4.10.6" />
+   <script src="/dist/js/adminlte.min.js?v=4.10.6"></script>
    ```
 
    Set `Cache-Control: public, max-age=86400` (1 day) at the server. Bump `?v=` on every release to force cache invalidation.
@@ -74,7 +74,7 @@ If you load AdminLTE from a public CDN (jsDelivr, unpkg), include a Subresource 
 ```html
 <link
   rel="stylesheet"
-  href="https://cdn.jsdelivr.net/npm/admin-lte@4.10.5/dist/css/adminlte.min.css"
+  href="https://cdn.jsdelivr.net/npm/admin-lte@4.10.6/dist/css/adminlte.min.css"
   integrity="sha384-PASTE_THE_HASH_HERE"
   crossorigin="anonymous"
 />
@@ -101,7 +101,7 @@ Get the script order right or things break silently:
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/overlayscrollbars@2.17.1/styles/overlayscrollbars.min.css" />
 
   <!-- 3. AdminLTE — includes Bootstrap CSS via its imports -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/admin-lte@4.10.5/dist/css/adminlte.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/admin-lte@4.10.6/dist/css/adminlte.min.css" />
 </head>
 
 <body>
@@ -118,7 +118,7 @@ Get the script order right or things break silently:
   <script src="https://cdn.jsdelivr.net/npm/overlayscrollbars@2.17.1/browser/overlayscrollbars.browser.es6.min.js"></script>
 
   <!-- 7. AdminLTE — must load AFTER Bootstrap -->
-  <script src="https://cdn.jsdelivr.net/npm/admin-lte@4.10.5/dist/js/adminlte.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/admin-lte@4.10.6/dist/js/adminlte.min.js"></script>
 </body>
 ```
 
@@ -193,8 +193,8 @@ AdminLTE is just static files — caching them in a service worker works without
 import { precacheAndRoute } from "workbox-precaching"
 
 precacheAndRoute([
-  { url: "/dist/css/adminlte.min.css", revision: "4.10.5" },
-  { url: "/dist/js/adminlte.min.js", revision: "4.10.5" },
+  { url: "/dist/css/adminlte.min.css", revision: "4.10.6" },
+  { url: "/dist/js/adminlte.min.js", revision: "4.10.6" },
   // ...your own pages
 ])
 ```

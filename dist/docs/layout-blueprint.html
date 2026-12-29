@@ -128,15 +128,15 @@
             </li>
 
             <li class="nav-item d-none d-md-block">
-              <a href="../docs/introduction.html" class="nav-link">
+              <a href="../docs/introduction.html" class="nav-link text-nowrap">
                 <i class="bi bi-book me-1" aria-hidden="true"></i>
                 Documentation
               </a>
             </li>
             <li class="nav-item d-none d-md-block">
-              <a href="../index.html" class="nav-link">
+              <a href="../index.html" class="nav-link text-nowrap">
                 <i class="bi bi-arrow-left me-1" aria-hidden="true"></i>
-                Back to live preview
+                Live preview
               </a>
             </li>
           </ul>
@@ -413,7 +413,7 @@
                   class="user-image rounded-circle shadow"
                   alt="Alexander Pierce"
                 />
-                <span class="d-none d-xl-inline">Alexander Pierce</span>
+                <span class="d-none d-xxl-inline text-nowrap">Alexander Pierce</span>
               </a>
               <ul class="dropdown-menu dropdown-menu-lg dropdown-menu-end">
                 <!--begin::User Image-->
@@ -983,7 +983,7 @@
                       tabindex="0"
                       data-language="html"
                     ><code><span class="line"><span style="color:#808080">&lt;</span><span style="color:#569CD6">footer</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;app-footer&quot;</span><span style="color:#808080">&gt;</span></span>
-<span class="line"><span style="color:#808080">  &lt;</span><span style="color:#569CD6">div</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;float-end d-none d-sm-inline&quot;</span><span style="color:#808080">&gt;</span><span style="color:#D4D4D4">Version 4.10.5</span><span style="color:#808080">&lt;/</span><span style="color:#569CD6">div</span><span style="color:#808080">&gt;</span></span>
+<span class="line"><span style="color:#808080">  &lt;</span><span style="color:#569CD6">div</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;float-end d-none d-sm-inline&quot;</span><span style="color:#808080">&gt;</span><span style="color:#D4D4D4">Version 4.10.6</span><span style="color:#808080">&lt;/</span><span style="color:#569CD6">div</span><span style="color:#808080">&gt;</span></span>
 <span class="line"><span style="color:#808080">  &lt;</span><span style="color:#569CD6">strong</span><span style="color:#808080">&gt;</span><span style="color:#569CD6">&amp;copy;</span><span style="color:#D4D4D4"> 2026 Your Company</span><span style="color:#808080">&lt;/</span><span style="color:#569CD6">strong</span><span style="color:#808080">&gt;</span></span>
 <span class="line"><span style="color:#808080">&lt;/</span><span style="color:#569CD6">footer</span><span style="color:#808080">&gt;</span></span></code></pre>
                     <p>
@@ -1007,8 +1007,7 @@
                           <tr>
                             <td><code>layout-fixed</code></td>
                             <td>
-                              Sidebar gets its own scrollbar; only <code>.app-main</code> scrolls
-                              with the page
+                              Sidebar stays in view with its own scrollbar while the page scrolls
                             </td>
                           </tr>
                           <tr>
@@ -1145,13 +1144,20 @@
                         <a href="migration.html">Migration from v3</a>.
                       </li>
                       <li>
-                        <strong
-                          >Using <code>position: fixed</code> on something inside
-                          <code>.app-main</code></strong
-                        >
-                        — <code>layout-fixed</code> already gives <code>.app-main</code>
-                        <code>overflow: auto</code>. Children with <code>position: fixed</code> may
-                        behave unexpectedly. Use sticky positioning instead.
+                        <strong><code>position: sticky</code> that does not stick</strong> — an
+                        ancestor with <code>overflow: auto</code> or
+                        <code>overflow: hidden</code> stops it. <code>.app-main</code> sets no
+                        <code>overflow</code>, so <code>.sticky-top</code> works inside it and
+                        inside a card; check your own wrappers,
+                        <code>.table-responsive</code> included. With <code>fixed-header</code>,
+                        give the element a <code>top</code> below the header, such as
+                        <code>top: 4.5rem</code>.
+                      </li>
+                      <li>
+                        <strong>Content wider than the page</strong> — a wide table or a long
+                        unbroken line makes the whole page scroll sideways. Wrap it in
+                        <code>.table-responsive</code> or an element with
+                        <code>overflow-x: auto</code>.
                       </li>
                       <li>
                         <strong>Hardcoding sidebar width in custom CSS</strong> — the sidebar width

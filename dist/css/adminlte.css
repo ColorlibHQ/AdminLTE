@@ -1,6 +1,6 @@
 @charset "UTF-8";
 /*!
- *   AdminLTE v4.10.5
+ *   AdminLTE v4.10.6
  *   Author: Colorlib
  *   Website: AdminLTE.io <https://adminlte.io>
  *   License: Open source - MIT <https://opensource.org/licenses/MIT>
@@ -12922,6 +12922,10 @@ textarea.form-control-lg {
   border-color: var(--lte-search-field-focus-border-color);
   box-shadow: var(--lte-search-field-focus-ring);
 }
+.navbar-search {
+  flex-shrink: 1000;
+  min-width: 0;
+}
 .navbar-search .navbar-search-field {
   position: relative;
   width: var(--lte-search-field-width);
@@ -13305,10 +13309,13 @@ textarea.form-control-lg {
   padding-left: 0.5rem;
 }
 
-.sidebar-mini.sidebar-collapse.nav-indent .app-sidebar:hover .nav-treeview {
+.sidebar-mini.sidebar-collapse.nav-indent .app-sidebar .nav-treeview {
   padding-left: 0;
 }
-.sidebar-mini.sidebar-collapse.nav-indent .app-sidebar:hover .nav-treeview .nav-item {
+.sidebar-mini.sidebar-collapse.nav-indent:not(.sidebar-without-hover) .app-sidebar:hover .nav-treeview {
+  padding-left: 0;
+}
+.sidebar-mini.sidebar-collapse.nav-indent:not(.sidebar-without-hover) .app-sidebar:hover .nav-treeview .nav-item {
   padding-left: 0.5rem;
 }
 
@@ -13523,7 +13530,6 @@ textarea.form-control-lg {
   }
   .sidebar-expand-sm.layout-fixed .app-main {
     flex: 1 1 auto;
-    overflow: auto;
   }
   .sidebar-expand-sm.layout-fixed .app-sidebar {
     position: sticky;
@@ -13611,7 +13617,6 @@ textarea.form-control-lg {
   }
   .sidebar-expand-md.layout-fixed .app-main {
     flex: 1 1 auto;
-    overflow: auto;
   }
   .sidebar-expand-md.layout-fixed .app-sidebar {
     position: sticky;
@@ -13699,7 +13704,6 @@ textarea.form-control-lg {
   }
   .sidebar-expand-lg.layout-fixed .app-main {
     flex: 1 1 auto;
-    overflow: auto;
   }
   .sidebar-expand-lg.layout-fixed .app-sidebar {
     position: sticky;
@@ -13787,7 +13791,6 @@ textarea.form-control-lg {
   }
   .sidebar-expand-xl.layout-fixed .app-main {
     flex: 1 1 auto;
-    overflow: auto;
   }
   .sidebar-expand-xl.layout-fixed .app-sidebar {
     position: sticky;
@@ -13875,7 +13878,6 @@ textarea.form-control-lg {
   }
   .sidebar-expand-xxl.layout-fixed .app-main {
     flex: 1 1 auto;
-    overflow: auto;
   }
   .sidebar-expand-xxl.layout-fixed .app-sidebar {
     position: sticky;
@@ -13962,7 +13964,6 @@ textarea.form-control-lg {
 }
 .sidebar-expand.layout-fixed .app-main {
   flex: 1 1 auto;
-  overflow: auto;
 }
 .sidebar-expand.layout-fixed .app-sidebar {
   position: sticky;

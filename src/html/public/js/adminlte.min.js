@@ -1,5 +1,5 @@
 /*!
- * AdminLTE v4.10.5 (https://adminlte.io)
+ * AdminLTE v4.10.6 (https://adminlte.io)
  * Copyright 2014-2026 Colorlib <https://colorlib.com>
  * Licensed under MIT (https://github.com/ColorlibHQ/AdminLTE/blob/master/LICENSE)
  */

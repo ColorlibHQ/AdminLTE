@@ -132,15 +132,15 @@
             </li>
 
             <li class="nav-item d-none d-md-block">
-              <a href="../../docs/introduction.html" class="nav-link">
+              <a href="../../docs/introduction.html" class="nav-link text-nowrap">
                 <i class="bi bi-book me-1" aria-hidden="true"></i>
                 Documentation
               </a>
             </li>
             <li class="nav-item d-none d-md-block">
-              <a href="../../index.html" class="nav-link">
+              <a href="../../index.html" class="nav-link text-nowrap">
                 <i class="bi bi-arrow-left me-1" aria-hidden="true"></i>
-                Back to live preview
+                Live preview
               </a>
             </li>
           </ul>
@@ -417,7 +417,7 @@
                   class="user-image rounded-circle shadow"
                   alt="Alexander Pierce"
                 />
-                <span class="d-none d-xl-inline">Alexander Pierce</span>
+                <span class="d-none d-xxl-inline text-nowrap">Alexander Pierce</span>
               </a>
               <ul class="dropdown-menu dropdown-menu-lg dropdown-menu-end">
                 <!--begin::User Image-->
@@ -901,7 +901,11 @@
                           <tr>
                             <td><code>data-sidebar-breakpoint</code></td>
                             <td><code>991.98</code></td>
-                            <td>Screen width (px) below which the sidebar is considered mobile.</td>
+                            <td>
+                              Screen width (px) below which the sidebar is considered mobile. Used
+                              only when no <code>sidebar-expand-*</code> class is on the page; that
+                              class sets the breakpoint itself.
+                            </td>
                           </tr>
                           <tr>
                             <td><code>data-enable-persistence</code></td>
@@ -916,7 +920,7 @@
                       style="background-color: #1e1e1e; color: #d4d4d4; overflow-x: auto"
                       tabindex="0"
                       data-language="html"
-                    ><code><span class="line"><span style="color:#808080">&lt;</span><span style="color:#569CD6">aside</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;app-sidebar&quot;</span><span style="color:#9CDCFE"> data-enable-persistence</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;true&quot;</span><span style="color:#9CDCFE"> data-sidebar-breakpoint</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;768&quot;</span><span style="color:#808080">&gt;</span></span>
+                    ><code><span class="line"><span style="color:#808080">&lt;</span><span style="color:#569CD6">aside</span><span style="color:#9CDCFE"> class</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;app-sidebar&quot;</span><span style="color:#9CDCFE"> data-enable-persistence</span><span style="color:#D4D4D4">=</span><span style="color:#CE9178">&quot;true&quot;</span><span style="color:#808080">&gt;</span></span>
 <span class="line"><span style="color:#6A9955">  &lt;!-- sidebar content --&gt;</span></span>
 <span class="line"><span style="color:#808080">&lt;/</span><span style="color:#569CD6">aside</span><span style="color:#808080">&gt;</span></span></code></pre>
                     <h5 id="responsive-behavior">Responsive Behavior</h5>
