@@ -389,6 +389,7 @@ fieldset {
   }
 
   .app-sidebar {
+    visibility: visible !important;
     min-width: 200px !important;
     max-width: 200px !important;
     max-height: none !important;

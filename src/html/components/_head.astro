@@ -47,7 +47,7 @@ const deploymentPath = depth === 0 ? './' : '../'.repeat(depth);
     let resolved = "light"
     if (stored === "dark" || stored === "light") {
       resolved = stored
-    } else if (authored === "dark" || authored === "light") {
+    } else if (stored !== "auto" && (authored === "dark" || authored === "light")) {
       resolved = authored
     } else if (globalThis.matchMedia("(prefers-color-scheme: dark)").matches) {
       resolved = "dark"

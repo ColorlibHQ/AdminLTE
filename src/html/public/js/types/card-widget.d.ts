@@ -19,7 +19,9 @@ declare class CardWidget extends BaseComponent {
     _parent: HTMLElement | undefined;
     _config: Config;
     _removing: boolean;
+    _timer: ReturnType<typeof setTimeout> | undefined;
     constructor(element: HTMLElement, config?: Partial<Config>);
+    _isCollapsed(): boolean;
     collapse(): void;
     expand(): void;
     remove(): void;

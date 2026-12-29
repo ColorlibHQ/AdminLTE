@@ -11,6 +11,9 @@ const buildLayout = (): HTMLElement => {
   return document.querySelector('.app-sidebar') as HTMLElement
 }
 
+const pressEscape = (target: HTMLElement) =>
+  target.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }))
+
 describe('PushMenu', () => {
   afterEach(() => {
     document.body.replaceChildren()
@@ -94,6 +97,78 @@ describe('PushMenu', () => {
 
     menu.toggle()
     expect(localStorage.getItem('lte.sidebar.state')).toBe('sidebar-open')
+  })
+
+  it('a toggle on a mobile size is not persisted', () => {
+    localStorage.setItem('lte.sidebar.state', 'sidebar-collapse')
+    const menu = new PushMenu(buildLayout(), { enablePersistence: true, sidebarBreakpoint: 99_999 })
+    menu.init()
+
+    menu.toggle()
+    expect(document.body.classList.contains('sidebar-open')).toBe(true)
+    expect(localStorage.getItem('lte.sidebar.state')).toBe('sidebar-collapse')
+    localStorage.clear()
+  })
+
+  it('mini mode: only a sidebar the user collapsed stays collapsed when the window is wide again', () => {
+    const menu = new PushMenu(buildLayout(), {})
+    document.body.classList.add('sidebar-mini')
+    const setWide = (wide: boolean) => {
+      menu._config.sidebarBreakpoint = wide ? 1 : 99_999
+      menu.updateStateByResponsiveLogic()
+    }
+
+    setWide(true)
+    setWide(false)
+    expect(menu.isCollapsed()).toBe(true)
+    setWide(true)
+    expect(menu.isCollapsed()).toBe(false)
+
+    menu.collapse()
+    setWide(false)
+    setWide(true)
+    expect(menu.isCollapsed()).toBe(true)
+  })
+
+  it('a ::before without a number in it does not change the breakpoint', () => {
+    const menu = new PushMenu(buildLayout(), {})
+    document.body.classList.add('sidebar-expand')
+    const content = vi.spyOn(globalThis, 'getComputedStyle')
+
+    for (const value of ['""', 'normal', 'none', '']) {
+      content.mockReturnValue({ getPropertyValue: () => value } as unknown as CSSStyleDeclaration)
+      menu.setupSidebarBreakPoint()
+      expect(menu._config.sidebarBreakpoint).toBe(991.98)
+    }
+
+    content.mockReturnValue({ getPropertyValue: () => '"767.98px"' } as unknown as CSSStyleDeclaration)
+    menu.setupSidebarBreakPoint()
+    expect(menu._config.sidebarBreakpoint).toBe(767.98)
+    content.mockRestore()
+  })
+
+  it('Escape closes the overlay, returns focus to the toggle and updates aria-expanded', () => {
+    const sidebar = buildLayout()
+    sidebar.innerHTML = '<input type="search"><a href="#x">Link</a>'
+    document.body.insertAdjacentHTML('afterbegin', '<button type="button" data-lte-toggle="sidebar">Menu</button>')
+    const button = document.querySelector('button') as HTMLButtonElement
+    const input = sidebar.querySelector('input') as HTMLInputElement
+    const menu = PushMenu.getOrCreateInstance(sidebar, { sidebarBreakpoint: 99_999 })
+
+    menu.expand()
+    expect(button.getAttribute('aria-expanded')).toBe('true')
+
+    // In a field with text in it, Escape clears the field.
+    input.value = 'dash'
+    pressEscape(input)
+    expect(menu.isExplicitlyOpen()).toBe(true)
+
+    input.value = ''
+    input.focus()
+    pressEscape(input)
+    expect(menu.isExplicitlyOpen()).toBe(false)
+    expect(document.activeElement).toBe(button)
+    expect(button.getAttribute('aria-expanded')).toBe('false')
   })
 
   it('is retrievable via getInstance for programmatic control', () => {

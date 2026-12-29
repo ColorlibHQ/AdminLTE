@@ -97,8 +97,8 @@ widget.toggleMaximize()  // maximize / minimize based on current state
 
 | Method | Returns | Description |
 |---|---|---|
-| `collapse()` | `void` | Slides up body and footer, adds `collapsed-card`. Fires `collapsed.lte.card-widget`. |
-| `expand()` | `void` | Slides down body and footer, removes `collapsed-card`. Fires `expanded.lte.card-widget`. |
+| `collapse()` | `void` | Slides up body and footer, adds `collapsed-card`. Fires `collapsed.lte.card-widget`. Does nothing if the card is collapsed. |
+| `expand()` | `void` | Slides down body and footer, removes `collapsed-card`. Fires `expanded.lte.card-widget`. Does nothing if the card is open. |
 | `toggle()` | `void` | Calls `collapse()` or `expand()` based on the `collapsed-card` class. |
 | `maximize()` | `void` | Sets the card to fixed fullscreen positioning, adds `maximized-card`. Fires `maximized.lte.card-widget`. |
 | `minimize()` | `void` | Restores original size, removes `maximized-card`. Fires `minimized.lte.card-widget`. |
@@ -107,6 +107,7 @@ widget.toggleMaximize()  // maximize / minimize based on current state
 
 ##### Notes
 
+- The card's collapse buttons get `aria-expanded`, at load and on every change.
 - Nested cards are handled correctly: collapsing a parent card does not affect child cards.
 - Maximizing a card also adds `maximized-card` to `<html>` so global styles can react.
 - A card that's collapsed when you maximize it remembers that — the `was-collapsed` class tracks this state.

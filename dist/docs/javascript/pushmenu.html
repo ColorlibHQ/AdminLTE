@@ -30,7 +30,7 @@
         let resolved = 'light';
         if (stored === 'dark' || stored === 'light') {
           resolved = stored;
-        } else if (authored === 'dark' || authored === 'light') {
+        } else if (stored !== 'auto' && (authored === 'dark' || authored === 'light')) {
           resolved = authored;
         } else if (globalThis.matchMedia('(prefers-color-scheme: dark)').matches) {
           resolved = 'dark';
@@ -780,6 +780,12 @@
                 </a>
               </li>
               <li class="nav-item">
+                <a href="../../docs/changelog.html" class="nav-link">
+                  <i class="nav-icon bi bi-clock-history"></i>
+                  <p>Changelog</p>
+                </a>
+              </li>
+              <li class="nav-item">
                 <a href="../../docs/how-to-contribute.html" class="nav-link">
                   <i class="nav-icon bi bi-people"></i>
                   <p>Contributing</p>
@@ -917,12 +923,24 @@
                     <ul>
                       <li>
                         <strong>Desktop</strong> (above breakpoint): Sidebar is expanded by default.
-                        Collapse is remembered if persistence is enabled.
+                        Collapse is remembered if persistence is enabled. With
+                        <code>sidebar-mini</code>, a sidebar that was collapsed before the window
+                        became narrow is collapsed again when it is made wide.
                       </li>
                       <li>
                         <strong>Mobile</strong> (at or below breakpoint): Sidebar is collapsed by
-                        default. An overlay appears when the sidebar is open, clicking it collapses
-                        the sidebar.
+                        default. An overlay appears when the sidebar is open, clicking it or
+                        pressing <kbd>Esc</kbd> collapses the sidebar.
+                      </li>
+                      <li>
+                        <strong>Out of view</strong>: while the sidebar is hidden, its links cannot
+                        take focus and are not read out. If focus was in the sidebar when it closed,
+                        it moves to the toggle button. The “Skip to navigation” link opens the
+                        sidebar first.
+                      </li>
+                      <li>
+                        <strong>Toggle buttons</strong> get <code>aria-expanded</code>, at load and
+                        on every change.
                       </li>
                     </ul>
                     <h5 id="css-classes">CSS Classes</h5>
@@ -1029,7 +1047,8 @@
                             <td><code>void</code></td>
                             <td>
                               Expands or collapses the sidebar based on current state. Persists
-                              state if <code>enablePersistence</code> is <code>true</code>.
+                              state if <code>enablePersistence</code> is <code>true</code> and the
+                              window is above the breakpoint.
                             </td>
                           </tr>
                           <tr>
@@ -1119,6 +1138,10 @@
                       </li>
                       <li><code>&quot;sidebar-collapse&quot;</code> — user wants it collapsed</li>
                     </ul>
+                    <p>
+                      The state is stored and applied only above the breakpoint. Below it the
+                      sidebar always starts closed, and opening it there stores nothing.
+                    </p>
                     <h5 id="example">Example</h5>
                     <a href="#" data-lte-toggle="sidebar">Toggle Sidebar</a>
                   </div>

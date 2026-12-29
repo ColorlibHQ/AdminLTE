@@ -133,6 +133,52 @@ describe('CardWidget', () => {
     expect(CardWidget.getInstance(card)).not.toBeNull()
   })
 
+  it('a third quick toggle is not cut short by the timer of the first', () => {
+    const card = buildCard()
+    const widget = new CardWidget(card, { animationSpeed: SPEED })
+
+    widget.toggle()
+    vi.advanceTimersByTime(20)
+    widget.toggle()
+    vi.advanceTimersByTime(20)
+    widget.toggle()
+    vi.advanceTimersByTime(20) // 60ms after the first, 20ms into the third
+    expect(card.classList.contains('collapsed-card')).toBe(false)
+
+    vi.advanceTimersByTime(SPEED)
+    expect(card.classList.contains('collapsed-card')).toBe(true)
+  })
+
+  it('collapse() and expand() do nothing when the card is already there', () => {
+    const card = buildCard()
+    const widget = new CardWidget(card, { animationSpeed: SPEED })
+    const events = vi.fn()
+    card.addEventListener('expand.lte.card-widget', events)
+    card.addEventListener('collapse.lte.card-widget', events)
+
+    widget.expand()
+    expect(events).not.toHaveBeenCalled()
+
+    widget.collapse()
+    vi.advanceTimersByTime(SPEED + 10)
+    widget.collapse()
+    expect(events).toHaveBeenCalledTimes(1)
+  })
+
+  it('reflects the state on its own collapse button, not on a nested card\'s', () => {
+    const card = buildCard()
+    card.querySelector('.card-body')?.insertAdjacentHTML('beforeend', '<div class="card"><button id="inner" data-lte-toggle="card-collapse" aria-expanded="true"></button></div>')
+    const button = card.querySelector('.card-header [data-lte-toggle="card-collapse"]') as HTMLElement
+    const widget = new CardWidget(card, { animationSpeed: SPEED })
+
+    widget.collapse()
+    expect(button.getAttribute('aria-expanded')).toBe('false')
+    expect(card.querySelector('#inner')?.getAttribute('aria-expanded')).toBe('true')
+
+    widget.expand()
+    expect(button.getAttribute('aria-expanded')).toBe('true')
+  })
+
   it('getOrCreateInstance reuses the existing instance', () => {
     const card = buildCard()
     const first = CardWidget.getOrCreateInstance(card, { animationSpeed: SPEED })

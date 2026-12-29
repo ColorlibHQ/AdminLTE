@@ -201,7 +201,9 @@ class ColorMode {
       return
     }
 
-    const theme = this.getPreferredTheme()
+    // With nothing stored and nothing declared the page follows the OS, which
+    // is what "auto" means, so that is the choice the toggles show.
+    const theme = this.getStoredTheme() ?? this.getMarkupTheme() ?? 'auto'
     this._applyTheme(theme)
     this._showActiveTheme(theme)
   }
@@ -245,8 +247,7 @@ onDOMContentLoaded(() => {
     const preferred = colorMode.getStoredTheme() ?? colorMode.getMarkupTheme()
 
     if (!preferred || preferred === 'auto') {
-      colorMode._applyTheme('auto')
-      colorMode._showActiveTheme(preferred ?? 'auto')
+      colorMode.init()
     }
   }, { signal: getLifecycleSignal() })
 })

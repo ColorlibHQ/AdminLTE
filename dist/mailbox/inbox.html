@@ -29,7 +29,7 @@
         let resolved = 'light';
         if (stored === 'dark' || stored === 'light') {
           resolved = stored;
-        } else if (authored === 'dark' || authored === 'light') {
+        } else if (stored !== 'auto' && (authored === 'dark' || authored === 'light')) {
           resolved = authored;
         } else if (globalThis.matchMedia('(prefers-color-scheme: dark)').matches) {
           resolved = 'dark';
@@ -1289,7 +1289,7 @@
                           <i class="bi bi-trash" aria-hidden="true"></i>
                         </button>
                       </div>
-                      <span class="ms-auto text-secondary small"> 1&ndash;8 of 8 </span>
+                      <span class="ms-auto text-body-secondary small"> 1&ndash;8 of 8 </span>
                     </div>
                     <ul class="list-group list-group-flush mb-0">
                       <li
@@ -1320,12 +1320,15 @@
                           <span class="flex-grow-1 text-truncate" style="min-width: 0">
                             <span class="badge text-bg-primary me-2"> &middot; </span>
                             Re: design system v2.4 sign-off
-                            <span class="fw-normal text-secondary">
+                            <span class="fw-normal text-body-secondary">
                               &nbsp;&mdash; Approved — a few small notes on the success state for
                               forms.
                             </span>
                           </span>
-                          <span class="text-secondary small text-md-end" style="min-width: 5rem">
+                          <span
+                            class="text-body-secondary small text-md-end"
+                            style="min-width: 5rem"
+                          >
                             10:42 AM
                           </span>
                         </a>
@@ -1356,11 +1359,14 @@
                           <span class="flex-grow-1 text-truncate" style="min-width: 0">
                             <span class="badge text-bg-secondary me-2"> &middot; </span>
                             [fullcalendar/fullcalendar] PR #6912 merged
-                            <span class="fw-normal text-secondary">
+                            <span class="fw-normal text-body-secondary">
                               &nbsp;&mdash; Allow custom render hooks for time grid axis labels.
                             </span>
                           </span>
-                          <span class="text-secondary small text-md-end" style="min-width: 5rem">
+                          <span
+                            class="text-body-secondary small text-md-end"
+                            style="min-width: 5rem"
+                          >
                             9:08 AM
                           </span>
                         </a>
@@ -1391,11 +1397,14 @@
                           <span class="flex-grow-1 text-truncate" style="min-width: 0">
                             <span class="badge text-bg-success me-2"> &middot; </span>
                             Your May invoice is ready
-                            <span class="fw-normal text-secondary">
+                            <span class="fw-normal text-body-secondary">
                               &nbsp;&mdash; Invoice INV-2026-00428 totaling $108.31 has been issued.
                             </span>
                           </span>
-                          <span class="text-secondary small text-md-end" style="min-width: 5rem">
+                          <span
+                            class="text-body-secondary small text-md-end"
+                            style="min-width: 5rem"
+                          >
                             8:15 AM
                           </span>
                         </a>
@@ -1424,11 +1433,14 @@
                           <span class="flex-grow-1 text-truncate" style="min-width: 0">
                             <span class="badge text-bg-info me-2"> &middot; </span>
                             Lunch on Thursday?
-                            <span class="fw-normal text-secondary">
+                            <span class="fw-normal text-body-secondary">
                               &nbsp;&mdash; Free around 1pm at the usual place. Let me know.
                             </span>
                           </span>
-                          <span class="text-secondary small text-md-end" style="min-width: 5rem">
+                          <span
+                            class="text-body-secondary small text-md-end"
+                            style="min-width: 5rem"
+                          >
                             Yesterday
                           </span>
                         </a>
@@ -1457,12 +1469,15 @@
                           <span class="flex-grow-1 text-truncate" style="min-width: 0">
                             <span class="badge text-bg-warning me-2"> &middot; </span>
                             [ADM-441] Calendar drag-and-drop not working on Safari iOS
-                            <span class="fw-normal text-secondary">
+                            <span class="fw-normal text-body-secondary">
                               &nbsp;&mdash; Reproduces consistently on iOS 18.4 in Safari and
                               Chrome.
                             </span>
                           </span>
-                          <span class="text-secondary small text-md-end" style="min-width: 5rem">
+                          <span
+                            class="text-body-secondary small text-md-end"
+                            style="min-width: 5rem"
+                          >
                             Yesterday
                           </span>
                         </a>
@@ -1491,11 +1506,14 @@
                           <span class="flex-grow-1 text-truncate" style="min-width: 0">
                             <span class="badge text-bg-success me-2"> &middot; </span>
                             Deployment succeeded — production
-                            <span class="fw-normal text-secondary">
+                            <span class="fw-normal text-body-secondary">
                               &nbsp;&mdash; main@a3c91fb deployed to production in 47s.
                             </span>
                           </span>
-                          <span class="text-secondary small text-md-end" style="min-width: 5rem">
+                          <span
+                            class="text-body-secondary small text-md-end"
+                            style="min-width: 5rem"
+                          >
                             May 16
                           </span>
                         </a>
@@ -1524,12 +1542,15 @@
                           <span class="flex-grow-1 text-truncate" style="min-width: 0">
                             <span class="badge text-bg-primary me-2"> &middot; </span>
                             Customer interview notes — Acme Corp
-                            <span class="fw-normal text-secondary">
+                            <span class="fw-normal text-body-secondary">
                               &nbsp;&mdash; Three big themes: onboarding friction, billing
                               visibility, mobile.
                             </span>
                           </span>
-                          <span class="text-secondary small text-md-end" style="min-width: 5rem">
+                          <span
+                            class="text-body-secondary small text-md-end"
+                            style="min-width: 5rem"
+                          >
                             May 15
                           </span>
                         </a>
@@ -1558,11 +1579,14 @@
                           <span class="flex-grow-1 text-truncate" style="min-width: 0">
                             <span class="badge text-bg-danger me-2"> &middot; </span>
                             Your monthly bill summary
-                            <span class="fw-normal text-secondary">
+                            <span class="fw-normal text-body-secondary">
                               &nbsp;&mdash; Total charges for April 2026: $312.94. View in console.
                             </span>
                           </span>
-                          <span class="text-secondary small text-md-end" style="min-width: 5rem">
+                          <span
+                            class="text-body-secondary small text-md-end"
+                            style="min-width: 5rem"
+                          >
                             May 14
                           </span>
                         </a>

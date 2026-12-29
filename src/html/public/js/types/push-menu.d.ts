@@ -48,6 +48,11 @@ declare class PushMenu extends BaseComponent {
      */
     _config: Config;
     /**
+     * Whether the sidebar is collapsed only because the window became narrow. It
+     * then opens again when the window is wide, even in mini mode.
+     */
+    _collapsedByWidth: boolean;
+    /**
      * @param element The sidebar element to attach to.
      * @param config Overrides merged over the defaults.
      */
@@ -77,6 +82,15 @@ declare class PushMenu extends BaseComponent {
      * @returns True if the screen size is mobile, false otherwise.
      */
     isMobileSize(): boolean;
+    /**
+     * Check if the sidebar is collapsed out of view, rather than to the icon rail
+     * (which only exists on big screens).
+     */
+    _isHidden(): boolean;
+    /**
+     * Reflect the state on the toggle buttons (WCAG 4.1.2).
+     */
+    _syncToggles(): void;
     /**
      * Expand the sidebar menu.
      */

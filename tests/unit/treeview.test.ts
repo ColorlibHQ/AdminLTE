@@ -79,6 +79,50 @@ describe('Treeview', () => {
     expect(item('item-b').classList.contains('menu-open')).toBe(false)
   })
 
+  it('a submenu the accordion closes fires collapse and collapsed, and can refuse', () => {
+    const a = new Treeview(item('item-a'), { animationSpeed: SPEED })
+    const b = new Treeview(item('item-b'), { animationSpeed: SPEED })
+    const events: string[] = []
+    for (const name of ['collapse', 'collapsed']) {
+      item('item-a').addEventListener(`${name}.lte.treeview`, () => {
+        events.push(name)
+      })
+    }
+
+    a.open()
+    vi.advanceTimersByTime(SPEED * 2)
+    b.open()
+    vi.advanceTimersByTime(SPEED * 2)
+    expect(events).toEqual(['collapse', 'collapsed'])
+
+    item('item-b').addEventListener('collapse.lte.treeview', event => {
+      event.preventDefault()
+    })
+    a.open()
+    expect(item('item-b').classList.contains('menu-open')).toBe(true)
+  })
+
+  it('open() on an open item and close() on a closed one do nothing', () => {
+    const a = new Treeview(item('item-a'), { animationSpeed: SPEED })
+    const events = vi.fn()
+    item('item-a').addEventListener('expand.lte.treeview', events)
+    item('item-a').addEventListener('collapse.lte.treeview', events)
+
+    a.close()
+    expect(events).not.toHaveBeenCalled()
+    a.open()
+    a.open()
+    expect(events).toHaveBeenCalledTimes(1)
+  })
+
+  it('a click inside a submenu but on none of its links leaves it open', () => {
+    new Treeview(item('item-a'), { animationSpeed: SPEED }).open()
+    const submenu = item('item-a').querySelector('.nav-treeview') as HTMLElement
+    submenu.dispatchEvent(new MouseEvent('click', { bubbles: true }))
+
+    expect(item('item-a').classList.contains('menu-open')).toBe(true)
+  })
+
   it('data-api: clicking a toggle link works via delegation and reads root config', () => {
     const link = item('item-a').querySelector(':scope > .nav-link') as HTMLElement
     link.dispatchEvent(new MouseEvent('click', { bubbles: true }))

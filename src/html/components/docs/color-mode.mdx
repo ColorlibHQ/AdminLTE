@@ -94,7 +94,7 @@ The module runs after the DOM is ready, so pages should also apply the stored th
     const authored = root.getAttribute("data-bs-theme")
     let resolved = "light"
     if (stored === "dark" || stored === "light") resolved = stored
-    else if (authored === "dark" || authored === "light") resolved = authored
+    else if (stored !== "auto" && (authored === "dark" || authored === "light")) resolved = authored
     else if (matchMedia("(prefers-color-scheme: dark)").matches) resolved = "dark"
     root.setAttribute("data-bs-theme", resolved)
     root.style.colorScheme = resolved

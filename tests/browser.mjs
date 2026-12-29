@@ -112,7 +112,55 @@ try {
         await toggle.click()
         await current.waitForFunction(() => !document.querySelector('.card.maximized-card'))
         assert.ok(await toggle.locator('[data-lte-icon="maximize"]').isVisible(), 'Card maximize icon should return after restoring')
+        const collapse = current.locator('[data-lte-toggle="card-collapse"]').first()
+        await collapse.click()
+        await current.waitForFunction(() => Boolean(document.querySelector('.card.collapsed-card:not(.collapsing-card)')))
       })
+      // Submenus must slide, not jump: count the heights the browser paints.
+      await page.emulateMedia({ reducedMotion: 'no-preference' })
+      await checkPage(page, 'index.html', async current => {
+        for (let round = 0; round < 4; round++) {
+          const heights = await current.evaluate(async () => {
+            const link = document.querySelector('.sidebar-menu > .nav-item:not(.menu-open) > .nav-link:has(+ .nav-treeview)')
+            const seen = new Set()
+            link.click()
+            for (const start = performance.now(); performance.now() - start < 350;) {
+              await new Promise(resolve => {
+                requestAnimationFrame(resolve)
+              })
+              seen.add(Math.round(link.nextElementSibling.getBoundingClientRect().height))
+            }
+
+            link.click()
+            await new Promise(resolve => {
+              setTimeout(resolve, 350)
+            })
+            return seen.size
+          })
+          assert.ok(heights > 3, `The submenu should slide open (${heights} heights seen)`)
+        }
+      })
+      // Below the breakpoint the closed sidebar is out of the tab order, the
+      // skip link opens it, and Escape closes it and returns focus.
+      await page.setViewportSize({ width: 390, height: 800 })
+      await checkPage(page, 'index.html', async current => {
+        const inSidebar = () => current.evaluate(() => Boolean(document.activeElement.closest('.app-sidebar')))
+        const sidebarLink = current.locator('.sidebar-menu .nav-link').first()
+        await sidebarLink.evaluate(link => link.focus())
+        assert.equal(await inSidebar(), false, 'A closed sidebar should not take focus')
+        await current.locator('.skip-link[href="#navigation"]').focus()
+        await current.keyboard.press('Enter')
+        await current.waitForFunction(() => document.body.classList.contains('sidebar-open'))
+        await current.waitForFunction(() => Boolean(document.activeElement.closest('.app-sidebar')))
+        await current.keyboard.press('Escape')
+        await current.waitForFunction(() => !document.body.classList.contains('sidebar-open'))
+        await current.waitForFunction(() => document.activeElement.matches('[data-lte-toggle="sidebar"][aria-expanded="false"]'))
+      })
+      // Leave the page before widening it: that would start loading lazy images
+      // which the next navigation then cancels, and WebKit reports those.
+      await page.goto('about:blank')
+      await page.setViewportSize({ width: 1440, height: 1000 })
+      await page.emulateMedia({ reducedMotion: 'reduce' })
       await checkPage(page, 'tables/data.html', async current => {
         assert.ok(await current.locator('.tabulator-row').count() > 0, 'Tabulator should render rows')
         await current.locator('#table-filter').fill('Olivia')

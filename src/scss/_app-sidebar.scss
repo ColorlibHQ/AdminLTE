@@ -1,5 +1,21 @@
 @use "sass:map";
 
+// A sidebar that has slid out of view: its links must not take focus or be read
+// out. Transitioning `visibility` here, and not on `.app-sidebar`, hides it once
+// it has finished sliding out but shows it at once when it opens, so focus can
+// move into it straight away. The logos set a `visibility` of their own.
+@mixin lte-sidebar-hidden() {
+  .app-sidebar {
+    @include transition($lte-sidebar-transition, visibility $lte-transition-speed);
+
+    &,
+    .logo-xs,
+    .logo-xl {
+      visibility: hidden;
+    }
+  }
+}
+
 .app-sidebar {
   --#{$lte-prefix}sidebar-hover-bg: #{$lte-sidebar-hover-bg};
   --#{$lte-prefix}sidebar-color: #{$lte-sidebar-color};
@@ -481,6 +497,8 @@
 }
 
 .sidebar-collapse:not(.sidebar-mini) {
+  @include lte-sidebar-hidden();
+
   .app-sidebar {
     margin-left: calc(var(--#{$lte-prefix}sidebar-width) * -1); // stylelint-disable-line function-disallowed-list
   }
@@ -557,6 +575,10 @@
             overflow-x: hidden;
             overflow-y: auto;
           }
+        }
+
+        &:not(.sidebar-open) {
+          @include lte-sidebar-hidden();
         }
 
         &.sidebar-open {

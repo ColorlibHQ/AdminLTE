@@ -75,6 +75,7 @@ class Treeview extends BaseComponent {
   }
 
   _config: Config
+  _timer: ReturnType<typeof setTimeout> | undefined
 
   constructor(element: HTMLElement, config: Partial<Config> = {}) {
     super(element)
@@ -82,25 +83,23 @@ class Treeview extends BaseComponent {
   }
 
   open(): void {
+    // Already open: sliding it open again would replay the animation.
+    if (this._element.classList.contains(CLASS_NAME_MENU_OPEN)) {
+      return
+    }
+
     if (dispatchCustomEvent(this._element, EVENT_EXPAND, { cancelable: true }).defaultPrevented) {
       return
     }
 
     if (this._config.accordion) {
-      const openMenuList = this._element.parentElement?.querySelectorAll(`${SELECTOR_NAV_ITEM}.${CLASS_NAME_MENU_OPEN}`)
+      const openMenuList = this._element.parentElement?.querySelectorAll<HTMLElement>(`${SELECTOR_NAV_ITEM}.${CLASS_NAME_MENU_OPEN}`)
 
       openMenuList?.forEach(openMenu => {
-        // Skip the item being opened and anything nested inside it. The old
-        // guard compared against the parent <ul> — which never matches a
-        // nav-item — so calling open() on an already-open item slid its own
-        // menu shut.
+        // Leave anything nested inside the item being opened as it is. The
+        // others close like any other submenu, events included.
         if (!this._element.contains(openMenu)) {
-          openMenu.classList.remove(CLASS_NAME_MENU_OPEN)
-          setAriaExpanded(openMenu, false)
-          const childElement = openMenu?.querySelector(SELECTOR_TREEVIEW_MENU) as HTMLElement | undefined
-          if (childElement) {
-            slideUp(childElement, this._config.animationSpeed)
-          }
+          Treeview.getOrCreateInstance(openMenu, this._config).close()
         }
       })
     }
@@ -113,14 +112,14 @@ class Treeview extends BaseComponent {
       slideDown(childElement, this._config.animationSpeed)
     }
 
-    setTimeout(() => {
-      if (this._element.classList.contains(CLASS_NAME_MENU_OPEN)) {
-        dispatchCustomEvent(this._element, EVENT_EXPANDED)
-      }
-    }, this._config.animationSpeed)
+    this._dispatchWhenDone(EVENT_EXPANDED)
   }
 
   close(): void {
+    if (!this._element.classList.contains(CLASS_NAME_MENU_OPEN)) {
+      return
+    }
+
     if (dispatchCustomEvent(this._element, EVENT_COLLAPSE, { cancelable: true }).defaultPrevented) {
       return
     }
@@ -133,11 +132,7 @@ class Treeview extends BaseComponent {
       slideUp(childElement, this._config.animationSpeed)
     }
 
-    setTimeout(() => {
-      if (!this._element.classList.contains(CLASS_NAME_MENU_OPEN)) {
-        dispatchCustomEvent(this._element, EVENT_COLLAPSED)
-      }
-    }, this._config.animationSpeed)
+    this._dispatchWhenDone(EVENT_COLLAPSED)
   }
 
   toggle(): void {
@@ -146,6 +141,15 @@ class Treeview extends BaseComponent {
     } else {
       this.open()
     }
+  }
+
+  // One timer per item: reversing a slide replaces the event of the one it cut
+  // short.
+  _dispatchWhenDone(eventName: string): void {
+    clearTimeout(this._timer)
+    this._timer = setTimeout(() => {
+      dispatchCustomEvent(this._element, eventName)
+    }, this._config.animationSpeed)
   }
 }
 
@@ -175,8 +179,12 @@ document.addEventListener('click', event => {
   const targetItem = target.closest(SELECTOR_NAV_ITEM) as HTMLElement | null
   const targetLink = target.closest(SELECTOR_NAV_LINK)
 
-  // Avoid creating Treeview instances on non menu elements
-  if (!targetItem?.querySelector(SELECTOR_TREEVIEW_MENU)) {
+  const submenu = targetItem?.querySelector(SELECTOR_TREEVIEW_MENU)
+
+  // Avoid creating Treeview instances on non menu elements. A click that lands
+  // in an open submenu but on none of its links (its padding, say) is not a
+  // click on the item that holds it.
+  if (!targetItem || !submenu || submenu.contains(target)) {
     return
   }
 
