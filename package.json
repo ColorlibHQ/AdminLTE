@@ -158,7 +158,7 @@
     "postcss-cli": "^12.0.0",
     "prettier": "^3.10.1",
     "prettier-plugin-astro": "^1.1.2",
-    "rimraf": "^6.1.4",
+    "rimraf": "^6.1.7",
     "rollup": "^4.70.0",
     "rtlcss": "^4.4.0",
     "sass": "^1.108.2",
