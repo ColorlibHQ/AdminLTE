@@ -163,7 +163,7 @@
     "rtlcss": "^4.4.0",
     "sass": "^1.108.2",
     "shx": "^0.4.0",
-    "stylelint": "^18.1.0",
+    "stylelint": "^18.3.0",
     "stylelint-config-recess-order": "^7.10.2",
     "stylelint-config-standard": "^41.1.0",
     "stylelint-config-standard-scss": "^18.0.0",
