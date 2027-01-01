@@ -150,7 +150,7 @@
     "fs-extra": "^11.4.1",
     "globals": "^17.14.0",
     "happy-dom": "^21.0.4",
-    "lockfile-lint": "^5.1.1",
+    "lockfile-lint": "^5.1.2",
     "nodemon": "^3.1.14",
     "npm-run-all2": "^9.1.0",
     "playwright": "^1.65.1",
